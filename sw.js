@@ -1,35 +1,35 @@
-// Service worker for the Khan Japanese PWA. Precaches the app shell (pages, styles, non-data
-// JS) so the site opens instantly and works offline; the large per-tool data files
-// (phonetics-data.js ~2.8MB, game-words.js ~1.4MB, mnjp-data.js ~1.4MB, reading-texts.js
-// ~1.1MB, grammar-data.js ~545KB, dictionary-data.js ~185KB, kanji-index.js ~167KB,
-// grammar-index.js ~381KB,
-// dictionary-crosslink.js ~111KB)
-// are deliberately left out of the
-// precache list -- eagerly downloading several MB on first install would be a bad experience on
-// mobile data. Those get cached lazily instead, the first time each one is actually requested
-// (see the runtime fetch handler below), so only the tools someone actually opens end up cached.
+// Service worker for the Khan Japanese PWA: the site is kept as WHOLE RELEASES (2026-11-22).
 //
-// Bump CACHE_VERSION whenever APP_SHELL's file list changes (new page added, a file renamed) --
-// install() below uses cache.addAll(), which is atomic: one 404 in the list (this happened for
-// real -- portfolio.css lingered here well after that file was renamed to hub.css) fails the
-// whole install silently (pwa-register.js swallows the rejection), leaving the PWA never
-// actually installed rather than installed-but-slightly-stale. A version bump forces every
-// client through a fresh install with the corrected list; activate() then deletes the old,
-// possibly-broken cache.
-// NETWORK FIRST (2026-11-20). fetch() below used to be stale-while-revalidate: the cached copy
-// was served first and refreshed behind it, so every page showed its OLD version once after
-// each deploy and needed its own manual refresh. Now an online visitor always gets the current
-// file (revalidated with `cache: 'no-cache'`, which also skips GitHub Pages' 10-minute
-// max-age -- an unchanged file costs one 304), and the cache is only the offline fallback, or
-// what is shown if the network has not answered within NET_TIMEOUT. activate() reloads open
-// pages once when a new worker replaces an old one, so a visitor still on the old worker is
-// moved across without touching anything. Bumping CACHE_VERSION is no longer needed for content
-// changes, only for APP_SHELL list changes.
-const CACHE_VERSION = 'khan-japanese-v244';
-const NET_TIMEOUT = 4000;
+// WHAT A RELEASE IS. GitHub Pages stamps every file of one deployment with the same Last-Modified,
+// to the second (measured on all 317 deployed files, HEAD and GET, both encodings). That stamp is
+// the version. There is nothing to bump, generate or remember on a push.
+//
+// SERVING. A page is answered from the saved release at once, with no round trip, and stays PINNED
+// to the release it opened with: its styles, scripts and later lazy loads come from that release,
+// so a page can never be half old and half new.
+//
+// UPDATING. Each navigation asks one question in the background (HEAD manifest.json: what is the
+// stamp now?). A newer stamp downloads into a cache of its own, every file checked against that
+// stamp, and becomes current only when ALL of it has arrived. A CDN edge still holding one old
+// file, a dropped connection or a 5xx leaves the previous release in charge, and the next attempt
+// resumes. pwa-register.js then reloads the page if it has not been used yet. A page in use is
+// never reloaded; its next navigation is the new release.
+//
+// WHY NOT THE TWO EARLIER DESIGNS. Stale-while-revalidate showed every page's old version once.
+// Network-first (2026-11-20) cost a round trip for each of 23-36 files on every visit (0.12s to
+// 0.63s at 250ms latency), waited 4s on one stalled file, and still paired new pages with old CSS.
+//
+// NEVER RELOAD FROM HERE, and never serve a release that has not fully arrived.
+//
+// Saved up front: APP_SHELL. The large per-tool data files (game-words, mnjp-data, reading-texts,
+// grammar-data, kanji-index...) and the pictures are saved the first time they are used, then
+// carried into each later release. Audio and range requests are left to the browser.
+// A path in APP_SHELL that does not exist is skipped; tests/release.spec.js fails on one.
+//
+// On localhost and 127.0.0.1 this worker does nothing, so development always sees the files on
+// disk. The test serves on 127.0.0.2, which is still a secure context.
 
 const APP_SHELL = [
-    './',
     './index.html',
     './path.html',
     './path-kana.html',
@@ -88,8 +88,7 @@ const APP_SHELL = [
     './icons/brand-mark.svg',
     './icons/marks.svg',
     './icons/icon-192.png',
-    './icons/icon-512.png',
-    './icons/icon-512-maskable.png',
+    './icons/brand-mark.png',
     './origins.js',
     './tutorial.js',
     './tutorial-i18n-strings.js',
@@ -140,51 +139,250 @@ const APP_SHELL = [
     './reset-password-i18n-strings.js',
 ];
 
-self.addEventListener('install', (event) => {
-    event.waitUntil(
-        caches.open(CACHE_VERSION)
-            .then((cache) => cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'reload' }))))
-            .then(() => self.skipWaiting())
-    );
-});
+const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
+const ORIGIN = self.location.origin;
+const STATE_CACHE = 'khanjp-state';
+const RELEASE_PREFIX = 'khan-japanese-';   // error-report.js reads the version out of this name
+const STATE_KEY = ORIGIN + '/__release';
+const PIN_KEY = ORIGIN + '/__pin/';
+const PROBE = ORIGIN + '/manifest.json';
+const FILE_TIMEOUT = 30000;
+const PARALLEL = 8;
+// Same byte count means same file for a compressed binary, so these are copied into a new release
+// without being downloaded again. Never text: a colour edit leaves a stylesheet the same size.
+const BINARY = /\.(png|jpe?g|webp|gif|ico|woff2?)$/i;
+const PASS_THROUGH = /\.(mp3|ogg|wav|m4a|mp4|webm)$|^\/sw\.js$|^\/\.well-known\//i;
 
-// Replacing an OLDER worker (an old cache exists) reloads every open page once, so a visitor
-// moves to the new version without refreshing. It has to happen here, not in pwa-register.js:
-// the first page after a deploy is still the old worker's, carrying the old copy of that file.
-// A first-ever install finds no old cache and reloads nothing.
-self.addEventListener('activate', (event) => {
-    event.waitUntil((async () => {
-        const old = (await caches.keys()).filter((n) => n !== CACHE_VERSION);
-        await Promise.all(old.map((n) => caches.delete(n)));
-        await self.clients.claim();
-        if (!old.length) return;
-        // Not awaited: a reload's own request waits for this activation to finish, so waiting
-        // for the reload here would deadlock (it did, in testing).
+const cacheOf = (stamp) => caches.open(RELEASE_PREFIX + stamp);
+const stampOf = (response) => Date.parse(response.headers.get('last-modified') || '') || 0;
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// One file, one key. The query and hash are dropped: they can carry sign-in codes, and no file
+// here differs by them.
+function keyOf(url) {
+    let path = url.pathname;
+    if (path.endsWith('/')) path += 'index.html';
+    else if (!/\.[a-z0-9]+$/i.test(path)) path += '.html';   // GitHub Pages serves /grammar too
+    return ORIGIN + path;
+}
+
+// A fetched body is already decoded, and `no-cache` is what stops the renderer's memory cache
+// handing one release's stylesheet to the next release's page for GitHub's ten minutes.
+function servable(response) {
+    const headers = new Headers(response.headers);
+    headers.set('cache-control', 'no-cache');
+    headers.delete('content-encoding');
+    headers.delete('content-length');
+    return new Response(response.body, { status: 200, headers });
+}
+
+let stateMemo = null;
+async function getState() {
+    if (stateMemo) return stateMemo;
+    const saved = await (await caches.open(STATE_CACHE)).match(STATE_KEY);
+    stateMemo = saved ? await saved.json() : null;
+    return stateMemo;
+}
+
+async function setState(state) {
+    await (await caches.open(STATE_CACHE)).put(STATE_KEY, new Response(JSON.stringify(state)));
+    stateMemo = state;
+}
+
+// Pins are written down as well as remembered, because the browser stops an idle worker freely.
+const pinMemo = new Map();
+function setPin(clientId, stamp) {
+    pinMemo.set(clientId, Promise.resolve(stamp));
+    return caches.open(STATE_CACHE).then((c) => c.put(PIN_KEY + clientId, new Response(String(stamp))));
+}
+
+function getPin(clientId) {
+    if (!clientId) return Promise.resolve(0);
+    if (!pinMemo.has(clientId)) {
+        pinMemo.set(clientId, caches.open(STATE_CACHE)
+            .then((c) => c.match(PIN_KEY + clientId))
+            .then(async (saved) => (saved ? Number(await saved.text()) : 0)));
+    }
+    return pinMemo.get(clientId);
+}
+
+async function fetchFile(url, method) {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), FILE_TIMEOUT);
+    try {
+        const response = await fetch(url, { method, cache: 'no-store', signal: abort.signal });
+        return { response, body: method === 'HEAD' || !response.ok ? null : await response.blob() };
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+// Puts one file of release `stamp` into `target`, or throws.
+async function saveFile(url, stamp, target, from) {
+    if (await target.match(url, { ignoreVary: true })) return;   // an interrupted attempt got it
+
+    if (from && BINARY.test(url)) {
+        const held = await from.match(url, { ignoreVary: true });
+        if (held) {
+            const { response } = await fetchFile(url, 'HEAD');
+            const body = await held.blob();
+            if (response.ok && stampOf(response) === stamp
+                && Number(response.headers.get('content-length')) === body.size) {
+                await target.put(url, new Response(body, { headers: response.headers }));
+                return;
+            }
+        }
+    }
+
+    const { response, body } = await fetchFile(url, 'GET');
+    if (response.status === 404 && url !== ORIGIN + '/index.html') return;   // deleted from the site
+    if (response.status !== 200) throw new Error('HTTP ' + response.status + ' for ' + url);
+    if (stampOf(response) !== stamp) throw new Error('another release answered for ' + url);
+    await target.put(url, new Response(body, { headers: response.headers }));
+}
+
+async function downloadRelease(stamp, state) {
+    const target = await cacheOf(stamp);
+    const from = state ? await cacheOf(state.current) : null;
+    const urls = new Set(APP_SHELL.map((path) => keyOf(new URL(path, ORIGIN + '/'))));
+    if (from) (await from.keys()).forEach((request) => urls.add(request.url));   // what this visitor has used
+
+    const queue = [...urls];
+    let failure = null;
+    await Promise.all(Array.from({ length: PARALLEL }, async () => {
+        while (queue.length && !failure) {
+            try { await saveFile(queue.shift(), stamp, target, from); } catch (e) { failure = e; }
+        }
+    }));
+    if (failure) throw failure;
+}
+
+// Open pages keep the release they are pinned to; everything else but the last two goes.
+async function tidy(state) {
+    const keep = new Set([state.current, state.previous].filter(Boolean).map(String));
+    const live = new Set((await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).map((c) => c.id));
+    const store = await caches.open(STATE_CACHE);
+    for (const request of await store.keys()) {
+        if (!request.url.startsWith(PIN_KEY)) continue;
+        const id = request.url.slice(PIN_KEY.length);
+        const stamp = await getPin(id);
+        // A page still loading is not listed as a client yet, and it can only be on these two.
+        if (live.has(id)) keep.add(String(stamp));
+        else if (!keep.has(String(stamp))) {
+            await store.delete(request);
+            pinMemo.delete(id);
+        }
+    }
+    for (const name of await caches.keys()) {
+        if (!name.startsWith(RELEASE_PREFIX)) continue;
+        const stamp = name.slice(RELEASE_PREFIX.length);
+        // Not a number: a cache of the older designs (khan-japanese-v244). Newer: still arriving.
+        if (!/^\d+$/.test(stamp) || (Number(stamp) < state.current && !keep.has(stamp))) await caches.delete(name);
+    }
+}
+
+async function checkForRelease() {
+    for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await pause(3000);
+        let latest;
+        try { latest = stampOf((await fetchFile(PROBE, 'HEAD')).response); } catch (e) { return; }   // offline
+        const state = await getState();
+        // Not newer includes OLDER: a CDN edge behind the others must not roll a visitor back.
+        if (!latest || (state && latest <= state.current)) return;
+        try {
+            await downloadRelease(latest, state);
+        } catch (e) {
+            continue;   // what is current stays current
+        }
+        const next = { current: latest, previous: state ? state.current : 0 };
+        await setState(next);
         const pages = await self.clients.matchAll({ type: 'window' });
-        pages.forEach((c) => c.navigate(c.url).catch(() => {}));
+        pages.forEach((page) => page.postMessage({ type: 'khanjp-release-ready' }));
+        await tidy(next);
+        return;
+    }
+}
+
+let checking = null;
+let lastCheck = 0;
+function update() {
+    if (checking) return checking;
+    if (Date.now() - lastCheck < 1000) return Promise.resolve();   // the navigation just asked
+    checking = checkForRelease().catch(() => {}).finally(() => {
+        checking = null;
+        lastCheck = Date.now();
+    });
+    return checking;
+}
+
+self.addEventListener('install', (event) => {
+    event.waitUntil((async () => {
+        // Only a browser with no release downloads one here; otherwise the working worker does it.
+        if (!LOCAL && !(await getState().catch(() => null))) await update();
+        await self.skipWaiting();
     })());
 });
 
-// Network first, cache as the fallback. Non-GET (Supabase auth/API calls) and cross-origin
-// requests are left to the browser.
+self.addEventListener('activate', (event) => {
+    event.waitUntil(self.clients.claim());
+});
+
+async function answer(event, url, navigating) {
+    const { request } = event;
+    const key = keyOf(url);
+    let stamp = 0;
+    try {
+        const state = await getState();
+        if (navigating) {
+            stamp = state ? state.current : 0;
+            if (stamp && event.resultingClientId) event.waitUntil(setPin(event.resultingClientId, stamp));
+        } else {
+            stamp = (await getPin(event.clientId)) || (state ? state.current : 0);
+        }
+        if (stamp) {
+            const saved = await (await cacheOf(stamp)).match(key, { ignoreVary: true });
+            if (saved) return servable(saved);
+        }
+    } catch (e) {
+        stamp = 0;   // storage unavailable (some private modes): behave like a plain website
+    }
+
+    try {
+        const response = await fetch(request, navigating ? undefined : { cache: 'no-cache' });
+        if (response.status !== 200 || response.type !== 'basic') return response;
+        // Kept only if it really is a file of the release this page is on.
+        if (stamp && stampOf(response) === stamp) {
+            const copy = response.clone();
+            event.waitUntil(cacheOf(stamp).then((c) => c.put(key, copy)).catch(() => {}));
+        }
+        return response.redirected ? response : servable(response);
+    } catch (e) {
+        // Offline before this version's first download: anything an older cache still holds.
+        const saved = await caches.match(key, { ignoreVary: true }).catch(() => null);
+        if (saved) return servable(saved);
+        throw e;
+    }
+}
+
 self.addEventListener('fetch', (event) => {
     const { request } = event;
-    if (request.method !== 'GET') return;
+    if (LOCAL || request.method !== 'GET' || request.headers.has('range')) return;
     const url = new URL(request.url);
-    if (url.origin !== self.location.origin) return;
+    if (url.origin !== ORIGIN || PASS_THROUGH.test(url.pathname)) return;
+    const navigating = request.mode === 'navigate';
+    event.respondWith(answer(event, url, navigating));
+    // Here as well as from the page, so a release with a broken script can still be replaced.
+    if (navigating) event.waitUntil(update());
+});
 
-    event.respondWith(
-        caches.open(CACHE_VERSION).then(async (cache) => {
-            const cached = await cache.match(request);
-            const network = fetch(new Request(request, { cache: 'no-cache' })).then((response) => {
-                if (response && response.ok) cache.put(request, response.clone());
-                return response;
-            });
-            if (!cached) return network;
-            // A slow connection still gets the page: whichever comes first, the network or the
-            // timeout. A network failure falls back to the cached copy.
-            const timeout = new Promise((resolve) => setTimeout(() => resolve(cached), NET_TIMEOUT));
-            return Promise.race([network.catch(() => cached), timeout]);
-        })
-    );
+// pwa-register.js asks which release it is on ('status'), or asks for a check first ('check').
+self.addEventListener('message', (event) => {
+    const type = event.data && event.data.type;
+    const page = event.source;
+    if (LOCAL || !page || (type !== 'khanjp-check' && type !== 'khanjp-status')) return;
+    event.waitUntil((async () => {
+        if (type === 'khanjp-check') await update();
+        const state = await getState();
+        page.postMessage({ type: 'khanjp-release', current: state ? state.current : 0, mine: await getPin(page.id) });
+    })().catch(() => {}));
 });

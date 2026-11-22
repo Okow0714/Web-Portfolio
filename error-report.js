@@ -38,15 +38,13 @@
         return clip(location.pathname + location.search, 200);
     }
 
-    // sw.js's CACHE_VERSION, taken from the cache's own name rather than copied into a constant
-    // here -- a second copy of a version number is a second thing to forget to bump. A returning
-    // PWA user can be one build behind (fetch is stale-while-revalidate), which is when it counts.
+    // The release, read from the cache's own name (sw.js: khan-japanese-<deploy time in ms>). The
+    // newest saved one, which is the page's own except for a tab kept open across a deploy.
     function readVersion() {
         if (version !== null || !window.caches || !caches.keys) return;
         caches.keys().then(function (names) {
-            for (var i = 0; i < names.length; i++) {
-                if (names[i].indexOf('khan-japanese-') === 0) { version = names[i]; return; }
-            }
+            var releases = names.filter(function (n) { return n.indexOf('khan-japanese-') === 0; }).sort();
+            if (releases.length) version = releases[releases.length - 1];
         }).catch(function () { /* Cache Storage is unavailable in some private modes */ });
     }
 
