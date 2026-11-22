@@ -131,15 +131,10 @@ logo stays at EVERY width (it was hidden below 1520px for a day, on numbers that
 instead the closed tabs drop to icons below 1360px (mn) / 1270px (en). `scratchpad/tabs/fit-check.js`
 checks 20 widths x 2 languages x 3 pages and fails if the wordmark is hidden; `flat2/verify.js`
 checks pixel by pixel that the open tab matches the bar in day, night and follow-the-device dark.
-**At night a TOOL's bar is NOT darkened** (2026-11-20, owner's pick from a preview): bar and open
-tab stay the tool's day colour and only the page below goes dark. It was one 42% shade for all,
-which took grammar's red to brown and the sumi to near-black; a per-tool shade (`--night-keep`,
-darkened to a common L*) fixed that and exposed the real fault -- the open tab is painted `--bar`,
-so it was the DARKEST tab in the row beside five closed tabs at full colour. `--night-keep` is
-100% on the six tools now and the 58% default stays for non-tool pages, which have no open tab.
-The bar is `var(--bar)` flat, so it and the open tab are one colour by construction.
-`scratchpad/night-check.js` reads the real pixels in three dark states. The hub is exempt, its
-masthead being transparent over its scene. The phone drawer uses the same markup and shows the tools as rows; the tab sheet's dictionary
+**No bar is darkened at night, on any page** (the six tools 2026-11-20, the rest 2026-11-22, both
+the owner's picks from previews): header, open tab and footer keep their day colour and only the
+page between them goes dark. `--night-keep` is gone; `--bar` is `--header-bg` flat. The hub's
+masthead is transparent over its own scene. The phone drawer uses the same markup and shows the tools as rows; the tab sheet's dictionary
 label is now "Толь бичиг" like everywhere else (`nav.vocabulary` and `nav.practice` are deleted).
 **`prune-css.js` once split a selector list on a comma INSIDE a comment** and left an unclosed `/*`
 that would have swallowed the rules after it -- the 2026-09-08 failure shape. Caught by eye in its
@@ -388,17 +383,26 @@ does at runtime. **`about.html` is
 searches should land on the Mongolian home page. It stays linked from every footer.
 **No `hreflang`**: it requires a distinct URL per language and both languages share one URL
 here. That is also why this only partly helps Google -- the inline fallback text is English until JS runs,
-and real Mongolian search ranking would need separate language URLs. **Fraunces has no Cyrillic subset**, so
-Mongolian set in `--font-display` falls back to a system serif; the share cards use IBM Plex Sans.
-**Prata is the way out where it matters** (vendored 2026-10-11, `fonts/prata-*.woff2`, three subsets):
-a Cyreal face that ships `cyrillic` *and* `cyrillic-ext` — ext is the one carrying Mongolian's `ү`
-(U+04AF) and `ө` (U+04E9), which sit outside the Russian range, and it was checked per glyph against
-the live font rather than assumed. The hub's opening line uses it (`--hub-lede-font`); anywhere else
-still setting Mongolian in `--font-display` has the old problem. **IBM Plex Mono is not vendored** —
+and real Mongolian search ranking would need separate language URLs. **THE HEADING FACE IS LITERATA** (2026-11-22, the owner's pick from four), vendored as four subsets
+of its 700, declared `font-weight: 400 900` so every heading weight draws the same face and none is
+synthesised. cyrillic-ext is the subset carrying `ү`/`ө`. **`--font-display` is for headings,
+`--font-brand` (Fraunces, which has NO Cyrillic) is for the Latin wordmark only** -- never put
+Mongolian in it. Prata is gone; About keeps its own Fraunces; the share cards use IBM Plex Sans.
+**THE TYPE SCALE IS EIGHT SIZES** (same day): `--fs-12 14 16 18 21 26 32 40` on `:root` in
+`style.css`, and **every page title is `--fs-title`** (32, 26 at 600px and under). Write a token,
+never a raw rem or px, and never a `clamp()`, which lands between steps: give a second step in a
+media or container query. Nothing is under 12px. Exempt: furigana (it follows its word), type
+fitted to a shape (memory tiles, kana stones, tree glyphs, round glyphs) and the logo.
+**Form controls inherit the font through a `:where()` rule in `style.css`**: the browser's default
+had every button without its own family drawn in Arial, Word Match's whole gate included.
+`scratchpad/r1122b/sweep.js` walks 265 inner screens and fails on an off-scale size, a Cyrillic
+fallback, or any overflow/overlap the previous build did not have.
+**IBM Plex Mono is not vendored** —
 don't reach for a mono stack in page CSS, a system fallback renders Cyrillic inconsistently; the hub's
 small uppercase labels use the body face with letter-spacing instead.
 
-**Full-bleed pattern**: the same token block is defined on both `body:has(.wrapper-class)` and
+**Full-bleed pattern** (and a page's ground is painted on body ONLY: on `<main>` it draws a 1200px
+box, which is what Grammar Connect's nested boxes and Study Path's side bands were): the same token block is defined on both `body:has(.wrapper-class)` and
 `.wrapper-class` (body is an ancestor and can't read a descendant's custom properties), then
 `body:has(.wrapper) { background: var(--bg-page); }`. Without this, the shared light `:root
 --bg-page` shows as margins outside `.container`'s 1200px cap on wide viewports.

@@ -82,7 +82,7 @@
 .tour-count {
     display: block;
     margin-bottom: 6px;
-    font-size: 0.68rem;
+    font-size: var(--fs-12);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -90,7 +90,7 @@
 }
 
 .tour-text {
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     line-height: 1.6;
     color: var(--text-secondary, #4a4a52);
 }
@@ -129,7 +129,7 @@
     background: var(--tour-btn-bg, var(--accent, #7d2c3f));
     color: var(--tour-on-accent, #fff);
     font: inherit;
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
     font-weight: 600;
     cursor: pointer;
     /* 34px tall with the padding above; the shared 44px target rule applies to the primary
@@ -151,7 +151,7 @@
 .tour-key-h {
     display: block;
     margin-bottom: 11px;
-    font-size: 0.7rem;
+    font-size: var(--fs-12);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -171,13 +171,13 @@
 
 .tour-key-sample {
     text-align: center;
-    font-size: 0.92rem;
+    font-size: var(--fs-14);
     color: var(--text-primary, #1a1a1a);
 }
 
 .tour-key-sample.is-jp {
     font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
-    font-size: 1.4rem;
+    font-size: var(--fs-21);
     line-height: 1.3;
 }
 
@@ -187,13 +187,13 @@
     color: var(--tour-accent-text, var(--accent, #7d2c3f));
 }
 
-.tour-key-text { font-size: 0.86rem; line-height: 1.55; color: var(--text-secondary, #4a4a52); }
+.tour-key-text { font-size: var(--fs-14); line-height: 1.55; color: var(--text-secondary, #4a4a52); }
 
 .tour-badge {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 3px;
-    font-size: 0.72rem;
+    font-size: var(--fs-12);
     font-weight: 700;
     letter-spacing: 0.05em;
     background: color-mix(in srgb, var(--jlpt-n5, #4f8a5b) 20%, transparent);
@@ -220,7 +220,7 @@
     background: none;
     color: var(--text-muted, #6d6670);
     font: inherit;
-    font-size: 0.76rem;
+    font-size: var(--fs-12);
     font-weight: 600;
     cursor: pointer;
     transition: border-color 0.2s ease, color 0.2s ease;
@@ -234,7 +234,7 @@
     border-radius: 50%;
     background: var(--tour-btn-bg, var(--accent, #7d2c3f));
     color: var(--tour-on-accent, #fff);
-    font-size: 0.7rem;
+    font-size: var(--fs-12);
     font-weight: 700;
     line-height: 1;
 }
@@ -259,3 +259,7 @@
     .tour-ring { transition: none; }
     .tour-tip { animation: none; }
 }
+
+/* Under a 32px title the pill needs its own air. */
+.gc-title + .tour-help-btn,
+.dash-profile-name-row + .tour-help-btn { margin-top: 8px; }

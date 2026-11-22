@@ -292,8 +292,8 @@ function renderDiffTabs() {
     const SLOT = [[0, SH / 2, false], [S / 4, SH / 2, true], [S / 2, SH / 2, false], [S / 4, 0, false]];
     container.style.width = S + 'px';
     container.style.height = SH + 'px';
-    // The labels grow with the pieces, and never below their size on a 300px pyramid.
-    container.style.setProperty('--gate-k', Math.max(1, S / 300).toFixed(3));
+    // The labels step up the type scale with the pieces (grammar.css).
+    container.classList.toggle('is-large', S >= 380);
 
     BANDS.forEach((band, i) => {
         const slot = SLOT[i];

@@ -83,7 +83,7 @@ body:has(.dash-main) {
 
 /* ---- guest state ---- */
 .dash-guest { text-align: center; padding: 100px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.dash-guest h1 { font-family: var(--font-display); font-size: 1.7rem; margin: 0; }
+.dash-guest h1 { font-family: var(--font-display); font-size: var(--fs-title); margin: 0; font-weight: 700; line-height: 1.2; }
 .dash-guest p { color: var(--ink-soft); max-width: 44ch; margin: 0; }
 
 /* The one control a signed-out visitor is here to press, and it measured 2.13:1 in dark before
@@ -112,33 +112,34 @@ body:has(.dash-main) {
     width: 64px; height: 64px; border-radius: 50%; flex: 0 0 auto;
     background: linear-gradient(150deg, var(--accent-light), var(--accent-dark));
     color: #fff; display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
+    font-family: var(--font-display); font-size: var(--fs-26); font-weight: 700;
 }
 .dash-avatar.has-pic { background-size: cover; background-position: center; }
 .dash-profile-name-row { display: flex; align-items: center; gap: 10px; }
-.dash-profile-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0; }
+.dash-profile-name { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; margin: 0; line-height: 1.2; }
 .dash-name-edit-btn {
     background: none; border: none; cursor: pointer; color: var(--ink-faint); padding: 4px;
     display: inline-flex; align-items: center;
 }
 .dash-name-edit-btn:hover { color: var(--accent); }
 .dash-name-edit-btn svg { width: 16px; height: 16px; }
-.dash-profile-email { color: var(--ink-faint); font-size: 0.88rem; margin: 2px 0 0; }
+.dash-profile-email { color: var(--ink-faint); font-size: var(--fs-14); margin: 2px 0 0; }
 .dash-name-form { display: flex; gap: 8px; align-items: center; }
 .dash-name-form input {
-    font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--ink);
+    font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; color: var(--ink);
     border: none; border-bottom: 2px solid var(--accent); background: transparent; padding: 0 2px;
     max-width: 280px;
+    line-height: 1.2;
 }
 .dash-name-form input:focus { outline: none; }
 .dash-name-save-btn, .dash-name-cancel-btn {
-    font-family: inherit; font-size: 0.82rem; font-weight: 700; border-radius: 4px; border: none;
+    font-family: inherit; font-size: var(--fs-14); font-weight: 700; border-radius: 4px; border: none;
     padding: 6px 12px; cursor: pointer;
 }
 .dash-name-save-btn { background: var(--accent); color: #fff; }
 .dash-name-save-btn:hover { background: var(--accent-dark); }
 .dash-name-cancel-btn { background: none; color: var(--ink-faint); }
-.dash-name-status { font-size: 0.8rem; color: var(--accent-dark); margin-left: 4px; }
+.dash-name-status { font-size: var(--fs-12); color: var(--accent-dark); margin-left: 4px; }
 /* Not an error -- the name did save -- so this reads as a caution rather than a failure. */
 
 /* ---- score hero ---- */
@@ -147,20 +148,20 @@ body:has(.dash-main) {
     padding: 28px 32px;
 }
 .dash-score-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.dash-score-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); font-weight: 700; }
-.dash-score-value { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
-.dash-score-value span { font-size: 1.1rem; color: var(--ink-faint); font-weight: 600; }
+.dash-score-label { font-size: var(--fs-12); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); font-weight: 700; }
+.dash-score-value { font-family: var(--font-display); font-size: var(--fs-40); font-weight: 700; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+.dash-score-value span { font-size: var(--fs-18); color: var(--ink-faint); font-weight: 600; }
 .dash-score-bars { display: flex; flex-direction: column; gap: 10px; }
 .dash-score-bar-row { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 12px; }
-.dash-score-bar-label { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+.dash-score-bar-label { font-size: var(--fs-14); font-weight: 600; color: var(--ink-soft); }
 .dash-score-bar-track { height: 10px; border-radius: 999px; background: var(--rule); overflow: hidden; }
 /* box-sizing is already border-box sitewide, so the 1px edge eats into the 10px track rather
    than making the bar taller than the groove it sits in. */
 .dash-score-bar-fill { height: 100%; border-radius: 999px; border: 1px solid var(--bar-edge); transition: width 0.6s var(--ease-out); }
 .dash-score-bar-fill.mine { background: var(--accent-light); }
 .dash-score-bar-fill.avg { background: var(--average); border-color: var(--average); }
-.dash-score-bar-num { font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--ink-faint); text-align: right; }
-.dash-score-note { font-size: 0.78rem; color: var(--ink-faint); margin: 14px 0 0; }
+.dash-score-bar-num { font-size: var(--fs-14); font-variant-numeric: tabular-nums; color: var(--ink-faint); text-align: right; }
+.dash-score-note { font-size: var(--fs-12); color: var(--ink-faint); margin: 14px 0 0; }
 
 /* ---- tool progress cards ---- */
 .dash-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -182,19 +183,19 @@ body:has(.dash-main) {
     width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
     flex: none; background: var(--accent-tint); color: var(--accent-dark);
 }
-.dash-tool-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin: 0; }
-.dash-tool-fraction { font-size: 0.82rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.dash-tool-name { font-family: var(--font-display); font-size: var(--fs-18); font-weight: 700; margin: 0; }
+.dash-tool-fraction { font-size: var(--fs-14); color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 .dash-tool-track { height: 8px; border-radius: 999px; background: var(--rule); overflow: hidden; }
 .dash-tool-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.6s var(--ease-out); }
-.dash-tool-cta { font-size: 0.82rem; font-weight: 600; color: var(--accent-dark); margin-top: auto; }
+.dash-tool-cta { font-size: var(--fs-14); font-weight: 600; color: var(--accent-dark); margin-top: auto; }
 
 /* ---- account settings ---- */
 .dash-account-card {
     background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 10px;
     padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
-.dash-account-card h2 { font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 4px; }
-.dash-account-card p { margin: 0; color: var(--ink-soft); font-size: 0.88rem; }
+.dash-account-card h2 { font-family: var(--font-display); font-size: var(--fs-16); margin: 0 0 4px; }
+.dash-account-card p { margin: 0; color: var(--ink-soft); font-size: var(--fs-14); }
 
 @media (max-width: 760px) {
     .dash-tools { grid-template-columns: 1fr; }
@@ -213,9 +214,9 @@ body:has(.dash-main) {
     padding: 20px 24px; display: flex; flex-direction: column; gap: 14px;
 }
 .dash-streak-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.dash-streak-title { margin: 0 0 2px; font-size: 1.02rem; color: var(--ink); }
-.dash-streak-body { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
-.dash-streak-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1;
+.dash-streak-title { margin: 0 0 2px; font-size: var(--fs-16); color: var(--ink); }
+.dash-streak-body { margin: 0; font-size: var(--fs-14); color: var(--ink-soft); }
+.dash-streak-num { font-family: var(--font-display); font-size: var(--fs-32); font-weight: 700; line-height: 1;
     color: var(--accent-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dash-streak.is-cold .dash-streak-num { color: var(--ink-faint); }
 .dash-streak-strip { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -232,15 +233,15 @@ body:has(.dash-main) {
     display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px;
 }
 .dash-due.is-clear { border-left-color: var(--rule); }
-.dash-due-num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; line-height: 1;
+.dash-due-num { font-family: var(--font-display); font-size: var(--fs-40); font-weight: 700; line-height: 1;
     color: var(--accent-dark); font-variant-numeric: tabular-nums; min-width: 1.6ch; text-align: center; }
 .dash-due.is-clear .dash-due-num { color: var(--ink-faint); }
-.dash-due-title { margin: 0 0 2px; font-size: 1.02rem; color: var(--ink); }
-.dash-due-body { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
-.dash-due-sub { margin: 6px 0 0; font-size: 0.78rem; color: var(--ink-faint); max-width: 60ch; }
+.dash-due-title { margin: 0 0 2px; font-size: var(--fs-16); color: var(--ink); }
+.dash-due-body { margin: 0; font-size: var(--fs-14); color: var(--ink-soft); }
+.dash-due-sub { margin: 6px 0 0; font-size: var(--fs-12); color: var(--ink-faint); max-width: 60ch; }
 /* .dash-main .dash-due-btn, not .dash-due-btn: `.dash-main a { color: inherit }` above is more
    specific and turned the label into body ink on the filled button. */
-.dash-main .dash-due-btn { white-space: nowrap; font-weight: 700; font-size: 0.92rem;
+.dash-main .dash-due-btn { white-space: nowrap; font-weight: 700; font-size: var(--fs-14);
     /* The label flips rather than staying white, because --accent is a DEEP gold in light and
        the bright brand gold in dark. Dark takes --brand-ink, the wine the masthead's own seal
        puts on this exact gold, rather than a cold near-black: 5.16 light, 6.97 dark. */
@@ -258,20 +259,20 @@ body:has(.dash-main) {
 
 .dash-missed h2 {
     margin: 0 0 4px;
-    font-size: 1.05rem;
+    font-size: var(--fs-16);
     font-weight: 700;
     color: var(--ink);
 }
 
 .dash-missed-sub {
     margin: 0 0 16px;
-    font-size: 0.86rem;
+    font-size: var(--fs-14);
     color: var(--ink-faint);
 }
 
 .dash-missed-empty {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     color: var(--ink-soft);
 }
 
@@ -298,7 +299,7 @@ body:has(.dash-main) {
 
 .dash-missed-word {
     font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
-    font-size: 1.18rem;
+    font-size: var(--fs-18);
     color: var(--ink);
 }
 
@@ -307,13 +308,13 @@ body:has(.dash-main) {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 10px;
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
     color: var(--ink-faint);
     min-width: 0;
 }
 
 .dash-missed-source {
-    font-size: 0.7rem;
+    font-size: var(--fs-12);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -323,7 +324,7 @@ body:has(.dash-main) {
 .dash-missed-confused { color: var(--ink-soft); }
 
 .dash-missed-count {
-    font-size: 0.8rem;
+    font-size: var(--fs-12);
     font-weight: 600;
     color: var(--warn);
     font-variant-numeric: tabular-nums;
@@ -338,7 +339,7 @@ body:has(.dash-main) {
 .dash-missed-practise {
     display: inline-block;
     margin-top: 14px;
-    font-size: 0.88rem;
+    font-size: var(--fs-14);
     font-weight: 600;
     color: var(--accent);
     text-decoration: none;

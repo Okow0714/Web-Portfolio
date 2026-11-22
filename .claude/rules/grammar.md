@@ -76,9 +76,9 @@ the cream record panel. `.gc-rec-cta:focus-visible` states the colour now, solve
 PANEL the ring lands on rather than the button it surrounds. Scoped to this button on purpose
 -- `.auth-btn` is shared across eighteen pages and each instance needs measuring on its own
 ground before a shared rule is written.
-**The ground is a plain wash, not a photograph**, so the light ground had to drop a step
-(`#d9cdb0`) for near-white tiles to sit *on* it rather than in it -- and `body:has(.grammar-main)`
-must match `.gc-night-sky`'s end stop or a seam shows.
+**The ground is ONE FLAT COLOUR on body** (2026-11-22): `#d9cdb0` / `#12192b`, which is dark enough
+in light for near-white tiles to sit on it. `<main>` and the section paint nothing (`.gc-night-sky`,
+its scrim and the daytime blocks are gone); either would draw a box again.
 **Deleting the photographs was not the end of the night sky.** A decorative `.gc-moon` -- a 40px
 cream disc with a 36px glow at `top:28px right:56px`, directly behind the volume toggle -- and a
 JS-generated 40-star field survived it, and still read as a sun over the new wash. They were

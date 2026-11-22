@@ -172,7 +172,7 @@ body:has(.phonetics-main) {
     padding: 8px 16px;
     font-family: inherit;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -248,7 +248,7 @@ body:has(.phonetics-main) {
     order: 2;
     padding: 4px 12px 4px 4px;
     font: inherit;
-    font-size: 0.78rem;
+    font-size: var(--fs-12);
     cursor: pointer;
     color: var(--text-secondary);
     background: var(--bg-surface);
@@ -266,12 +266,12 @@ body:has(.phonetics-main) {
     height: 26px;
     border-radius: 50%;
     font-weight: 700;
-    font-size: 0.74rem;
+    font-size: var(--fs-12);
     color: var(--bg-surface);
     background: var(--hue, var(--accent));
 }
 
-.phon-info-btn { order: 1; font-size: 0.76rem; padding: 5px 11px; }
+.phon-info-btn { order: 1; font-size: var(--fs-12); padding: 5px 11px; }
 
 /* ---------------------------------------------------------------------
    The gate
@@ -299,10 +299,11 @@ body:has(.phonetics-main) {
 
 .phon-gate-h {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.3rem, 3.4vw, 1.9rem);
+    font-weight: 700;
+    font-size: var(--fs-title);
     margin: 0;
     color: var(--text-primary);
+    line-height: 1.2;
 }
 
 .phon-gate-p {
@@ -310,7 +311,7 @@ body:has(.phonetics-main) {
     max-width: 42ch;
     min-height: 1.5em;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
 }
 
 .gate-dial {
@@ -349,7 +350,7 @@ body:has(.phonetics-main) {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: 0.62rem;
+    font-size: var(--fs-12);
     letter-spacing: 0.1em;
     color: var(--text-muted);
     background: var(--bg-surface);
@@ -380,8 +381,11 @@ body:has(.phonetics-main) {
 
 .lv:hover { transform: translate(-50%, -50%) scale(1.08); }
 .lv:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 4px; }
-.lv-n { font-family: var(--font-display); font-size: clamp(1.05rem, 2.4vmin + 0.65rem, 1.55rem); line-height: 1; }
-.lv-t { font-size: clamp(0.44rem, 0.9vmin + 0.3rem, 0.56rem); line-height: 1.15; padding: 0 6px; text-align: center; opacity: 0.86; }
+.lv-n { font-family: var(--font-display); font-size: var(--fs-26); line-height: 1; }
+@media (max-width: 600px) {
+    .lv-n { font-size: var(--fs-21); }
+}
+.lv-t { font-size: var(--fs-12); line-height: 1.15; padding: 0 6px; text-align: center; opacity: 0.86; }
 .lv.gone { opacity: 0; pointer-events: none; }
 .lv.travelling { z-index: 4; pointer-events: none; }
 
@@ -427,8 +431,11 @@ body:has(.phonetics-main) {
 @keyframes phonStagePop { from { transform: translate(-50%, -50%) scale(0.2); } }
 .stage:hover { transform: translate(-50%, -50%) scale(1.08); }
 .stage:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 4px; }
-.stage-n { font-family: var(--font-display); font-size: clamp(0.95rem, 2.2vmin + 0.55rem, 1.35rem); line-height: 1; }
-.stage-c { font-size: clamp(0.44rem, 0.9vmin + 0.3rem, 0.56rem); color: var(--text-muted); }
+.stage-n { font-family: var(--font-display); font-size: var(--fs-21); line-height: 1; }
+@media (max-width: 600px) {
+    .stage-n { font-size: var(--fs-18); }
+}
+.stage-c { font-size: var(--fs-12); color: var(--text-muted); }
 .stage-bar { width: 42%; height: 3px; background: var(--border-strong); overflow: hidden; margin-top: 1px; }
 .stage-bar i { display: block; height: 100%; background: var(--right); }
 
@@ -451,19 +458,19 @@ body:has(.phonetics-main) {
 
 .phon-h1 {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    font-weight: 700;
+    font-size: var(--fs-title);
     line-height: 1.2;
     margin: 0;
     color: var(--text-primary);
 }
 
 .phon-h1 em { font-style: normal; color: var(--hue, var(--accent-dark)); }
-.phon-h1-info { color: var(--accent-dark); font-size: 0.8rem; }
+.phon-h1-info { color: var(--accent-dark); font-size: var(--fs-12); }
 .phon-h1-trigger:hover .phon-h1 { color: var(--accent-dark); }
 .phon-h1-trigger:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
 
-.phon-sub { flex: 0 0 auto; margin: 3px 0 0; text-align: center; font-size: 0.74rem; color: var(--text-muted); }
+.phon-sub { flex: 0 0 auto; margin: 3px 0 0; text-align: center; font-size: var(--fs-12); color: var(--text-muted); }
 
 /* ---------------------------------------------------------------------
    The field, and the test bar that spans exactly the tiles under it
@@ -492,7 +499,7 @@ body:has(.phonetics-main) {
     width: 100%;
     padding: 11px 16px;
     font: inherit;
-    font-size: 0.86rem;
+    font-size: var(--fs-14);
     font-weight: 600;
     cursor: pointer;
     background: var(--accent-dark);
@@ -503,7 +510,7 @@ body:has(.phonetics-main) {
 
 .quick:hover { filter: brightness(1.12); }
 .quick:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 2px; }
-.quick-sub { font-weight: 400; font-size: 0.72rem; opacity: 0.82; }
+.quick-sub { font-weight: 400; font-size: var(--fs-12); opacity: 0.82; }
 
 .field {
     display: grid;
@@ -545,7 +552,7 @@ body:has(.phonetics-main) {
     gap: 13px;
     justify-content: center;
     margin: 0;
-    font-size: 0.68rem;
+    font-size: var(--fs-12);
     color: var(--text-muted);
 }
 
@@ -560,11 +567,11 @@ body:has(.phonetics-main) {
 .tree-view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 7px; padding-top: 7px; }
 .tree-view[hidden] { display: none; }
 .tree-head { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.tree-count { font-size: 0.74rem; color: var(--text-muted); }
+.tree-count { font-size: var(--fs-12); color: var(--text-muted); }
 
 /* Said in the header rather than left for the reader to infer from a broken line. */
 .tree-adrift {
-    font-size: 0.72rem;
+    font-size: var(--fs-12);
     color: var(--accent-dark);
     border-left: 2px solid var(--accent);
     padding-left: 8px;
@@ -578,7 +585,7 @@ body:has(.phonetics-main) {
     gap: 7px;
     padding: 6px 12px;
     font: inherit;
-    font-size: 0.78rem;
+    font-size: var(--fs-12);
     cursor: pointer;
     background: var(--bg-surface);
     border: 1px solid var(--border);
@@ -638,7 +645,7 @@ body:has(.phonetics-main) {
 }
 
 .troot-k { font-family: var(--font-jp); font-size: calc(var(--ts, 400px) * 0.075); line-height: 1; }
-.troot-r { font-family: var(--font-jp); font-size: calc(var(--ts, 400px) * 0.028); opacity: 0.94; }
+.troot-r { font-family: var(--font-jp); font-size: max(var(--fs-12), calc(var(--ts, 400px) * 0.028)); opacity: 0.94; }
 
 .tchip {
     position: absolute;
@@ -698,7 +705,7 @@ body:has(.phonetics-main) {
 }
 
 .tmn {
-    font-size: calc(var(--ts, 400px) * 0.022);
+    font-size: max(var(--fs-12), calc(var(--ts, 400px) * 0.022));
     line-height: 1.2;
     color: var(--text-muted);
     max-width: 100%;
@@ -707,7 +714,7 @@ body:has(.phonetics-main) {
     white-space: nowrap;
 }
 
-.ton { font-family: var(--font-jp); font-size: calc(var(--ts, 400px) * 0.022); line-height: 1.3; color: var(--text-secondary); }
+.ton { font-family: var(--font-jp); font-size: max(var(--fs-12), calc(var(--ts, 400px) * 0.022)); line-height: 1.3; color: var(--text-secondary); }
 .ton .y { color: var(--right); font-weight: 600; }
 @keyframes phonPop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } to { opacity: 1; } }
 
@@ -723,22 +730,22 @@ body:has(.phonetics-main) {
 
 .node-detail[hidden] { display: none; }
 .nd-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
-.nd-k { font-family: var(--font-jp); font-size: 1.5rem; line-height: 1; color: var(--text-primary); }
+.nd-k { font-family: var(--font-jp); font-size: var(--fs-26); line-height: 1; color: var(--text-primary); }
 
 .nd-lv {
-    font-size: 0.62rem;
+    font-size: var(--fs-12);
     font-weight: 700;
     letter-spacing: 0.04em;
     padding: 2px 6px;
     color: var(--bg-surface);
 }
 
-.nd-mn { font-size: 0.82rem; color: var(--text-secondary); }
-.nd-readings { margin: 5px 0 0; display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--font-jp); font-size: 0.82rem; }
+.nd-mn { font-size: var(--fs-14); color: var(--text-secondary); }
+.nd-readings { margin: 5px 0 0; display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--font-jp); font-size: var(--fs-14); }
 .nd-on b { font-weight: 400; color: var(--text-secondary); }
 .nd-on b.y { color: var(--right); font-weight: 700; }
 .nd-kun { color: var(--text-muted); }
-.nd-verdict { margin: 7px 0 0; font-size: 0.76rem; }
+.nd-verdict { margin: 7px 0 0; font-size: var(--fs-12); }
 .nd-verdict.is-yes { color: var(--right); }
 .nd-verdict.is-no { color: var(--accent-dark); }
 
@@ -749,12 +756,12 @@ body:has(.phonetics-main) {
    reading -- that run is the evidence for everything the family claims, so it is the one thing
    here with any weight on it. */
 .ex-w { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.ex-w b { font-family: var(--font-jp); font-size: 1.35rem; font-weight: 400; line-height: 1.2; color: var(--text-primary); }
-.ex-r { font-family: var(--font-jp); font-size: 0.86rem; color: var(--text-muted); }
+.ex-w b { font-family: var(--font-jp); font-size: var(--fs-21); font-weight: 400; line-height: 1.2; color: var(--text-primary); }
+.ex-r { font-family: var(--font-jp); font-size: var(--fs-14); color: var(--text-muted); }
 .ex-r b { font-size: inherit; font-weight: 700; color: var(--right); }
-.ex-mn { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-secondary); }
-.ex-note { margin: 5px 0 0; font-size: 0.7rem; line-height: 1.4; color: var(--text-muted); }
-.nd-ex-none { margin: 9px 0 0; font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+.ex-mn { margin: 4px 0 0; font-size: var(--fs-14); color: var(--text-secondary); }
+.ex-note { margin: 5px 0 0; font-size: var(--fs-12); line-height: 1.4; color: var(--text-muted); }
+.nd-ex-none { margin: 9px 0 0; font-size: var(--fs-12); color: var(--text-muted); font-style: italic; }
 
 /* The explanation for a member that is adrift. It is the page's own argument failing, so it is
    given room rather than tucked into a footnote. */
@@ -765,7 +772,7 @@ body:has(.phonetics-main) {
     border-left: 3px solid var(--accent);
 }
 
-.nd-apart p { margin: 0 0 6px; font-size: 0.74rem; line-height: 1.5; color: var(--text-secondary); }
+.nd-apart p { margin: 0 0 6px; font-size: var(--fs-12); line-height: 1.5; color: var(--text-secondary); }
 .nd-apart p:last-child { margin-bottom: 0; }
 .nd-apart-h { font-weight: 600; color: var(--accent-dark) !important; }
 
@@ -773,7 +780,7 @@ body:has(.phonetics-main) {
    Quick Test: the deck chooser, then the round
    --------------------------------------------------------------------- */
 .phon-deck-card { max-width: 420px; }
-.phon-deck-lead { margin: 0 0 14px; font-size: 0.78rem; color: var(--text-muted); }
+.phon-deck-lead { margin: 0 0 14px; font-size: var(--fs-12); color: var(--text-muted); }
 .decks { display: grid; gap: 6px; }
 
 .deck {
@@ -798,9 +805,9 @@ body:has(.phonetics-main) {
 .deck-sw[data-deck="miss"] { background: var(--tile-miss-bg); }
 .deck-sw[data-deck="hit"] { background: var(--tile-hit-bg); }
 .deck-sw[data-deck="all"] { background: var(--accent); }
-.deck-t { font-size: 0.84rem; font-weight: 600; }
-.deck-d { display: block; font-size: 0.7rem; font-weight: 400; color: var(--text-muted); }
-.deck-n { font-family: var(--font-display); font-size: 1.1rem; color: var(--text-secondary); }
+.deck-t { font-size: var(--fs-14); font-weight: 600; }
+.deck-d { display: block; font-size: var(--fs-12); font-weight: 400; color: var(--text-muted); }
+.deck-n { font-family: var(--font-display); font-size: var(--fs-18); color: var(--text-secondary); }
 
 /* The round takes the screen the way the board does. Nothing to navigate back from, so Exit
    simply puts the field back. */
@@ -817,17 +824,17 @@ body:has(.phonetics-main) {
     box-shadow: var(--shadow-md);
 }
 
-.d-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 4px; }
+.d-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-12); color: var(--text-muted); margin-bottom: 4px; }
 .d-top b { color: var(--right); }
 .d-top i { color: var(--wrong); font-style: normal; }
 
-.d-exit { padding: 3px 9px; font: inherit; font-size: 0.68rem; cursor: pointer; background: none; border: 1px solid var(--border); color: var(--text-muted); }
+.d-exit { padding: 3px 9px; font: inherit; font-size: var(--fs-12); cursor: pointer; background: none; border: 1px solid var(--border); color: var(--text-muted); }
 .d-exit:hover { color: var(--text-primary); border-color: var(--border-strong); }
 
 .d-meter { height: 3px; background: var(--bg-surface-alt); overflow: hidden; margin-bottom: 12px; }
 .d-meter i { display: block; height: 100%; background: var(--accent-dark); transition: width 0.3s ease; }
 
-.d-ask { margin: 0; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+.d-ask { margin: 0; text-align: center; font-size: var(--fs-12); color: var(--text-muted); }
 .d-glyph { font-family: var(--font-jp); font-size: clamp(3rem, 12vh, 5rem); line-height: 1; text-align: center; margin: 4px 0 14px; color: var(--text-primary); }
 
 .d-form { display: flex; gap: 7px; }
@@ -837,7 +844,7 @@ body:has(.phonetics-main) {
     padding: 9px 11px;
     font: inherit;
     font-family: var(--font-jp);
-    font-size: 1.05rem;
+    font-size: var(--fs-16);
     text-align: center;
     background: var(--bg-page);
     border: 2px solid var(--border);
@@ -846,14 +853,14 @@ body:has(.phonetics-main) {
 
 .d-in:focus { outline: none; border-color: var(--accent-dark); }
 /* the example stays put while the box is focused and empty, which is when it is wanted */
-.d-in::placeholder { color: var(--text-muted); opacity: 0.6; font-size: 0.86rem; }
+.d-in::placeholder { color: var(--text-muted); opacity: 0.6; font-size: var(--fs-14); }
 .d-in.ok { border-color: var(--right); background: var(--right-tint); }
 .d-in.no { border-color: var(--wrong); background: var(--wrong-tint); }
 
 .d-check {
     padding: 9px 16px;
     font: inherit;
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
     font-weight: 600;
     cursor: pointer;
     background: var(--accent-dark);
@@ -862,26 +869,26 @@ body:has(.phonetics-main) {
 }
 
 .d-check:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
-.d-hint { margin: 7px 0 0; text-align: center; font-size: 0.68rem; color: var(--text-muted); }
+.d-hint { margin: 7px 0 0; text-align: center; font-size: var(--fs-12); color: var(--text-muted); }
 
 .d-verdict { margin-top: 12px; padding: 10px 12px; }
 .d-verdict.ok { background: var(--right-tint); border-left: 3px solid var(--right); }
 .d-verdict.no { background: var(--wrong-tint); border-left: 3px solid var(--wrong); }
-.d-vh { margin: 0 0 3px; font-size: 0.78rem; font-weight: 700; }
+.d-vh { margin: 0 0 3px; font-size: var(--fs-12); font-weight: 700; }
 .d-verdict.ok .d-vh { color: var(--right); }
 .d-verdict.no .d-vh { color: var(--wrong); }
-.d-va { margin: 0 0 7px; font-family: var(--font-jp); font-size: 1rem; color: var(--text-primary); }
+.d-va { margin: 0 0 7px; font-family: var(--font-jp); font-size: var(--fs-16); color: var(--text-primary); }
 .d-vm { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
 
-.d-vk { position: relative; font-family: var(--font-jp); font-size: 1.15rem; line-height: 1.3; padding: 0 2px 5px; color: var(--text-primary); }
+.d-vk { position: relative; font-family: var(--font-jp); font-size: var(--fs-18); line-height: 1.3; padding: 0 2px 5px; color: var(--text-primary); }
 .d-vk::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 9px; height: 2.5px; border-radius: 2px; background: var(--lv); }
 
 /* The word arrives with the answer: the moment you have just tried to produce a reading is the
    moment a word that uses it is worth seeing. Shares .ex-* with the node panel above. */
 
-.d-score { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; text-align: center; color: var(--accent-dark); margin: 6px 0 2px; }
-.d-score small { font-size: 1rem; color: var(--text-muted); }
-.d-done { margin: 0 0 12px; text-align: center; font-size: 0.78rem; color: var(--text-secondary); }
+.d-score { font-family: var(--font-display); font-size: var(--fs-40); line-height: 1; text-align: center; color: var(--accent-dark); margin: 6px 0 2px; }
+.d-score small { font-size: var(--fs-16); color: var(--text-muted); }
+.d-done { margin: 0 0 12px; text-align: center; font-size: var(--fs-12); color: var(--text-secondary); }
 
 .d-go {
     display: block;
@@ -889,7 +896,7 @@ body:has(.phonetics-main) {
     margin-top: 7px;
     padding: 10px;
     font: inherit;
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
     font-weight: 600;
     cursor: pointer;
     background: var(--accent-dark);
@@ -922,7 +929,7 @@ body:has(.phonetics-main) {
     .lv:hover, .stage:hover { transform: none; }
     .stage-bar { margin-left: auto; }
     .tchip { width: 30%; }
-    .ex-w b { font-size: 1.2rem; }
+    .ex-w b { font-size: var(--fs-18); }
 }
 
 /* ---------------------------------------------------------------------
@@ -979,7 +986,7 @@ body:has(.phonetics-main) {
 /* Light-flip: --accent-light is 2.84:1 on the modal card, below even the 3:1 large-text
    floor; --accent is 4.38:1, which this 2.5rem display glyph clears comfortably. */
 .morph-glyph-word {
-    font-size: 2.5rem;
+    font-size: var(--fs-40);
     color: var(--accent);
 }
 
@@ -992,21 +999,21 @@ body:has(.phonetics-main) {
 /* Light-flip: 1.1rem body-weight text needs the full 4.5:1, so --accent-dark (6.68:1) rather
    than --accent-light (2.84:1) or even --accent (4.38:1). */
 .morph-reading {
-    font-size: 1.1rem;
+    font-size: var(--fs-18);
     font-weight: 600;
     color: var(--accent-dark);
 }
 
 .morph-sub {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: var(--fs-12);
     color: var(--text-muted);
     letter-spacing: 0.02em;
 }
 
 .morph-caption {
     margin: 4px 0 0;
-    font-size: 0.85rem;
+    font-size: var(--fs-14);
     font-weight: 600;
     color: var(--text-secondary);
 }
@@ -1034,7 +1041,7 @@ body:has(.phonetics-main) {
 
 .phonetics-info-text {
     margin: 4px 0 0;
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     color: var(--text-secondary);
     line-height: 1.6;
 }
@@ -1146,11 +1153,11 @@ html[data-contrast="darker"] .site-footer {
     }
 
     .lv-n {
-        font-size: 1.5rem;
+        font-size: var(--fs-26);
     }
 
     .lv-t {
-        font-size: 0.88rem;
+        font-size: var(--fs-14);
         padding: 0;
         text-align: left;
         opacity: 1;
@@ -1162,3 +1169,17 @@ html[data-contrast="darker"] .site-footer {
    five levels in both themes (worst: N4 by day, 4.87). The ring keeps the full colour. */
 .lv-n, .lv-t { color: color-mix(in srgb, var(--hue) 55%, var(--text-primary)); }
 .lv-t { opacity: 1; }
+
+/* The deck pop-up's h2 had no rule and took the browser's 24px. */
+.modal-title { font-size: var(--fs-26); font-family: var(--font-display); }
+
+/* The stage picker on a phone (found 2026-11-22). The phone list sets `transform: none` on .stage,
+   and `.stage.out` outranks it, so every stage was shifted left by half its width, its number off
+   the screen; and the five levels it came from still held their rows above it, invisible. */
+@media (max-width: 620px) {
+    .stage.out,
+    .stage.out:hover { transform: none; animation: none; }
+    .lv.inflating,
+    .lv.bursting { animation: none; }
+    .gate-dial:has(.stage) .lv { display: none; }
+}

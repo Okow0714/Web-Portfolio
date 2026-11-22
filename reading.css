@@ -138,7 +138,7 @@ body:has(.reading-main) {
     background: var(--accent-dark);
     color: var(--bg-page);
     font-family: var(--font-jp);
-    font-size: 1.05rem;
+    font-size: var(--fs-16);
     /* The seal shape the hub uses for this tool, so the button you pressed on the home page
        and the mark at the top of this one are the same object. */
     clip-path: polygon(50% 0, 100% 29%, 100% 71%, 50% 100%, 0 71%, 0 29%);
@@ -149,7 +149,7 @@ body:has(.reading-main) {
 .rail-wordmark {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.12rem;
+    font-size: var(--fs-18);
     line-height: 1.2;
     color: var(--text-primary);
 }
@@ -158,7 +158,7 @@ body:has(.reading-main) {
     display: block;
     margin-top: 3px;
     font-family: var(--font-jp);
-    font-size: 0.74rem;
+    font-size: var(--fs-12);
     letter-spacing: 0.14em;
     color: var(--text-muted);
 }
@@ -170,7 +170,7 @@ body:has(.reading-main) {
 .rail-k {
     display: block;
     margin: 0 0 10px;
-    font-size: 0.7rem;
+    font-size: var(--fs-12);
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -179,8 +179,8 @@ body:has(.reading-main) {
 
 .rail-kv { display: flex; align-items: baseline; justify-content: space-between; }
 .rail-kv .rail-k { margin-bottom: 0; }
-.rail-v { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
-.rail-v b { font-size: 1.1rem; color: var(--accent); }
+.rail-v { font-size: var(--fs-14); font-weight: 600; color: var(--text-primary); }
+.rail-v b { font-size: var(--fs-18); color: var(--accent); }
 
 .rail-bar {
     height: 8px;
@@ -205,7 +205,7 @@ body:has(.reading-main) {
     transition: width var(--dur-3, 0.42s) var(--ease-out, ease);
 }
 
-.rail-note { margin: 9px 0 0; font-size: 0.76rem; line-height: 1.5; color: var(--text-muted); }
+.rail-note { margin: 9px 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--text-muted); }
 
 .rail-chip {
     display: inline-block;
@@ -214,7 +214,7 @@ body:has(.reading-main) {
     border-radius: 999px;
     background: var(--accent-dark);
     color: var(--bg-page);
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
     font-weight: 600;
 }
 
@@ -223,7 +223,7 @@ body:has(.reading-main) {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 9px 14px;
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
 }
 
 .rail-dl dt { color: var(--text-muted); }
@@ -241,7 +241,7 @@ body:has(.reading-main) {
     margin: 0;
     border-top: 1px solid var(--border);
     padding-top: 16px;
-    font-size: 0.78rem;
+    font-size: var(--fs-12);
     color: var(--text-secondary);
 }
 
@@ -317,12 +317,13 @@ body:has(.reading-main) .auth-btn-outline:hover {
    rather than a banner, and it dropped from 2.4rem. */
 .reading-title {
     font-family: var(--font-display);
-    font-size: 1.6rem;
+    font-size: var(--fs-title);
     font-weight: 700;
     margin: 0 0 10px;
     display: inline-block;
     vertical-align: middle;
     margin-right: 10px;
+    line-height: 1.2;
 }
 
 .reading-subtitle {
@@ -338,7 +339,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
     border: 1px solid var(--border);
     display: inline-block;
     padding: 8px 16px;
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     margin: 8px 0 8px;
 }
 
@@ -348,7 +349,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
     border: 1px solid var(--border);
     display: inline-block;
     padding: 8px 16px;
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     margin: 0 0 30px;
 }
 
@@ -361,7 +362,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 0.84rem;
+    font-size: var(--fs-14);
     color: var(--text-muted);
     margin-bottom: 18px;
 }
@@ -417,11 +418,11 @@ body:has(.reading-main) .auth-btn-outline:hover {
 
 .track-card h2 {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: var(--fs-18);
 }
 
 .track-meta {
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     color: var(--text-secondary);
     white-space: nowrap;
     flex: 0 0 auto;
@@ -457,12 +458,12 @@ body:has(.reading-main) .auth-btn-outline:hover {
 
 .pent-n {
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: var(--fs-26);
     font-weight: 600;
 }
 
 .pent-hint {
-    font-size: 11px;
+    font-size: var(--fs-12);
     letter-spacing: 1px;
 }
 
@@ -503,7 +504,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 20px;
-    font-size: 0.76rem;
+    font-size: var(--fs-12);
     color: var(--text-secondary);
 }
 
@@ -530,7 +531,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
    border, no fill, nothing that would read as a result that failed to load. */
 .text-panel-hint {
     margin: 10px 0 0;
-    font-size: 0.86rem;
+    font-size: var(--fs-14);
     line-height: 1.55;
     color: var(--text-secondary);
 }
@@ -538,7 +539,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
 .text-panel-title {
     margin: 0 0 4px;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: var(--fs-18);
     font-weight: 400;
     color: var(--text-primary);
 }
@@ -564,7 +565,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
     padding: 16px 20px;
     cursor: pointer;
     font-family: inherit;
-    font-size: 1rem;
+    font-size: var(--fs-16);
     color: var(--text-primary);
     transition: all 0.2s ease;
 }
@@ -583,7 +584,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
 
 .text-item .text-item-len {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: var(--fs-14);
 }
 
 /* ---------------------------------------------------------------------
@@ -599,12 +600,12 @@ body:has(.reading-main) .auth-btn-outline:hover {
 
 .reader-title {
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: var(--fs-18);
 }
 
 .reader-progress {
     margin-left: auto;
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     color: var(--text-secondary);
     font-weight: 600;
     background: var(--bg-surface-alt);
@@ -618,7 +619,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
     padding: 8px 16px;
     font-family: inherit;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: var(--fs-14);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -650,7 +651,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
 
 .skipped-empty {
     margin: 0;
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
     color: var(--text-muted);
     line-height: 1.5;
 }
@@ -684,12 +685,12 @@ body:has(.reading-main) .auth-btn-outline:hover {
 
 .skipped-word-surface {
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--fs-16);
 }
 
 .skipped-word-reading {
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: var(--fs-12);
     margin-left: 6px;
 }
 
@@ -697,12 +698,12 @@ body:has(.reading-main) .auth-btn-outline:hover {
     order: 3;
     flex-basis: 100%;
     color: var(--text-secondary);
-    font-size: 0.82rem;
+    font-size: var(--fs-14);
 }
 
 .reader-passage {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: var(--fs-26);
     line-height: 2.4;
     letter-spacing: 0.02em;
 }
@@ -794,7 +795,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
     display: flex;
     gap: 10px;
     align-items: baseline;
-    font-size: 0.95rem;
+    font-size: var(--fs-16);
     white-space: nowrap;
     max-width: calc(100% - 28px);
     overflow: hidden;
@@ -858,7 +859,7 @@ body:has(.reading-main) .container {
 
 .reader-controls #reader-mic-btn {
     flex: 0 0 auto;
-    font-size: 1rem;
+    font-size: var(--fs-16);
     padding: 12px 22px;
     white-space: nowrap;
 }
@@ -914,7 +915,7 @@ body:has(.reading-main) .container {
     border-radius: 6px;
     background: transparent;
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: var(--fs-14);
     line-height: 1.4;
     cursor: pointer;
     transition: background 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
@@ -941,7 +942,7 @@ body:has(.reading-main) .container {
     flex: 1 1 auto;
     min-width: 0;
     margin: 0;
-    font-size: .78rem;
+    font-size: var(--fs-12);
     color: var(--text-muted);
     opacity: .8;
 }
@@ -954,7 +955,7 @@ body:has(.reading-main) .container {
     flex: 1 1 100%;
     min-width: 0;
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: var(--fs-14);
     margin: 0;
     text-align: left;
 }
@@ -985,7 +986,7 @@ body:has(.reading-main) .container {
     }
 
     .reader-passage {
-        font-size: 1.25rem;
+        font-size: var(--fs-21);
         line-height: 2.2;
     }
 
@@ -1121,7 +1122,7 @@ html[data-contrast="darker"] .site-footer {
    which owns the bottom edge of the window on a phone. */
 @media (max-width: 860px) {
     .rail-k {
-        font-size: 11.5px;
+        font-size: var(--fs-12);
     }
 
     .crumb-link {
