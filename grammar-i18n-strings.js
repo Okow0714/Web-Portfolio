@@ -34,6 +34,7 @@ Object.assign(window.I18N_STRINGS, {
     // Split in two on 2026-11-01: the first half is the page's h1 now that the 文法つなぎ
     // wordmark and its description are gone, and the second is the line under it.
     'grammar.pickBandTitle': { en: 'Pick where to start', mn: 'Хаанаас эхлэхээ сонгоно уу' },
+    'grammar.allBands': { en: 'All levels', mn: 'Бүх түвшин' },
     'grammar.pickBand': { en: 'Four sets of ten levels.', mn: 'Арван шаттай дөрвөн багц.' },
     'grammar.recDone': { en: 'Cleared. Replaying only updates your best.', mn: 'Дуусгасан. Дахин тоглоход шилдэг дүн л шинэчлэгдэнэ.' },
     'grammar.recNew': { en: 'Not played yet. Ten sentences, four tiles each.', mn: 'Хараахан тоглоогүй. Арван өгүүлбэр, тус бүрт дөрвөн хавтан.' },

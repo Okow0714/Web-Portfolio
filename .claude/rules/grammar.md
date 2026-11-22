@@ -14,10 +14,18 @@ paths:
      block was kept only when every identifier it names resolves to a file these
      globs match. -->
 
-**Grammar Connect is deliberately NOT changed.** Its four bands are `role="tab"` with
-`aria-selected`, and a tablist has exactly one selected tab by definition -- it is a tab strip,
-not a drill-down, and its whole select row is measured against the fold besides. Phonetics
-already gates this way, its gate bursting into a view swap.
+**The level select is TWO STEPS as of 2026-11-22, at the owner's direction.** The pyramid is alone
+first; a pressed piece turns over into an upside-down record triangle while the band's ten levels
+come out of it. `.is-gate` on `#gc-select-section` says which step shows, `bandOpen` in `grammar.js`
+is the state, and nothing of the second step is rendered before a pick. So the pieces are buttons
+in a `role="group"`, no longer tabs, none is ever `active`, and `--gate-open-halo` is gone. Three
+ways land straight on the levels: a level's Back, its result's Levels, and `?track=`. The tour is
+two scenes for the same reason (`levels` on the pyramid, `band` on the grid).
+**The record triangle puts its rows from the top in pixels**, widest first, and the point is the
+Start button. Anything added must clear BOTH slanted edges at its own bottom, where it is narrowest.
+The fill is the clipped child `.gc-rec-bg`, so the shadow can live on the unclipped parent. On a
+phone the width shrinks (borrowing the gutters) and the height stays 400. Every line is checked
+against the edges by `scratchpad/r1122/verify.js` at 12 sizes, both languages, all four bands.
 **The dark halves are raised in HSL LIGHTNESS, not mixed toward white.** Mixing hit 4.5 at 32-36%
 white and turned the wine and the plum into dusty pinks -- the exact drain `grammar.css` records
 from its own 46% wash. Solved instead for 4.5 on BOTH dark grounds (`#1e1b15` and the darker

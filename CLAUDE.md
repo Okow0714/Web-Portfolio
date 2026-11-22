@@ -174,7 +174,13 @@ from the top edge 20px into the page, absolutely positioned inside a fixed 58px 
 hover growth moves nothing (asserted). **"Seal stamp" meant the imprint, not the tool** -- two rounds were
 spent drawing a hand stamp and a wax stamper before the owner sent a reference picture; ask for one sooner.
 **The phone is untouched**: the imprint is `display: none` below 861px and the glyph `auth-shared.js`
-writes into `.theme-switch-icon` is hidden only above it. **The hub needed two things**: its old rule
+writes into `.theme-switch-icon` is hidden only above it. **A profile picture on the bookmark hangs in a white
+rectangular frame** (2026-11-22, 38x48, wholly on the bar); the phone's button keeps the disc.
+**On the hub at night the stamp and imprint are BLACK where the moon is behind them** (2026-11-22):
+the moon is part of a `cover` picture, so it is behind them at 1536x730 and far below at 1440x900,
+where solid black vanishes. An inline script in `index.html` hands each icon the moon's circle
+(measured on `bg-night.jpg`: 1504.5, 209.5, r 72 of 1920x1080 -- re-measure if that picture is
+redrawn) and `hub.css` prints black inside it, cream outside. **The hub needed two things**: its old rule
 filling all three buttons with `--hub-sunk` is now phone-only (it turned the bookmark white), and on a
 desktop the imprint prints in `--hub-ink`, since cream vanishes over the day sky. The checker is
 `scratchpad/ds/build/verify.js`: shots, each control clicked, the hover shift, fit at 12 widths x 2
@@ -717,6 +723,10 @@ Either wrap the text in one element or pin it with `grid-column`.
 **The hedge is now a tilde, not a word** (2026-10-24): the notes read `~N4`, `~N4-N3`, `~N2`,
 `~N1` where they used to read "mostly N4" / "ихэвчлэн N4". The hedge itself cannot be dropped --
 these are halves of a track, not JLPT tiers -- but one character says it in both languages.
+**THE PYRAMID IS ALONE FIRST, and the record is an upside-down triangle** (2026-11-22): see
+`.claude/rules/grammar.md`. Where the notes below speak of the gate, tiles and record sharing a row,
+an open band's halo, the panel's rectangle or its dashed award track, they describe the select
+before that date.
 **The gate pieces are vivid; the level tiles are not** (2026-10-24). Four JLPT buttons should
 read as their colour the way Word Match's dial does, and ten tiles under a heading should not,
 so a closed piece wears `--band-*-dim-*` -- the hue only **6% lighter**, which is the least that

@@ -117,7 +117,8 @@ function rememberFlawless(track, levelNum) {
 }
 // Set false by a failed upsert, and then never tried again this session.
 let gcFlawlessColumn = true;
-let activeBand = 0;          // which of the four is open
+let activeBand = 0;          // the band picked, meaningful once bandOpen
+let bandOpen = false;        // false: the pyramid alone. true: that band's levels and triangle
 let focusedLevel = null;     // the real 1-20 level whose record the side panel shows
 
 // Which band a real (track, level) belongs to -- used by the ?track= deep link and after a win.
@@ -259,7 +260,7 @@ function gcFloatText(x, y, text, penalty) {
 // built from and the middle one the same down-triangle, so the gate and the field are cut from one
 // shape. The apex is the last band, so it reads as a climb.
 // It keeps the id #gc-diff-tabs because tutorial.js points a tour step at it.
-const GATE_S = 300;
+const GATE_S = 460;
 // The slots -- [left, top, inverted] -- are computed per render from the gate's actual width:
 // bottom row reads 1 2 3 left to right, 4 sits at the apex. GATE_S is only the cap.
 
@@ -271,8 +272,10 @@ function roomBelow(el, floor) {
     // the moment the row wraps, and sizing from it is a feedback loop that settles on the wrong
     // answer. The row's top is fixed by the content above it.
     const row = el.closest ? el.closest('.gc-select-row') : null;
-    const top = (row || el).getBoundingClientRect().top;
-    return Math.max(floor || 180, window.innerHeight - top - 26);
+    const top = (row || el).getBoundingClientRect().top + window.scrollY;
+    // The phone's tab bar covers the bottom of the window, so that strip is not room.
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tabbar-h')) || 0;
+    return Math.max(floor || 180, window.innerHeight - bar - top - 26);
 }
 
 
@@ -289,15 +292,15 @@ function renderDiffTabs() {
     const SLOT = [[0, SH / 2, false], [S / 4, SH / 2, true], [S / 2, SH / 2, false], [S / 4, 0, false]];
     container.style.width = S + 'px';
     container.style.height = SH + 'px';
+    // The labels grow with the pieces, and never below their size on a 300px pyramid.
+    container.style.setProperty('--gate-k', Math.max(1, S / 300).toFixed(3));
 
     BANDS.forEach((band, i) => {
         const slot = SLOT[i];
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'gc-gate-tri gc-band-' + band.hue
-            + (slot[2] ? ' is-inverted' : '') + (i === activeBand ? ' active' : '');
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', String(i === activeBand));
+            + (slot[2] ? ' is-inverted' : '');
         btn.style.left = slot[0] + 'px';
         btn.style.top = slot[1] + 'px';
         btn.style.width = (S / 2) + 'px';
@@ -308,16 +311,90 @@ function renderDiffTabs() {
             + `<span class="gt-name">${escapeHtml(bandLabel(i))}</span>`
             + `<span class="gt-note">${escapeHtml(window.t(band.note))}</span></span>`
             + `<span class="sr-only">, ${escapeHtml(window.tf('grammar.levelsCount', { n: BAND_SIZE }))}</span>`;
-        btn.addEventListener('click', () => {
-            if (activeBand === i) return;
-            Sfx.tap();
-            activeBand = i;
-            activeTrack = band.track;
-            focusedLevel = band.from;
-            renderLevelSelect();
-        });
+        btn.addEventListener('click', () => openBand(i, btn));
         container.appendChild(btn);
     });
+}
+
+// THE TWO STEPS. The pyramid is alone until a piece is pressed; then that piece TURNS INTO what it
+// holds: it swings over into the upside-down record triangle, and the ten levels come out of it
+// turning from pointing up to pointing right, while the other three pieces fade where they stood.
+// The transforms are on leaves only, and style.css's reduced-motion rule cannot reach
+// Element.animate(), so it is asked here.
+function openBand(i, piece) {
+    const from = piece.getBoundingClientRect();
+    const colour = getComputedStyle(piece).getPropertyValue('--bt-solid-b').trim();
+    const upright = !piece.classList.contains('is-inverted');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const row = document.querySelector('.gc-select-row');
+
+    let ghost = null;
+    if (!still) {
+        const gate = document.getElementById('gc-diff-tabs');
+        const g = gate.getBoundingClientRect();
+        ghost = gate.cloneNode(true);
+        ghost.children[i].remove();
+        ghost.removeAttribute('id');
+        ghost.classList.add('gc-gate-ghost');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.inert = true;
+        ghost.dataset.top = String(g.top + window.scrollY);
+        ghost.dataset.left = String(g.left);
+    }
+
+    Sfx.tap();
+    bandOpen = true;
+    activeBand = i;
+    activeTrack = BANDS[i].track;
+    focusedLevel = BANDS[i].from;
+    renderLevelSelect();
+    window.scrollTo(0, 0);
+    const first = document.querySelector('#gc-level-grid .gc-tri.focus');
+    if (first) first.focus({ preventScroll: true });
+    if (still) return;
+
+    const r = row.getBoundingClientRect();
+    ghost.style.top = (Number(ghost.dataset.top) - r.top - window.scrollY) + 'px';
+    ghost.style.left = (Number(ghost.dataset.left) - r.left) + 'px';
+    row.appendChild(ghost);
+    ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = () => ghost.remove();
+
+    const x = from.left + from.width / 2;
+    const y = from.top + from.height / 2;
+    const ease = 'cubic-bezier(0.3, 0.7, 0.3, 1)';
+    const toPiece = (el) => {
+        const b = el.getBoundingClientRect();
+        return { b, shift: `translate(${x - b.left - b.width / 2}px, ${y - b.top - b.height / 2}px)` };
+    };
+
+    const panel = document.querySelector('.gc-rec-tri');
+    const p = toPiece(panel);
+    panel.animate([
+        { transform: `${p.shift} rotate(${upright ? 180 : 0}deg) scale(${from.width / p.b.width}, ${from.height / p.b.height})` },
+        { transform: 'none' },
+    ], { duration: 560, easing: ease });
+    panel.querySelector('.gc-rec-bg').animate(
+        [{ backgroundColor: colour }, { backgroundColor: colour, offset: 0.3 }, {}], { duration: 620 });
+    panel.querySelectorAll(':scope > :not(.gc-rec-bg)').forEach(el => el.animate(
+        [{ opacity: 0 }, { opacity: 0, offset: 0.62 }, { opacity: 1 }], { duration: 640 }));
+
+    document.querySelectorAll('#gc-level-grid .gc-tri-slot').forEach((slot, k) => {
+        slot.animate([
+            { transform: `${toPiece(slot).shift} rotate(-90deg) scale(0.5)`, opacity: 0 },
+            { opacity: 1, offset: 0.3 },
+            { transform: 'none', opacity: 1 },
+        ], { duration: 420, delay: 70 + k * 22, easing: ease, fill: 'backwards' });
+    });
+}
+
+function closeBand() {
+    const was = activeBand;
+    bandOpen = false;
+    Sfx.tap();
+    renderLevelSelect();
+    window.scrollTo(0, 0);
+    const piece = document.getElementById('gc-diff-tabs').children[was];
+    if (piece) piece.focus({ preventScroll: true });
 }
 
 // The two marks. Filled outlines rather than stroked lines, which is what lets a stroke
@@ -369,8 +446,8 @@ function markSvg(kind, cls, cropped) {
 // boxes with a chevron between them, and read as a pair of form fields rather than as something
 // won: a box around a mark says "input", and a chevron says "next". Both are gone. Each state is
 // a SEAL now -- a struck circle, which is what a mark of award looks like in this page's world --
-// with the drawing inside it at nearly twice the size, and the rule running between the two
-// seals carries the progress: dashed while the second is unearned, solid ink once it is struck.
+// with the drawing inside it at nearly twice the size. (The dashed rule that ran between the two
+// went with the rectangle on 2026-11-22: that low in the triangle there is no width for it.)
 function markSteps(cleared, bloomed) {
     const station = (kind, label, got) =>
         '<div class="gc-award gc-award-' + kind + (got ? ' is-got' : '') + '">'
@@ -378,7 +455,6 @@ function markSteps(cleared, bloomed) {
         + '<span class="gc-award-name">' + escapeHtml(label) + '</span></div>';
     return '<div class="gc-rec-marks">'
         + station('sprout', window.t('grammar.cleared'), cleared)
-        + '<span class="gc-award-track' + (bloomed ? ' is-got' : '') + '" aria-hidden="true"></span>'
         + station('bloom', window.t('grammar.markFlawless'), bloomed)
         + '</div>';
 }
@@ -430,6 +506,8 @@ function renderLevelGrid() {
                 focusedLevel = levelNum;
                 renderLevelGrid();
                 renderLevelRecord();
+                // The grid was rebuilt under the pressed tile; hand the keyboard its replacement.
+                container.querySelector('.gc-tri.focus').focus({ preventScroll: true });
             });
         } else {
             tile.disabled = true;
@@ -455,25 +533,26 @@ function renderLevelRecord() {
     const progress = progressCache[`${band.track}:${focusedLevel}`];
     const done = !!(progress && progress.completed);
     const dash = '&mdash;';
+    // An upside-down triangle: what is widest goes first, and the point is the Start button. The
+    // note has no width left inside, so it sits under the point. "10 levels" is not printed -- the
+    // ten tiles beside it say so.
     host.innerHTML = `
-        <p class="gc-rec-band">${escapeHtml(bandLabel(activeBand))} &middot; ${escapeHtml(window.t(band.note))}</p>
-        <p class="gc-rec-head"><span class="gc-rec-n">${String(k + 1).padStart(2, '0')}</span>
-            <span class="gc-rec-of">${escapeHtml(window.tf('grammar.levelsCount', { n: BAND_SIZE }))}</span></p>
-        <div class="gc-rec-stats">
-            <span class="gc-rec-stat"><span class="k">${escapeHtml(window.t('stat.bestTime'))}</span>
-                <span class="v">${done && progress.best_time_seconds != null ? formatTime(progress.best_time_seconds) : dash}</span></span>
-            <span class="gc-rec-stat"><span class="k">${escapeHtml(window.t('stat.mistakes'))}</span>
-                <span class="v">${done && progress.best_mistakes != null ? String(progress.best_mistakes) : dash}</span></span>
+        <div class="gc-rec-tri">
+            <span class="gc-rec-bg" aria-hidden="true"></span>
+            <p class="gc-rec-head"><span class="gc-rec-n">${String(k + 1).padStart(2, '0')}</span>
+                <span class="gc-rec-band">${escapeHtml(bandLabel(activeBand))} &middot; ${escapeHtml(window.t(band.note))}</span></p>
+            <div class="gc-rec-stats">
+                <span class="gc-rec-stat"><span class="k">${escapeHtml(window.t('stat.bestTime'))}</span>
+                    <span class="v">${done && progress.best_time_seconds != null ? formatTime(progress.best_time_seconds) : dash}</span></span>
+                <span class="gc-rec-stat"><span class="k">${escapeHtml(window.t('stat.mistakes'))}</span>
+                    <span class="v">${done && progress.best_mistakes != null ? String(progress.best_mistakes) : dash}</span></span>
+            </div>
+            ${markSteps(done, done && isFlawless(band.track, focusedLevel))}
+            <button type="button" class="gc-rec-cta"><span>${escapeHtml(window.t('game.startMatch'))}</span></button>
         </div>
-        ${markSteps(done, done && isFlawless(band.track, focusedLevel))}
         <p class="gc-rec-note">${escapeHtml(window.t(done ? 'grammar.recDone' : 'grammar.recNew'))}</p>
     `;
-    const cta = document.createElement('button');
-    cta.type = 'button';
-    cta.className = 'auth-btn gc-rec-cta';
-    cta.textContent = window.t('game.startMatch');
-    cta.addEventListener('click', () => { Sfx.chunk(); openLevel(band.track, focusedLevel); });
-    host.appendChild(cta);
+    host.querySelector('.gc-rec-cta').addEventListener('click', () => { Sfx.chunk(); openLevel(band.track, focusedLevel); });
 }
 
 function renderLevelSelect() {
@@ -481,11 +560,24 @@ function renderLevelSelect() {
         || bandOf(BANDS[activeBand].track, focusedLevel) !== activeBand) {
         focusedLevel = BANDS[activeBand].from;
     }
-    renderDiffTabs();
-    renderLevelGrid();
-    renderLevelRecord();
+    // The class and the guest hint first: both move the row the pyramid is measured against.
+    document.getElementById('gc-select-section').classList.toggle('is-gate', !bandOpen);
     const guestHint = document.getElementById('gc-guest-hint');
-    if (window.getCurrentSession()) hideEl(guestHint); else showEl(guestHint);
+    // Not showEl: that one scrolls to the top, and this runs on every re-render.
+    guestHint.classList.toggle('hidden', !!window.getCurrentSession());
+    if (bandOpen) {
+        const band = BANDS[activeBand];
+        const chip = document.getElementById('gc-band-chip');
+        chip.className = 'gc-band-chip gc-band-' + band.hue;
+        chip.textContent = `${bandLabel(activeBand)} ${window.t(band.note)}`;
+        renderLevelGrid();
+        renderLevelRecord();
+    } else {
+        // Nothing of a band is drawn until one is picked.
+        document.getElementById('gc-level-grid').innerHTML = '';
+        document.getElementById('gc-level-record').innerHTML = '';
+        renderDiffTabs();
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -626,6 +718,14 @@ function backToLevels() {
     hideEl(document.getElementById('gc-match-section'));
     showEl(document.getElementById('gc-select-section'));
     GrammarAudio.setTrack(LEVEL_SELECT_TRACK);
+    // Back from a level is back to the band it belongs to. A review belongs to none, so it
+    // returns to wherever the select was left.
+    if (currentLevel && !currentLevel.review) {
+        activeBand = bandOf(currentTrack, currentLevel.level);
+        activeTrack = currentTrack;
+        focusedLevel = currentLevel.level;
+        bandOpen = true;
+    }
     renderLevelSelect();
 }
 
@@ -891,6 +991,13 @@ function finishLevel() {
     rememberCleared(currentTrack, currentLevel.level);
     if (mistakeCount === 0) rememberFlawless(currentTrack, currentLevel.level);
     showResultModal(result, true);
+    // The select reads progressCache, so without this a guest's clear showed no mark until a
+    // reload. After the result pop-up, which needs the record as it stood before this run.
+    const key = `${currentTrack}:${currentLevel.level}`;
+    if (!currentLevel.review && !progressCache[key]) {
+        progressCache[key] = { track: currentTrack, level: currentLevel.level, completed: true,
+                               best_time_seconds: null, best_mistakes: null, local: true };
+    }
 
     // A review is not a level: grammar_progress.level is constrained to 1-20, and there is no
     // completion to record. The attempts themselves were already filed by word-stats.js, which is
@@ -923,8 +1030,9 @@ function showResultModal(result, won) {
 
     const prevBest = progressCache[`${result.track}:${result.level}`];
     if (won) {
+        // Cleared before with nothing recorded (as a guest) has no previous best to print.
         document.getElementById('gc-result-best').textContent = (prevBest && prevBest.completed)
-            ? window.tf('grammar.previousBestMistakes', { time: formatTime(prevBest.best_time_seconds), mistakes: prevBest.best_mistakes })
+            ? prevBest.best_time_seconds == null ? '' : window.tf('grammar.previousBestMistakes', { time: formatTime(prevBest.best_time_seconds), mistakes: prevBest.best_mistakes })
             : window.t('game.firstClear');
     } else {
         document.getElementById('gc-result-best').textContent =
@@ -978,7 +1086,10 @@ async function saveProgress(session, result) {
     const statusEl = document.getElementById('gc-result-save-status');
     const key = `${result.track}:${result.level}`;
     const existing = progressCache[key];
-    const isBetter = !existing || !existing.completed || result.timeSeconds < existing.best_time_seconds;
+    // A clear with no time (this device's guest clear) is always beaten: `n < null` is false, so it
+    // used to win and write null over the run that had just been timed.
+    const isBetter = !existing || !existing.completed || existing.best_time_seconds == null
+        || result.timeSeconds < existing.best_time_seconds;
 
     const row = {
         user_id: session.user.id,
@@ -1034,10 +1145,13 @@ let gcSelectResize = null;
 window.addEventListener('resize', () => {
     if (document.getElementById('gc-select-section').classList.contains('hidden')) return;
     window.clearTimeout(gcSelectResize);
-    gcSelectResize = window.setTimeout(renderLevelSelect, 120);
+    // Only the pyramid is sized from the window; the levels are CSS's. Re-rendering those on a
+    // phone's every address-bar resize would replay their entrance.
+    gcSelectResize = window.setTimeout(() => { if (!bandOpen) renderDiffTabs(); }, 120);
 });
 
 document.getElementById('gc-back-btn').addEventListener('click', backToLevels);
+document.getElementById('gc-band-back').addEventListener('click', closeBand);
 
 const GC_VOL_LABELS = ['grammar.volMute', 'grammar.volLow', 'grammar.volMedium', 'grammar.volFull'];
 function syncSoundButtons(level) {
@@ -1100,13 +1214,14 @@ window.onAuthChange(async (session) => {
 });
 
 // Deep link support: grammar.html?track=foundation / ?track=advanced pre-selects that track's
-// tab on the level-select screen.
+// tab on the level-select screen. The link has made the choice, so it skips the pyramid.
 const gcParams = new URLSearchParams(window.location.search);
 const requestedTrack = gcParams.get('track');
 if (requestedTrack === 'foundation' || requestedTrack === 'advanced') {
     activeTrack = requestedTrack;
     // A track is now two bands; the link lands on the first of them.
     activeBand = bandOf(requestedTrack, 1);
+    bandOpen = true;
     focusedLevel = BANDS[activeBand].from;
 }
 // grammar.html?review=1 -- needs a session and a round trip, so the level select stays up until the

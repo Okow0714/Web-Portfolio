@@ -355,7 +355,7 @@
 
         <main tabindex="-1" id="main" class="grammar-main">
             <!-- Level select -->
-            <section id="gc-select-section" class="gc-section">
+            <section id="gc-select-section" class="gc-section is-gate">
                 <div class="gc-night-sky" aria-hidden="true"></div>
                 <div class="gc-select-content">
                     <!-- No 文法つなぎ wordmark and no 52-word description -- the band hint below
@@ -369,16 +369,20 @@
                     <!-- The page's h1, and the tour's help anchor -- it keeps the .gc-title
                          class for that reason, though it no longer carries the old wordmark's
                          styling. A missing HELP_ANCHOR is skipped without a word. -->
-                    <h1 class="gc-title" data-i18n="grammar.pickBandTitle">Хаанаас эхлэхээ сонгоно уу</h1>
+                    <h1 class="gc-title" id="gc-pick-title" data-i18n="grammar.pickBandTitle">Хаанаас эхлэхээ сонгоно уу</h1>
                     <p class="gc-pick-hint" data-i18n="grammar.pickBand">Арван шаттай дөрвөн багц.</p>
                     <p id="gc-guest-hint" class="gc-guest-hint hidden" data-i18n="auth.loginHint">Явцаа хадгалахын тулд нэвтэрнэ үү.</p>
                     <!-- The gate keeps the id #gc-diff-tabs: tutorial.js points a tour step at it,
                          and a step whose selector is missing is dropped without a word. -->
-                    <!-- Gate, trail and record sit in ONE row so the whole level select fits a
-                         screen without scrolling; stacked, the gate's 286px plus the trail's 456
-                         put the last levels below the fold on a laptop. -->
+                    <!-- Two steps (2026-11-22): the pyramid alone, then the picked band's ten levels and
+                         the upside-down triangle. .is-gate on the section says which is showing. -->
+                    <button type="button" class="gc-band-back" id="gc-band-back">
+                        <span aria-hidden="true">&larr;</span>
+                        <span data-i18n="grammar.allBands">Бүх түвшин</span>
+                        <span class="gc-band-chip" id="gc-band-chip"></span>
+                    </button>
                     <div class="gc-select-row">
-                        <div class="gc-gate" id="gc-diff-tabs" role="tablist" aria-label="Level band"></div>
+                        <div class="gc-gate" id="gc-diff-tabs" role="group" aria-labelledby="gc-pick-title"></div>
                         <div class="gc-level-grid" id="gc-level-grid"></div>
                         <aside class="gc-level-record" id="gc-level-record"></aside>
                     </div>

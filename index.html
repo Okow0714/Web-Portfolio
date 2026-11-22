@@ -565,6 +565,59 @@
     <script src="vendor/supabase.min.js"></script>
     <script src="supabase-config.js"></script>
     <script src="auth-shared.js"></script>
+    <script>
+        // Where the moon is, for the black ink on the language stamp and the light/dark seal
+        // (see "Black on the moon" in hub.css). The circle is measured on bg-night.jpg; redrawing
+        // that picture means measuring it again.
+        (function () {
+            var W = 1920, H = 1080, X = 1504.5, Y = 209.5, R = 72;
+            var stamp = document.querySelector('.site-header-wrap .lang-switch:not(.theme-switch)');
+            var seal = document.getElementById('theme-switch');
+            var ink = seal && seal.querySelector('.im');
+            if (!stamp || !ink) return;
+
+            var black = ink.cloneNode(true);
+            black.classList.add('im-moon');
+            black.querySelector('defs').remove();   // the mask's id stays the original's
+            seal.appendChild(black);
+
+            function place() {
+                if (innerWidth <= 860) return;
+                var k = Math.max(innerWidth / W, innerHeight / H);      // center bottom / cover, fixed
+                var vw = document.documentElement.clientWidth;
+                var mx = (vw - W * k) / 2 + X * k, my = innerHeight - H * k + Y * k;
+                [stamp, seal].forEach(function (el) {
+                    var t = getComputedStyle(el).transform;
+                    var m = t === 'none' ? new DOMMatrix() : new DOMMatrix(t);
+                    var box = el.getBoundingClientRect();               // both turn about their middle
+                    var d = [mx - box.left - box.width / 2, my - box.top - box.height / 2];
+                    var det = m.a * m.d - m.b * m.c;
+                    el.style.setProperty('--mx', (el.offsetWidth / 2 + (m.d * d[0] - m.c * d[1]) / det) + 'px');
+                    el.style.setProperty('--my', (el.offsetHeight / 2 + (m.a * d[1] - m.b * d[0]) / det) + 'px');
+                    el.style.setProperty('--mr', (R * k / Math.sqrt(det)) + 'px');
+                });
+            }
+            // They straighten and grow under the pointer, so follow them until they settle.
+            var until = 0, running = false;
+            function follow() {
+                place();
+                running = performance.now() < until;
+                if (running) requestAnimationFrame(follow);
+            }
+            function kick() {
+                until = performance.now() + 400;
+                if (!running) { running = true; requestAnimationFrame(follow); }
+            }
+            ['pointerenter', 'pointerleave', 'pointerdown', 'pointerup', 'focus', 'blur'].forEach(function (type) {
+                stamp.addEventListener(type, kick);
+                seal.addEventListener(type, kick);
+            });
+            addEventListener('resize', place);
+            addEventListener('scroll', place, { passive: true });
+            addEventListener('load', kick);
+            place();
+        })();
+    </script>
     <script src="pwa-register.js"></script>
 </body>
 

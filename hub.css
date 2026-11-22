@@ -889,3 +889,34 @@ body:has(.hub-main)::before {
 
 /* A tap target of at least 44px (a11y audit, 2026-11-18): the Study Path button measured 40. */
 .hub-path-cta { min-height: 44px; }
+
+/* BLACK ON THE MOON (2026-11-22, the owner's pick: the two icons are black, because the moon
+   behind them is white). The moon is part of a `cover` picture, so it is behind them at some
+   window sizes (1536x730, 1366x650) and well below at others (1440x900, 1920x1080), where solid
+   black is invisible on the sky. So the black is printed exactly where the moon is and nowhere
+   else: index.html's small script hands each icon the moon's circle in the icon's own
+   coordinates, and these clip the black to it. Without the script the circle has no radius, and
+   both stay cream. Desktop only, like the stamp and the imprint. */
+.theme-switch .im.im-moon { display: none; }
+@media (min-width: 861px) and (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body:has(.hub-main) .lang-switch:not(.theme-switch) {
+        background: radial-gradient(circle var(--mr, 0px) at var(--mx, 0) var(--my, 0), #15100f 99%, #f4ecdb 100%);
+        box-shadow: inset 0 0 0 1px transparent;
+    }
+    :root:not([data-theme="light"]) body:has(.hub-main) .theme-switch .im.im-moon { display: block; }
+}
+@media (min-width: 861px) {
+    :root[data-theme="dark"] body:has(.hub-main) .lang-switch:not(.theme-switch) {
+        background: radial-gradient(circle var(--mr, 0px) at var(--mx, 0) var(--my, 0), #15100f 99%, #f4ecdb 100%);
+        box-shadow: inset 0 0 0 1px transparent;
+    }
+    :root[data-theme="dark"] body:has(.hub-main) .theme-switch .im.im-moon { display: block; }
+    body:has(.hub-main) .theme-switch .im.im-moon {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        fill: #15100f;
+        clip-path: circle(var(--mr, 0px) at var(--mx, 0) var(--my, 0));
+    }
+    body:has(.hub-main) .theme-switch .im-moon .im-ring { fill: none; stroke: #15100f; }
+}

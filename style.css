@@ -790,7 +790,7 @@ html[data-theme="dark"] { color-scheme: dark; }
 }
 
 /* A profile picture (Settings, 2026-11-19): auth-shared.js sets it as a background and adds
-   .has-pic; the initial is cleared. On the bookmark it is a 30px disc, on the panel the 40px one. */
+   .has-pic; the initial is cleared. On a phone's button it is a 30px disc, on the panel the 40px one; a desktop's bookmark frames it. */
 #account-menu-avatar.has-pic { display: block; width: 30px; height: 30px; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 2px var(--brand-ink, #4a2c3a); }
 .account-menu-profile-avatar.has-pic { background-size: cover; background-position: center; }
 .account-menu-profile-avatar {
@@ -2309,6 +2309,20 @@ body:has(.khanjp-loader) .container {
         box-shadow: none;
     }
     .account-menu-trigger #account-menu-avatar { position: relative; z-index: 1; }
+    /* A profile picture hangs in a white rectangular frame (2026-11-22, the owner's pick over two
+       mirror frames). It is raised so the frame stands wholly on the 64px bar; the hairline keeps
+       white apart from the gold. The phone keeps the disc, where there is no ribbon. */
+    .account-menu-trigger #account-menu-avatar.has-pic {
+        box-sizing: border-box;
+        width: 38px;
+        height: 48px;
+        margin-top: -11px;
+        border: 3px solid #fff;
+        border-radius: 0;
+        background-clip: padding-box;
+        background-origin: padding-box;
+        box-shadow: 0 0 0 1px #8a6a3c;
+    }
     .account-menu-trigger svg { width: 24px; height: 24px; fill: currentColor; stroke: none; display: block; }
     .account-menu-trigger::before,
     .account-menu-trigger::after {

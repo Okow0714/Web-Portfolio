@@ -68,8 +68,12 @@
             ] },
         ],
         'grammar.html': [
-            { id: 'levels', when: '#gc-select-section', steps: [
+            // Two scenes, because the select is two steps: the levels are not on screen until a
+            // piece of the pyramid is picked, and a step that is not visible is dropped.
+            { id: 'levels', when: '#gc-diff-tabs', steps: [
                 { sel: '#gc-diff-tabs', k: 'tour.grammar.tracks' },
+            ] },
+            { id: 'band', when: '#gc-level-grid', steps: [
                 { sel: '#gc-level-grid', k: 'tour.grammar.levels' },
             ] },
             { id: 'match', when: '#gc-match-section', steps: [
