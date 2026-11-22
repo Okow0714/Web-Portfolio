@@ -87,14 +87,15 @@ sizes), and submit.
 
 ## Things that will bite
 
-- **Updates are not automatic in the way you might expect.** Pushing to `main` updates the site,
-  and the app shows it — but a returning user runs the *cached* copy for one more launch, because
-  `sw.js` serves stale-while-revalidate. Bump `CACHE_VERSION` in `sw.js` for anything you need
-  people to see immediately. You only need a new `.aab` when the wrapper itself changes.
+- **Updates are automatic.** Pushing to `main` updates the site and the app. On the next launch
+  the saved version opens instantly, the new one downloads whole in the background (about 1.1MB),
+  and the screen reloads onto it if it has not been touched yet. Otherwise the next screen opened
+  is the new version. There is nothing to bump. You only need a new `.aab` when the wrapper itself
+  changes.
 - **`orientation` is `portrait-primary`** in the manifest. Word Match's board is the one thing
   that would benefit from landscape on a phone; change it there if you want it.
 - **Offline is the shell, not the content.** The big word-data files are deliberately out of
-  `APP_SHELL`, so a cold offline launch opens the app but the tools have no words. Worth knowing
+  `APP_SHELL`, so a tool never opened online has no words offline; one that was opened keeps them. Worth knowing
   before someone reports it as a bug.
 
 ## Shipping a new icon (2026-11-15)

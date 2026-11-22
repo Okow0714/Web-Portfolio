@@ -1570,32 +1570,34 @@ exercises the send path. Retention is a `delete` line in the migration’s heade
 pg_cron). **A new page must carry the tag**, or it silently reports nothing while looking fine --
 the spec walks all fifteen and checks the position, which is the same guard `APP_SHELL` needed.
 
-**PWA / `sw.js`**: precaches an `APP_SHELL` list (every page, its CSS, and its non-data JS —
-large per-tool data files are deliberately excluded, see the file's own header) via
-`cache.addAll()`, which is atomic — one 404 anywhere in the list fails the *entire* install
-silently (`pwa-register.js` swallows the rejection), so the PWA just never installs rather than
-installing-but-slightly-stale. Found this the hard way: `portfolio.css` lingered in the list
-long after that file was renamed to `hub.css`, and `dashboard.html`/`about.html`/`credits.html`
-plus their CSS/JS were simply never added when those pages shipped. **Adding a new page means
-adding it (and its CSS/JS/i18n-strings file) to `APP_SHELL` and bumping `CACHE_VERSION`** — the
-version bump forces every client through a fresh install with the corrected list rather than
-silently keeping whatever (possibly broken) cache they already had.
-**`fetch` is NETWORK FIRST since 2026-11-20** (it was stale-while-revalidate, which showed every
-page's OLD version once after each deploy, so the owner had to refresh each page by hand). Online,
-every same-origin GET is revalidated with `cache: 'no-cache'` -- which also skips GitHub Pages'
-10-minute max-age; an unchanged file costs one 304 -- and the cache is only the offline fallback,
-or what shows if the network has not answered in `NET_TIMEOUT` (4s). A content change therefore
-needs NO version bump any more. **`activate()` reloads every open page once when it replaces an
-older worker** (an old cache exists; a first install reloads nothing). That has to live in the
-worker: the first page after a deploy is still the OLD worker's, carrying the old copy of
-`pwa-register.js`, so a page-side `controllerchange` reload never runs on the one transition it is
-for -- measured. **The reload is fired, not awaited**: awaiting `client.navigate()` inside
-`waitUntil` deadlocks, because the reload's own request waits for activation to finish.
-`pwa-register.js` calls `reg.update()` when a tab becomes visible again. The deploy simulation is
-`scratchpad/swtest/run.js` (old worker -> new worker -> content change -> offline). It must WRITE
-files, not copy them: Windows keeps a copied file's old mtime, Python's server then answers the
-worker's update check with 304, and the new worker never installs -- which looked like a bug in
-the worker and was the test.
+**PWA / `sw.js` keeps the site as WHOLE RELEASES** (2026-11-22, the third design). **The version
+is the deploy's own `Last-Modified`**: GitHub Pages stamps every file of one deployment identically,
+to the second (measured on all 317 files, HEAD and GET, both encodings), so nothing is bumped or
+generated on a push. A page is served from the saved release at once and stays PINNED to it (pins
+are in Cache Storage, since idle workers are stopped). Each navigation HEADs `manifest.json`; a
+newer stamp downloads `APP_SHELL` plus whatever this visitor had already used into its own cache,
+every file checked against the stamp, and becomes current only when all of it arrived. An OLDER
+stamp (a CDN edge behind) is ignored.
+**The worker never reloads a page; `pwa-register.js` does, and only one not used yet** (no trusted
+pointer, key, wheel or input), once per release, never with a modal or typed text open or a
+one-time code in the URL. A page in use keeps its release until its next navigation. The stateless
+pages (home, Study Path, About, legal) count as unused again when their tab is returned to.
+**Responses leave the worker as `cache-control: no-cache`**: otherwise the renderer's memory cache,
+which sits IN FRONT of the worker, hands old CSS to a new page for Pages' ten minutes. A query
+string does not bust the CDN (it is not in Fastly's key here), so the stamp check is the only
+defence against a stale edge. Cache keys drop the query, which can carry sign-in codes. Audio and
+range requests pass through. Same-size binaries are copied forward, never text.
+**The worker does nothing on localhost / 127.0.0.1.** To exercise it, serve on 127.0.0.2 with ONE
+Last-Modified for every file: `python -m http.server` stamps per file, so no release can form.
+`tests/release.spec.js` does exactly that and plays six deploys; eleven sabotaged variants each
+fail it. **Adding a page still means adding it and its CSS/JS to `APP_SHELL`** (no version bump);
+the spec fails on an unlisted page or a listed file that does not exist, which is skipped at run
+time rather than failing the install. Cost: one update is ~1.1MB compressed, once per visitor per
+deploy, so every push, docs included, is a download for returning visitors.
+History, so neither is rebuilt: stale-while-revalidate showed each page's old version once;
+network-first (2026-11-20) cost a round trip per file (0.12s -> 0.63s at 250ms latency), waited 4s
+on a stalled file and still mixed releases. Its deploy test missed all three because Python's
+server sends no max-age and has no latency -- test caching against the headers production sends.
 
 **A CENTRED FLEX CHILD TALLER THAN ITS CONTAINER IS CLIPPED AT BOTH ENDS** (2026-11-01), and
 neither end can be scrolled to. `.modal-overlay` was `position: fixed` + `align-items: center`
