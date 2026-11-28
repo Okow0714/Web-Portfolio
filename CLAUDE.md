@@ -1922,6 +1922,17 @@ right word, `onend`, `no-speech` and `not-allowed`.
 
 ## Working conventions
 
+- **THE OWNER'S AUDITED MONGOLIAN IS NOT TO BE CHANGED** (owner's rule, 2026-11-28: it was checked
+  by a Mongolian writer). That is the copy the owner imported: 51 home page and Kana Origins strings
+  (`95759f2`, `55d2e5e`, both in the strings files and inline in the HTML), the 401 kanji meanings of
+  the revised pass (`d3a456a`) and the 73 hand-reviewed dictionary rows (`7dbecbb`,
+  `tools/bridge-reviewed.json`). Not their wording, not their case, not their punctuation -- the one
+  edit made before the rule, `72 бичвэр` recapitalised, was put back. `tests/owner-copy.spec.js`
+  fails on any change against `tests/owner-copy.json`. If it fails, restore the owner's text; never
+  edit the snapshot to pass. New copy from the owner means regenerating the snapshot from their
+  commit (the generator is `scratchpad/owner-snapshot.js`). Drafts of Claude's own (`set.*`,
+  `auth.mfa*`, the `draft: true` glosses, `tools/grammar-foundation.json`) are NOT covered and stay
+  open to the owner's rewrite.
 - **Standing authorization to `git commit` and `git push` to `main`.** No need to ask first —
   regular commits/pushes are pre-approved (changed 2026-09-01, was previously "ask every time").
   Still never force-push, rewrite history, or skip hooks without being asked explicitly for that.
