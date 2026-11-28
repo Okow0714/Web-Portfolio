@@ -118,8 +118,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Арван шаттай дөрвөн багц — ойролцоогоор N4-өөс N1 хүртэл. Хаанаас ч эхэлж болно.'
     },
     'tour.grammar.levels': {
-        en: 'Ten sentences a level. Finish one and the next unlocks.',
-        mn: 'Шат бүрт арван өгүүлбэр. Нэгийг дуусгавал дараагийнх нь нээгдэнэ.'
+        en: 'Ten sentences a level.',
+        mn: 'Шат бүрт арван өгүүлбэр.'
     },
     'tour.grammar.sentence': {
         en: 'One grammar point in the sentence is underlined. That is the part you are replacing.',

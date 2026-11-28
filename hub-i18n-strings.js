@@ -9,7 +9,7 @@
 //
 // Every number below is the real one and will drift if a tool changes: 46 kana and 9 eras in
 // origins.html, 60 levels and ~1,500 words in Word Match (the tilde is load-bearing -- the set is
-// approximate), 1,128 kanji in phonetics-data.js, 400 sentences, 72 texts, 3,537 entries in
+// approximate), 684 kanji on the Phonetics board (phonetics-quiz-data.js), 400 sentences, 72 texts, 3,537 entries in
 // MNJP_ENTRIES. Level and text totals are owned by progress-shared.js and checked by
 // tests/progress-totals.spec.js; re-grep here when one of them moves.
 Object.assign(window.I18N_STRINGS, {
@@ -40,7 +40,7 @@ Object.assign(window.I18N_STRINGS, {
     },
 
     'hub.phonetics.name': { en: 'Phonetics Family', mn: 'Дуудлагаар цээжлэхүй' },
-    'hub.phonetics.tag': { en: '1,128 KANJI', mn: '1128 ХАНЗ' },
+    'hub.phonetics.tag': { en: '684 KANJI', mn: '684 ХАНЗ' },
     'hub.phonetics.short': {
         en: 'Kanji grouped by the phonetic component they share. Learn one and you can guess the rest.',
         mn: 'Ханзуудыг дуудлагын язгуураар нь бүлэглэчихвэл нэг ханзаар олон ханзыг уншиж сурах болно'
