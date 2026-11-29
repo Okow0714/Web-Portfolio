@@ -28,6 +28,9 @@ body:has(.dictionary-main) {
     --sumi: light-dark(#262421, #f0ebdd);
     --sumi-tint: #eae6de;
     --sumi-tint: light-dark(#eae6de, #262117);
+    /* the Phonetics family part in a stroke drawing: that tool's seal green (#1f6b52), lifted at night */
+    --stroke-shared: #1f6b52;
+    --stroke-shared: light-dark(#1f6b52, #5cc59e);
     --terracotta: #a94b2b; /* was #b5502e: 4.14:1 on its own surface, under AA */
     --terracotta: light-dark(#a94b2b, #e0906c);  /* dark: lifted well past the light value, which measured under 3:1 on the dark card */
     --terracotta-tint: #f6e8de;
@@ -349,19 +352,112 @@ body:has(.dictionary-main) {
 
 .kj-card {
     display: flex;
+    flex-wrap: wrap;            /* the stroke drawer takes a row of its own under the card */
     gap: 12px;
     background: var(--bg-page);
     border: 1px solid var(--card-edge);
     padding: 10px 11px;
 }
 
+/* The glyph is the stroke-order button (stroke-draw.js). Before its strokes arrive it is the
+   plain character, set as it always was; once drawn it is a small practice square with a
+   terracotta corner that says it opens. */
 .kj-glyph {
     font-family: var(--font-jp);
     font-size: var(--fs-32);
     line-height: 1;
     color: var(--sumi);
     flex: none;
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    position: relative;
 }
+.kj-glyph.is-drawn {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--card-edge);
+    background: var(--card);
+}
+.kj-glyph .sd-sheet { display: block; width: 100%; height: 100%; }
+.kj-glyph[aria-expanded="true"] { border-color: var(--terracotta); }
+.kj-glyph:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+.kj-play {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 16px;
+    height: 16px;
+    background: var(--terracotta);
+    display: grid;
+    place-items: center;
+}
+.kj-play::before {
+    content: "";
+    border-left: 6px solid var(--card);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    margin-left: 2px;
+}
+
+/* Stroke colours. The shared part is the Phonetics page's own green, since it is that page's
+   family being pointed at; the grid is the red of a 田字格 practice sheet, kept faint. */
+.dictionary-main .sd-grid { fill: none; stroke: var(--card-edge); stroke-width: 0.5; }
+.dictionary-main .sd-mid { stroke-dasharray: 1.6 1.4; }
+.dictionary-main .sd-ghost { stroke: var(--card-edge); }
+.dictionary-main .sd-stroke { stroke: var(--sumi); }
+.dictionary-main .sd-stroke.is-shared { stroke: var(--stroke-shared); }
+.dictionary-main .sd-tip { fill: var(--terracotta); }
+.dictionary-main .sd-num { fill: var(--terracotta); font: 700 7px 'IBM Plex Sans', sans-serif; }
+
+/* Stacked, square over controls, at every width: the word panel is only ~340px wide on a desktop,
+   and a side-by-side split left the Mongolian legend one word to a line. */
+.kj-draw {
+    flex-basis: 100%;
+    display: grid;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--card-edge);
+}
+.kj-draw > .sd-sheet {
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 1;
+    height: auto;
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+}
+.kj-draw-ctl { display: grid; gap: 8px; min-width: 0; }
+.kj-draw-count {
+    margin: 0;
+    font-size: var(--fs-14);
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.kj-draw-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.kj-draw-btn {
+    font: 600 var(--fs-12) 'IBM Plex Sans', sans-serif;
+    padding: 6px 11px;
+    border: 1px solid var(--card-edge);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+}
+.kj-draw-btn.is-primary { background: var(--terracotta); border-color: var(--terracotta); color: var(--card); }
+.kj-draw-btn[aria-pressed="true"] { background: var(--sumi); border-color: var(--sumi); color: var(--card); }
+.kj-draw-btn:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+.kj-draw-legend {
+    margin: 0;
+    font-size: var(--fs-12);
+    color: var(--ink-soft);
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+}
+.kj-draw-legend i { flex: none; width: 10px; height: 10px; background: var(--stroke-shared); transform: translateY(1px); }
 
 .kj-body {
     min-width: 0;

@@ -240,6 +240,13 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Нэг дуудлага, цаана нь хоёр өөр ханз. Хос үсэг хоорондоо огт төстэй биш байдгийн бүх шалтгаан нь үүнд л байна.'
     },
     'origins.desk.keys': { en: 'The arrow keys move along the wall.', mn: 'Сумтай товчоор ханан дээгүүр шилжинэ.' },
+    // Stroke order in the desk (2026-11-29). Claude's drafts, NOT owner copy: open to the owner's
+    // rewrite. 'зураас' follows the Dictionary's dict.strokes; the Mongolian is unreviewed.
+    'origins.desk.strokes': { en: 'Stroke order', mn: 'Зураасны дараалал' },
+    'origins.desk.strokeAgain': { en: 'Draw again', mn: 'Дахин зурах' },
+    'origins.desk.strokeNumbers': { en: 'Stroke numbers', mn: 'Зураасны дугаар' },
+    'origins.desk.strokeTally': { en: '{n} / {t} strokes', mn: '{n} / {t} зураас' },
+    'origins.desk.strokeAlt': { en: '{c} drawn stroke by stroke', mn: '{c} үсгийг зураас зураасаар нь зурж байна' },
 
     'origins.notes.h': { en: 'The eight that need a note', mn: 'Тайлбар хэрэгтэй найман дуудлага' },
     'origins.notes.sub': {

@@ -222,8 +222,10 @@ function kanjiCardsHtml(word) {
         if (fam) {
             foot.push(`<a class="kj-fam" href="phonetics.html?kanji=${encodeURIComponent(ch)}">${escapeHtml(window.tf('dict.kanjiFamily', { c: fam.phonetic }))}</a>`);
         }
-        cards.push(`<div class="kj-card">
-            <span class="kj-glyph" aria-hidden="true">${escapeHtml(ch)}</span>
+        // The glyph is the stroke-order button. Until wireStrokeOrder() swaps its drawing in, it
+        // is the plain character, so a card whose stroke file never arrives still reads as before.
+        cards.push(`<div class="kj-card" data-kanji="${escapeHtml(ch)}">
+            <button type="button" class="kj-glyph" aria-expanded="false"><span class="kj-glyph-ch" lang="ja">${escapeHtml(ch)}</span><span class="sr-only">, ${escapeHtml(window.t('dict.strokeOrder'))}</span></button>
             <span class="kj-body">
                 <span class="kj-mean">${kanjiMeanHtml(kanjiMeaning(rec))}</span>
                 ${lines.join('')}
@@ -266,6 +268,97 @@ function buildMnjpDetail(entry) {
         <p class="dict-detail-lab">${escapeHtml(window.t('dict.source'))}</p>
         <div class="mnjp-source-tags">${sourceTags}</div>
         ${kangowagoHtml}`;
+}
+
+// ---------------------------------------------------------------------------
+// Stroke order (stroke-draw.js, data in strokes/kNN.json from KanjiVG)
+//
+// Each card's glyph becomes a small practice square that draws itself, one card after another,
+// as the word opens. Pressing it opens a larger drawing in the card with replay, speed and
+// stroke numbers. A kanji in a Phonetics family draws the part the family shares in green --
+// the same part its "X family" link names, matched against KanjiVG's components.
+// ---------------------------------------------------------------------------
+let strokeSpeed = 1;
+let strokeNumbers = false;
+
+function familyPhonetic(ch) {
+    const fam = (typeof PHONETICS_KANJI_INDEX !== 'undefined') ? PHONETICS_KANJI_INDEX[ch] : null;
+    return fam ? fam.phonetic : '';
+}
+
+function wireStrokeOrder(root) {
+    const SD = window.StrokeDraw;
+    if (!SD) return;
+    const cards = [...root.querySelectorAll('.kj-card[data-kanji]')];
+    cards.forEach((card, idx) => {
+        const ch = card.dataset.kanji;
+        const btn = card.querySelector('.kj-glyph');
+        SD.load(ch).then(rec => {
+            if (!rec || !card.isConnected) return;
+            const shared = SD.sharedStrokes(rec, familyPhonetic(ch), ch);
+            const mini = SD.sheet();
+            btn.querySelector('.kj-glyph-ch').replaceWith(mini);
+            btn.insertAdjacentHTML('beforeend', '<span class="kj-play" aria-hidden="true"></span>');
+            btn.classList.add('is-drawn');
+            card._strokes = { rec, shared };
+            setTimeout(() => {
+                if (mini.isConnected) SD.draw(mini, rec, { speed: 2.4, shared, width: 5.5 });
+            }, 200 + idx * 650);
+        }).catch(() => { /* the plain character stays; error-report.js logs the failed fetch */ });
+        btn.addEventListener('click', () => {
+            if (!card._strokes) return;
+            const open = btn.getAttribute('aria-expanded') === 'true';
+            root.querySelectorAll('.kj-card').forEach(c => closeStrokeDrawer(c));
+            if (!open) openStrokeDrawer(card);
+        });
+    });
+}
+
+function closeStrokeDrawer(card) {
+    const drawer = card.querySelector('.kj-draw');
+    if (drawer) drawer.remove();
+    const btn = card.querySelector('.kj-glyph');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function openStrokeDrawer(card) {
+    const SD = window.StrokeDraw;
+    const ch = card.dataset.kanji;
+    const { rec, shared } = card._strokes;
+    const phon = familyPhonetic(ch);
+    card.querySelector('.kj-glyph').setAttribute('aria-expanded', 'true');
+    const drawer = document.createElement('div');
+    drawer.className = 'kj-draw';
+    const big = SD.sheet(window.tf('dict.strokeAlt', { c: ch }));
+    const speeds = [['dict.strokeSlow', 0.6], ['dict.strokeNormal', 1], ['dict.strokeFast', 1.8]];
+    const legend = !shared.length ? ''
+        : `<p class="kj-draw-legend"><i aria-hidden="true"></i>${escapeHtml(window.tf(phon === ch ? 'dict.strokeSharedRoot' : 'dict.strokeShared', { c: phon }))}</p>`;
+    const ctl = document.createElement('div');
+    ctl.className = 'kj-draw-ctl';
+    ctl.innerHTML = `<p class="kj-draw-count" aria-live="off"></p>
+        <div class="kj-draw-row"><button type="button" class="kj-draw-btn is-primary" data-act="again">${escapeHtml(window.t('dict.strokeDrawAgain'))}</button></div>
+        <div class="kj-draw-row" role="group" aria-label="${escapeHtml(window.t('dict.strokeSpeed'))}">${speeds.map(([k, v]) =>
+            `<button type="button" class="kj-draw-btn" data-speed="${v}" aria-pressed="${v === strokeSpeed}">${escapeHtml(window.t(k))}</button>`).join('')}</div>
+        <div class="kj-draw-row"><button type="button" class="kj-draw-btn" data-act="numbers" aria-pressed="${strokeNumbers}">${escapeHtml(window.t('dict.strokeNumbers'))}</button></div>
+        ${legend}`;
+    drawer.append(big, ctl);
+    card.appendChild(drawer);
+    const count = ctl.querySelector('.kj-draw-count');
+    const run = () => SD.draw(big, rec, { speed: strokeSpeed, shared, ghost: true, tip: true, numbers: strokeNumbers },
+        (n, t) => { count.textContent = window.tf('dict.strokeCount', { n, t }); });
+    ctl.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.speed) {
+            strokeSpeed = +b.dataset.speed;
+            ctl.querySelectorAll('[data-speed]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        } else if (b.dataset.act === 'numbers') {
+            strokeNumbers = !strokeNumbers;
+            b.setAttribute('aria-pressed', String(strokeNumbers));
+        }
+        run();
+    });
+    run();
 }
 
 // ---------------------------------------------------------------------------
@@ -313,6 +406,7 @@ function showDetail(entry) {
     if (!el) return;
     el.hidden = false;
     el.innerHTML = buildMnjpDetail(entry);
+    wireStrokeOrder(el);
     markPicked(entry.jp);
     // On a phone the panel sits BELOW the list, so picking a row would otherwise change
     // something off-screen and look like nothing happened.

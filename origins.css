@@ -533,6 +533,32 @@ body:has(.origins-main) { background: var(--bg-page); }
 .kd-note { margin: 14px 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--text-faint); }
 .kd-hint { margin: 10px 0 0; font-size: var(--fs-12); color: var(--text-faint); }
 
+/* Stroke order (stroke-draw.js): the picked pair drawn side by side, each in the colour the wall
+   gives its script. The squares sit on --bg-page, a step below the desk, like the derivations. */
+.kd-strokes { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--bg-sunk); }
+.kd-strokes-h { margin: 0 0 9px; font-size: var(--fs-12); font-weight: 700; letter-spacing: .13em;
+                text-transform: uppercase; color: var(--text-faint); }
+.kd-strokes-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kd-strokes-pair figure { margin: 0; min-width: 0; }
+.kd-strokes-pair .sd-sheet { display: block; width: 100%; aspect-ratio: 1; height: auto;
+                             background: var(--bg-page); border-radius: 10px 10px 3px 3px; }
+.kd-strokes-pair figcaption { margin-top: 5px; font-size: var(--fs-12); color: var(--text-secondary);
+                              font-variant-numeric: tabular-nums; }
+.kd-strokes .sd-grid { fill: none; stroke: var(--bg-sunk); stroke-width: .6; }
+.kd-strokes .sd-mid { stroke-dasharray: 1.6 1.4; }
+.kd-strokes .sd-ghost { stroke: var(--bg-sunk); }
+.kd-strokes .is-hira .sd-stroke { stroke: var(--hira); }
+.kd-strokes .is-kata .sd-stroke { stroke: var(--indigo); }
+.kd-strokes .sd-tip { fill: var(--text-primary); }
+.kd-strokes .sd-num { fill: var(--seal); font: 700 8px 'IBM Plex Sans', sans-serif; }
+.kd-strokes-ctl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kd-strokes-btn { font: 600 var(--fs-12) 'IBM Plex Sans', sans-serif; padding: 6px 12px; cursor: pointer;
+                  border: 1px solid var(--bg-sunk); background: var(--bg-surface); color: var(--text-primary);
+                  border-radius: 8px 8px 3px 3px; }
+.kd-strokes-btn.is-primary { background: var(--seal); border-color: var(--seal); color: var(--bg-surface); }
+.kd-strokes-btn[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-surface); }
+.kd-strokes-btn:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+
 /* ------------------------------------------------------------------ the eight sounds */
 .sound-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
 .sound-note { background: var(--bg-surface); padding: 15px 18px 17px; box-shadow: var(--lift);

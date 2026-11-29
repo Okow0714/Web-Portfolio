@@ -1920,6 +1920,25 @@ named steps. `scratchpad/audit/verify3.js` drives the reader with a FAKE `Speech
 (the only way to test it without a microphone): a wrong transcript, a low-confidence final, the
 right word, `onend`, `no-speech` and `not-allowed`.
 
+**Stroke order is KanjiVG, drawn by `stroke-draw.js`** (2026-11-29, previewed as an Artifact first).
+The Dictionary's kanji cards: the glyph is a button that becomes a small 田字格 square drawing
+itself as the word opens, and opens a larger drawing (replay, speed, stroke numbers) in the card.
+Kana Origins' desk: both kana of the picked tile, hiragana then katakana, under the derivations.
+**Data**: `tools/build-strokes.js <KanjiVG kanji folder>` (release r20260714, not vendored) writes
+`strokes/k00-k31.json` (the dictionary's 1,549 kanji bucketed by code point % 32, fetched per word
+and saved by the worker as used) and `kana-strokes.js` (92 kana, in `APP_SHELL` with
+`stroke-draw.js`). 鱰 is the one dictionary kanji KanjiVG lacks. Five (噌 櫛 煉 這 飴) are drawn in a
+KanjiVG variant with 1-2 more strokes than KANJIDIC2 counts; the drawer shows the drawing's own
+count. **Licence**: those files hold KanjiVG data ONLY (paths, number positions, KanjiVG's component
+names), so they are CC BY-SA 3.0 (LICENSE section 2, `credits.html`). The green Phonetics part is
+matched at RUN TIME from `phonetics-kanji-index.js` against KanjiVG's names (`ALIASES` in
+`stroke-draw.js` covers variant spellings) -- baking it into the stroke files would mix in
+Kanjium-derived data and change their licence. 12 family members still match nothing and draw in
+ink. The motion is script, so `stroke-draw.js` checks `prefers-reduced-motion` itself. The new UI
+strings (`dict.stroke*`, `origins.desk.stroke*`, `credits.kanjivgMeta`) are Claude's drafts, open to
+the owner's rewrite. `tests/stroke-order.spec.js` checks the data against `kanji-index.js` and the
+wall, and drives both pages.
+
 ## Working conventions
 
 - **THE OWNER'S AUDITED MONGOLIAN IS NOT TO BE CHANGED** (owner's rule, 2026-11-28: it was checked

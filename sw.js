@@ -124,6 +124,10 @@ const APP_SHELL = [
     './desk-sfx.js',
     './grammar.js',
     './dictionary.js',
+    // Stroke order: the drawing code and Kana Origins' 92 kana (~27KB). The Dictionary's kanji
+    // strokes (strokes/kNN.json) are saved as they are used, like kanji-index.js.
+    './stroke-draw.js',
+    './kana-strokes.js',
     './dashboard.js',
     './settings.js',
     './hub-i18n-strings.js',

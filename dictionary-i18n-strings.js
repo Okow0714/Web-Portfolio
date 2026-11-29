@@ -62,6 +62,19 @@ Object.assign(window.I18N_STRINGS, {
     'dict.kunyomi': { en: 'kun', mn: 'кунёми' },
     'dict.strokes': { en: '{n} strokes', mn: '{n} зураас' },
     'dict.kanjiFamily': { en: '{c} family', mn: '{c} бүлэг' },
+    // Stroke order (2026-11-29). Claude's drafts, open to the owner's rewrite -- not owner copy.
+    // 'зураас' follows dict.strokes above; the Mongolian is unreviewed.
+    'dict.strokeOrder': { en: 'stroke order', mn: 'зураасны дараалал' },
+    'dict.strokeAlt': { en: '{c} drawn stroke by stroke', mn: '{c} ханзыг зураас зураасаар нь зурж байна' },
+    'dict.strokeDrawAgain': { en: 'Draw again', mn: 'Дахин зурах' },
+    'dict.strokeSpeed': { en: 'Speed', mn: 'Хурд' },
+    'dict.strokeSlow': { en: 'Slow', mn: 'Удаан' },
+    'dict.strokeNormal': { en: 'Normal', mn: 'Энгийн' },
+    'dict.strokeFast': { en: 'Fast', mn: 'Хурдан' },
+    'dict.strokeNumbers': { en: 'Stroke numbers', mn: 'Зураасны дугаар' },
+    'dict.strokeCount': { en: '{n} / {t} strokes', mn: '{n} / {t} зураас' },
+    'dict.strokeShared': { en: 'Green is the {c} part it shares with its family.', mn: 'Ногоон хэсэг нь бүлгийн бусад ханзтай нийтлэг {c}.' },
+    'dict.strokeSharedRoot': { en: 'All green: {c} is itself the part its family shares.', mn: 'Бүхэлдээ ногоон: {c} өөрөө бүлгийн нийтлэг хэсэг юм.' },
     'dict.example': { en: 'Example', mn: 'Жишээ' },
     'dict.source': { en: 'Source', mn: 'Эх сурвалж' },
 

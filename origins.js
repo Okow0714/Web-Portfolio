@@ -300,7 +300,66 @@ function renderDesk() {
         '<p class="kd-mn">' + esc(m) + '</p>' +
         deriv('is-hira', oh, h, 'origins.desk.hira', 'origins.desk.hiraHow') +
         deriv('is-kata', ok, k, 'origins.desk.kata', 'origins.desk.kataHow') +
-        '<p class="kd-note">' + esc(window.t('origins.desk.note')) + '</p>';
+        '<p class="kd-note">' + esc(window.t('origins.desk.note')) + '</p>' +
+        deskStrokesHtml();
+    drawDeskStrokes(h, k);
+}
+
+// ---------------------------------------------------------------------------
+// Stroke order in the desk (stroke-draw.js, data in kana-strokes.js from KanjiVG)
+//
+// Both kana of the picked tile, hiragana first and then katakana, each in its own colour, so the
+// two shapes and their stroke counts sit under the kanji each was cut from. Numbers start ON
+// here: a kana has few strokes, and their order is what a beginner is checking.
+// ---------------------------------------------------------------------------
+let deskNumbers = true;
+let deskRun = 0;
+
+function deskStrokesHtml() {
+    if (!window.StrokeDraw || typeof KANA_STROKES === 'undefined') return '';
+    return '<div class="kd-strokes">' +
+        '<p class="kd-strokes-h">' + esc(window.t('origins.desk.strokes')) + '</p>' +
+        '<div class="kd-strokes-pair"><figure class="is-hira"></figure><figure class="is-kata"></figure></div>' +
+        '<div class="kd-strokes-ctl">' +
+            '<button type="button" class="kd-strokes-btn is-primary" data-act="again">' + esc(window.t('origins.desk.strokeAgain')) + '</button>' +
+            '<button type="button" class="kd-strokes-btn" data-act="numbers" aria-pressed="' + deskNumbers + '">' + esc(window.t('origins.desk.strokeNumbers')) + '</button>' +
+        '</div></div>';
+}
+
+function drawDeskStrokes(h, k) {
+    const SD = window.StrokeDraw;
+    const box = document.querySelector('#kana-desk .kd-strokes');
+    if (!box || !KANA_STROKES[h] || !KANA_STROKES[k]) { if (box) box.remove(); return; }
+    const make = (cls, ch, labelKey) => {
+        const fig = box.querySelector('figure.' + cls);
+        const svg = SD.sheet(window.tf('origins.desk.strokeAlt', { c: ch }));
+        const cap = document.createElement('figcaption');
+        fig.append(svg, cap);
+        return { svg, cap, rec: KANA_STROKES[ch], label: window.t(labelKey) };
+    };
+    const H = make('is-hira', h, 'origins.desk.hira');
+    const K = make('is-kata', k, 'origins.desk.kata');
+    const tally = x => (n, t) => { x.cap.textContent = x.label + ' · ' + window.tf('origins.desk.strokeTally', { n, t }); };
+    const run = async () => {
+        const token = ++deskRun;
+        const opt = { speed: 0.9, ghost: true, tip: true, numbers: deskNumbers, width: 4.2 };
+        SD.draw(K.svg, K.rec, Object.assign({}, opt, { idle: true }), tally(K));
+        await SD.draw(H.svg, H.rec, opt, tally(H));
+        if (token !== deskRun || !box.isConnected) return;
+        await new Promise(r => setTimeout(r, 300));
+        if (token !== deskRun || !box.isConnected) return;
+        SD.draw(K.svg, K.rec, opt, tally(K));
+    };
+    box.querySelector('.kd-strokes-ctl').addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.act === 'numbers') {
+            deskNumbers = !deskNumbers;
+            b.setAttribute('aria-pressed', String(deskNumbers));
+        }
+        run();
+    });
+    run();
 }
 
 function renderNotes() {
