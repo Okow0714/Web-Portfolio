@@ -130,6 +130,7 @@ const APP_SHELL = [
     './kana-strokes.js',
     './dashboard.js',
     './settings.js',
+    './settings-popup.js',
     './hub-i18n-strings.js',
     './game-i18n-strings.js',
     './phonetics-i18n-strings.js',

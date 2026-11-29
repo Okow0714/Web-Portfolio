@@ -291,7 +291,15 @@
                             <p class="account-menu-note" data-i18n="auth.loginHint">Log in to save your progress across visits.</p>
                             <button id="auth-login-btn" class="auth-btn account-menu-cta" type="button" data-i18n="auth.logIn">Log In</button>
                             <div class="account-menu-nav">
-                                <a href="settings.html" class="account-menu-nav-item" id="account-settings-btn-anon"><span data-i18n="account.settings">Settings</span></a>
+                                <!-- Settings unfolds its three sections here; each opens the Settings
+                                     pop-up at that section (settings-popup.js). They stay real links
+                                     to settings.html, so they still work if a script never runs. -->
+                                <button type="button" class="account-menu-nav-item acct-set-toggle" id="account-settings-btn-anon" aria-expanded="false" aria-controls="acct-set-subs-anon"><span data-i18n="account.settings">Settings</span></button>
+                                <div class="acct-set-subs" id="acct-set-subs-anon" hidden>
+                                    <a href="settings.html#display" class="acct-set-sub" data-settings-tab="display"><span data-i18n="set.tabDisplay">Language and display</span></a>
+                                    <a href="settings.html#audio" class="acct-set-sub" data-settings-tab="audio"><span data-i18n="set.tabAudio">Audio and speech</span></a>
+                                    <a href="settings.html#account" class="acct-set-sub" data-settings-tab="account"><span data-i18n="set.tabAccount">Account and contact</span></a>
+                                </div>
                             </div>
                         </div>
                         <div id="auth-authed" class="hidden">
@@ -304,7 +312,12 @@
                             </div>
                             <div class="account-menu-nav">
                                 <a href="dashboard.html" class="account-menu-nav-item"><svg class="acct-ico" aria-hidden="true"><use href="#i-dashboard"/></svg><span data-i18n="dash.titleSub">Dashboard</span></a>
-                                <a href="settings.html" class="account-menu-nav-item" id="account-settings-btn"><span data-i18n="account.settings">Settings</span></a>
+                                <button type="button" class="account-menu-nav-item acct-set-toggle" id="account-settings-btn" aria-expanded="false" aria-controls="acct-set-subs"><span data-i18n="account.settings">Settings</span></button>
+                                <div class="acct-set-subs" id="acct-set-subs" hidden>
+                                    <a href="settings.html#display" class="acct-set-sub" data-settings-tab="display"><span data-i18n="set.tabDisplay">Language and display</span></a>
+                                    <a href="settings.html#audio" class="acct-set-sub" data-settings-tab="audio"><span data-i18n="set.tabAudio">Audio and speech</span></a>
+                                    <a href="settings.html#account" class="acct-set-sub" data-settings-tab="account"><span data-i18n="set.tabAccount">Account and contact</span></a>
+                                </div>
                             </div>
                             <button id="auth-logout-btn" class="account-menu-logout" type="button" data-i18n="auth.logOut">Log Out</button>
                         </div>
@@ -526,7 +539,7 @@
         <a class="tab" href="dashboard.html" data-tab-pages="dashboard.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="tab-label" data-i18n="dash.titleSub">Dashboard</span></a>
         <!-- Settings is not a page: it opens the same modal the account panel's Settings row
              does, by pressing that row's own button, so there is one handler and not two. -->
-        <a class="tab" href="settings.html" data-tab-pages="settings.html" id="tab-settings"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="15" cy="7" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="9" cy="12" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="17" cy="17" r="2"/></svg><span class="tab-label" data-i18n="account.settings">Settings</span></a>
+        <a class="tab" href="settings.html" data-tab-pages="settings.html" id="tab-settings" data-settings-tab="display"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="15" cy="7" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="9" cy="12" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="17" cy="17" r="2"/></svg><span class="tab-label" data-i18n="account.settings">Settings</span></a>
     </nav>
     <script>
         (function () {

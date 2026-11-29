@@ -119,6 +119,13 @@ window.I18N_STRINGS = {
     'account.tutorialsDone': { en: 'They will show again', mn: 'Дахин гарч ирнэ' },
 
     'account.settings': { en: 'Settings', mn: 'Тохиргоо' },
+    // Settings' three sections. They unfold under Settings in the side menu on every page and
+    // open the Settings pop-up (settings-popup.js) at that section, so they live here rather than
+    // in settings-i18n-strings.js. Claude's drafts from 2026-11-19, moved unchanged.
+    'set.tabDisplay': { en: 'Language and display', mn: 'Хэл ба харагдах байдал' },
+    'set.tabAudio': { en: 'Audio and speech', mn: 'Дуу ба яриа' },
+    'set.tabAccount': { en: 'Account and contact', mn: 'Бүртгэл ба холбоо барих' },
+    'set.close': { en: 'Close', mn: 'Хаах' },
     'account.dangerZone': { en: 'Danger Zone', mn: 'Аюултай бүс' },
 
     // Reset study progress. Kept distinct from account deletion in wording as well as in

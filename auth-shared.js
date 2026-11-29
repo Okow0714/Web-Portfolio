@@ -431,26 +431,29 @@ document.getElementById('auth-logout-btn').addEventListener('click', async () =>
 });
 
 // ---------------------------------------------------------------------------
-// Account details modal (view email) + Settings modal (language, delete account)
-// -- these controls lived in a Settings pop-up until 2026-11-19 and are now on settings.html, the
-// account's own page. The ids did not change, so the same code below drives them there; on every
-// other page they are absent and each block checks before binding.
+// Settings controls: furigana, Darker, the tours reset, delete account and reset progress.
+// They lived in a Settings pop-up until 2026-11-19, then on settings.html; since 2026-11-29 the
+// same markup is ALSO inserted into any page by the Settings pop-up (settings-popup.js). So each
+// control is looked up when it is wired, not once at load, and wireSettingsControls() runs now
+// (settings.html) and again from the pop-up after it inserts the markup. wireOnce() keeps a
+// second call from binding a control twice. On a page with neither, every block finds nothing.
 // ---------------------------------------------------------------------------
-const accountDeleteStartBtn = document.getElementById('account-delete-start-btn');
-const accountDeleteConfirmRow = document.getElementById('account-delete-confirm');
-const accountDeleteInput = document.getElementById('account-delete-input');
-const accountDeleteConfirmBtn = document.getElementById('account-delete-confirm-btn');
-const accountDeleteStatus = document.getElementById('account-delete-status');
-
-function resetAccountDeleteUI() {
-    if (!accountDeleteStartBtn) return;
-    hideEl(accountDeleteConfirmRow);
-    hideEl(accountDeleteStatus);
-    accountDeleteInput.value = '';
-    accountDeleteConfirmBtn.disabled = true;
-    showEl(accountDeleteStartBtn);
+const byId = (id) => document.getElementById(id);
+function wireOnce(el) {
+    if (!el || el.dataset.wired) return false;
+    el.dataset.wired = '1';
+    return true;
 }
 
+function resetAccountDeleteUI() {
+    const start = byId('account-delete-start-btn');
+    if (!start) return;
+    hideEl(byId('account-delete-confirm'));
+    hideEl(byId('account-delete-status'));
+    byId('account-delete-input').value = '';
+    byId('account-delete-confirm-btn').disabled = true;
+    showEl(start);
+}
 
 // Furigana style. reading-style.js owns the preference and the transliteration; this is the
 // control, and it re-renders itself on a language change like every other label here.
@@ -463,32 +466,37 @@ function renderReadingStyle() {
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 }
-document.querySelectorAll('[data-reading-style]').forEach(btn => {
-    btn.addEventListener('click', () => {
-        window.setReadingStyle(btn.dataset.readingStyle);
-        renderReadingStyle();
+function wireReadingStyle() {
+    document.querySelectorAll('[data-reading-style]').forEach(btn => {
+        if (!wireOnce(btn)) return;
+        btn.addEventListener('click', () => {
+            window.setReadingStyle(btn.dataset.readingStyle);
+            renderReadingStyle();
+        });
     });
-});
-renderReadingStyle();
+    renderReadingStyle();
+}
 
 // Darker theme. display-prefs.js owns the preference and applied it before the first paint;
 // this is only the control that flips it.
-const darkerToggleBtn = document.getElementById('darker-toggle-btn');
 function renderDarkerToggle() {
-    if (!darkerToggleBtn) return;
+    const btn = byId('darker-toggle-btn');
+    if (!btn) return;
     const on = window.getDarkerTheme && window.getDarkerTheme();
-    darkerToggleBtn.textContent = on ? tr('account.darkerOn', 'On') : tr('account.darkerOff', 'Off');
-    darkerToggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    darkerToggleBtn.classList.toggle('is-on', !!on);
+    btn.textContent = on ? tr('account.darkerOn', 'On') : tr('account.darkerOff', 'Off');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('is-on', !!on);
 }
-if (darkerToggleBtn) {
+function wireDarkerToggle() {
+    const btn = byId('darker-toggle-btn');
+    if (!wireOnce(btn)) return;
     renderDarkerToggle();
-    darkerToggleBtn.addEventListener('click', () => {
+    btn.addEventListener('click', () => {
         window.setDarkerTheme(!window.getDarkerTheme());
         renderDarkerToggle();
     });
-    document.addEventListener('sitelangchange', renderDarkerToggle);
 }
+document.addEventListener('sitelangchange', renderDarkerToggle);
 
 // Light / dark, in the masthead beside the language switch. display-prefs.js owns the preference
 // and applied it before the first paint; this is only the control. One button cycling three states
@@ -527,44 +535,49 @@ if (themeSwitchBtn) {
 
 // Clears every khanjp-tour-* flag, so the first-visit walkthroughs and the shared notation key
 // are all offered again. Local to this browser, like the flags themselves.
-const tutorialResetBtn = document.getElementById('tutorial-reset-btn');
-if (tutorialResetBtn) {
-    tutorialResetBtn.addEventListener('click', () => {
+function wireTutorialReset() {
+    const btn = byId('tutorial-reset-btn');
+    if (!wireOnce(btn)) return;
+    btn.addEventListener('click', () => {
         try {
             Object.keys(localStorage)
                 .filter(k => k.startsWith('khanjp-tour-'))
                 .forEach(k => localStorage.removeItem(k));
         } catch (e) { /* private mode */ }
-        tutorialResetBtn.textContent = tr('account.tutorialsDone', 'They will show again');
-        tutorialResetBtn.disabled = true;
+        btn.textContent = tr('account.tutorialsDone', 'They will show again');
+        btn.disabled = true;
     });
 }
 
-if (accountDeleteStartBtn) {
-accountDeleteStartBtn.addEventListener('click', () => {
-    hideEl(accountDeleteStartBtn);
-    showEl(accountDeleteConfirmRow);
-    accountDeleteInput.focus();
-});
-
-accountDeleteInput.addEventListener('input', () => {
-    accountDeleteConfirmBtn.disabled = accountDeleteInput.value.trim() !== 'DELETE';
-});
-
-accountDeleteConfirmBtn.addEventListener('click', async () => {
-    accountDeleteConfirmBtn.disabled = true;
-    accountDeleteConfirmBtn.textContent = tr('account.deleting', 'Deleting…');
-    const { error } = await supabaseClient.rpc('delete_own_account');
-    if (error) {
-        accountDeleteStatus.textContent = tr('account.deleteFailed', "Couldn't delete your account — try again later.");
-        showEl(accountDeleteStatus);
-        accountDeleteConfirmBtn.textContent = tr('account.yesPermanentlyDelete', 'Yes, permanently delete my account');
-        accountDeleteConfirmBtn.disabled = accountDeleteInput.value.trim() !== 'DELETE';
-        return;
-    }
-    await supabaseClient.auth.signOut();
-    window.location.href = 'index.html';
-});
+function wireAccountDelete() {
+    const start = byId('account-delete-start-btn');
+    if (!wireOnce(start)) return;
+    const row = byId('account-delete-confirm');
+    const input = byId('account-delete-input');
+    const confirmBtn = byId('account-delete-confirm-btn');
+    const status = byId('account-delete-status');
+    start.addEventListener('click', () => {
+        hideEl(start);
+        showEl(row);
+        input.focus();
+    });
+    input.addEventListener('input', () => {
+        confirmBtn.disabled = input.value.trim() !== 'DELETE';
+    });
+    confirmBtn.addEventListener('click', async () => {
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = tr('account.deleting', 'Deleting…');
+        const { error } = await supabaseClient.rpc('delete_own_account');
+        if (error) {
+            status.textContent = tr('account.deleteFailed', "Couldn't delete your account — try again later.");
+            showEl(status);
+            confirmBtn.textContent = tr('account.yesPermanentlyDelete', 'Yes, permanently delete my account');
+            confirmBtn.disabled = input.value.trim() !== 'DELETE';
+            return;
+        }
+        await supabaseClient.auth.signOut();
+        window.location.href = 'index.html';
+    });
 }
 
 // ---------------------------------------------------------------------------
@@ -581,51 +594,63 @@ accountDeleteConfirmBtn.addEventListener('click', async () => {
 // for destroying an account, which cannot be rebuilt; study progress can be
 // earned again, and a wall in front of it would be theatre.
 // ---------------------------------------------------------------------------
-const progressResetStartBtn = document.getElementById('progress-reset-start-btn');
-const progressResetConfirmRow = document.getElementById('progress-reset-confirm');
-const progressResetConfirmBtn = document.getElementById('progress-reset-confirm-btn');
-const progressResetCancelBtn = document.getElementById('progress-reset-cancel-btn');
-const progressResetStatus = document.getElementById('progress-reset-status');
-
 function resetProgressUI() {
-    if (!progressResetStartBtn) return;
-    hideEl(progressResetConfirmRow);
-    hideEl(progressResetStatus);
-    showEl(progressResetStartBtn);
-    progressResetConfirmBtn.disabled = false;
-    progressResetConfirmBtn.textContent = tr('account.resetConfirmYes', 'Yes, clear my progress');
+    const start = byId('progress-reset-start-btn');
+    if (!start) return;
+    hideEl(byId('progress-reset-confirm'));
+    hideEl(byId('progress-reset-status'));
+    showEl(start);
+    const confirmBtn = byId('progress-reset-confirm-btn');
+    confirmBtn.disabled = false;
+    confirmBtn.textContent = tr('account.resetConfirmYes', 'Yes, clear my progress');
 }
 
-if (progressResetStartBtn) {
-    progressResetStartBtn.addEventListener('click', () => {
-        hideEl(progressResetStartBtn);
-        showEl(progressResetConfirmRow);
-        progressResetConfirmBtn.focus();
+function wireProgressReset() {
+    const start = byId('progress-reset-start-btn');
+    if (!wireOnce(start)) return;
+    const row = byId('progress-reset-confirm');
+    const confirmBtn = byId('progress-reset-confirm-btn');
+    const status = byId('progress-reset-status');
+    start.addEventListener('click', () => {
+        hideEl(start);
+        showEl(row);
+        confirmBtn.focus();
     });
-
-    progressResetCancelBtn.addEventListener('click', resetProgressUI);
-
-    progressResetConfirmBtn.addEventListener('click', async () => {
-        progressResetConfirmBtn.disabled = true;
-        progressResetConfirmBtn.textContent = tr('account.resetting', 'Clearing…');
+    byId('progress-reset-cancel-btn').addEventListener('click', resetProgressUI);
+    confirmBtn.addEventListener('click', async () => {
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = tr('account.resetting', 'Clearing…');
         const { error } = await supabaseClient.rpc('reset_own_progress');
         if (error) {
-            progressResetStatus.textContent = tr('account.resetFailed',
+            status.textContent = tr('account.resetFailed',
                 "Couldn't clear your progress — try again later.");
-            showEl(progressResetStatus);
-            progressResetConfirmBtn.textContent = tr('account.resetConfirmYes', 'Yes, clear my progress');
-            progressResetConfirmBtn.disabled = false;
+            showEl(status);
+            confirmBtn.textContent = tr('account.resetConfirmYes', 'Yes, clear my progress');
+            confirmBtn.disabled = false;
             return;
         }
         // The signed-out attempt buffer is the one piece of progress that lives on this device.
         try { localStorage.removeItem('khanjp-word-buffer'); } catch (e) { /* private mode */ }
-        progressResetStatus.textContent = tr('account.resetDone', 'Progress cleared.');
-        showEl(progressResetStatus);
+        status.textContent = tr('account.resetDone', 'Progress cleared.');
+        showEl(status);
         // Reload rather than re-render: every tool keeps its own progress cache in module scope,
         // and a stale grid showing times that no longer exist is worse than a blink.
         setTimeout(() => window.location.reload(), 900);
     });
 }
+
+function wireSettingsControls() {
+    wireReadingStyle();
+    wireDarkerToggle();
+    wireTutorialReset();
+    wireAccountDelete();
+    wireProgressReset();
+    // the danger zone shows only for a real session; the pop-up's copy arrives after that call
+    const danger = byId('account-danger-zone');
+    if (danger) (currentSession ? showEl : hideEl)(danger);
+}
+wireSettingsControls();
+window.khanjpWireSettings = wireSettingsControls;
 
 // ---------------------------------------------------------------------------
 // Account menu — the single top-right avatar/icon button that expands into a
@@ -684,6 +709,44 @@ document.addEventListener('keydown', (e) => {
 // panel first rather than leaving it open behind whatever comes next.
 document.getElementById('auth-login-btn').addEventListener('click', closeAccountMenu);
 document.getElementById('auth-logout-btn').addEventListener('click', closeAccountMenu);
+
+// Settings in the side menu unfolds its three sections under itself (2026-11-29). The panel is
+// tall and mostly empty, so the sections fit there rather than behind another click.
+document.querySelectorAll('.acct-set-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        const subs = byId(btn.getAttribute('aria-controls'));
+        if (subs) subs.hidden = open;
+    });
+});
+
+// Every link that names a Settings section -- the side menu's three, the phone tab bar's Settings
+// tab -- opens the Settings pop-up there (settings-popup.js, loaded on first use) instead of
+// leaving the page. On settings.html itself it just switches the page's tab. A modified click
+// (new tab, new window) still follows the link, and so does everything if the pop-up fails.
+function openSettings(tab, from) {
+    // the side menu is closed (and hidden) by the time Settings closes, so focus returns to its button
+    if (from && accountMenu.contains(from)) from = accountMenuTrigger;
+    closeAccountMenu();
+    if (window.KhanSettings && document.querySelector('main.settings-main')) {
+        window.KhanSettings.openTab(tab, true);
+        return;
+    }
+    if (window.khanjpOpenSettings) { window.khanjpOpenSettings(tab, from); return; }
+    const s = document.createElement('script');
+    s.src = 'settings-popup.js';
+    s.onload = () => window.khanjpOpenSettings(tab, from);
+    s.onerror = () => { location.href = 'settings.html#' + tab; };
+    document.body.appendChild(s);
+}
+window.khanjpOpenSettingsAt = openSettings;
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-settings-tab]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openSettings(link.dataset.settingsTab, link);
+});
 
 // ---------------------------------------------------------------------------
 // Header auth state

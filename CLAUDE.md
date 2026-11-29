@@ -171,11 +171,16 @@ spent drawing a hand stamp and a wax stamper before the owner sent a reference p
 **The phone is untouched**: the imprint is `display: none` below 861px and the glyph `auth-shared.js`
 writes into `.theme-switch-icon` is hidden only above it. **A profile picture on the bookmark hangs in a white
 rectangular frame** (2026-11-22, 38x48, wholly on the bar); the phone's button keeps the disc.
-**On the hub at night the stamp and imprint are BLACK where the moon is behind them** (2026-11-22):
-the moon is part of a `cover` picture, so it is behind them at 1536x730 and far below at 1440x900,
-where solid black vanishes. An inline script in `index.html` hands each icon the moon's circle
-(measured on `bg-night.jpg`: 1504.5, 209.5, r 72 of 1920x1080 -- re-measure if that picture is
-redrawn) and `hub.css` prints black inside it, cream outside. **The hub needed two things**: its old rule
+**On the hub at night the stamp and imprint are BLACK on the moon** (2026-11-22; moon redrawn
+2026-11-29 at the owner's direction). **The moon is no longer in the picture**: it was painted out of
+`bg-night.jpg` (sky copied from 620px to its left, same height, so the vertical gradient matches) and is
+`body:has(.hub-main)::after` in `hub.css`, night + desktop only, centred on the stamp and the seal
+(169px in from the 1200px header's right edge, 162px below 1200px wide; 42px down) at radius 66px,
+just enough to hold the stamp's far corner (62.8px) at rest and under the pointer. So both icons are
+simply black at night; the inline script in `index.html` that measured where the picture's moon fell
+is gone, and only clones the imprint for the black copy. **A shaded disc must be centred in its own
+gradient layer**: `radial-gradient(circle at 46% 46%, ...)` moves the whole disc 14px, which put the
+first preview off centre. `tests/settings-popup.spec.js` checks centring and fit at four widths. **The hub needed two things**: its old rule
 filling all three buttons with `--hub-sunk` is now phone-only (it turned the bookmark white), and on a
 desktop the imprint prints in `--hub-ink`, since cream vanishes over the day sky. The checker is
 `scratchpad/ds/build/verify.js`: shots, each control clicked, the hover shift, fit at 12 widths x 2
@@ -458,6 +463,25 @@ the right weight: it is the sentence explaining why the Log in button under it e
 **That probe only sees the SIGNED-OUT panel.** The signed-in items -- the profile header, the
 email line, the Dashboard/Account/Settings rows -- need a real session and are not covered. `about.html` mirrors this same ID contract (it shares `auth-shared.js`) but with its own
 compact `.about-account*` markup/CSS sized for its sidebar rail rather than a full drawer.
+
+**SETTINGS IS A POP-UP AGAIN, AND STILL A PAGE** (2026-11-29, at the owner's direction, previewed
+first; this paragraph wins over the 11-19 one below where they disagree). In the side menu, Settings
+(`.acct-set-toggle`, still `#account-settings-btn` / `-anon`) unfolds its three sections
+(`#acct-set-subs[-anon]`), real links to `settings.html#display|audio|account` carrying
+`data-settings-tab`; the phone tab bar's Settings tab carries it too. `auth-shared.js` turns any such
+link into `openSettings(tab)`: on settings.html it switches the page's tab, elsewhere it loads
+`settings-popup.js`, which fetches settings.html ONCE, moves its `<main>` into a `#settings-modal`
+`.modal-overlay` with a wide `.modal-card` (the game menus' card, light in both themes), loads
+settings.css, audio-prefs.js and the dashboard/settings strings if the page lacks them, calls
+`window.khanjpWireSettings()` (auth-shared.js's controls, now wired by function with `wireOnce`, not
+captured at load) and THEN loads settings.js, a module that wires whatever markup exists when it
+runs -- so the markup is kept between opens, never rebuilt. settings.js only reads/writes the hash on
+the page (`ON_PAGE`) and exposes `window.KhanSettings.openTab`. **The pop-up's wrapper is
+`.settings-pop-body`, never `.settings-main`**: settings.css paints `body:has(.settings-main)`, which
+would repaint any page the pop-up opened on. `.modal-card h3` (26px) outranks `.set-label`, hence
+`.settings-pop-body h3.set-label`. Any failure falls back to navigating to settings.html. The three
+tab names moved to `i18n-strings-shared.js` (the side menu shows them everywhere). Test:
+`tests/settings-popup.spec.js`.
 
 **SETTINGS IS A PAGE, NOT A POP-UP** (2026-11-19, at the owner's direction, previewed in the mock-up
 artifact first). The side menu lost "Account details"; its Settings item, signed in or out, and the phone

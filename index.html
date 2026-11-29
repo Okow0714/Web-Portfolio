@@ -274,7 +274,15 @@
                             <p class="account-menu-note" data-i18n="auth.loginHint">Log in to save your progress across visits.</p>
                             <button id="auth-login-btn" class="auth-btn account-menu-cta" type="button" data-i18n="auth.logIn">Log In</button>
                             <div class="account-menu-nav">
-                                <a href="settings.html" class="account-menu-nav-item" id="account-settings-btn-anon"><span data-i18n="account.settings">Settings</span></a>
+                                <!-- Settings unfolds its three sections here; each opens the Settings
+                                     pop-up at that section (settings-popup.js). They stay real links
+                                     to settings.html, so they still work if a script never runs. -->
+                                <button type="button" class="account-menu-nav-item acct-set-toggle" id="account-settings-btn-anon" aria-expanded="false" aria-controls="acct-set-subs-anon"><span data-i18n="account.settings">Settings</span></button>
+                                <div class="acct-set-subs" id="acct-set-subs-anon" hidden>
+                                    <a href="settings.html#display" class="acct-set-sub" data-settings-tab="display"><span data-i18n="set.tabDisplay">Language and display</span></a>
+                                    <a href="settings.html#audio" class="acct-set-sub" data-settings-tab="audio"><span data-i18n="set.tabAudio">Audio and speech</span></a>
+                                    <a href="settings.html#account" class="acct-set-sub" data-settings-tab="account"><span data-i18n="set.tabAccount">Account and contact</span></a>
+                                </div>
                             </div>
                         </div>
                         <div id="auth-authed" class="hidden">
@@ -287,7 +295,12 @@
                             </div>
                             <div class="account-menu-nav">
                                 <a href="dashboard.html" class="account-menu-nav-item"><svg class="acct-ico" aria-hidden="true"><use href="#i-dashboard"/></svg><span data-i18n="dash.titleSub">Dashboard</span></a>
-                                <a href="settings.html" class="account-menu-nav-item" id="account-settings-btn"><span data-i18n="account.settings">Settings</span></a>
+                                <button type="button" class="account-menu-nav-item acct-set-toggle" id="account-settings-btn" aria-expanded="false" aria-controls="acct-set-subs"><span data-i18n="account.settings">Settings</span></button>
+                                <div class="acct-set-subs" id="acct-set-subs" hidden>
+                                    <a href="settings.html#display" class="acct-set-sub" data-settings-tab="display"><span data-i18n="set.tabDisplay">Language and display</span></a>
+                                    <a href="settings.html#audio" class="acct-set-sub" data-settings-tab="audio"><span data-i18n="set.tabAudio">Audio and speech</span></a>
+                                    <a href="settings.html#account" class="acct-set-sub" data-settings-tab="account"><span data-i18n="set.tabAccount">Account and contact</span></a>
+                                </div>
                             </div>
                             <button id="auth-logout-btn" class="account-menu-logout" type="button" data-i18n="auth.logOut">Log Out</button>
                         </div>
@@ -525,7 +538,7 @@
         <a class="tab" href="dashboard.html" data-tab-pages="dashboard.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="tab-label" data-i18n="dash.titleSub">Dashboard</span></a>
         <!-- Settings is not a page: it opens the same modal the account panel's Settings row
              does, by pressing that row's own button, so there is one handler and not two. -->
-        <a class="tab" href="settings.html" data-tab-pages="settings.html" id="tab-settings"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="15" cy="7" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="9" cy="12" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="17" cy="17" r="2"/></svg><span class="tab-label" data-i18n="account.settings">Settings</span></a>
+        <a class="tab" href="settings.html" data-tab-pages="settings.html" id="tab-settings" data-settings-tab="display"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="15" cy="7" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="9" cy="12" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="17" cy="17" r="2"/></svg><span class="tab-label" data-i18n="account.settings">Settings</span></a>
     </nav>
     <script>
         (function () {
@@ -566,56 +579,17 @@
     <script src="supabase-config.js"></script>
     <script src="auth-shared.js"></script>
     <script>
-        // Where the moon is, for the black ink on the language stamp and the light/dark seal
-        // (see "Black on the moon" in hub.css). The circle is measured on bg-night.jpg; redrawing
-        // that picture means measuring it again.
+        // The light/dark seal prints black on the moon (see "Black on the moon" in hub.css). The
+        // moon is drawn behind the stamp and the seal and always holds both, so all this does is
+        // give the seal a black copy of its imprint for hub.css to show at night.
         (function () {
-            var W = 1920, H = 1080, X = 1504.5, Y = 209.5, R = 72;
-            var stamp = document.querySelector('.site-header-wrap .lang-switch:not(.theme-switch)');
             var seal = document.getElementById('theme-switch');
             var ink = seal && seal.querySelector('.im');
-            if (!stamp || !ink) return;
-
+            if (!ink) return;
             var black = ink.cloneNode(true);
             black.classList.add('im-moon');
             black.querySelector('defs').remove();   // the mask's id stays the original's
             seal.appendChild(black);
-
-            function place() {
-                if (innerWidth <= 860) return;
-                var k = Math.max(innerWidth / W, innerHeight / H);      // center bottom / cover, fixed
-                var vw = document.documentElement.clientWidth;
-                var mx = (vw - W * k) / 2 + X * k, my = innerHeight - H * k + Y * k;
-                [stamp, seal].forEach(function (el) {
-                    var t = getComputedStyle(el).transform;
-                    var m = t === 'none' ? new DOMMatrix() : new DOMMatrix(t);
-                    var box = el.getBoundingClientRect();               // both turn about their middle
-                    var d = [mx - box.left - box.width / 2, my - box.top - box.height / 2];
-                    var det = m.a * m.d - m.b * m.c;
-                    el.style.setProperty('--mx', (el.offsetWidth / 2 + (m.d * d[0] - m.c * d[1]) / det) + 'px');
-                    el.style.setProperty('--my', (el.offsetHeight / 2 + (m.a * d[1] - m.b * d[0]) / det) + 'px');
-                    el.style.setProperty('--mr', (R * k / Math.sqrt(det)) + 'px');
-                });
-            }
-            // They straighten and grow under the pointer, so follow them until they settle.
-            var until = 0, running = false;
-            function follow() {
-                place();
-                running = performance.now() < until;
-                if (running) requestAnimationFrame(follow);
-            }
-            function kick() {
-                until = performance.now() + 400;
-                if (!running) { running = true; requestAnimationFrame(follow); }
-            }
-            ['pointerenter', 'pointerleave', 'pointerdown', 'pointerup', 'focus', 'blur'].forEach(function (type) {
-                stamp.addEventListener(type, kick);
-                seal.addEventListener(type, kick);
-            });
-            addEventListener('resize', place);
-            addEventListener('scroll', place, { passive: true });
-            addEventListener('load', kick);
-            place();
         })();
     </script>
     <script src="pwa-register.js"></script>

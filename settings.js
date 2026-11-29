@@ -16,7 +16,12 @@ const $ = (id) => document.getElementById(id);
 // ------------------------------------------------------------------ tabs
 const TABS = ['display', 'audio', 'account'];
 const tabBtns = TABS.map(n => $('set-t-' + n));
+// On settings.html the address remembers the tab, so a link can open one ("settings.html#account").
+// In the Settings pop-up (settings-popup.js) the address belongs to the page underneath, so it is
+// neither read nor written there.
+const ON_PAGE = !!document.querySelector('main.settings-main');
 function openTab(name, focus) {
+    if (!TABS.includes(name)) name = 'display';
     TABS.forEach((n, i) => {
         const on = n === name;
         tabBtns[i].setAttribute('aria-selected', String(on));
@@ -24,9 +29,9 @@ function openTab(name, focus) {
         $('set-' + n).hidden = !on;
     });
     if (focus) tabBtns[TABS.indexOf(name)].focus();
-    // the address remembers the tab, so a link can open one ("settings.html#account")
-    if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+    if (ON_PAGE && location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
 }
+window.KhanSettings = { openTab };
 tabBtns.forEach((b, i) => {
     b.addEventListener('click', () => openTab(TABS[i]));
     b.addEventListener('keydown', (e) => {
@@ -36,7 +41,7 @@ tabBtns.forEach((b, i) => {
         openTab(TABS[(i + step + TABS.length) % TABS.length], true);
     });
 });
-openTab(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'display');
+openTab(ON_PAGE ? location.hash.slice(1) : (window.khanjpSettingsTab || 'display'));
 
 // ------------------------------------------------------------------ shared bits
 function paint(group, value) {

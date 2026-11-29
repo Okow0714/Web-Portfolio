@@ -6,9 +6,8 @@
 // strings from i18n-strings-shared.js (account.readingLabel, account.darkerLabel, account.tutorials*,
 // account.reset*, account.delete*) and are not repeated here.
 Object.assign(window.I18N_STRINGS, {
-    'set.tabDisplay': { en: 'Language and display', mn: 'Хэл ба харагдах байдал' },
-    'set.tabAudio': { en: 'Audio and speech', mn: 'Дуу ба яриа' },
-    'set.tabAccount': { en: 'Account and contact', mn: 'Бүртгэл ба холбоо барих' },
+    // set.tabDisplay / set.tabAudio / set.tabAccount moved to i18n-strings-shared.js (2026-11-29):
+    // the side menu lists the three sections on every page now.
 
     'set.lang': { en: 'Site language', mn: 'Сайтын хэл' },
     'set.langNote': { en: 'Also switchable from the stamp in the header.', mn: 'Толгой хэсгийн маркаас ч сольж болно.' },

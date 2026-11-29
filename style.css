@@ -886,6 +886,55 @@ html[data-theme="dark"] { color-scheme: dark; }
     color: var(--header-accent);
 }
 
+/* Settings unfolds its three sections under itself (2026-11-29); each opens the Settings pop-up
+   at that section. The chevron turns down while open; the sections hang off a gold rule. */
+.acct-set-toggle::after { transition: transform 0.18s ease; }
+.acct-set-toggle[aria-expanded="true"]::after { transform: rotate(90deg); opacity: 0.85; }
+.acct-set-subs {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 0 4px 10px;
+    padding-left: 10px;
+    border-left: 2px solid var(--header-border);
+}
+.acct-set-subs[hidden] { display: none; }
+.acct-set-sub {
+    color: var(--header-text);
+    font-size: var(--fs-14);
+    padding: 9px 10px;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.acct-set-sub:hover,
+.acct-set-sub:focus-visible {
+    background: var(--header-accent-tint);
+    color: var(--header-accent);
+}
+@media (prefers-reduced-motion: reduce) { .acct-set-toggle::after { transition: none; } }
+
+/* The Settings pop-up (settings-popup.js): the game menus' white card, wide enough for the
+   Settings rows. It holds settings.html's own content, styled by settings.css; settings.css's
+   .settings-in-pop block takes the page padding off. On a phone it fills the screen. */
+#settings-modal .modal-card.settings-pop-card {
+    max-width: 860px;
+    padding: 26px 28px 22px;
+}
+html.settings-pop-open { overflow: hidden; }   /* the page under the pop-up holds still */
+#settings-modal .settings-pop-foot {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 18px;
+}
+@media (max-width: 860px) {
+    #settings-modal { padding: 0; }
+    #settings-modal .modal-card.settings-pop-card {
+        max-width: none;
+        min-height: 100%;
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
 .account-menu-logout {
     display: block;
     width: 100%;

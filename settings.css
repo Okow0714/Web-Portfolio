@@ -4,9 +4,14 @@
    for contrast in dashboard.css and copied here rather than re-invented. Flat like the rest of the
    site: square corners, no shadows; separation by a rule or a fill step.
    Full-bleed pattern: the same tokens on body:has(.settings-main) and .settings-main.
+   The Settings pop-up (settings-popup.js, 2026-11-29) holds the same content in a
+   .settings-pop-body instead: same tokens, but NOT body:has(), which would repaint whatever page
+   the pop-up opened on. Its card is light in both themes, like the game menus, so light-dark()
+   resolves to the light values there.
    ============================================================================================= */
 body:has(.settings-main),
-.settings-main {
+.settings-main,
+.settings-pop-body {
     --bg-page: #f4efe4;
     --bg-page: light-dark(#f4efe4, #141017);
     --surface: #fffdf8;
@@ -171,6 +176,16 @@ label.set-btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); out
     .set-dev { align-items: flex-start; }
     .set-tabs { padding: 0 10px; }
     .set-tab { font-size: var(--fs-14); padding: 0 16px 0 10px; }
+}
+
+/* In the pop-up: the card supplies the padding, the heading is the dialog's title. */
+.settings-pop-body { color: var(--ink); }
+.settings-pop-body .set-title { font-size: var(--fs-26); margin: 0 44px 14px 0; }
+/* style.css's `.modal-card h3` (26px, 20px under) outranks .set-label, which is an h3 in the
+   audio and account rows; this puts the row headings back to their own size. */
+.settings-pop-body h3.set-label { margin: 0; font: 600 var(--fs-16) var(--font-body); color: var(--ink); }
+@media (max-width: 860px) {
+    .settings-pop-body .set-panel { padding: 4px 12px 14px; }
 }
 
 /* 320px: the slider gives way, so its percentage stays on the screen. */

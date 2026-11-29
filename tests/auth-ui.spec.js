@@ -171,12 +171,15 @@ module.exports = async function run(page, assert, BASE_URL) {
     await page.waitForTimeout(1200);
     await page.click('#account-menu-trigger');
     await page.waitForTimeout(400);
-    // Settings has been its own page since 2026-11-19 (it was a pop-up). It is offered signed out
-    // on purpose: two of its three tabs need no account.
-    await Promise.all([page.waitForURL(/settings\.html/), page.click('#account-settings-btn-anon')]);
-    await page.waitForTimeout(600);
+    // Since 2026-11-29 Settings unfolds its sections in the side menu and opens as a pop-up over the
+    // page (settings.html stays as a page too; tests/settings-popup.spec.js covers both). It is
+    // offered signed out on purpose: two of its three tabs need no account.
+    await page.click('#account-settings-btn-anon');
+    await page.click('#acct-set-subs-anon a[data-settings-tab="display"]');
+    await page.waitForSelector('#settings-modal:not(.hidden)', { timeout: 8000 });
+    await page.waitForTimeout(300);
     const settings = await page.evaluate(() => ({
-        tabs: document.querySelectorAll('[role="tab"]').length,
+        tabs: document.querySelectorAll('#settings-modal [role="tab"]').length,
         open: !document.getElementById('set-display').hidden,
         controls: document.getElementById('set-display').querySelectorAll('button, input, select').length,
         accountAsks: !document.getElementById('set-signedout').hidden,

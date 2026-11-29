@@ -902,24 +902,62 @@ body:has(.hub-main)::before {
 /* A tap target of at least 44px (a11y audit, 2026-11-18): the Study Path button measured 40. */
 .hub-path-cta { min-height: 44px; }
 
+/* THE MOON IS DRAWN BEHIND THE BUTTONS (2026-11-29, the owner's call, previewed first). It used to
+   be painted into bg-night.jpg, so as a `cover` picture it sat behind the stamp and the seal at
+   some window sizes and far below them at others. It was painted out of the picture (the same sky
+   copied in from further left, so the gradient matches) and is drawn here instead: centred on the
+   stamp and the seal and just big enough to hold both, with a thin rim around the stamp's corners
+   at rest and under the pointer (radius 66px; the stamp's far corner is 62.8px out). Night,
+   computers only, like the stamp and the imprint; phones keep the plain sky.
+   Centre: 169px in from the header's right edge (the header is 1200px wide and centred, so
+   (100% - 1200px) / 2 from the window's edge; % is the viewport here, scrollbar excluded) and
+   42px down. Below 1200px the header has its own padding and the buttons sit 162px in.
+   The disc is centred in its own layer and the highlight is a separate one: a shaded disc drawn
+   with `circle at 46% 46%` moves the whole disc 14px, which is how the first preview sat off
+   centre. Fixed at z-index 1: above the scene (0), under the content (2) and the header (1000). */
+@media (min-width: 861px) {
+    body:has(.hub-main) { --moon-in: 169px; }
+}
+@media (min-width: 861px) and (max-width: 1200px) {
+    body:has(.hub-main) { --moon-in: 162px; }
+}
+@media (min-width: 861px) and (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body:has(.hub-main)::after { content: ""; }
+}
+@media (min-width: 861px) {
+    :root[data-theme="dark"] body:has(.hub-main)::after { content: ""; }
+    body:has(.hub-main)::after {
+        position: fixed;
+        z-index: 1;
+        pointer-events: none;
+        width: 360px;
+        height: 360px;
+        right: calc(max(0px, (100% - 1200px) / 2) + var(--moon-in) - 180px);
+        top: calc(42px - 180px);
+        background:
+            radial-gradient(circle at 167px 167px, rgba(250, 233, 190, 0.85) 0, rgba(250, 233, 190, 0) 44px),
+            radial-gradient(circle, #f1d49c 0, #ebc685 40px, #e4b872 65px, rgba(228, 184, 114, 0) 66px),
+            radial-gradient(circle, rgba(232, 190, 120, 0.3) 66px, rgba(232, 190, 120, 0.14) 100px,
+                rgba(232, 190, 120, 0.05) 138px, rgba(232, 190, 120, 0) 175px);
+    }
+}
+
 /* BLACK ON THE MOON (2026-11-22, the owner's pick: the two icons are black, because the moon
-   behind them is white). The moon is part of a `cover` picture, so it is behind them at some
-   window sizes (1536x730, 1366x650) and well below at others (1440x900, 1920x1080), where solid
-   black is invisible on the sky. So the black is printed exactly where the moon is and nowhere
-   else: index.html's small script hands each icon the moon's circle in the icon's own
-   coordinates, and these clip the black to it. Without the script the circle has no radius, and
-   both stay cream. Desktop only, like the stamp and the imprint. */
+   behind them is white). Since the moon is drawn behind them and holds both, they are simply
+   black at night: the stamp's paper, and a black copy of the seal's imprint (index.html makes it)
+   laid over the cream one. Until 2026-11-29 the black was clipped to wherever the picture's moon
+   happened to fall, by a script that measured it on every resize. Desktop only. */
 .theme-switch .im.im-moon { display: none; }
 @media (min-width: 861px) and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) body:has(.hub-main) .lang-switch:not(.theme-switch) {
-        background: radial-gradient(circle var(--mr, 0px) at var(--mx, 0) var(--my, 0), #15100f 99%, #f4ecdb 100%);
+        background: #15100f;
         box-shadow: inset 0 0 0 1px transparent;
     }
     :root:not([data-theme="light"]) body:has(.hub-main) .theme-switch .im.im-moon { display: block; }
 }
 @media (min-width: 861px) {
     :root[data-theme="dark"] body:has(.hub-main) .lang-switch:not(.theme-switch) {
-        background: radial-gradient(circle var(--mr, 0px) at var(--mx, 0) var(--my, 0), #15100f 99%, #f4ecdb 100%);
+        background: #15100f;
         box-shadow: inset 0 0 0 1px transparent;
     }
     :root[data-theme="dark"] body:has(.hub-main) .theme-switch .im.im-moon { display: block; }
@@ -928,7 +966,6 @@ body:has(.hub-main)::before {
         inset: 0;
         pointer-events: none;
         fill: #15100f;
-        clip-path: circle(var(--mr, 0px) at var(--mx, 0) var(--my, 0));
     }
     body:has(.hub-main) .theme-switch .im-moon .im-ring { fill: none; stroke: #15100f; }
 }
