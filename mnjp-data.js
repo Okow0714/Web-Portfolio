@@ -12996,11 +12996,11 @@ const MNJP_ENTRIES = [
     {
         "jp": "午後",
         "reading": "ごご",
-        "mn": "өдийн хойно",
+        "mn": "үдээс хойш",
         "sources": [
             "gamewords"
         ],
-        "glosses": "өдийн хойно, үдээс хойш",
+        "glosses": "үдээс хойш",
         "example": {
             "jp": "明日の午後、テニスをしませんか。",
             "en": "Won't you play tennis tomorrow afternoon?",

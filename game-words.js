@@ -401,9 +401,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "өдийн хойно",
+                    "enMn": "үдээс хойш",
                     "meaningsMn": [
-                        "өдийн хойно",
                         "үдээс хойш"
                     ]
                 },
