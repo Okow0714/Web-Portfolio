@@ -101,7 +101,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'origins.era2.cap': {
         en: 'Inariyama sword, inscribed 471 CE — among the oldest writing found in Japan. <em>Wikimedia Commons, CC0.</em>',
-        mn: 'Инариямагийн сэлэм, 471 онд сийлсэн — Японоос олдсон хамгийн эртний бичээсийн нэг. <em>Wikimedia Commons, CC0.</em>'
+        mn: 'Инариямагийн сэлэм. 471 онд сийлсэн энэ бичээс нь Японоос олдсон хамгийн эртний бичээсүүдийн нэг юм. <em>Wikimedia Commons, CC0.</em>'
     },
 
     'origins.era3.when': { en: 'c. 600s', mn: 'НТ 600-аад он' },
@@ -126,7 +126,7 @@ Object.assign(window.I18N_STRINGS, {
 
     'origins.era4.when': { en: 'c. 700s', mn: 'НТ 700-аад он' },
     'origins.era4.sub': { en: 'Kojiki · Man\'yōshū', mn: 'Кожики · Манъёшю' },
-    'origins.era4.title': { en: "Man'yōgana: kanji used only for sound", mn: 'Манъёгана: ханзыг зөвхөн дуудлагаар нь' },
+    'origins.era4.title': { en: "Man'yōgana: kanji used only for sound", mn: 'Манъёгана: ханзыг зөвхөн дуудлагаар нь ашиглав' },
     'origins.era4.p1': {
         en: 'Scribes started ignoring what a character <em>meant</em> and using it purely for its sound — 阿 for <b>а</b>, 伊 for <b>и</b>. It worked, but it was heavy: every syllable needed a full character, and different writers picked different ones.',
         mn: 'Бичээчид ханзны <em>утгыг</em> нь үл харгалзаж, зөвхөн дуудлагыг нь авч хэрэглэж эхэлсэн. 阿 гэвэл <b>а</b>, 伊 гэвэл <b>и</b>. Бичихэд хялбар хэдий ч төвөгтэй хэвээр байлаа. Бичээч бүр ижил дуудлагатай өөр өөр ханзыг ямар ч тогтсон журамгүйгээр хэрэглэж байв.'
@@ -141,15 +141,15 @@ Object.assign(window.I18N_STRINGS, {
     'origins.era5.title': { en: 'Hiragana: the cursive hand', mn: 'Хирагана: бийрийн гүйлгэн бичиг' },
     'origins.era5.p1': {
         en: 'Write 安 fast enough, in flowing brush cursive, and it collapses into あ. That is literally what hiragana is — man\'yōgana worn smooth by handwriting. It became the script of court literature and of women\'s writing; <em>The Tale of Genji</em> is written in it.',
-        mn: '安 гэдэг ханзыг бийрээр хурдан гүйлгэж бичвэл あ болж хураагддаг. Хирагана яг ийм л юм — гараар олон дахин бичигдсээр гөлгөрсөн манъёгана. Улмаар ордны уран зохиол, эмэгтэйчүүдийн бичгийн үсэг болсон; <em>«Гэнжийн үлгэр»</em> ч үүгээр бичигджээ.'
+        mn: '安 ханзыг бийрээр хурдан гүйлгэж бичихэд хураангуйлагдан あ болдог. Хирагана гэдэг нь олон дахин гараар бичигдсээр хялбаршсан манъёгана юм. Хожим ордны уран зохиол, эмэгтэйчүүдийн бичгийн үсэг болжээ. <em>«Гэнжийн үлгэр»</em> ч хираганаар бичигдсэн.'
     },
     'origins.era5.pull': {
         en: '安 → あ · 以 → い · 宇 → う · 加 → か · 奈 → な — the curve of each kana is the ghost of the character it came from.',
-        mn: '安 → あ · 以 → い · 宇 → う · 加 → か · 奈 → な — кана бүрийн муруй нь гарал үүслийн ханзныхаа сүүдэр юм.'
+        mn: '安 → あ · 以 → い · 宇 → う · 加 → か · 奈 → な — кана бүрийн хэлбэрт гарал үүслийн ханзных нь ул мөр үлдсэн байдаг.'
     },
     'origins.era5.cap': {
         en: 'Genji monogatari emaki. The novel that made the case that serious literature could be written in kana. <em>Wikimedia Commons, public domain.</em>',
-        mn: '«Гэнжи моногатари эмаки». Кана бичгээр ч жинхэнэ уран зохиол туурвиж болохыг нотолсон роман. <em>Wikimedia Commons, нийтийн эзэмшил.</em>'
+        mn: '«Гэнжи моногатари эмаки». «Гэнжийн үлгэр» роман кана бичгээр ч жинхэнэ уран зохиол бүтээж болохыг харуулжээ. <em>Wikimedia Commons, нийтийн эзэмшил.</em>'
     },
 
     'origins.era6.when': { en: 'c. 800s', mn: 'НТ 800-аад он' },
@@ -157,15 +157,15 @@ Object.assign(window.I18N_STRINGS, {
     'origins.era6.title': { en: "Katakana: the monks' shorthand", mn: 'Катакана: лам нарын товчлол' },
     'origins.era6.p1': {
         en: 'At the same time and for the opposite purpose. Buddhist monks reading Chinese scripture needed to scribble pronunciation and grammar cues in the margins. No room for full characters, so they used a <em>fragment</em> of one: the left side of 加 became カ, the top of 宇 became ウ.',
-        mn: 'Яг тэр үед, гэхдээ эсрэг зорилгоор. Хятад судар уншиж байсан буддын лам нар дуудлага, дүрмийн тайлбарыг судрын захад яаран тэмдэглэх шаардлагатай болжээ. Бүтэн ханз багтахгүй тул зөвхөн нэг <em>хэсгийг</em> нь авдаг болов: 加-гийн зүүн тал カ, 宇-гийн дээд хэсэг ウ болов.'
+        mn: 'Катакана ч мөн энэ үед, гэхдээ огт өөр зорилгоор үүссэн. Хятад судар уншдаг буддын лам нар дуудлага, дүрмийн тайлбарыг судрын захад хурдан тэмдэглэх шаардлагатай болжээ. Бүтэн ханз багтахгүй тул ханзны зөвхөн нэг <em>хэсгийг</em> авч бичдэг болов. Жишээлбэл, 加 ханзны зүүн тал カ, 宇 ханзны дээд хэсэг ウ болжээ.'
     },
     'origins.era6.pull': {
         en: 'Hiragana is a whole character softened. Katakana is a piece of one, snapped off. That is why hiragana curves and katakana is all straight lines — the difference is a thousand years old and entirely practical.',
-        mn: 'Хирагана бол бүтэн ханзыг зөөлрүүлсэн хэлбэр, катакана бол ханзнаас хугалж авсан хэсэг. Тиймээс хирагана муруй, катакана шулуухан харагддаг — энэ ялгаа мянган жилийн настай бөгөөд цэвэр практик шалтгаантай.'
+        mn: 'Хирагана бол бүтэн ханзыг гүйлгэж бичсэн хэлбэр, катакана бол ханзнаас тасдаж авсан хэсэг. Тиймээс хирагана муруй, катакана шулуун зураастай байдаг. Энэ ялгаа мянга гаруй жилийн өмнө бичгийн практик хэрэгцээнээс үүдэн бий болжээ.'
     },
     'origins.era6.cap': {
         en: 'Lotus Sutra manuscript. Scripture like this, in dense Chinese, is what katakana was invented to annotate. <em>Wikimedia Commons, CC0.</em>',
-        mn: 'Лотус судрын гар бичмэл. Ийм нягт хятад бичвэрийн захад тэмдэглэл хийхийн тулд л катакана бий болсон юм. <em>Wikimedia Commons, CC0.</em>'
+        mn: 'Бадамлянхуа судрын гар бичмэл. Катакана яг ийм нягт хятад бичвэрийн захад тэмдэглэл хийх зорилгоор бий болсон юм. <em>Wikimedia Commons, CC0.</em>'
     },
 
     'origins.era7.when': { en: '800s–1868', mn: 'НТ 800–1868 он' },
@@ -173,46 +173,46 @@ Object.assign(window.I18N_STRINGS, {
     'origins.era7.title': { en: 'The two scripts keep their jobs', mn: 'Хоёр бичиг үүргээ хадгалсаар' },
     'origins.era7.p1': {
         en: 'Katakana stayed the annotating, official, technical script — glosses, legal documents, later telegrams. Hiragana stayed the literary and everyday one. Neither was for foreign words yet, because there were barely any.',
-        mn: 'Катакана тэмдэглэл, албан бичиг, техникийн бичгийн үүрэгтэй хэвээр үлдэв — тайлбар, хуулийн баримт, хожим цахилгаан мэдээ. Хирагана уран зохиол, өдөр тутмын бичгийнх байлаа. Аль нь ч гадаад үгэнд зориулагдаагүй, учир нь тэр үед гадаад үг гэж бараг байгаагүй.'
+        mn: 'Катаканаг тэмдэглэл, албан бичиг, техникийн бичигт хэрэглэсээр байв. Тайлбар, хуулийн баримт бичиг, хожим нь цахилгаан мэдээг катаканагаар бичдэг байжээ. Харин хираганаг уран зохиол, өдөр тутмын бичигт хэрэглэж байв. Тухайн үед гадаад үг бараг байгаагүй тул аль аль нь гадаад үг бичихэд зориулагдаагүй байлаа.'
     },
     'origins.era7.p2': {
         en: 'A thousand years is a long time for a habit to set. By the time Japan needed a script for foreign words, katakana had been the "not ordinary text" script for forty generations.',
-        mn: 'Мянган жил бол зуршил тогтоход хангалттай урт хугацаа. Япончуудад гадаад үг бичих бичиг хэрэгтэй болох үед катакана дөчин үеийн турш «энгийн бичвэр биш» гэдгийг заасаар ирсэн байлаа.'
+        mn: 'Мянган жил бол зуршил тогтоход хангалттай хугацаа. Япончуудад гадаад үг бичих бичиг хэрэгтэй болох үед катакана 40 үеийн турш «энгийн бичвэр биш» гэдгийг илтгэсээр ирсэн байлаа.'
     },
 
     'origins.era8.when': { en: '1868–1945', mn: 'НТ 1868–1945 он' },
     'origins.era8.sub': { en: 'Meiji onward', mn: 'Мэйжигээс хойш' },
-    'origins.era8.title': { en: 'Foreign words arrive in bulk', mn: 'Гадаад үгс бөөнөөрөө ирлээ' },
+    'origins.era8.title': { en: 'Foreign words arrive in bulk', mn: 'Гадаад үгс олноор нэвтэрлээ' },
     'origins.era8.p1': {
         en: 'Japan opens to the West and needs thousands of new words at once. They land in katakana — not by decree, but because katakana was already the script that meant <em>this is annotation, this is not ordinary Japanese</em>. The habit forms here.',
-        mn: 'Япон улс өрнөд рүү нээгдэж, нэг дор мянга мянган шинэ үг хэрэгтэй болов. Тэр бүх үг катаканагаар бичигдсэн — дээрээс тушаасандаа биш, харин катакана аль хэдийн <em>«энэ бол тэмдэглэл, энгийн япон үг биш»</em> гэдгийг заадаг бичиг байсан учраас. Зуршил эндээс тогтжээ.'
+        mn: 'Япон улс өрнөдөд хаалгаа нээж, нэг дор мянга мянган шинэ үг хэрэгтэй болов. Эдгээр үгийг катаканагаар бичих болсон нь дээрээс тушаасных биш. Катакана аль хэдийн <em>«энэ бол тэмдэглэл, энгийн япон үг биш»</em> гэдгийг илтгэдэг бичиг байсан учраас тэр. Гадаад үгийг катаканагаар бичих зуршил ийнхүү тогтжээ.'
     },
     'origins.era8.cap': {
         en: 'Yokohama-e, later 19th century. Prints of the treaty ports sold the West to a curious public — and brought its vocabulary with it. <em>Wikimedia Commons, CC0.</em>',
-        mn: 'Ёокохама-э, 19-р зууны сүүл. Гэрээт боомтуудыг дүрсэлсэн модон сийлбэрийн зургууд өрнөдийг сониуч олонд танилцуулахын хамт үгсийг нь ч дагуулж иржээ. <em>Wikimedia Commons, CC0.</em>'
+        mn: 'Ёокохама-э, 19-р зууны сүүл. Гэрээт боомтуудыг дүрсэлсэн эдгээр модон барын зураг өрнөдийн амьдралыг олон түмэнд танилцуулж, өрнөдийн үгсийг ч хамт түгээжээ. <em>Wikimedia Commons, CC0.</em>'
     },
 
-    'origins.era9.when': { en: '1946', mn: '1946' },
+    'origins.era9.when': { en: '1946', mn: 'НТ 1946 он' },
     'origins.era9.sub': { en: 'post-war reform', mn: 'дайны дараах шинэчлэл' },
     'origins.era9.title': { en: 'The rules are written down', mn: 'Дүрэм нь албан ёсоор тогтов' },
     'origins.era9.p1': {
-        en: 'In the year after the war, Japan reformed its writing: the 1,850 tōyō kanji capped how many characters schooling required, and <em>gendai kanazukai</em> respelled kana to match how people actually spoke rather than how the Heian court had. The division of labour became official — kanji for meaning, hiragana for grammar, katakana for the foreign.',
-        mn: 'Дайны дараагийн жил Япон улс бичгээ шинэчилсэн: «тоё ханз» хэмээх 1850 ханз сургуульд заавал сурах ханзны тоог хязгаарлаж, <em>«гэндай канадзукай»</em> нь Хэйаны ордныхоор биш, өнөөгийн ярианы дуудлагаар кана бичлэгийг өөрчилсөн. Аль бичиг ямар үүрэгтэйг эндээс албан ёсоор тогтоов — ханз утгыг заана, хирагана дүрмийг барина, катакана гадаад үгийг авна.'
+        en: 'In the year after the war, Japan reformed its writing: the 1,850 tōyō kanji capped the characters for everyday use, and <em>gendai kanazukai</em> respelled kana to match how people actually spoke rather than how the Heian court had. The division of labour became official — kanji for meaning, hiragana for grammar, katakana for the foreign.',
+        mn: 'Дайны дараах жил Япон улс бичгийн шинэчлэл хийжээ. «Тооёо ханз» хэмээх жагсаалт өдөр тутамд хэрэглэх ханзыг 1850 болгон хязгаарлав. <em>«Гэндай канадзукай»</em> журмаар кана бичих дүрмийг Хэйаны үеийн дуудлагаар бус, тухайн үеийн ярианы дуудлагад тааруулан өөрчилжээ. Бичиг бүрийн үүрэг ч мөн албан ёсоор тогтов. Ханз утгыг, хирагана дүрмийг заана, катаканагаар гадаад үгийг бичнэ.'
     },
     'origins.era9.p2': {
-        en: 'Then occupation and post-war trade poured English in, and the katakana convention that had been a habit became the flood you see today: コンピューター, テレビ, アルバイト.',
-        mn: 'Улмаар эзлэлтийн үе, дайны дараах худалдаа англи үгсийг тасралтгүй урсган оруулснаар зүгээр нэг зуршил байсан катакана хэрэглээ өнөөгийн үер болон хувирчээ: コンピューター, テレビ, アルバイト.'
+        en: 'Then occupation and post-war trade poured English in, and the katakana convention that had been a habit became the flood you see today: コンピューター, テレビ, ハンバーガー.',
+        mn: 'Улмаар эзлэлтийн үе, дайны дараах худалдаагаар дамжин англи үг тасралтгүй орж ирэв. Ингэснээр зуршил төдий байсан катакана хэрэглээ өнөөгийнх шиг өргөн хүрээтэй болжээ: コンピューター, テレビ, ハンバーガー.'
     },
     'origins.era9.cap': {
         en: 'Ginza in the post-war decades. Shopfronts are where the new katakana vocabulary became visible to everyone. <em>Wikimedia Commons, public domain.</em>',
-        mn: 'Дайны дараах жилүүдийн Гинза. Шинэ катакана үгс дэлгүүрийн хаяг дээрээс л олны нүдэнд тусч эхэлсэн юм. <em>Wikimedia Commons, нийтийн эзэмшил.</em>'
+        mn: 'Дайны дараах жилүүдийн Гинза. Катаканагаар бичсэн шинэ үгс дэлгүүрийн хаяг дээр олны нүдэнд тусаж эхэлжээ. <em>Wikimedia Commons, нийтийн эзэмшил.</em>'
     },
 
     // --- kana section ---------------------------------------------------------
     'origins.kana.h': { en: '3 · The Japanese alphabet', mn: '3 · Япон хэлний цагаан толгой' },
     'origins.kana.sub': {
-        en: 'Tap any tile to see its romaji and the character it was cut down from. Hiragana and katakana share a sound, so they share a tile — but they were carved out of different kanji, which is why they look nothing alike.',
-        mn: 'Аль нэг нүд дээр дарвал латин бичлэг, гарал үүслийн ханз нь харагдана. Хирагана, катакана хоёр нэг дуудлагатай учир нэг нүдэнд хамт байна — гэхдээ тус тусдаа өөр ханзнаас гаралтай болохоор хоорондоо огт төстэй биш.'
+        en: 'Tap any tile to see its romaji and the character it was cut down from. Hiragana and katakana share a sound, so they share a tile.',
+        mn: 'Аль нэг нүд дээр дарвал тухайн үсгийн дуудлага, гарал үүслийн ханз харагдана. Хирагана, катакана хоёр ижил дуудлагатай тул нэг нүдэнд хамт байрлана.'
     },
     'origins.legend.hiragana': { en: 'hiragana', mn: 'хирагана' },
     'origins.legend.katakana': { en: 'katakana', mn: 'катакана' },
@@ -228,7 +228,7 @@ Object.assign(window.I18N_STRINGS, {
     'origins.kana.show': { en: 'Shown on the wall', mn: 'Ханан дээр харуулах' },
     'origins.kana.shapeNote': {
         en: 'Each vowel row has its own shape — three sides for the a- row, then four, five, six, and the circle the sequence was heading for. A tile tells you its vowel before you read it.',
-        mn: 'Эгшиг мөр бүр өөрийн хэлбэртэй — а-мөр гурван талт, дараа нь дөрөв, тав, зургаа, эцэст нь дугуй. Нүдийг уншихаас өмнө ямар эгшигтэйг нь хэлбэрээс таних боломжтой.'
+        mn: 'Эгшиг бүр өөрийн хэлбэртэй: «а» мөр гурвалжин, «и» мөр дөрвөлжин, «у» мөр таван өнцөгт, «э» мөр зургаан өнцөгт, «о» мөр дугуй. Тиймээс үсгийг уншихаас өмнө аль эгшигтэйг нь хэлбэрээр нь таньж болно.'
     },
     'origins.desk.empty': { en: 'Pick a tile from the wall.', mn: 'Ханан дээрх нүднээс сонгоно уу.' },
     'origins.desk.hira': { en: 'hiragana', mn: 'хирагана' },
@@ -236,8 +236,8 @@ Object.assign(window.I18N_STRINGS, {
     'origins.desk.kata': { en: 'katakana', mn: 'катакана' },
     'origins.desk.kataHow': { en: 'one fragment, snapped off', mn: 'ханзны нэг хэсгийг тасдаж авсан' },
     'origins.desk.note': {
-        en: 'One sound, two different kanji behind it. That is the whole reason the pair looks nothing alike.',
-        mn: 'Нэг дуудлага, цаана нь хоёр өөр ханз. Хос үсэг хоорондоо огт төстэй биш байдгийн бүх шалтгаан нь үүнд л байна.'
+        en: 'The two kana of one sound usually come from the same kanji, sometimes from two different ones. Even from the same kanji they look unalike: hiragana smooths the whole character, katakana keeps one piece of it.',
+        mn: 'Нэг дуудлагатай хоёр үсэг ихэвчлэн нэг ханзнаас, заримдаа өөр өөр ханзнаас гаралтай. Нэг ханзнаас гаралтай ч хирагана бүтэн ханзыг гүйлгэж бичсэн, катакана ханзны нэг хэсгийг авсан тул хоорондоо төстэй биш байдаг.'
     },
     'origins.desk.keys': { en: 'The arrow keys move along the wall.', mn: 'Сумтай товчоор ханан дээгүүр шилжинэ.' },
     // Stroke order in the desk (2026-11-29). Claude's drafts, NOT owner copy: open to the owner's
@@ -255,73 +255,73 @@ Object.assign(window.I18N_STRINGS, {
     },
     'origins.note.tsu': {
         en: 'English has no ts- at the start of a word, so learners from English struggle badly here. You already have ц. This one is free.',
-        mn: 'Англи хэлэнд үгийн эхэнд ts- гэж байдаггүй тул англи хэлтнүүд энд ихэд гацдаг. Танд «ц» аль хэдийн байна — энэ дуудлагыг дасах шаардлагагүй.'
+        mn: 'Англи хэлэнд үгийн эхэнд «ts» авиа байдаггүй тул англи хэлтнүүд энэ дуудлагад ихэд бэрхшээдэг. Монгол хэлэнд «ц» авиа байдаг тул танд энэ дуудлага хүндрэлгүй.'
     },
     'origins.note.chi': {
         en: 'Your ч is very close. Japanese is slightly softer, but nobody will mishear you.',
-        mn: 'Монгол «ч» бараг яг таарна. Япон нь арай зөөлөн боловч хэн ч буруу ойлгохгүй.'
+        mn: 'Монгол «ч» авиатай бараг адил. Япон «чи» арай зөөлөн боловч энэ ялгаа ойлголтод нөлөөлөхгүй.'
     },
     'origins.note.n': {
-        en: 'A syllable on its own, held a full beat — にほん is ни-хо-н, three beats. Mongolian\'s final н behaves much the same.',
-        mn: 'Өөрөө бие даасан үе бөгөөд бүтэн цохилт эзэлдэг — にほん гэдэг ни-хо-н, гурван цохилт. Монгол үгийн эцсийн «н» ч яг ийм байдалтай.'
+        en: 'Close to the н at the end of a Mongolian word, but it is a syllable of its own and holds a full beat — にほん is ни-хо-н, three beats.',
+        mn: 'Монгол үгийн төгсгөлд орох «н» авиатай төстэй боловч тусдаа нэг үе болж, бүтэн нэг цохилт эзэлдэг. Жишээ нь, にほん гэдэг үг ни-хо-н гэсэн гурван цохилттой.'
     },
     'origins.note.shi': {
         en: 'Softer than Mongolian ш, closer to щ. The tongue sits flatter and further forward.',
-        mn: 'Монгол «ш»-ээс зөөлөн, «щ»-д ойр дуудагдана. Хэл арай хавтгай, урагшаа сууна.'
+        mn: 'Монгол «ш» авианаас зөөлөн, «щ» авиатай ойролцоо дуудагдана. Хэлээ арай хавтгай, урагш байрлуулна.'
     },
     'origins.note.fu': {
         en: 'Not really ф. Bring both lips close and blow between them; your teeth never touch your lip. It lands between ф and х.',
-        mn: 'Яг «ф» биш. Хоёр уруулаа ойртуулаад хооронд нь үлээхэд гарна, шүд уруулдаа огт хүрэхгүй. «Ф», «х» хоёрын дунд гэсэн үг.'
+        mn: 'Яг «ф» биш. Хоёр уруулаа ойртуулан хооронд нь агаар үлээхэд гарна. Шүд уруулд огт хүрэхгүй. «Ф», «х» хоёрын дундах авиа юм.'
     },
     'origins.note.ra': {
         en: 'Not the rolled Mongolian р. The tongue taps once — closer to a quick л than to a trill.',
-        mn: 'Монгол «р» шиг чичиргэхгүй. Хэл нэг л удаа хөнгөн цохиод буцна — чичиргээт «р»-ээс илүү хурдан «л»-д ойр сонсогдоно.'
+        mn: 'Монгол «р» шиг чичирхийлэхгүй. Хэлний үзүүрээр дээд шүдний ард нэг удаа хөнгөн хүрээд буцна. Тиймээс чичиргээт «р» гэхээсээ илүү хурдан хэлсэн «л» авиатай ойролцоо сонсогдоно.'
     },
     'origins.note.u': {
         en: 'Lips stay flat, not pushed forward. Between у and ү, without the rounding.',
-        mn: 'Уруулаа урагш сунгалгүй хавтгай байлгана. «У», «ү» хоёрын дунд, дугуйруулахгүйгээр.'
+        mn: 'Уруулаа урагш сунгалгүй, хавтгай байлгана. «У», «ү» хоёрын дунд, уруулаа дугуйруулахгүйгээр дуудна.'
     },
     'origins.note.wo': {
         en: 'Written differently, pronounced exactly like お. It only ever appears as a grammatical particle.',
-        mn: 'Бичлэг нь өөр ч дуудлага нь яг お. Зөвхөн дүрмийн нөхцөл болж л таарна.'
+        mn: 'Бичих хэлбэр нь өөр боловч дуудлагаараа お үсэгтэй яг адил. Зөвхөн «-ыг, -ийг» гэсэн утгатай сул үг болж хэрэглэгдэнэ.'
     },
 
     // --- why katakana ---------------------------------------------------------
     'origins.why.h': { en: '4 · So why are English words in katakana?', mn: '4 · Тэгвэл яагаад англи үгс катаканагаар бичигддэг вэ?' },
     'origins.why.sub': {
         en: 'The usual answer is "that\'s the rule". The real answer is four steps, and once you\'ve seen them the rule is obvious.',
-        mn: 'Ихэвчлэн «дүрэм нь тийм» гэж хариулдаг. Жинхэнэ хариулт нь дөрвөн алхамтай бөгөөд эдгээрийг харсны дараа дүрэм нь өөрөө ойлгомжтой болно.'
+        mn: 'Үүнд ихэвчлэн «дүрэм нь ийм» гэж л хариулдаг. Гэвч жинхэнэ хариулт дөрвөн алхамтай. Тэдгээрийг дараалан үзвэл дүрэм нь өөрөө ойлгомжтой болно.'
     },
-    'origins.why1.h': { en: 'Katakana was born as annotation', mn: 'Катакана тэмдэглэл болж төрсөн' },
+    'origins.why1.h': { en: 'Katakana was born as annotation', mn: 'Катакана тэмдэглэл хийх зорилгоор үүссэн' },
     'origins.why1.p': {
         en: 'Monks writing beside somebody else\'s text. From its first day it meant <em>this is a note about the real writing, not the real writing</em>.',
-        mn: 'Лам нар өөр хүний бичвэрийн хажууд тэмдэглэл хийж байсан хэрэг. Анхны өдрөөсөө <em>«энэ бол жинхэнэ бичвэрийн тухай тэмдэглэл, жинхэнэ бичвэр биш»</em> гэсэн утгатай байв.'
+        mn: 'Лам нар бусдын бичсэн судрын захад тэмдэглэл хийхдээ катаканаг хэрэглэж байжээ. Тиймээс катакана анхнаасаа <em>«энэ бол үндсэн бичвэр биш, түүний тухай тэмдэглэл»</em> гэсэн утгатай байв.'
     },
-    'origins.why2.h': { en: 'That meaning stuck for a thousand years', mn: 'Тэр утга мянган жил хадгалагдсан' },
+    'origins.why2.h': { en: 'That meaning stuck for a thousand years', mn: 'Энэ утга мянган жилийн турш хадгалагдсан' },
     'origins.why2.p': {
-        en: 'Glosses, official forms, telegrams, technical terms. Always the script that flags something as set apart from ordinary running text.',
-        mn: 'Тайлбар, албан маягт, цахилгаан мэдээ, техникийн нэр томьёо. Ямагт л ялгаж тэмдэглэсэн бичиг — энэ хэсэг энгийн бичвэрээс өөр гэдгийг илтгэдэг.'
+        en: 'Glosses, legal documents, telegrams, technical terms. Always the script that flags something as set apart from ordinary running text.',
+        mn: 'Тайлбар, хуулийн баримт бичиг, цахилгаан мэдээ, техникийн нэр томьёог катаканагаар бичдэг байв. Катакана үргэлж энгийн бичвэрээс ялгарах хэсгийг тэмдэглэсээр иржээ.'
     },
-    'origins.why3.h': { en: 'Then foreign words arrived in bulk', mn: 'Дараа нь гадаад үгс бөөнөөрөө ирсэн' },
+    'origins.why3.h': { en: 'Then foreign words arrived in bulk', mn: 'Дараа нь гадаад үгс олноор орж ирсэн' },
     'origins.why3.p': {
         en: 'Meiji Japan needed words for everything Western, and the post-war years brought English by the shipload. These words were, by definition, not ordinary Japanese.',
-        mn: 'Мэйжийн үеийн Японд өрнөдийн бүх зүйлийг нэрлэх үг хэрэгтэй болж, дайны дараах жилүүдэд англи үг тоо томшгүй олноор нэвтэрсэн. Эдгээр нь угаасаа энгийн япон үг байгаагүй.'
+        mn: 'Мэйжийн үед Японд өрнөдөөс орж ирсэн бүх зүйлийг нэрлэх үг хэрэгтэй болжээ. Дайны дараа англи үг улам олноор нэвтэрсэн. Эдгээр нь угаасаа япон үг биш байв.'
     },
-    'origins.why4.h': { en: 'They went into the script that already meant "not ordinary"', mn: 'Тэр үгс «энгийн биш» гэсэн утгатай бичигтээ очсон' },
+    'origins.why4.h': { en: 'They went into the script that already meant "not ordinary"', mn: 'Эдгээр үгийг «энгийн биш» гэсэн утгатай бичгээр бичих болсон' },
     'origins.why4.p': {
         en: 'No committee decided this. The words needed somewhere to go, and katakana was already doing that job.',
-        mn: 'Үүнийг ямар ч хороо суугаад шийдээгүй. Тэр үгсийг ямар нэг бичгээр бичих ёстой байсан бөгөөд катакана уг үүргийг аль хэдийн гүйцэтгэж байлаа.'
+        mn: 'Үүнийг хэн нэгэн тусгайлан шийдээгүй. Шинэ үгсийг ямар нэг бичгээр бичих шаардлагатай байсан бөгөөд катакана энэ үүргийг аль хэдийн гүйцэтгэж байлаа.'
     },
     'origins.why.verdict': {
         en: '<strong>So katakana doesn\'t mean "English".</strong> It means "this word is set apart" — which is also why it takes animal and plant names in biology, onomatopoeia like ドキドキ, company names, and emphasis, the way italics work in Mongolian or English. Foreign words are the biggest group in that category, not the definition of it.',
-        mn: '<strong>Тэгэхээр катакана нь «англи» гэсэн утгатай биш.</strong> «Энэ үг тусдаа» гэсэн утгатай — тиймээс биологид амьтан, ургамлын нэр, ドキドキ мэтийн дуу дуурайх үг, компанийн нэр, мөн онцлон тэмдэглэхэд ч катакана хэрэглэдэг. Монгол, англи хэлэнд налуу үсэг ямар үүрэг гүйцэтгэдэгтэй яг адил. Гадаад үг бол энэ ангиллын хамгийн том хэсэг нь болохоос ангилал нь өөрөө биш.'
+        mn: '<strong>Тэгэхээр катакана «англи үг» гэсэн утгатай биш.</strong> Харин «энэ үг бусдаасаа ялгаатай» гэсэн утгатай. Тиймээс биологид амьтан, ургамлын нэр, ドキドキ мэтийн дуу дуурайх үг, компанийн нэрийг бичихдээ, мөн үгийг онцлохдоо катаканаг хэрэглэдэг. Энэ нь монгол, англи бичигт налуу үсгийн гүйцэтгэдэг үүрэгтэй адил юм. Гадаад үг бол энэ бүлгийн хамгийн том хэсэг, гэхдээ цорын ганц хэсэг нь биш.'
     },
 
     // --- next steps -----------------------------------------------------------
     'origins.next.h': { en: 'Where to go next', mn: 'Цаашид юу хийх вэ?' },
     'origins.next.sub': {
         en: 'You now know what the three scripts are for. These tools pick up from here.',
-        mn: 'Гурван бичиг тус бүр юунд зориулагдсаныг та одоо мэдлээ. Дараагийн алхам бол эдгээр хэрэгсэл.'
+        mn: 'Та гурван бичиг тус бүрийн үүргийг мэдэж авлаа. Одоо эдгээр хэрэгслээр дадлага хийгээрэй.'
     },
     'origins.next.game': {
         en: 'Connect Japanese words to their Mongolian meanings. Start at N5.',
@@ -329,10 +329,10 @@ Object.assign(window.I18N_STRINGS, {
     },
     'origins.next.phonetics': {
         en: 'Kanji that share a component usually share a reading. Learn them in groups.',
-        mn: 'Ижил язгууртай ханзууд ихэвчлэн ижил уншлагатай байдаг. Бүлгээр нь сурвал хурдан.'
+        mn: 'Ижил язгууртай ханзууд ихэвчлэн ижил уншлагатай байдаг. Бүлгээр нь сурвал илүү хурдан цээжилнэ.'
     },
     'origins.next.reading': {
         en: 'Read passages aloud and watch the highlight follow your voice.',
-        mn: 'Текстийг чангаар уншихад тодотгол дуу хоолойг чинь дагана.'
+        mn: 'Бичвэрийг чангаар уншихад тодотгол таны дууг дагаж шилжинэ.'
     },
 });
