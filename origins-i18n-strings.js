@@ -59,10 +59,6 @@ Object.assign(window.I18N_STRINGS, {
     },
     'origins.scripts.kata.count': { en: '46 signs', mn: '46 тэмдэг' },
 
-    'origins.demo.reading': {
-        en: 'Watashi wa Mongoru de nihongo o benkyō shimasu.',
-        mn: 'Ваташи ва Монгору дэ нихонго о бэнкёо шимасу.'
-    },
     'origins.demo.gloss': { en: '“I study Japanese in Mongolia.”', mn: '«Би Монголд япон хэл сурдаг.»' },
     'origins.demo.read': {
         en: 'The <b class="ss-kanji">kanji</b> carry the meanings — <em>I</em>, <em>Japanese</em>, <em>study</em>. The <b class="ss-hira">hiragana</b> between them say who is doing what to what. The one <b class="ss-kata">katakana</b> word is the one that came from outside. Every Japanese sentence you will ever read is this same division of labour.',
@@ -210,27 +206,16 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- kana section ---------------------------------------------------------
     'origins.kana.h': { en: '3 · The Japanese alphabet', mn: '3 · Япон хэлний цагаан толгой' },
-    'origins.kana.sub': {
-        en: 'Tap any tile to see its romaji and the character it was cut down from. Hiragana and katakana share a sound, so they share a tile.',
-        mn: 'Аль нэг нүд дээр дарвал тухайн үсгийн дуудлага, гарал үүслийн ханз харагдана. Хирагана, катакана хоёр ижил дуудлагатай тул нэг нүдэнд хамт байрлана.'
-    },
     'origins.legend.hiragana': { en: 'hiragana', mn: 'хирагана' },
     'origins.legend.katakana': { en: 'katakana', mn: 'катакана' },
-    'origins.legend.mongolian': { en: 'Mongolian', mn: 'монгол' },
     'origins.legend.kanji': { en: 'source kanji', mn: 'гарал ханз' },
 
     // The section bar, and the wall's own controls.
-    'origins.bar.label': { en: 'Page sections', mn: 'Хуудасны хэсгүүд' },
-    'origins.bar.scripts': { en: 'Three scripts', mn: 'Гурван бичиг' },
     'origins.bar.chronology': { en: 'Chronology', mn: 'Он цагийн товчоон' },
-    'origins.bar.kana': { en: 'The kana wall', mn: 'Канагийн хана' },
-    'origins.bar.why': { en: 'Why katakana', mn: 'Яагаад катакана' },
-    'origins.kana.show': { en: 'Shown on the wall', mn: 'Ханан дээр харуулах' },
     'origins.kana.shapeNote': {
         en: 'Each vowel row has its own shape — three sides for the a- row, then four, five, six, and the circle the sequence was heading for. A tile tells you its vowel before you read it.',
         mn: 'Эгшиг бүр өөрийн хэлбэртэй: «а» мөр гурвалжин, «и» мөр дөрвөлжин, «у» мөр таван өнцөгт, «э» мөр зургаан өнцөгт, «о» мөр дугуй. Тиймээс үсгийг уншихаас өмнө аль эгшигтэйг нь хэлбэрээр нь таньж болно.'
     },
-    'origins.desk.empty': { en: 'Pick a tile from the wall.', mn: 'Ханан дээрх нүднээс сонгоно уу.' },
     'origins.desk.hira': { en: 'hiragana', mn: 'хирагана' },
     'origins.desk.hiraHow': { en: 'a whole character, worn smooth by cursive', mn: 'бүтэн ханз, бичмэл хэлбэрээр жигдэрсэн' },
     'origins.desk.kata': { en: 'katakana', mn: 'катакана' },
@@ -239,20 +224,10 @@ Object.assign(window.I18N_STRINGS, {
         en: 'The two kana of one sound usually come from the same kanji, sometimes from two different ones. Even from the same kanji they look unalike: hiragana smooths the whole character, katakana keeps one piece of it.',
         mn: 'Нэг дуудлагатай хоёр үсэг ихэвчлэн нэг ханзнаас, заримдаа өөр өөр ханзнаас гаралтай. Нэг ханзнаас гаралтай ч хирагана бүтэн ханзыг гүйлгэж бичсэн, катакана ханзны нэг хэсгийг авсан тул хоорондоо төстэй биш байдаг.'
     },
-    'origins.desk.keys': { en: 'The arrow keys move along the wall.', mn: 'Сумтай товчоор ханан дээгүүр шилжинэ.' },
     // Stroke order in the desk (2026-11-29). Claude's drafts, NOT owner copy: open to the owner's
     // rewrite. 'зураас' follows the Dictionary's dict.strokes; the Mongolian is unreviewed.
-    'origins.desk.strokes': { en: 'Stroke order', mn: 'Зураасны дараалал' },
-    'origins.desk.strokeAgain': { en: 'Draw again', mn: 'Дахин зурах' },
-    'origins.desk.strokeNumbers': { en: 'Stroke numbers', mn: 'Зураасны дугаар' },
-    'origins.desk.strokeTally': { en: '{n} / {t} strokes', mn: '{n} / {t} зураас' },
-    'origins.desk.strokeAlt': { en: '{c} drawn stroke by stroke', mn: '{c} үсгийг зураас зураасаар нь зурж байна' },
 
     'origins.notes.h': { en: 'The eight that need a note', mn: 'Тайлбар хэрэгтэй найман дуудлага' },
-    'origins.notes.sub': {
-        en: 'Most of the table is a clean swap. These are where the Mongolian letter is close but not exact — and three of them are where you start ahead of English speakers.',
-        mn: 'Хүснэгтийн ихэнх нь шууд солигдоно. Эдгээр нь монгол үсэг ойролцоо ч яг таарахгүй тохиолдлууд — гурвыг нь та англи хэлтнээс илүү амархан хэлнэ.'
-    },
     'origins.note.tsu': {
         en: 'English has no ts- at the start of a word, so learners from English struggle badly here. You already have ц. This one is free.',
         mn: 'Англи хэлэнд үгийн эхэнд «ts» авиа байдаггүй тул англи хэлтнүүд энэ дуудлагад ихэд бэрхшээдэг. Монгол хэлэнд «ц» авиа байдаг тул танд энэ дуудлага хүндрэлгүй.'
@@ -335,4 +310,370 @@ Object.assign(window.I18N_STRINGS, {
         en: 'Read passages aloud and watch the highlight follow your voice.',
         mn: 'Бичвэрийг чангаар уншихад тодотгол таны дууг дагаж шилжинэ.'
     },
+
+    // ==================================================================================
+    // THE 2026-12 REBUILD: three views (Онол / Түүх / Дадлага), each of three parts.
+    // EVERY MONGOLIAN STRING BELOW IS A DRAFT BY CLAUDE, written to the audited copy's style
+    // (short sentences, narrative past, no suffix hyphens on kanji or quotes) and open to the
+    // owner's rewrite, like set.* and tools/grammar-foundation.json. The audited strings above
+    // are reused where they fit and are never changed.
+    // ==================================================================================
+
+    // --- the view switcher and the three parts of each view ---------------------------
+    'origins.view.nav': { en: 'Page sections', mn: 'Хуудасны хэсгүүд' },
+    'origins.view.theory': { en: 'Theory', mn: 'Онол' },
+    'origins.view.theoryDesc': { en: 'What the three scripts do, and how kana sound', mn: 'Гурван бичгийн үүрэг, кана үсгийн дуудлага' },
+    'origins.view.history': { en: 'History', mn: 'Түүх' },
+    'origins.view.historyDesc': { en: 'How kana grew out of kanji', mn: 'Кана үсэг ханзнаас үүссэн түүх' },
+    'origins.view.practice': { en: 'Practice', mn: 'Дадлага' },
+    'origins.view.practiceDesc': { en: 'Writing kana, and the rules for kanji', mn: 'Кана бичих дасгал, ханз бичих дүрэм' },
+    'origins.parts.label': { en: 'The three parts of this view', mn: 'Энэ хэсгийн гурван бүлэг' },
+    'origins.parts.mini': { en: 'Parts', mn: 'Бүлгүүд' },
+    'origins.part.scripts': { en: 'The three scripts', mn: 'Гурван бичиг' },
+    'origins.part.deep': { en: 'Deep dive', mn: 'Гүнзгий судлах' },
+    'origins.part.alphabet': { en: 'The alphabet', mn: 'Цагаан толгой' },
+    'origins.part.th1': { en: 'Their jobs in a sentence', mn: 'Өгүүлбэр дэх үүрэг' },
+    'origins.part.th2': { en: 'Use and manners', mn: 'Хэрэглээ, ёс заншил' },
+    'origins.part.th3': { en: 'Kana and their sounds', mn: 'Кана, дуудлага' },
+    'origins.part.hi1': { en: 'Origins', mn: 'Гарал үүсэл' },
+    'origins.part.hi2': { en: 'Timeline', mn: 'Он цагийн товчоон' },
+    'origins.part.hi3': { en: 'The kanji behind each kana', mn: 'Кана бүрийн эх ханз' },
+    'origins.part.pr1': { en: 'Writing tips', mn: 'Бичих зөвлөгөө' },
+    'origins.part.pr2': { en: 'Speed typing', mn: 'Хурдан бичих' },
+    'origins.part.pr3': { en: 'Learn to write', mn: 'Бичиж сурах' },
+
+    // --- Онол 01: the sentence demo ------------------------------------------------
+    'origins.demo.modeLabel': { en: 'View as', mn: 'Харах хэлбэр' },
+    'origins.demo.sentence': { en: 'Sentence', mn: 'Өгүүлбэр' },
+    'origins.demo.chart': { en: 'Sort by script', mn: 'Бичгээр ангилах' },
+    'origins.demo.hint': { en: 'Tap a word, a column or the name of a script.', mn: 'Үг, багана эсвэл бичгийн нэр дээр дарж үзээрэй.' },
+
+    // --- Онол 02: four topics --------------------------------------------------------
+    'origins.deep.h': { en: 'Everyday use', mn: 'Өдөр тутмын хэрэглээ' },
+    'origins.deep.sub': { en: 'Numbers, manners, and writing today.', mn: 'Тоо баримт, ёс заншил, орчин үеийн хэрэглээ.' },
+    'origins.deck.label': { en: 'Topics', mn: 'Сэдвүүд' },
+    'origins.deck.prev': { en: 'Previous topic', mn: 'Өмнөх сэдэв' },
+    'origins.deck.next': { en: 'Next topic', mn: 'Дараагийн сэдэв' },
+    'origins.deck.t1': { en: 'Shares', mn: 'Хувь хэмжээ' },
+    'origins.deck.t2': { en: 'More katakana', mn: 'Катакана өсөлт' },
+    'origins.deck.t3': { en: 'Names and work', mn: 'Нэр, ажил' },
+    'origins.deck.t4': { en: 'Messages', mn: 'Мессеж' },
+
+    'origins.share.h': { en: 'How much of each script is used?', mn: 'Аль бичиг хэр их хэрэглэгддэг вэ?' },
+    'origins.share.p': {
+        en: 'Out of every 100 characters of Japanese text, 49 are hiragana, 30 kanji and 7 katakana. The other 14 are punctuation, digits and Latin letters. The mix changes with the kind of text.',
+        mn: 'Япон бичвэрийн 100 тэмдэгт тутмын 49 нь хирагана, 30 нь ханз, 7 нь катакана. Үлдсэн 14 нь цэг, таслал, тоо, латин үсэг. Энэ харьцаа бичвэрийн төрлөөс хамаарч өөрчлөгддөг.'
+    },
+    'origins.share.f1': { en: '<b>Laws and newspapers</b> use the most kanji.', mn: '<b>Хууль, сонинд</b> ханз хамгийн их.' },
+    'origins.share.f2': {
+        en: '<b>Poetry and parliamentary records</b> lean on hiragana. A parliamentary record is speech written down.',
+        mn: '<b>Яруу найраг, хурлын тэмдэглэлд</b> хирагана их. Хурлын тэмдэглэл бол яриаг бичгээр буулгасан бичвэр.'
+    },
+    'origins.share.f3': { en: '<b>Magazines and blogs</b> use the most katakana.', mn: '<b>Сэтгүүл, блогт</b> катакана их.' },
+    'origins.share.figH': { en: '100 characters of each kind of text', mn: 'Бичвэрийн төрөл бүрийн 100 тэмдэгт' },
+    'origins.share.sort': { en: 'Sort', mn: 'Эрэмбэлэх' },
+    'origins.share.aria': {
+        en: 'The share of hiragana, kanji, katakana and other characters in each kind of text. The numbers are in the table below.',
+        mn: 'Бичвэрийн төрөл бүрт хирагана, ханз, катакана, бусад тэмдэгтийн эзлэх хувь. Тоог доорх хүснэгтээс харна уу.'
+    },
+    'origins.share.table': { en: 'Show as a table', mn: 'Хүснэгтээр харах' },
+    'origins.share.kind': { en: 'Kind of text', mn: 'Бичвэрийн төрөл' },
+    'origins.share.src': {
+        en: 'Source: National Institute for Japanese Language and Linguistics (NINJAL), the BCCWJ corpus. Yamazaki Makoto, 2022.',
+        mn: 'Эх сурвалж: Японы хэл, хэл шинжлэлийн үндэсний хүрээлэн (NINJAL), BCCWJ корпус. Ямазаки Макото, 2022.'
+    },
+    'origins.reg.0': { en: 'All text', mn: 'Бүх бичвэр' },
+    'origins.reg.1': { en: 'Books', mn: 'Ном' },
+    'origins.reg.2': { en: 'Newspapers', mn: 'Сонин' },
+    'origins.reg.3': { en: 'Magazines', mn: 'Сэтгүүл' },
+    'origins.reg.4': { en: 'Blogs', mn: 'Блог' },
+    'origins.reg.5': { en: 'Q&A sites', mn: 'Асуулт хариултын сайт' },
+    'origins.reg.6': { en: 'Textbooks', mn: 'Сурах бичиг' },
+    'origins.reg.7': { en: 'Laws', mn: 'Хууль' },
+    'origins.reg.8': { en: 'Poetry', mn: 'Яруу найраг' },
+    'origins.reg.9': { en: 'Parliamentary records', mn: 'Парламентын хурлын тэмдэглэл' },
+    'origins.seg.hira': { en: 'Hiragana', mn: 'Хирагана' },
+    'origins.seg.kanji': { en: 'Kanji', mn: 'Ханз' },
+    'origins.seg.kata': { en: 'Katakana', mn: 'Катакана' },
+    'origins.seg.other': { en: 'Other: punctuation, digits, Latin', mn: 'Бусад: цэг, тоо, латин' },
+
+    'origins.trend.h': { en: 'Katakana keeps growing', mn: 'Катакана улам олширч байна' },
+    'origins.trend.p1': {
+        en: 'Katakana mostly writes words borrowed from other languages. In 1956, 2.9% of the words in magazines were loanwords. By 1994 it was 12.2%, four times as many.',
+        mn: 'Катаканаар голдуу гадаад гаралтай үгийг бичдэг. 1956 онд сэтгүүлийн үгийн 2.9% нь гадаад үг байв. 1994 онд энэ нь 12.2% болж, 4 дахин өсчээ.'
+    },
+    'origins.trend.p2': {
+        en: 'In newspapers, 9.4% of all characters are katakana: most in the sports pages, least in the editorials.',
+        mn: 'Сонинд катакана нийт тэмдэгтийн 9.4% байдаг. Спортын мэдээнд хамгийн их, редакцийн нийтлэлд хамгийн бага.'
+    },
+    'origins.trend.aside': {
+        en: 'More loanwords make things harder for older readers. In 2020, during the pandemic, many people criticised words like <span lang="ja">オーバーシュート</span> (overshoot) and <span lang="ja">ロックダウン</span> (lockdown) as hard to understand.',
+        mn: 'Гадаад үг олширсон нь ахмад хүмүүст хүндрэл учруулдаг. 2020 онд цар тахлын үеэр <span lang="ja">オーバーシュート</span>, <span lang="ja">ロックダウン</span> зэрэг үгийг ойлгомжгүй гэж олон хүн шүүмжилсэн.'
+    },
+    'origins.trend.fig1': { en: 'Loanwords as a share of words in magazines', mn: 'Сэтгүүлийн үгийн дунд гадаад үгийн эзлэх хувь' },
+    'origins.trend.fig2': { en: 'Katakana as a share of characters, by newspaper section', mn: 'Сонины булан бүрт катаканагийн эзлэх хувь' },
+    'origins.trend.year': { en: '{y}', mn: '{y} он' },
+    'origins.trend.avg': { en: 'Average {v}%', mn: 'Дундаж {v}%' },
+    'origins.trend.src': {
+        en: 'Sources: Yamazaki and Onuma, 2004 (magazine surveys of 1956 and 1994); Kiryu Rika, NINJAL report 126 (the Mainichi Shimbun, 1994–2003); nippon.com, 2020 (the words of the pandemic).',
+        mn: 'Эх сурвалж: Ямазаки, Онума, 2004 (сэтгүүлийн 1956, 1994 оны судалгаа); Кирю Рика, NINJAL-ын 126 дугаар тайлан («Мэйничи» сонин, 1994–2003); nippon.com, 2020 (цар тахлын үеийн үгс).'
+    },
+    'origins.paper.0': { en: 'Sports', mn: 'Спорт' },
+    'origins.paper.1': { en: 'Arts and entertainment', mn: 'Урлаг, шоу' },
+    'origins.paper.2': { en: 'International', mn: 'Олон улс' },
+    'origins.paper.3': { en: 'General news', mn: 'Ерөнхий мэдээ' },
+    'origins.paper.4': { en: 'Science', mn: 'Шинжлэх ухаан' },
+    'origins.paper.5': { en: 'Editorials', mn: 'Редакцийн нийтлэл' },
+    'origins.paper.6': { en: 'Page two', mn: 'Хоёрдугаар нүүр' },
+
+    'origins.manners.h': { en: 'Names, work and style: which script, when?', mn: 'Нэр, ажил, хэв маяг: аль бичгийг хэзээ сонгох вэ?' },
+    'origins.manners.name.h': { en: 'Names', mn: 'Нэр' },
+    'origins.manners.name.p1': {
+        en: 'A child’s name can be chosen from 2999 kanji, plus hiragana and katakana. A name in kanji is hard to read at a glance, so forms have a <span lang="ja">フリガナ</span> line where you write it again in katakana.',
+        mn: 'Хүүхдэд нэр өгөхдөө 2999 ханз, хирагана, катаканаас сонгож болно. Ханзаар бичсэн нэрийн уншлагыг тааж мэдэхэд хэцүү тул маягт бөглөхдөө <span lang="ja">フリガナ</span> гэсэн мөрөнд катаканаар бичнэ.'
+    },
+    'origins.manners.name.p2': {
+        en: 'Foreign names are written in katakana: Batbayar becomes <span lang="ja" class="kata">バトバヤル</span>. Getting the kanji of someone’s name wrong is rude, so check it carefully.',
+        mn: 'Гадаад хүний нэрийг катаканаар бичдэг. Батбаяр гэдэг нэр <span lang="ja" class="kata">バトバヤル</span> болно. Хүний нэрийн ханзыг буруу бичих нь ёс бус хэрэг тул сайтар шалгаарай.'
+    },
+    'origins.manners.work.h': { en: 'Work', mn: 'Ажил' },
+    'origins.manners.work.p1': {
+        en: 'Official writing follows a government guideline. Under the 2010 guideline, helper words such as <span lang="ja">ください</span>, <span lang="ja">こと</span> and <span lang="ja">とき</span> are written in hiragana.',
+        mn: 'Албан бичигт засгийн газрын журмыг баримталдаг. 2010 оны журмаар <span lang="ja">ください</span>, <span lang="ja">こと</span>, <span lang="ja">とき</span> зэрэг туслах үгийг хираганаар бичнэ.'
+    },
+    'origins.manners.work.p2': {
+        en: 'All hiragana looks as if a child wrote it; too much kanji looks stiff.',
+        mn: 'Бүх үгийг хираганаар бичвэл хүүхэд бичсэн мэт, ханз хэт их бол хөшүүн харагдана.'
+    },
+    'origins.manners.style.h': { en: 'Style', mn: 'Хэв маяг' },
+    'origins.manners.style.p1': {
+        en: 'Besides loanwords, katakana marks a word for emphasis. <span lang="ja">やばい</span> written <span lang="ja">ヤバイ</span> sounds stronger.',
+        mn: 'Катаканаар гадаад үгээс гадна онцлох үгийг бичдэг. <span lang="ja">やばい</span> гэдэг үгийг <span lang="ja">ヤバイ</span> гэж бичвэл илүү хүчтэй сонсогдоно.'
+    },
+    'origins.manners.style.p2': {
+        en: 'Company and product names are often in katakana. The company named after the <span lang="ja">豊田</span> (Toyoda) family writes its name <span lang="ja" class="kata">トヨタ</span>.',
+        mn: 'Компани, бүтээгдэхүүний нэрийг катаканаар бичих нь элбэг. <span lang="ja">豊田</span> (Тоёода) овгийг компани нь <span lang="ja" class="kata">トヨタ</span> гэж бичдэг.'
+    },
+
+    // the message slide: a phone keyboard turns what you type in kana into kanji for you
+    'origins.msg.h': { en: 'On a phone, kanji are easy', mn: 'Утсаар бичихэд ханз амархан' },
+    'origins.msg.p1': {
+        en: 'Nobody draws kanji on a phone or a computer. You type a word’s sound in kana and the keyboard offers the kanji that fit. All you do is pick the right one.',
+        mn: 'Утас, компьютер дээр ханзыг зурж бичдэггүй. Үгийн дуудлагыг канаар бичихэд гар өөрөө тохирох ханзыг санал болгодог. Та зөвхөн зөвийг нь сонгоно.'
+    },
+    'origins.msg.p2': {
+        en: 'So messages are full of kanji that are hard to write by hand. Few people can write <span lang="ja">鬱</span> (29 strokes) from memory, but anyone can type it.',
+        mn: 'Тиймээс мессежид гараар бичихэд хэцүү ханз ч чөлөөтэй ордог. 29 зураастай <span lang="ja">鬱</span> ханзыг цээжээр бичиж чаддаг хүн цөөн ч утсаар хэн ч бичнэ.'
+    },
+    'origins.msg.try': { en: 'Pick one of the choices under the word.', mn: 'Үгийн доор гарч ирсэн сонголтоос нэгийг дарж үзээрэй.' },
+    'origins.msg.from': { en: 'Yuki', mn: 'Юки' },
+    'origins.msg.cands': { en: 'Conversion choices', mn: 'Хөрвүүлэх сонголт' },
+    'origins.msg.again': { en: '↺ Type it again', mn: '↺ Дахин бичих' },
+    'origins.msg.inMeaning': { en: '“Are you ready for tomorrow’s exam?”', mn: '«Маргаашийн шалгалтад бэлэн үү?»' },
+    'origins.msg.outMeaning': { en: '“Dreading it, but I’ll do my best!”', mn: '«Сэтгэл тавгүй байна, гэхдээ хичээнэ!»' },
+    'origins.msg.f1': {
+        en: '<b>1978.</b> Toshiba announced the JW-10, the first Japanese word processor. It turned kana into kanji, was the size of an office desk and cost 6.3 million yen.',
+        mn: '<b>1978 он.</b> Toshiba компани JW-10 нэртэй анхны япон текст боловсруулагчийг зарлав. Канаар бичсэнийг ханз болгон хөрвүүлдэг энэ төхөөрөмж ширээ шиг том, 6.3 сая иенийн үнэтэй байв.'
+    },
+    'origins.msg.f2': {
+        en: '<b>Today.</b> Phones guess the next word too. Type <span lang="ja">あり</span> and it offers <span lang="ja">ありがとう</span>.',
+        mn: '<b>Одоо.</b> Утас дараагийн үгийг ч таамагладаг. <span lang="ja">あり</span> гэж бичихэд <span lang="ja">ありがとう</span> гэдэг үгийг санал болгоно.'
+    },
+    'origins.msg.f3': {
+        en: '<b>Handwriting is slipping.</b> In a survey published in 2022, 90.6% said phones and computers change how language is used. The effects named most were “writing by hand less” (89.4%) and “losing the ability to write kanji correctly by hand” (89.0%).',
+        mn: '<b>Гараар бичих чадвар суларч байна.</b> 2022 онд нийтэлсэн судалгаанд оролцогчдын 90.6% нь утас, компьютер хэлний хэрэглээнд нөлөөлнө гэж хариулжээ. Хамгийн их дурдсан нөлөө нь «гараар бичих нь багасна» (89.4%), «ханзыг гараар зөв бичих чадвар суларна» (89.0%) байв.'
+    },
+    'origins.msg.src': {
+        en: 'Sources: Agency for Cultural Affairs, Public Opinion Poll on the Japanese Language, 2021 (published 2022); nippon.com (the JW-10).',
+        mn: 'Эх сурвалж: Японы Соёлын хэрэг эрхлэх газар, «Япон хэлний тухай олон нийтийн санал асуулга», 2021 (2022 онд нийтэлсэн); nippon.com (JW-10).'
+    },
+
+    // --- Онол 03 and Түүх 03: the walls and their desks --------------------------------
+    'origins.desk.noteLabel': { en: 'Note:', mn: 'Анхаарах зүйл:' },
+    'origins.desk.seeSource': { en: 'See its source kanji →', mn: 'Гарал үүслийн ханзыг харах →' },
+    'origins.desk.tryWrite': { en: 'Try writing it →', mn: 'Бичиж үзэх →' },
+    'origins.desk.toHira': { en: 'When hiragana formed ↑', mn: 'Хирагана үүссэн үе ↑' },
+    'origins.desk.toKata': { en: 'When katakana formed ↑', mn: 'Катакана үүссэн үе ↑' },
+    'origins.kanaSrc.h': { en: 'Where each kana came from', mn: 'Кана бүрийн гарал үүсэл' },
+
+    // --- Түүх 01: the family tree ----------------------------------------------------
+    'origins.tree.h': { en: 'Where the three scripts came from', mn: 'Гурван бичгийн гарал үүсэл' },
+    'origins.tree.sub': {
+        en: 'Kanji arrived from abroad, and two kinds of kana branched off from it.',
+        mn: 'Ханз гаднаас орж ирж, түүнээс хоёр төрлийн кана салбарлан үүссэн.'
+    },
+    'origins.tree.man': { en: 'Man’yōgana', mn: 'Манъёгана' },
+    'origins.tree.jump': { en: 'See it on the timeline ↓', mn: 'Он цагийн товчоонд үзэх ↓' },
+
+    // --- Түүх 02: the timeline and the why-chain ---------------------------------------
+    'origins.tl.prev': { en: 'Previous', mn: 'Өмнөх' },
+    'origins.tl.next': { en: 'Next', mn: 'Дараах' },
+    'origins.tl.play': { en: '▶ Play', mn: '▶ Тоглуулах' },
+    'origins.tl.pause': { en: '❚❚ Pause', mn: '❚❚ Зогсоох' },
+    'origins.tl.more': { en: 'More', mn: 'Дэлгэрэнгүй' },
+    'origins.lane.kanji': { en: 'kanji', mn: 'ханз' },
+    'origins.lane.man': { en: 'man’yōgana', mn: 'манъёгана' },
+    'origins.lane.loan': { en: 'loanwords', mn: 'гадаад үг' },
+    'origins.era.duoHira': { en: 'literature, everyday writing', mn: 'уран зохиол, өдөр тутмын бичиг' },
+    'origins.era.duoKata': { en: 'notes, official writing', mn: 'тэмдэглэл, албан бичиг' },
+    'origins.why.next': { en: 'Next step →', mn: 'Дараагийн алхам →' },
+    'origins.why.again': { en: '↺ From the start', mn: '↺ Эхнээс' },
+    'origins.why.vis2': { en: 'glosses · legal records · telegrams', mn: 'тайлбар · хуулийн баримт · цахилгаан мэдээ' },
+    'origins.why.vis4': { en: 'italics', mn: 'налуу үсэг' },
+
+    // --- Дадлага 01: a guide for each script --------------------------------------------
+    'origins.guide.h': { en: 'How to write each script', mn: 'Бичиг тус бүрийг хэрхэн бичих вэ?' },
+    'origins.guide.sub': {
+        en: 'The three scripts come from different places, so each is written differently.',
+        mn: 'Гурван бичиг өөр өөр гарал үүсэлтэй тул бичих арга нь ч ялгаатай.'
+    },
+    'origins.guide.hira.t1h': { en: 'Curved strokes', mn: 'Зураас нь муруй' },
+    'origins.guide.hira.t1p': { en: 'Hiragana grew out of flowing brush writing, so its strokes are soft and curved.', mn: 'Хирагана бийрийн гүйлгэн бичгээс үүссэн тул зураас нь зөөлөн, муруй.' },
+    'origins.guide.hira.t2h': { en: 'In one movement', mn: 'Нэг дор бич' },
+    'origins.guide.hira.t2p': { en: 'Write a looped stroke in one movement, without lifting the pen.', mn: 'Эргэлттэй зураасыг үзгээ өргөлгүй нэг хөдөлгөөнөөр бичнэ.' },
+    'origins.guide.hira.t3h': { en: 'Tell them apart by the ending', mn: 'Төгсгөлөөр нь ялга' },
+    'origins.guide.hira.t3p': { en: 'Look-alike kana usually differ in their last stroke.', mn: 'Төстэй үсгүүд ихэвчлэн сүүлийн зураасаараа ялгагддаг.' },
+    'origins.guide.hira.s1': { en: 'ね (ne) ends in a small loop. れ (re) ends straight, outwards. わ (wa) ends in a wide curve inwards.', mn: 'ね (нэ) төгсгөлдөө жижиг эргэлт хийнэ. れ (рэ) гадагш шулуун гарна. わ (ва) дотогш том муруйна.' },
+    'origins.guide.hira.s2': { en: 'ぬ (nu) ends in a loop; め (me) does not.', mn: 'ぬ (ну) төгсгөлдөө эргэлттэй, め (мэ) эргэлтгүй.' },
+    'origins.guide.hira.s3': { en: 'る (ru) has a loop at the bottom; ろ (ro) does not.', mn: 'る (ру) доороо эргэлттэй, ろ (ро) эргэлтгүй.' },
+    'origins.guide.kata.t1h': { en: 'Straight strokes', mn: 'Зураас нь шулуун' },
+    'origins.guide.kata.t1p': { en: 'Katakana came from pieces of kanji, so its strokes are short and straight.', mn: 'Катакана ханзын нэг хэсгээс үүссэн тул зураас нь шулуун, богино.' },
+    'origins.guide.kata.t2h': { en: 'Sharp corners', mn: 'Өнцгийг тод гарга' },
+    'origins.guide.kata.t2p': { en: 'Turn corners sharply instead of rounding them.', mn: 'Эргэх хэсгийг бөөрөнхийлөлгүй, өнцөгтэй бичнэ.' },
+    'origins.guide.kata.t3h': { en: 'Mind the direction', mn: 'Чиглэлийг анхаар' },
+    'origins.guide.kata.t3p': { en: 'Look-alike katakana differ in which way their strokes run.', mn: 'Хэлбэр нь адилхан үсгүүд зураасны чиглэлээрээ ялгагддаг.' },
+    'origins.guide.kata.s1': {
+        en: 'シ (shi) has its two short strokes on the left, ツ (tsu) along the top. シ’s long stroke goes up from the bottom; ツ’s comes down from the top.',
+        mn: 'シ (ши) үсгийн хоёр богино зураас зүүн талд, ツ (цу) үсгийнх дээд талд байрлана. シ үсгийн урт зураасыг доороос дээш, ツ үсгийнхийг дээрээс доош бичнэ.'
+    },
+    'origins.guide.kata.s2': { en: 'ソ (so) draws its long stroke downwards; ン (n) draws it upwards.', mn: 'ソ (со) үсгийн урт зураасыг дээрээс доош, ン (н) үсгийнхийг доороос дээш бичнэ.' },
+    'origins.guide.kanji.t1h': { en: 'Follow the order', mn: 'Дарааллыг баримтал' },
+    'origins.guide.kanji.t1p': { en: 'Most kanji follow the eight rules below. Know the rules and you can write a new kanji correctly too.', mn: 'Ихэнх ханз доорх найман дүрмийг дагадаг. Дүрмийг нь мэдвэл шинэ ханзыг ч зөв бичнэ.' },
+    'origins.guide.kanji.t2h': { en: 'Mind how strokes end', mn: 'Зураасны төгсгөлийг анхаар' },
+    'origins.guide.kanji.t2p': { en: 'A stroke ends in one of three ways: a stop (とめ), a hook (はね) or a sweep (はらい).', mn: 'Зураас зогсох (とめ), дэгээдэх (はね), сарних (はらい) гэсэн гурван янзаар төгсдөг.' },
+    'origins.guide.kanji.t3h': { en: 'Fit the square', mn: 'Дөрвөлжинд багтаа' },
+    'origins.guide.kanji.t3p': { en: 'Every kanji fills the same square. One with many strokes is not written any bigger.', mn: 'Ханз бүр ижил хэмжээтэй дөрвөлжинд багтана. Олон зураастай ханзыг ч томруулж бичдэггүй.' },
+    'origins.guide.kanji.s1': { en: '永 (eternity) holds all eight basic brush strokes, which is why calligraphy starts with it.', mn: '永 (мөнх) ханзад бийрийн бичгийн найман үндсэн зураас бүгд орсон байдаг. Тиймээс бийрийн бичгийг энэ ханзаар эхэлж сурдаг.' },
+    'origins.guide.kanji.s2': { en: 'とめ: the stroke stops. The vertical stroke of 十.', mn: 'とめ: зураасаа зогсоож дуусгана. 十 ханзын босоо зураас.' },
+    'origins.guide.kanji.s3': { en: 'はね: the stroke ends in a hook. The middle stroke of 小.', mn: 'はね: төгсгөлд нь дэгээ гаргана. 小 ханзын голын зураас.' },
+    'origins.guide.kanji.s4': { en: 'はらい: the stroke thins out as the pen lifts. Both strokes of 人.', mn: 'はらい: үзгээ өргөх зуураа сарниулж дуусгана. 人 ханзын хоёр зураас.' },
+    'origins.rules.h': { en: 'Eight rules of kanji stroke order', mn: 'Ханз бичих найман дүрэм' },
+    'origins.rules.sub': {
+        en: 'You don’t need to memorise every kanji’s stroke order. Most follow these rules. Tap an example to draw it again.',
+        mn: 'Ханз бүрийн зураасны дарааллыг тусад нь цээжлэх шаардлагагүй. Ихэнх ханз эдгээр дүрмийг дагадаг. Жишээн дээр дарвал дахин зурагдана.'
+    },
+    'origins.rule1.h': { en: 'Top to bottom', mn: 'Дээрээс доош' },
+    'origins.rule1.p': { en: 'Start with the top stroke and work down.', mn: 'Дээд зураасаас эхэлж, доош нь дараалан бичнэ.' },
+    'origins.rule2.h': { en: 'Left to right', mn: 'Зүүнээс баруун' },
+    'origins.rule2.p': { en: 'Write the left-hand strokes and parts first.', mn: 'Зүүн талын зураас, хэсгийг эхэлж бичнэ.' },
+    'origins.rule3.h': { en: 'Across, then down', mn: 'Хэвтээ, дараа нь босоо' },
+    'origins.rule3.p': { en: 'Where a horizontal and a vertical stroke cross, the horizontal comes first.', mn: 'Хэвтээ, босоо зураас огтлолцвол хэвтээг нь эхэлж бичнэ.' },
+    'origins.rule4.h': { en: 'Middle first', mn: 'Голыг нь түрүүлж' },
+    'origins.rule4.p': { en: 'In a symmetrical kanji the middle stroke comes first, then the two sides.', mn: 'Тэгш хэмтэй ханзын голын зураасыг эхэлж, дараа нь хоёр талыг бичнэ.' },
+    'origins.rule5.h': { en: 'Outside, then inside', mn: 'Гаднаас дотогш' },
+    'origins.rule5.p': { en: 'Write the left, top and right of a frame, then what is inside, and close the bottom last.', mn: 'Эхлээд хүрээний зүүн, дээд, баруун талыг, дараа нь дотор талыг бичиж, доод зураасыг хамгийн сүүлд бичнэ.' },
+    'origins.rule6.h': { en: 'Left sweep first', mn: 'Зүүн тийш налуу нь түрүүлнэ' },
+    'origins.rule6.p': { en: 'A stroke sweeping down to the left comes before one sweeping down to the right.', mn: 'Зүүн доош налсан зураасыг баруун доош налсан зураасаас өмнө бичнэ.' },
+    'origins.rule7.h': { en: 'Piercing stroke last', mn: 'Нэвт гарах зураас сүүлд' },
+    'origins.rule7.p': { en: 'A stroke that cuts through the whole kanji is written last.', mn: 'Ханзыг бүхэлд нь нэвт огтолсон зураасыг хамгийн сүүлд бичнэ.' },
+    'origins.rule8.h': { en: 'Shorter first', mn: 'Богино нь түрүүлнэ' },
+    'origins.rule8.p': { en: '右 starts with ノ but 左 with 一: of the two strokes, the shorter one goes first.', mn: '右 ханзад ノ, 左 ханзад 一 зураас эхэлнэ. Хоёр зураасаас аль богино нь түрүүлдэг.' },
+
+    // --- Дадлага 02: speed typing ----------------------------------------------------------
+    'origins.type.h': { en: 'Speed typing', mn: 'Хурдан бичих дасгал' },
+    'origins.type.sub': {
+        en: 'To type Japanese on a computer, you spell the sounds in Latin letters and they turn into kana. Type the words in Latin letters, and set your own time and mistake limit.',
+        mn: 'Япон хэлээр компьютерт бичихдээ дуудлагыг латин үсгээр бичихэд кана болж хувирдаг. Үгийг латин үсгээр бичиж, хугацаа, алдааны хязгаараа өөрөө тохируулаарай.'
+    },
+    'origins.type.what': { en: 'What to type', mn: 'Юу бичих' },
+    'origins.type.letters': { en: 'Letters', mn: 'Үсэг' },
+    'origins.type.hiraWords': { en: 'Hiragana words', mn: 'Хирагана үг' },
+    'origins.type.kataWords': { en: 'Katakana words', mn: 'Катакана үг' },
+    'origins.type.time': { en: 'Time', mn: 'Хугацаа' },
+    'origins.type.sec': { en: '{n} s', mn: '{n} сек' },
+    'origins.type.limit': { en: 'Mistake limit', mn: 'Алдааны хязгаар' },
+    'origins.type.unlimited': { en: 'No limit', mn: 'Хязгааргүй' },
+    'origins.type.correct': { en: 'Correct kana', mn: 'Зөв кана' },
+    'origins.type.misses': { en: 'Mistakes', mn: 'Алдаа' },
+    'origins.type.field': { en: 'Type here in Latin letters', mn: 'Латин үсгээр бичих талбар' },
+    'origins.type.placeholder': { en: 'Click here and type', mn: 'Энд дарж бичээрэй' },
+    'origins.type.start': { en: '▶ Start', mn: '▶ Эхлэх' },
+    'origins.type.finish': { en: '■ Finish', mn: '■ Дуусгах' },
+    'origins.type.hint': { en: 'Show Latin letters', mn: 'Латин үсгийг харуулах' },
+    'origins.type.help': {
+        en: 'The clock starts with your first letter. Kana typed with a Japanese keyboard count too.',
+        mn: 'Эхний үсгээ бичмэгц цаг явж эхэлнэ. Японы гарын горимоор кана бичвэл бас тооцно.'
+    },
+    'origins.type.level': { en: 'Level {n}', mn: 'Түвшин {n}' },
+    'origins.type.mult': { en: 'points ×{m}', mn: 'оноо ×{m}' },
+    'origins.type.next': { en: 'Next: {w}', mn: 'Дараа нь: {w}' },
+    'origins.type.endLimit': { en: 'Too many mistakes.', mn: 'Алдааны хязгаар хэтэрлээ.' },
+    'origins.type.endTime': { en: 'Time is up.', mn: 'Хугацаа дууслаа.' },
+    'origins.type.endSelf': { en: 'You finished the round.', mn: 'Дасгалыг дуусгалаа.' },
+    'origins.type.points': { en: 'points', mn: 'оноо' },
+    'origins.type.record': { en: 'New best!', mn: 'Шинэ дээд амжилт!' },
+    'origins.type.perMin': { en: 'Per minute', mn: 'Минутад' },
+    'origins.type.kanaN': { en: '{n} kana', mn: '{n} кана' },
+    'origins.type.acc': { en: 'Accuracy', mn: 'Нарийвчлал' },
+    'origins.type.lvl': { en: 'Level', mn: 'Түвшин' },
+    'origins.type.rankUp': { en: 'New rank: <b>{r}</b>', mn: 'Цол ахилаа: <b>{r}</b>' },
+    'origins.type.again': { en: '↺ Again', mn: '↺ Дахин' },
+    'origins.type.harder': { en: 'Next level →', mn: 'Дараагийн түвшин →' },
+    'origins.type.ready': {
+        en: 'Accuracy is above 95%. Try a tighter mistake limit or a shorter time.',
+        mn: 'Нарийвчлал 95%-иас дээш байна. Алдааны хязгаарыг чангалах эсвэл хугацааг богиносгоод үзээрэй.'
+    },
+    'origins.type.progress': { en: 'Your progress', mn: 'Таны ахиц' },
+    'origins.type.xp': { en: '{n} points', mn: '{n} оноо' },
+    'origins.type.nextRank': { en: 'next rank at {n}', mn: 'дараагийн цол {n}' },
+    'origins.type.toNext': { en: 'Progress to the next rank', mn: 'Дараагийн цол хүртэл' },
+    'origins.type.bestH': { en: 'Best with these settings', mn: 'Энэ тохиргооны дээд амжилт' },
+    'origins.type.bestLine': { en: '<b>{s}</b> points · {k} kana a minute · {a}%', mn: '<b>{s}</b> оноо · минутад {k} кана · {a}%' },
+    'origins.type.none': { en: 'No attempts yet.', mn: 'Одоохондоо оролдлого алга.' },
+    'origins.type.lastH': { en: 'Recent rounds ({n})', mn: 'Сүүлийн {n} оролдлого' },
+    'origins.type.sparkAria': { en: 'Scores of recent rounds: {list}', mn: 'Сүүлийн оролдлогын оноо: {list}' },
+    'origins.type.firstHint': { en: 'Finish a first round to see it here.', mn: 'Эхний оролдлогоо хийгээд энд харна уу.' },
+    'origins.type.formula': {
+        en: 'Points = correct kana × 10 × accuracy × the level’s multiplier. The shorter the time and the tighter the mistake limit, the higher the level.',
+        mn: 'Оноо = зөв кана × 10 × нарийвчлал × түвшний үржвэр. Хугацаа богино, алдааны хязгаар чанга байх тусам түвшин өндөр.'
+    },
+    'origins.rank.0': { en: 'Beginner', mn: 'Эхлэгч' },
+    'origins.rank.1': { en: 'Learner', mn: 'Суралцагч' },
+    'origins.rank.2': { en: 'Trainee', mn: 'Дадлагажигч' },
+    'origins.rank.3': { en: 'Practised', mn: 'Гаршсан' },
+    'origins.rank.4': { en: 'Fast hands', mn: 'Хурдан гар' },
+    'origins.rank.5': { en: 'Master', mn: 'Мастер' },
+
+    // --- Дадлага 03: the drawing pad -------------------------------------------------------
+    'origins.draw.h': { en: 'Learn to write the alphabet', mn: 'Цагаан толгойгоо бичиж сурах' },
+    'origins.draw.sub': {
+        en: 'Watch the stroke order on the model first, then write it yourself in the pad beside it. Each stroke is checked by where it starts and ends, and your score is saved.',
+        mn: 'Эхлээд жишээн дээрх зураасны дарааллыг ажиглаад, дараа нь хажуугийн талбарт өөрөө бичээрэй. Зураас бүрийн эхлэх, төгсөх цэгийг шалгаж, оноог тань хадгална.'
+    },
+    'origins.draw.replay': { en: '↻ Show again', mn: '↻ Дахин үзүүлэх' },
+    'origins.draw.pick': { en: 'Choose another character', mn: 'Өөр үсэг сонгох' },
+    'origins.draw.pad': { en: 'Writing pad', mn: 'Бичих талбар' },
+    'origins.draw.undo': { en: '↶ Undo', mn: '↶ Буцаах' },
+    'origins.draw.clear': { en: 'Clear', mn: 'Арилгах' },
+    'origins.draw.ghost': { en: 'Show the model', mn: 'Загвар харуулах' },
+    'origins.draw.next': { en: 'Next character →', mn: 'Дараагийн үсэг →' },
+    'origins.draw.close': { en: 'Close', mn: 'Хаах' },
+    'origins.draw.strokes': { en: '{n} strokes', mn: '{n} зураас' },
+    'origins.draw.start': { en: 'Start with the first stroke.', mn: 'Эхний зураасаас эхлээрэй.' },
+    'origins.draw.redo': { en: '{n} of the strokes need another try.', mn: '{n} зураасыг дахин бичээд үзээрэй.' },
+    'origins.draw.perfect': { en: 'Well done! Every stroke is right.', mn: 'Маш сайн! Бүх зураас зөв байна.' },
+    'origins.draw.extra': { en: 'Too many strokes. This one has {n}.', mn: 'Зураас илүү байна. Энэ үсэг {n} зураастай.' },
+    'origins.draw.best': { en: 'Best {b} · tries {n}', mn: 'Дээд оноо {b} · {n} оролдлого' },
+    'origins.draw.tried': { en: '{n} tried · average {a}', mn: '{n} үсэг оролдсон · дундаж {a} оноо' },
+    'origins.draw.note': {
+        en: 'A character counts as learned at 70 points or more. Scores are kept on this device.',
+        mn: '70-аас дээш оноо авсан үсгийг сурсанд тооцно. Оноо энэ төхөөрөмжид хадгалагдана.'
+    },
+    'origins.kg.0': { en: 'Brush basics', mn: 'Бийрийн бичгийн үндэс' },
+    'origins.kg.1': { en: 'Numbers', mn: 'Тоо' },
+    'origins.kg.2': { en: 'Time', mn: 'Цаг хугацаа' },
+    'origins.kg.3': { en: 'People and the body', mn: 'Хүн, бие' },
+    'origins.kg.4': { en: 'Nature', mn: 'Байгаль' },
+    'origins.kg.5': { en: 'Place and size', mn: 'Байрлал, хэмжээ' },
+    'origins.kg.6': { en: 'School and actions', mn: 'Сургууль, үйл' },
 });

@@ -68,20 +68,21 @@ module.exports = async function run(page, assert, baseUrl) {
 
     // --- Kana Origins ---
     await page.goto(baseUrl + '/origins.html', { waitUntil: 'networkidle' });
-    await page.locator('#kana-wall .kana-stone[data-v="0"][data-c="2"]').click();   // さ サ
-    await page.waitForSelector('#kana-desk .kd-strokes figure.is-hira .sd-sheet');
+    // Theory's wall: the picked kana's desk draws both of its forms
+    await page.locator('#th-wall .op-tile[data-c="2"][data-v="0"]').click();   // さ サ
+    await page.waitForSelector('#th-sh-h svg .sd-stroke');
     const desk = await page.evaluate(() => ({
-        hira: document.querySelectorAll('#kana-desk figure.is-hira .sd-stroke').length,
-        kata: document.querySelectorAll('#kana-desk figure.is-kata .sd-stroke').length,
-        note: !!document.querySelector('#kana-desk .kd-note'),
+        hira: document.querySelectorAll('#th-sh-h .sd-stroke').length,
+        kata: document.querySelectorAll('#th-sh-k .sd-stroke').length,
     }));
     assert.strictEqual(desk.hira, KANA_STROKES['さ'].s.length, 'さ draws all its strokes');
     assert.strictEqual(desk.kata, KANA_STROKES['サ'].s.length, 'サ draws all its strokes');
-    assert.ok(desk.note, "the desk's own note stays");
-    await page.waitForFunction(() => {
-        const caps = [...document.querySelectorAll('#kana-desk figcaption')].map(c => c.textContent);
-        return caps.length === 2 && caps.every(c => /(\d+) \/ \1\b/.test(c));
-    }, null, { timeout: 15000 });
+    // Practice's pad: the model for the same kana, and one stroke checkpoint per stroke
+    await page.locator('#tab-practice').click();
+    await page.waitForFunction(() => document.querySelectorAll('#pr-ghost .sd-stroke').length > 0, null, { timeout: 15000 });
+    const pad = await page.evaluate(() => ({ glyph: document.getElementById('pr-glyph').textContent, n: document.querySelectorAll('#pr-ghost .sd-stroke').length }));
+    assert.strictEqual(pad.glyph, 'あ', 'the pad opens on あ');
+    assert.strictEqual(pad.n, KANA_STROKES['あ'].s.length, 'the pad models every stroke of あ');
 
     assert.deepStrictEqual(errors, [], 'no page errors');
 };

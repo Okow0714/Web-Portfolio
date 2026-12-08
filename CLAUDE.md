@@ -19,7 +19,7 @@ Supabase (Postgres + Auth). Hosted on GitHub Pages. Git repo on `main`.
 | `grammar.html` | Grammar Connect — sentence-swap grammar drill. `<main class="grammar-main">` / `grammar.css`. The data is still two tracks of twenty, but the **level select is four bands of ten** as of 2026-10-24 (see Grammar Connect below): a triangle gate and ten right-facing play-button tiles in a row. |
 | `reading.html` | Dokkai Reader — speech-recognition-driven reading practice. `<main class="reading-main">` / `reading.css` (plum on linen, light). **Rebuilt 2026-10-29** (see Dokkai Reader below): a persistent side info bar beside a stage that swaps between three views, and a level select of twelve regular pentagons. `#text-list-section` is gone — the texts open in a panel beside the pentagons. |
 | `dictionary.html` | Mongol-Japan Dictionary — two tabs: primary Монгол⇄日本語 (`mnjp-data.js`), secondary 漢語⇄和語 Kango/Wago (`dictionary-data.js`, lazy-loaded only when that tab opens). Reads a `?q=` URL param on load to pre-fill/filter the primary tab — the target of the home page's search bar. `<main class="dictionary-main">` / `dictionary.css`. **A picked word opens in a panel beside the list as of 2026-11-01** (see The kanji breakdown below), not in a strip under its own row, and the page has no display title or description. |
-| `origins.html` | Kana Origins — where hiragana and katakana came from, for a beginner who knows no kanji. `<main class="origins-main">` / `origins.css`. **Rebuilt 2026-10-23** (see Kana Origins below): four sections behind a sticky section bar, and the gojuon laid out as a wall of five vowel rows of eleven rather than the printed eleven of five. |
+| `origins.html` | Kana Origins — where hiragana and katakana came from, for a beginner who knows no kanji. `<main class="origins-main">` / `origins.css`. **Rebuilt 2026-12-08** (see Kana Origins below): three views (theory, history, practice) of three parts each behind a sticky switcher, with a typing drill and a drawing pad that keep scores on the device. |
 | `dashboard.html` | Signed-in-only progress page — profile (avatar, editable display name), score vs. site average, per-tool level/text completion, and a link into the Settings modal for account management. `<main class="dash-main">` / `dashboard.css` (**"seal and wine" as of 2026-11-01** — the brand mark's own gold and wine on warm parchment, replacing a cool slate/blue scheme; see The dashboard wears the mark below). This is now the **only** page showing those bars — `index.html` carried a condensed copy until the 2026-10-11 hub rebuild removed it, along with `hub-home.js`, and `tests/progress-totals.spec.js` lost its three index.html placeholder rows at the same time. |
 | `settings.html` | **Settings, the account's own page (2026-11-19)**, three tabs cut like the masthead's: Language and display, Audio and speech, Account and contact. `<main class="settings-main">` / `settings.css` (the dashboard's seal-and-wine tokens) / `settings.js` (module) / `settings-i18n-strings.js`. `noindex`. Replaced the Settings and Account details pop-ups -- see Settings is a page below. |
 | `privacy.html`, `terms.html` | Legal pages, plain styling via `legal.css`. |
@@ -292,8 +292,8 @@ reported Kana Origins as filling its desk with "source marked: 0" because it loo
 pair: a view arriving fades, nothing already on screen moves, nothing repeats. The split between
 them is the rule above stated the other way round -- `khanjpFadeIn` is opacity ONLY, which is
 what makes it safe on a whole view, and the 6px rise only ever goes on leaves. It matters on
-more than the masthead: a transform would also un-stick Kana Origins' `#origins-bar` and
-`#kana-desk` and the dictionary's `.dict-aside`, and un-fix Dokkai Reader's `.reader-controls`.
+more than the masthead: a transform would also un-stick Kana Origins' `#op-views` and the
+dictionary's `.dict-aside`, and un-fix Dokkai Reader's `.reader-controls`.
 Two pages also MEASURE layout in JS -- phonetics sizes its field from the height left over,
 Grammar Connect measures its row against the fold -- and opacity changes no layout, which is the
 second reason a view fade may not carry a transform.
@@ -302,8 +302,8 @@ entrances for one event is one too many); **phonetics** fades each of its four v
 `#phonetics-node-detail`; **grammar** fades its sections, staggers the ten `.gc-tri-slot`s at
 26ms and fades the record panel; **dictionary** fades the two tabs and *nothing else* -- its
 rows re-render on every keystroke, which is the page that warning was written for; **origins**
-has no view swap, so it cross-fades `.kana-stone` on the three-way script switch (0.16s, no
-stagger -- the wall holding still is the page's argument) and `#kana-desk`'s contents on a pick.
+fades a view in as it is opened (`.op-enter`) and rises its desks, slides and era text in by
+opacity and a few pixels.
 **`scratchpad/motion-audit.js` exists because a dead selector is SILENT.** A rule naming a class
 that does not exist throws nothing and looks exactly as restrained as a rule left out on purpose
 -- the same shape as `var(--header-text-dim, ...)`. It resolves every selector against the
@@ -683,70 +683,68 @@ stays 502, the minimum window width) -- use a real `isMobile`/`hasTouch` context
 **The language key is `site-lang`**, not `khanjp-lang` -- the other prefs use the `khanjp-` prefix
 and i18n.js does not, which cost one false failure.
 
-**Kana Origins is four sections and a wall** (rebuilt 2026-10-23). A sticky `.origins-bar`
-starts under the opening and takes the top of the screen once it is scrolled past; its four
-marks are the shapes of the sections they open, and `origins.js` keeps `aria-current` on
-whichever section is in view, so the bar is also the position indicator. Section 1 (the three
-scripts and the demo sentence) and section 2 (nine eras with their photographs) keep the content
-and the class names they always had -- the renderers were not touched.
+**KANA ORIGINS IS THREE VIEWS OF THREE PARTS** (rebuilt 2026-12-08 at the owner's direction,
+previewed first as `origins-preview.*`, since deleted). `#op-views` holds a tablist of Онол / Түүх /
+Дадлага (the open view is the URL hash), sticks under the masthead and, once stuck, also
+carries `#op-mini`, the three parts of the open view -- BESIDE the tablist, never inside it: a
+tablist may hold only tabs (axe: aria-required-children), and its arrow keys are scoped to it. Every view has the same three parts -- 01
+the three scripts, 02 a deep dive, 03 the alphabet:
+- **Theory**: the demo sentence that re-sorts itself into a chart by script; a deck of four
+  topics (shares by kind of text from NINJAL's BCCWJ, as a sortable bar chart with a table view;
+  the growth of katakana; which script for names, work and style; and a phone keyboard); the
+  kana wall with a desk drawing both forms of the picked kana.
+- **History**: a tree (kanji -> man'yōgana -> hiragana and katakana); the nine eras on a
+  station-map rail across a dark band, then the four-step "why katakana" chain; the wall
+  faced with each kana's source kanji, and the derivation in the desk.
+- **Practice**: a writing guide per script (tips, look-alike sets drawn by `stroke-draw.js`, the
+  eight kanji stroke-order rules); speed typing in romaji (or with a Japanese keyboard), its
+  level set by time x mistake limit, with points, ranks and recent rounds; a drawing pad that
+  checks each stroke by where it starts and ends against KanjiVG, scores the attempt and keeps
+  the best per character, for the 92 kana and 90 beginner kanji.
+**The message slide is about the keyboard, not tone** (the owner's correction): messages carry
+hard kanji because a phone converts the typed kana and the writer only picks, so the slide types
+ゆううつ and offers 憂鬱 / 憂うつ / ユウウツ. The emoji, w/草 and tone-switch material is gone.
+**Progress is on this device only** -- `khanjp-origins-typing` and `khanjp-origins-draw` in
+localStorage, not synced to the account (asked, not yet answered). Nothing leaves the device, so
+`privacy.html` needed no change.
+**The page draws itself in `render()` and runs it again on `sitelangchange`**; a listener on an
+element render() does not replace is attached once in `wire()`. A label i18n.js cannot reach (it
+handles text, HTML and placeholders only) carries `data-i18n-aria`, which render() translates.
+**The pad's kanji read their meaning and readings from `kanji-index.js`, loaded lazily**
+(`loadKanji()` / `kjInfo()`). That file is CC BY-SA (KANJIDIC2); the preview had copied 89 of its
+records into the script, which would have put CC BY-SA data in an MIT file. Never embed it.
+**EVERY NEW MONGOLIAN STRING ON THIS PAGE IS A DRAFT BY CLAUDE** -- the block from
+`origins.view.*` down in `origins-i18n-strings.js`, which says so in a comment -- open to the
+owner's rewrite. The owner-audited strings are reused unchanged; three of them
+(`origins.demo.read`, `origins.bar.chronology`, `origins.scripts.sub`) are no longer shown and stay
+in the file anyway, because the rule protects them there too.
+**The inline Mongolian in `<main>` was filled from the strings file by a script**, not typed:
+owner-copy.spec compares the raw HTML of every `data-i18n` element carrying an owner key.
+Sources the deck prints: NINJAL BCCWJ (Yamazaki 2022), Yamazaki and Onuma 2004, NINJAL report 126,
+nippon.com (2020 pandemic katakana; the JW-10), and the Agency for Cultural Affairs' 2021 opinion
+poll on the Japanese language (published 2022).
 
-**An era opens into the frame, and its photograph goes beside the text** (2026-10-24). The body
-is a two-column grid -- prose left, figure right in the space the 1040px column was wasting --
-and opening one scrolls its own summary up to just under the sticky chrome (`revealEra()`,
-offset measured from the masthead plus the bar rather than hard-coded, since both change height
-at 760px). It only ever scrolls *down* to an era: one already above that line needs no help, and
-moving the page would be worse. Measured after: all nine open entirely inside a 900px window.
-The seven photographs run from **4.58:1 to 0.67:1** and two are narrower than their column, so
-the image is capped on both axes and scaled on neither -- `width/height: auto` with both maxima
-set, which keeps a replaced element's own ratio and leaves a small one at natural size.
-`width: 100%` + `object-fit: cover` shipped here for an hour and was wrong for every one: it blew
-the 246px-wide Kojiki scan up to 420px and cropped it square. Below 860px it stacks again.
-
-**The gojuon is laid on its side.** `KANA_ROWS` is the printed table, eleven consonant rows of
-five vowels; `renderKana()` draws its TRANSPOSE, five vowel rows of eleven, so the whole
-syllabary is one screen deep and nothing has to be scrolled before two kana can be compared.
-**The vowel carries the shape**: a-row triangles, i-row rectangles, u-row pentagons, e-row
-hexagons, o-row circles -- sides ascending towards the circle the sequence is heading for, so a
-tile says which vowel it is before it is read. Four of those five are cut with `clip-path`, and
-**a clip-path takes the element's `box-shadow` with it**, so every tile is lifted with
-`filter: drop-shadow()` instead; mixing the two would have shadowed the circle row alone.
-The nine gaps (yi, ye, wu...) are rendered as invisible tiles rather than closed up, because
-they are part of the shape of the syllabary and removing them misaligns every row below.
-A three-way switch re-cuts all 46 faces between hiragana, katakana and the source kanji -- the
-shapes stay put while the glyphs change, which is the page's argument in one control.
-**The column indicators lead with the kana, not the Cyrillic** (`CONSONANTS` in `origins.js`):
-a single Cyrillic consonant is exactly true for only four of the eleven columns -- `са ши су сэ со`
-is not an с series, `та чи цу тэ то` not a т series, `ха хи фу хэ хо` not an х series, and
-я/ю/ё share no consonant letter at all -- so the kana leads and the Cyrillic sits under it as the
-series' usual sound, set in `--text-faint` on the five columns where that usual sound has an
-exception. Those five are the same ones the eight notes below the wall cover.
-**Opacity is not how you de-emphasise text here**: marking them with `opacity: .45` measured
-**2.01:1** in light and 2.67:1 in dark. `--text-faint` is also now checked against **both**
-grounds, not just the card -- it passed on `--bg-surface` while reaching only 4.36:1 on
-`--bg-page`, which is where the column header actually sits.
-The detail opens in a **desk beside the wall**, not under it: the right of that section was
-empty, and a panel underneath means scrolling back on every pick.
-
-**The page wears its own button.** `index.html` gives every tool a `--seal`; this page's is
-`#0e6c83` (teal since 2026-11-20, was `#a8431f`), and that colour runs through its accents so the button
-pressed on the home page and the page it opens match. **Hiragana keeps the old red as its own token,
-`--hira`**: the three scripts are colour-coded (hiragana red, katakana indigo, kanji slate) and a teal
-hiragana would have put all three in blue-greys (19.3 from indigo, 15.3 at night, against 38.9). The
-script code is content and the seal is identity, so they are two tokens. **The masthead and footer carry it too** as of 2026-10-24 -- see the
-per-tool masthead note under Shared `style.css`; the markup is still generated once from
-`_chrome.html` and only the colour tokens are per-page.
-One trap that measurement caught and a screenshot did not: `--seal` *lightens* in dark mode
-(`#a8431f` -> `#d2663c`), so white on the section bar's current chip fell to **3.68:1**. It holds
-the light seal in dark mode instead, where white sits at 6.02:1.
-Two things the rebuild had to fix that are easy to reintroduce: `<main>`'s own blocks carry the
-phone gutter (`.container` has no inline padding at 390px, so without it every card ran into
-both edges), and `window.siteLang` is a **function**, not a string.
-**Count a grid's children before its columns.** This page shipped the same bug twice. A two-column
-grid with three children puts the third in column 1 of row 2: on the era summary that threw the
-sub-line into the chevron's column, and on `.next-card` it dropped the description into the 30px
-seal column, which wrapped it to **one word per line**. A block-level child also breaks the
-anonymous inline item in two, which is how the summary got three children in the first place.
-Either wrap the text in one element or pin it with `grid-column`.
+**The gojūon is laid on its side.** `KANA_ROWS` is the printed table (tests/stroke-order.spec.js
+reads it by regex, so keep its name and shape); every wall draws five vowel rows of eleven, and one
+`makeWall()` serves all three (theory, history with three faces, and the practice picker inside a
+`<dialog>`). **The vowel carries the shape**: a-row triangles, i-row rectangles, u-row pentagons,
+e-row hexagons, o-row circles. They are cut with `clip-path`, and **a clip-path takes the
+element's `box-shadow` with it**, so tiles lift with `filter: drop-shadow()`. The nine gaps (yi,
+ye, wu...) are invisible slots rather than closed up: removing them misaligns every row below.
+The detail opens in a **desk beside the wall**, not under it, so a pick never means scrolling back.
+**The script code is teal / violet / ink** (`--hira` is the seal teal, `--kata` `#6a3fa0`,
+`--kanji-ink`) and nothing on the page is orange, at the owner's direction. This replaces the
+2026-11-20 arrangement in which hiragana kept the old red as its own token.
+**The page wears its own button**: `--seal` `#0e6c83`, as on the home page, and the masthead and
+footer carry it too (see the per-tool masthead note under Shared `style.css`). `--seal` lightens in
+dark mode, so anything with white text on it (the eyebrow, the switcher's chips) holds the deep
+teal in both themes.
+Two things a rebuild here has to keep: `<main>`'s own blocks carry the phone gutter (`.container`
+has no inline padding at 390px), and `window.siteLang` is a **function**, not a string.
+**Count a grid's children before its columns.** This page shipped the same bug twice: a
+two-column grid with three children puts the third in column 1 of row 2, which once wrapped a
+`.next-card` description to one word per line. Wrap the text in one element or pin it with
+`grid-column`.
 
 **The hedge is now a tilde, not a word** (2026-10-24): the notes read `~N4`, `~N4-N3`, `~N2`,
 `~N1` where they used to read "mostly N4" / "ихэвчлэн N4". The hedge itself cannot be dropped --
@@ -1947,7 +1945,8 @@ right word, `onend`, `no-speech` and `not-allowed`.
 **Stroke order is KanjiVG, drawn by `stroke-draw.js`** (2026-11-29, previewed as an Artifact first).
 The Dictionary's kanji cards: the glyph is a button that becomes a small 田字格 square drawing
 itself as the word opens, and opens a larger drawing (replay, speed, stroke numbers) in the card.
-Kana Origins' desk: both kana of the picked tile, hiragana then katakana, under the derivations.
+Kana Origins: both kana of the picked tile in the theory desk, the look-alike sets and rules of
+the writing guide, and the model on the practice pad.
 **Data**: `tools/build-strokes.js <KanjiVG kanji folder>` (release r20260714, not vendored) writes
 `strokes/k00-k31.json` (the dictionary's 1,549 kanji bucketed by code point % 32, fetched per word
 and saved by the worker as used) and `kana-strokes.js` (92 kana, in `APP_SHELL` with
@@ -1959,7 +1958,7 @@ matched at RUN TIME from `phonetics-kanji-index.js` against KanjiVG's names (`AL
 `stroke-draw.js` covers variant spellings) -- baking it into the stroke files would mix in
 Kanjium-derived data and change their licence. 12 family members still match nothing and draw in
 ink. The motion is script, so `stroke-draw.js` checks `prefers-reduced-motion` itself. The new UI
-strings (`dict.stroke*`, `origins.desk.stroke*`, `credits.kanjivgMeta`) are Claude's drafts, open to
+strings (`dict.stroke*`, `credits.kanjivgMeta`) are Claude's drafts, open to
 the owner's rewrite. `tests/stroke-order.spec.js` checks the data against `kanji-index.js` and the
 wall, and drives both pages.
 
