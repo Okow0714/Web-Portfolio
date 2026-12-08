@@ -18,7 +18,8 @@ what is deleted, and names what is outside my control. The `id` on that section 
 
 In-app deletion is real, not a sign-out: `delete_own_account()` in `supabase-schema.sql` deletes
 the `auth.users` row, which cascades to `profiles`, `bookmarks`, `contact_messages`,
-`game_progress`, `reading_progress`, `grammar_progress` and `word_stats`.
+`game_progress`, `reading_progress`, `grammar_progress`, `word_stats`, `daily_activity`,
+`phonetics_progress`, `user_settings` and `origins_progress` (Kana Origins, migration 015).
 
 ## What the app actually collects
 
@@ -27,7 +28,7 @@ the `auth.users` row, which cascades to `profiles`, `bookmarks`, `contact_messag
 | Email address | Personal info → Email address | yes | yes, for an account | Account management |
 | Display name | Personal info → Name | yes | no (defaults to `Reader NNNN`) | App functionality |
 | Contact-form messages | Messages → Other in-app messages | yes | no | App functionality (they reach me by email) |
-| Level completion, best times, texts finished | App activity → App interactions | yes | no | App functionality |
+| Level completion, best times, texts finished, Phonetics Family groups opened, Kana Origins typing and writing scores | App activity → App interactions | yes | no | App functionality |
 | Per-word attempt counts and what was picked instead (`word_stats`) | App activity → App interactions | yes | no | App functionality, Analytics |
 
 None of it is shared with anyone, sold, or used for ads or tracking. There is no ad SDK and no

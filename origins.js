@@ -794,8 +794,8 @@ const TY_CONTENT = [['kana', 'type.letters'], ['hira', 'type.hiraWords'], ['kata
 const TY_RANKS = [0, 300, 1000, 2500, 5000, 10000];   // points a rank starts at; its name is origins.rank.<i>
 const TY_KEY = 'khanjp-origins-typing';
 const ty = { content: 'kana', ti: 1, mi: 1, hint: true, run: false, words: [], wi: 0, us: [], ui: 0, buf: '', kana: 0, keys: 0, miss: 0, t0: 0, end: 0, raf: 0 };
-const tyLoad = () => { try { return Object.assign({ xp: 0, best: {}, hist: [] }, JSON.parse(localStorage.getItem(TY_KEY) || '{}')); } catch (e) { return { xp: 0, best: {}, hist: [] }; } };
-const tySave = d => { try { localStorage.setItem(TY_KEY, JSON.stringify(d)); } catch (e) { /* private mode: progress is for this visit only */ } };
+const tyLoad = () => { try { return tyNorm(JSON.parse(localStorage.getItem(TY_KEY) || '{}')); } catch (e) { return tyNorm({}); } };
+const tySave = d => { try { localStorage.setItem(TY_KEY, JSON.stringify({ xp: d.xp, xpBy: d.xpBy, best: d.best, hist: d.hist })); } catch (e) { /* private mode: progress is for this visit only */ } };
 const tyLevel = () => ty.ti + ty.mi + 1;               // 1..6
 const tyMult = () => 1 + (tyLevel() - 1) * 0.25;       // x1 .. x2.25
 const tySetKey = () => ty.content + '|' + TY_TIME[ty.ti] + '|' + (TY_LIM[ty.mi] === Infinity ? 'inf' : TY_LIM[ty.mi]);
@@ -936,8 +936,10 @@ function tyStop(score, why) {
     if (rec) d.best[key] = { s: pts, k: kpm, a: Math.round(acc * 100) };
     const rank0 = tyRank(d.xp);
     d.xp += pts;
-    d.hist = d.hist.concat([{ s: pts, l: tyLevel() }]).slice(-10);
+    d.xpBy[DEV] = (d.xpBy[DEV] || 0) + pts;   // this browser's own counter: see the account sync below
+    d.hist = d.hist.concat([{ s: pts, l: tyLevel(), t: Date.now() }]).slice(-10);
     tySave(d);
+    queueSync();
     const rank1 = tyRank(d.xp);
     const ready = why !== 'limit' && acc >= 0.95 && tyLevel() < 6;
     $('ty-stage').hidden = true;
@@ -1003,7 +1005,7 @@ function kjInfo(ch) {
     return { mean: isMn() && r.mn ? r.mn : (r.me || []).slice(0, 2).join(', '), read: (r.on || [])[0] ? r.on[0] + (kun ? ' · ' + kun : '') : kun };
 }
 const DR_KEY = 'khanjp-origins-draw';
-const drLoad = () => { try { return JSON.parse(localStorage.getItem(DR_KEY) || '{}'); } catch (e) { return {}; } };
+const drLoad = () => { try { return drNorm(JSON.parse(localStorage.getItem(DR_KEY) || '{}')); } catch (e) { return {}; } };
 const drSave = d => { try { localStorage.setItem(DR_KEY, JSON.stringify(d)); } catch (e) { /* private mode */ } };
 const stars = s => s >= 90 ? '★★★' : s >= 70 ? '★★☆' : s >= 50 ? '★☆☆' : '☆☆☆';
 function drMark(ch) { const r = drLoad()[ch]; return !r ? '' : r[0] >= 70 ? ' m-good' : ' m-try'; }
@@ -1020,6 +1022,7 @@ function drRecord() {
     const first = r[1] === 0, rec = s > r[0];
     d[pr.ch] = [Math.max(r[0], s), r[1] + 1];
     drSave(d);
+    queueSync();
     pr.last = { s, rec: rec && !first, best: d[pr.ch][0], tries: d[pr.ch][1] };
     drProgress();
     if (pr.face !== 'kanji') renderWallMarks();
@@ -1147,6 +1150,107 @@ function wire() {
     window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
 }
 
+// ------------------------------------------------------------------ progress on the account (migration 015)
+// Typing and drawing progress live in localStorage whether or not anyone is signed in, because the
+// page works without an account. Signed in, both stores are merged with the account's
+// origins_progress row in both directions and never subtracted from, so a second device cannot wipe
+// out the first one's work:
+//  - typing points are counted per browser (xpBy, under a random label each) and summed, so rounds
+//    played on a phone and a laptop between syncs add up instead of one total overwriting the other;
+//    a record keeps the higher score; recent rounds are a union by time, the last ten;
+//  - drawing keeps the higher best score and the higher try count per character.
+// The device copy remembers which account it was last merged with, and that account's reset stamp.
+// A DIFFERENT account signing in here takes its own progress instead of receiving the previous
+// person's, and a reset made on any device (reset_own_progress stamps reset_at) makes every other
+// device drop its copy rather than upload it straight back. Work done signed out has no owner yet
+// and is merged into whichever account signs in next, as on every other tool.
+// Any failure -- offline, a two-step session not finished, migration 015 not run -- leaves the
+// device copy working on its own.
+const DEV_KEY = 'khanjp-origins-device', OWNER_KEY = 'khanjp-origins-owner', OP_TABLE = 'origins_progress';
+const DEV = (() => {
+    try {
+        let d = localStorage.getItem(DEV_KEY);
+        if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem(DEV_KEY, d); }
+        return d;
+    } catch (e) { return 'here'; }   // private mode: nothing is kept, so nothing needs telling apart
+})();
+const num = v => Number.isFinite(v) && v > 0 ? Math.round(v) : 0;
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function tyNorm(d) {
+    d = isObj(d) ? d : {};
+    const t = { xp: 0, xpBy: {}, best: {}, hist: [] };
+    if (isObj(d.xpBy)) Object.entries(d.xpBy).forEach(([k, v]) => { if (num(v)) t.xpBy[k] = num(v); });
+    let sum = Object.values(t.xpBy).reduce((a, b) => a + b, 0);
+    // A store written before the sync has a total and no labels, and a page still running the
+    // previous release adds to the total alone: whatever the total holds beyond the labelled points
+    // was earned in this browser.
+    if (num(d.xp) > sum) { t.xpBy[DEV] = (t.xpBy[DEV] || 0) + num(d.xp) - sum; sum = num(d.xp); }
+    t.xp = sum;
+    if (isObj(d.best)) Object.entries(d.best).forEach(([k, v]) => { if (isObj(v) && num(v.s)) t.best[k] = { s: num(v.s), k: num(v.k), a: num(v.a) }; });
+    if (Array.isArray(d.hist)) t.hist = d.hist.filter(h => isObj(h) && Number.isFinite(h.s)).map(h => num(h.t) ? { s: h.s, l: h.l, t: num(h.t) } : { s: h.s, l: h.l }).slice(-10);
+    return t;
+}
+function drNorm(d) {
+    const out = {};
+    if (isObj(d)) Object.entries(d).forEach(([ch, r]) => {
+        if (Array.isArray(r) && ch.length <= 2 && Number.isFinite(r[0]) && num(r[1])) out[ch] = [Math.max(0, Math.min(100, Math.round(r[0]))), num(r[1])];
+    });
+    return out;
+}
+function tyMerge(a, b) {
+    const m = { xpBy: Object.assign({}, a.xpBy), best: Object.assign({}, a.best), hist: [] };
+    Object.entries(b.xpBy).forEach(([k, v]) => { m.xpBy[k] = Math.max(m.xpBy[k] || 0, v); });
+    Object.entries(b.best).forEach(([k, v]) => { if (!m.best[k] || v.s > m.best[k].s) m.best[k] = v; });
+    const seen = new Set();
+    m.hist = a.hist.concat(b.hist).filter(h => { const id = (h.t || 0) + '|' + h.s + '|' + h.l; return !seen.has(id) && seen.add(id); })
+        .sort((x, y) => (x.t || 0) - (y.t || 0)).slice(-10);
+    return tyNorm(m);
+}
+function drMerge(a, b) {
+    const m = Object.assign({}, a);
+    Object.entries(b).forEach(([ch, r]) => { const l = m[ch]; m[ch] = l ? [Math.max(l[0], r[0]), Math.max(l[1], r[1])] : r; });
+    return m;
+}
+function accountSession() {
+    const s = window.getCurrentSession && window.getCurrentSession();
+    return s && s.user && window.supabaseReady && window.supabaseClient ? s : null;
+}
+function readOwner() { try { const o = JSON.parse(localStorage.getItem(OWNER_KEY) || 'null'); return isObj(o) && o.u ? o : null; } catch (e) { return null; } }
+async function syncNow() {
+    const s = accountSession();
+    if (!s) return;
+    const sb = window.supabaseClient, uid = s.user.id;
+    const { data, error } = await sb.from(OP_TABLE).select('typing, drawing, reset_at').eq('user_id', uid).maybeSingle();
+    if (error) return;
+    const rt = tyNorm(data && data.typing), rd = drNorm(data && data.drawing), rr = (data && data.reset_at) || null;
+    const o = readOwner();
+    // the copy here is this account's own unless it was last merged with another account, or before a reset
+    const own = !o || (o.u === uid && (o.r || null) === rr);
+    const t = own ? tyMerge(tyLoad(), rt) : rt, d = own ? drMerge(drLoad(), rd) : rd;
+    tySave(t); drSave(d);
+    try { localStorage.setItem(OWNER_KEY, JSON.stringify({ u: uid, r: rr })); } catch (e) { /* private mode */ }
+    paintProgress();
+    // key order can differ between the two, which costs at most one write too many
+    if (JSON.stringify(t) !== JSON.stringify(rt) || JSON.stringify(d) !== JSON.stringify(rd)) {
+        await sb.from(OP_TABLE).upsert({ user_id: uid, typing: t, drawing: d, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+    }
+}
+let syncTimer = 0, syncChain = Promise.resolve();
+function runSync() { syncTimer = 0; syncChain = syncChain.then(syncNow).catch(() => { /* the device copy carries on */ }); return syncChain; }
+// after a round or a drawing; a burst of drawings becomes one write
+function queueSync(wait = 1500) {
+    clearTimeout(syncTimer);
+    syncTimer = 0;
+    if (accountSession()) syncTimer = setTimeout(runSync, wait);
+}
+function paintProgress() {
+    if (!$('ty-side')) return;
+    tySide();
+    drProgress();
+    if (pr.face === 'kanji') buildKgrid(); else renderWallMarks();
+    if (!pr.strokes.length) paintResults();
+}
+
 // ------------------------------------------------------------------ drawing, again on every language change
 function render() {
     document.querySelectorAll('[data-strip-num]').forEach(h => { h.textContent = t(h.dataset.stripNum).replace(/^\d+\s*·\s*/, ''); });
@@ -1179,3 +1283,7 @@ render();
     }
 }
 document.addEventListener('sitelangchange', render);
+// signing in (or a known session on arrival) merges the two stores; signing out leaves the copy here alone
+if (window.onAuthChange) window.onAuthChange(s => { if (s) runSync(); });
+// a write still waiting when the tab is hidden goes now, since the tab may not come back
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && syncTimer) { clearTimeout(syncTimer); runSync(); } });

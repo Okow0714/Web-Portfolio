@@ -2,7 +2,7 @@
 // which i18n-strings-shared.js must have already created (loaded first in privacy.html).
 Object.assign(window.I18N_STRINGS, {
     'privacy.title': { en: 'Privacy Policy', mn: 'Нууцлалын бодлого' },
-    'privacy.lastUpdated': { en: 'Last updated: October 4, 2026', mn: 'Сүүлд шинэчилсэн: 2026 оны 10-р сарын 4' },
+    'privacy.lastUpdated': { en: 'Last updated: December 8, 2026', mn: 'Сүүлд шинэчилсэн: 2026 оны 12-р сарын 8' },
 
     'privacy.whoThisIs.h': { en: 'Who this is', mn: 'Энэ хэн бэ?' },
     'privacy.whoThisIs.p': {
@@ -31,9 +31,11 @@ Object.assign(window.I18N_STRINGS, {
         en: '<strong>Messages</strong> you send through the "Send a Message" contact form.',
         mn: '"Зурвас илгээх" маягтаар та илгээсэн <strong>зурвасууд</strong>.'
     },
+    // 2026-12-08: the Phonetics Family and Kana Origins clauses in li5, deleteAccount.progressOnly and
+    // deleteAccount.whatGoes are Claude's drafts in Mongolian, open to the owner's rewrite.
     'privacy.whatICollect.li5': {
-        en: "<strong>Study progress</strong> — which Word Match levels you've completed and your best time/moves, which Grammar Connect levels you've completed and your best time/mistakes, and which Dokkai Reader texts you've completed per track.",
-        mn: '<strong>Суралцах явц</strong> — таны дуусгасан Үг холбох дасгалын шатууд, тэдгээрийн шилдэг хугацаа/хөдөлгөөн, дуусгасан Дүрэм холбохын шатууд, тэдгээрийн шилдэг хугацаа/алдаа, мөн зам бүрээр дуусгасан Уншлагын дадлагын текстүүд.'
+        en: "<strong>Study progress</strong> — which Word Match levels you've completed and your best time/moves, which Grammar Connect levels you've completed and your best time/mistakes, which Dokkai Reader texts you've completed per track, which Phonetics Family groups you've opened, and in Kana Origins your speed-typing points, best scores and ten most recent rounds (with the time of each) and your best writing score and number of tries for each character. Kana Origins counts typing points per browser under a random label, so that practice on two devices adds up.",
+        mn: '<strong>Суралцах явц</strong> — таны дуусгасан Үг холбох дасгалын шатууд, тэдгээрийн шилдэг хугацаа/хөдөлгөөн, дуусгасан Дүрэм холбохын шатууд, тэдгээрийн шилдэг хугацаа/алдаа, зам бүрээр дуусгасан Уншлагын дадлагын текстүүд, Дуудлагын бүлэгт нээж үзсэн бүлгүүд, мөн Канагийн үүсэл дэх хурдан бичих дасгалын оноо, дээд амжилт, сүүлийн арван оролдлого (тус бүрийн цагтай), үсэг бүрийн бичих дээд оноо болон оролдлогын тоо. Канагийн үүсэл дэх хурдан бичих дасгалын оноог хөтөч бүрт санамсаргүй тэмдэглэгээгээр тусад нь тоолдог тул хоёр төхөөрөмж дээр хийсэн дасгал нийлж тооцогдоно.'
     },
 
     'privacy.whatICollect.settings': {
@@ -113,12 +115,12 @@ Object.assign(window.I18N_STRINGS, {
         mn: '<strong>Юу ч суулгахгүйгээр:</strong> бүртгүүлсэн хаягаасаа <a href="mailto:ganzorig2003@gmail.com">ganzorig2003@gmail.com</a> руу захидал бичээрэй. Би аль болох хурдан, хамгийн оройдоо 30 хоногийн дотор устгана.'
     },
     'privacy.deleteAccount.progressOnly': {
-        en: '<strong>Deleting your study progress only:</strong> open the account menu, choose Settings, then Reset study progress. It clears your Word Match times, Grammar Connect results, the texts you have read, every word attempt behind the dashboard and your study streak. Your account, email, display name and settings all stay, and you can keep using the site straight afterwards.',
-        mn: '<strong>Зөвхөн сурсан явцаа устгах:</strong> бүртгэлийн цэсээ нээж, «Тохиргоо» дотроос «Сурсан явцаа цэвэрлэх»-ийг сонгоно уу. Ингэснээр «Үг холбох»-ын хугацаа, «Дүрэм холбох»-ын дүн, уншсан текстүүд, хянах самбар дээрх үг бүрийн оролдлого, суралцсан өдрийн цуваа тань цэвэрлэгдэнэ. Бүртгэл, и-мэйл, харагдах нэр, тохиргоо тань хэвээр үлдэх бөгөөд дараа нь шууд үргэлжлүүлэн ашиглаж болно.'
+        en: '<strong>Deleting your study progress only:</strong> open the account menu, choose Settings, then Reset study progress. It clears your Word Match times, Grammar Connect results, the texts you have read, the Phonetics Family groups you have opened, your Kana Origins scores, every word attempt behind the dashboard and your study streak. Your account, email, display name and settings all stay, and you can keep using the site straight afterwards.',
+        mn: '<strong>Зөвхөн сурсан явцаа устгах:</strong> бүртгэлийн цэсээ нээж, «Тохиргоо» дотроос «Сурсан явцаа цэвэрлэх»-ийг сонгоно уу. Ингэснээр «Үг холбох»-ын хугацаа, «Дүрэм холбох»-ын дүн, уншсан текстүүд, «Дуудлагын бүлэг»-т нээж үзсэн бүлгүүд, «Канагийн үүсэл»-ийн оноо, хянах самбар дээрх үг бүрийн оролдлого, суралцсан өдрийн цуваа тань цэвэрлэгдэнэ. Бүртгэл, и-мэйл, харагдах нэр, тохиргоо тань хэвээр үлдэх бөгөөд дараа нь шууд үргэлжлүүлэн ашиглаж болно.'
     },
     'privacy.deleteAccount.whatGoes': {
-        en: '<strong>What is deleted:</strong> your account and everything tied to it — your profile and display name, saved bookmarks, any message you sent through the contact form, your Word Match, Dokkai Reader and Grammar Connect progress, the per-word counts behind your review list, the record of which days you studied, your display settings, and your profile picture and phone number if you added them. It is a single database deletion that cascades to all of them; nothing is held back.',
-        mn: '<strong>Юу устах вэ:</strong> таны бүртгэл, түүнд холбоотой бүх зүйл — хувийн мэдээлэл, харагдах нэр, хадгалсан хавчуургууд, холбоо барих маягтаар илгээсэн захидал, «Үг холбох дасгал», «Уншлагын дадлага», «Дүрэм холбох»-ын явц, давтах жагсаалтын ард байгаа үг тус бүрийн тоолол, суралцсан өдрүүдийн бүртгэл, харагдах байдлын тохиргоо, мөн нэмсэн бол профайл зураг, утасны дугаар. Энэ бол өгөгдлийн сангийн ганц удаагийн устгал бөгөөд бүгдэд нь дамжин үйлчилнэ; юу ч үлдэхгүй.'
+        en: '<strong>What is deleted:</strong> your account and everything tied to it — your profile and display name, saved bookmarks, any message you sent through the contact form, your Word Match, Dokkai Reader, Grammar Connect, Phonetics Family and Kana Origins progress, the per-word counts behind your review list, the record of which days you studied, your display settings, and your profile picture and phone number if you added them. It is a single database deletion that cascades to all of them; nothing is held back.',
+        mn: '<strong>Юу устах вэ:</strong> таны бүртгэл, түүнд холбоотой бүх зүйл — хувийн мэдээлэл, харагдах нэр, хадгалсан хавчуургууд, холбоо барих маягтаар илгээсэн захидал, «Үг холбох дасгал», «Уншлагын дадлага», «Дүрэм холбох», «Дуудлагын бүлэг», «Канагийн үүсэл»-ийн явц, давтах жагсаалтын ард байгаа үг тус бүрийн тоолол, суралцсан өдрүүдийн бүртгэл, харагдах байдлын тохиргоо, мөн нэмсэн бол профайл зураг, утасны дугаар. Энэ бол өгөгдлийн сангийн ганц удаагийн устгал бөгөөд бүгдэд нь дамжин үйлчилнэ; юу ч үлдэхгүй.'
     },
     'privacy.deleteAccount.whatStays': {
         en: '<strong>What isn’t mine to delete:</strong> my web host’s standard request logs and my database provider’s routine backups, which age out on their own schedules. I don’t read either one and can’t pick your rows out of them. Crash reports are the same: they record which page failed and on what kind of browser, carry no account and no IP address, and so cannot be traced back to you by anyone, me included.',

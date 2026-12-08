@@ -666,8 +666,8 @@ Object.assign(window.I18N_STRINGS, {
     'origins.draw.best': { en: 'Best {b} · tries {n}', mn: 'Дээд оноо {b} · {n} оролдлого' },
     'origins.draw.tried': { en: '{n} tried · average {a}', mn: '{n} үсэг оролдсон · дундаж {a} оноо' },
     'origins.draw.note': {
-        en: 'A character counts as learned at 70 points or more. Scores are kept on this device.',
-        mn: '70-аас дээш оноо авсан үсгийг сурсанд тооцно. Оноо энэ төхөөрөмжид хадгалагдана.'
+        en: 'A character counts as learned at 70 points or more. Scores are kept on this device, and in your account while you are signed in.',
+        mn: '70-аас дээш оноо авсан үсгийг сурсанд тооцно. Оноо энэ төхөөрөмжид, нэвтэрсэн үед бүртгэлд тань хадгалагдана.'
     },
     'origins.kg.0': { en: 'Brush basics', mn: 'Бийрийн бичгийн үндэс' },
     'origins.kg.1': { en: 'Numbers', mn: 'Тоо' },

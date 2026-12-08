@@ -629,8 +629,11 @@ function wireProgressReset() {
             confirmBtn.disabled = false;
             return;
         }
-        // The signed-out attempt buffer is the one piece of progress that lives on this device.
-        try { localStorage.removeItem('khanjp-word-buffer'); } catch (e) { /* private mode */ }
+        // Progress this device would upload again on its next visit has to go with the account's
+        // copy: the signed-out attempt buffer, and Phonetics Family's seen set, which is merged UP
+        // into the account on every load and so used to bring a reset straight back. Kana Origins
+        // needs nothing here -- the reset stamps its row, and the page drops a copy older than that.
+        try { ['khanjp-word-buffer', 'khanjp-phonetics-seen'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* private mode */ }
         status.textContent = tr('account.resetDone', 'Progress cleared.');
         showEl(status);
         // Reload rather than re-render: every tool keeps its own progress cache in module scope,

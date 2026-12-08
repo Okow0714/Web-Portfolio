@@ -704,9 +704,20 @@ the three scripts, 02 a deep dive, 03 the alphabet:
 **The message slide is about the keyboard, not tone** (the owner's correction): messages carry
 hard kanji because a phone converts the typed kana and the writer only picks, so the slide types
 ゆううつ and offers 憂鬱 / 憂うつ / ユウウツ. The emoji, w/草 and tone-switch material is gone.
-**Progress is on this device only** -- `khanjp-origins-typing` and `khanjp-origins-draw` in
-localStorage, not synced to the account (asked, not yet answered). Nothing leaves the device, so
-`privacy.html` needed no change.
+**Progress follows the account** (2026-12-08, the owner's yes; migration 015, `origins_progress`, one
+row of two jsonb documents). localStorage (`khanjp-origins-typing`, `khanjp-origins-draw`) still holds
+it signed out; signed in, `syncNow()` in `origins.js` merges both ways and never subtracts. Typing
+points are a counter PER BROWSER (`xpBy`, a random label kept in `khanjp-origins-device`) and summed --
+one total merged by max loses the points of whichever device synced second. Records keep the higher
+score, recent rounds union by time, drawing keeps the higher best and try count.
+`khanjp-origins-owner` holds the account the copy was last merged with and that account's `reset_at`:
+a different account signing in on the device takes its own progress instead of receiving the previous
+person's, and **a reset cannot delete the row** -- a device still holding its copy would upload it
+straight back -- so `reset_own_progress()` empties it and stamps `reset_at`, and a copy older than
+the stamp is dropped. Before 015 is run every request fails quietly and the device copy carries on.
+The reset also clears `khanjp-phonetics-seen` on the device now: Phonetics merges that set UP on every
+load, so a reset there used to undo itself (on other devices it still can; Origins' stamp is the fix).
+`privacy.html` names both tools' progress; the new Mongolian clauses there are Claude's drafts.
 **The page draws itself in `render()` and runs it again on `sitelangchange`**; a listener on an
 element render() does not replace is attached once in `wire()`. A label i18n.js cannot reach (it
 handles text, HTML and placeholders only) carries `data-i18n-aria`, which render() translates.
