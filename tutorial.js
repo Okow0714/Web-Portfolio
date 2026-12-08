@@ -126,7 +126,6 @@
     // the visitor happens to meet first.
     const KEY_ROWS = [
         { sample: '<ruby>漢字<rp>(</rp><rt>かんじ</rt><rp>)</rp></ruby>', k: 'tour.key.furigana', jp: true },
-        { sample: 'し = ши', k: 'tour.key.cyrillic', jp: false },
         { sample: '<span class="tour-badge" data-jlpt="N5">N5</span>', k: 'tour.key.jlpt', jp: false },
     ];
 
@@ -142,7 +141,7 @@
     // them want anyway.
     const THEME_MAP = {
         'game.html': { '--bg-surface': '--panel', '--border': '--panel-edge', '--border-strong': '--panel-edge',
-            '--text-primary': '--paper', '--text-secondary': '--paper-muted', '--text-muted': '--paper-muted',
+            '--text-primary': '--text', '--text-secondary': '--text-muted', '--text-muted': '--text-muted',
             '--accent': '--gold' },
         'grammar.html': { '--bg-surface': '--card', '--border': '--card-edge', '--border-strong': '--card-edge',
             '--text-primary': '--ink', '--text-secondary': '--ink-soft', '--text-muted': '--ink-faint',
@@ -292,7 +291,7 @@
         const rows = KEY_ROWS.map(r =>
             '<div class="tour-key-row"><span class="tour-key-sample' + (r.jp ? ' is-jp' : '') + '">' + r.sample + '</span>' +
             '<span class="tour-key-text">' + window.t(r.k) + '</span></div>').join('');
-        return { sel: null, html: '<span class="tour-key-h">' + window.t('tour.key.h') + '</span>' + rows };
+        return { sel: null, html: rows };
     }
 
     function start(sceneId, steps, opts) {

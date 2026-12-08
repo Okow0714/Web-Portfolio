@@ -148,16 +148,6 @@
 .tour-btn:focus-visible { outline: 2px solid var(--accent, #7d2c3f); outline-offset: 2px; }
 
 /* --- the notation key, the one step every page shares --------------------- */
-.tour-key-h {
-    display: block;
-    margin-bottom: 11px;
-    font-size: var(--fs-12);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted, #6d6670);
-}
-
 .tour-key-row {
     display: grid;
     grid-template-columns: 88px 1fr;

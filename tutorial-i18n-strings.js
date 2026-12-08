@@ -7,26 +7,15 @@
 // the place for the full rules.
 Object.assign(window.I18N_STRINGS, {
 
-    'tour.stepOf': { en: 'Step {n} of {total}', mn: '{total}-аас {n}-р алхам' },
+    'tour.stepOf': { en: 'Step {n} of {total}', mn: '{n}/{total}' },
     'tour.next': { en: 'Next', mn: 'Цааш' },
     'tour.skip': { en: 'Skip', mn: 'Алгасах' },
     'tour.close': { en: 'Done', mn: 'Ойлголоо' },
     'tour.help': { en: 'How this works', mn: 'Хэрхэн ажилладаг вэ?' },
 
     // --- the notation key, shown once for the whole site ----------------------
-    'tour.key.h': { en: 'Reading what you see', mn: 'Харагдаж буйг хэрхэн унших вэ?' },
-    'tour.key.furigana': {
-        en: 'Small kana above a kanji is <b>furigana</b> — it tells you how that kanji is read here. Example sentences and dictionary entries use it throughout.',
-        mn: 'Ханзны дээр байгаа жижиг кана бол <b>фуригана</b> — тухайн ханзыг энд яаж уншихыг заана. Жишээ өгүүлбэр, толь бичгийн үгсэд бүгдэд нь хэрэглэсэн байгаа.'
-    },
-    'tour.key.cyrillic': {
-        en: 'Japanese sounds are written in Mongolian letters where it helps. They are close but not exact — <a href="origins.html#kana">Kana Origins</a> covers the eight that need a note.',
-        mn: 'Япон дуудлагыг тус болохоор нь монгол үсгээр бичсэн байгаа. Ойролцоо ч яг тохирохгүй — тайлбар шаардах наймыг <a href="origins.html">Канагийн үүсэл</a> хуудсаас үзээрэй.'
-    },
-    'tour.key.jlpt': {
-        en: 'A JLPT level badge. N5 is the beginner end and N1 the hardest; the colour runs green to wine across the site.',
-        mn: 'JLPT түвшний тэмдэг. N5 нь хамгийн анхан, N1 нь хамгийн гүнзгий; өнгө нь сайтын турш ногооноос дарсан улаан руу шилжинэ.'
-    },
+    'tour.key.furigana': { en: 'The small letters above a kanji (<b>furigana</b>) show how it is read.', mn: 'Ханзны дээр байгаа жижиг үсгүүдээр (<b>фуригана</b>) дуудлагыг заав.' },
+    'tour.key.jlpt': { en: 'JLPT levels N5 to N1, told apart by colour.', mn: 'JLPT N5-N1 хүртэлх түвшнийг өнгөөр ялган үзүүлэв.' },
 
     // --- Word Match -----------------------------------------------------------
     'tour.game.tiers': {
