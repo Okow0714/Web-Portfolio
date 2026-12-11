@@ -1778,8 +1778,31 @@ html[data-contrast="darker"] .site-footer {
 /* Opening a modal. Every modal on the site is switched with .hidden -- display: none -- so it
    arrived in one frame with no state to transition from. An entrance animation needs no JS
    change at all: it runs when the element starts being displayed, and restarts each time it is
-   shown again. There is deliberately no exit animation, because that would mean every show/hide
-   call across six files waiting for it, and the auth flow is not where to spend that risk. */
+   shown again.
+   CLOSING IT is the same movement backwards (2026-12-11): `display` is transitioned with
+   allow-discrete, so the overlay stays drawn while the scrim fades and the card sinks, and only
+   then drops to display: none. That works against `.hidden { display: none !important }` because
+   a running transition outranks an important declaration in the cascade. Still no JS: every
+   show/hide call across the site is untouched, and pointer-events: none means a closing modal
+   can never catch a click meant for the page. */
+.modal-overlay {
+    transition: opacity var(--dur-2) ease-in, display var(--dur-2) allow-discrete;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-overlay .modal-card {
+    transition: opacity var(--dur-2) ease-in, transform var(--dur-2) ease-in;
+}
+
+.modal-overlay.hidden .modal-card {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+}
+
 .modal-overlay:not(.hidden) {
     animation: khanjpScrimIn 0.18s linear;
 }
@@ -2136,6 +2159,16 @@ body:has(.khanjp-loader) .container {
     .tab-group.open > .tab-sheet {
         display: flex;
         animation: khanjpFadeIn var(--dur-1) var(--ease-out) both;
+    }
+
+    /* and it fades out again when closed, rather than vanishing (see the modal exit above) */
+    .tab-sheet {
+        opacity: 0;
+        transition: opacity var(--dur-1) ease-in, display var(--dur-1) allow-discrete;
+    }
+
+    .tab-group.open > .tab-sheet {
+        opacity: 1;
     }
 
     .tab-sheet a {

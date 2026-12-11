@@ -436,7 +436,26 @@ body {
     animation-timing-function: var(--ease-out);
 }
 
-/* This page has the same three modals as the rest of the site, switched the same way. */
+/* This page has the same three modals as the rest of the site, switched the same way, and they
+   close the same way style.css's do: the scrim fades and the card sinks before display: none. */
+.modal-overlay {
+    transition: opacity var(--dur-2) ease-in, display var(--dur-2) allow-discrete;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-overlay .modal-card {
+    transition: opacity var(--dur-2) ease-in, transform var(--dur-2) ease-in;
+}
+
+.modal-overlay.hidden .modal-card {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+}
+
 .modal-overlay:not(.hidden) {
     animation: khanjpScrimIn 0.18s linear;
 }

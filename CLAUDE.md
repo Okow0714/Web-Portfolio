@@ -251,12 +251,28 @@ the 2026-09-08 outage was one bad find-and-replace applied eleven times at once.
 (0.12s / 0.22s / 0.42s) sit beside the two easing curves that were already there. The shared
 file owns the keyframes and the three things no page had motion for at all: `@view-transition`
 for cross-document navigation, an entrance on `.modal-overlay:not(.hidden) .modal-card` (modals
-are switched with `display: none`, so an entrance animation costs no JS change -- an *exit*
-would mean every show/hide call in six files waiting for it, which is why there isn't one), and
+are switched with `display: none`, so an entrance animation costs no JS change), and
 `khanjpRiseIn`, which each page's own stylesheet applies to its own cards. Two rules for that
 last one: **never put it on an ancestor of a fixed element** -- a transform makes that ancestor
 the containing block, and the masthead would stop being fixed while it runs -- and never on a
 list a page re-renders as you type, which is why the dictionary's rows are left out.
+**EVERY ENTRANCE HAS ITS EXIT** (2026-12-11, the owner's rule for the whole site). Modals, the
+phone tab sheet and each tool's views (dictionary tabs, Word Match's level select, the four
+Phonetics views, Grammar Connect's sections, the reader's sections) fade out as well as in, with
+NO JS change: `display` is transitioned with `transition-behavior: allow-discrete`, which keeps
+the element drawn through the fade and only then drops it. **It works against the site's
+`.hidden { display: none !important }`** -- a running transition outranks an important
+declaration (probed; an earlier note here claimed the opposite). Three traps: an entrance
+animation with fill-mode **`both` blocks the exit** (the forwards fill holds opacity and the
+transition never runs -- the view fades have no fill mode now, which is safe because they have
+no delay); a leaving VIEW gets `position: absolute; inset-inline: 0; pointer-events: none`, so
+the incoming one takes its place at once instead of appearing underneath and jumping up, and the
+JS that measures layout (phonetics' field, Grammar Connect's fold) never sees it; and an id rule
+(`#gc-select-section { position: relative }`) outranks `.gc-section.hidden`, so that hidden rule
+names the id too. Exits are `ease-in`, which barely moves in the first 60ms -- sample a whole
+curve before calling one broken. Kana Origins does its exits in JS (`leave()` / `move()` in
+`origins.js`). `scratchpad/ko/exit-check.js` watches each page's views as they hide and reports
+display, opacity and position at 80ms and 400ms.
 
 **NOTHING IS SHOWN THAT WAS NOT ASKED FOR** (2026-10-31). This was shipped three times in one
 shape: the dictionary answering a search nobody had performed with the first 150 of 3,537 words

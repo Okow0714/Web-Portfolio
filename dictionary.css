@@ -1153,7 +1153,24 @@ body:has(.dictionary-main) .container {
    only -- a transform on the panel would make it the containing block and the strip would stop
    sticking. */
 .dict-panel:not(.hidden) {
-    animation: khanjpFadeIn var(--dur-3, 0.42s) var(--ease-out, ease) both;
+    animation: khanjpFadeIn var(--dur-3, 0.42s) var(--ease-out, ease);  /* no fill mode: `both` stops the exit transition below from running */
+}
+/* EVERY ENTRANCE HAS ITS EXIT (2026-12-11, the owner's rule for the whole site). A view switched
+   with .hidden or [hidden] used to fade in and vanish in one frame. `display` is transitioned with
+   allow-discrete, so the element stays drawn while it fades and only then drops to display: none --
+   and it does so against the site's `.hidden { display: none !important }` too, because a running
+   transition outranks an important declaration in the cascade (probed before relying on it). The
+   leaving view is taken out of the flow at once (position: absolute), so the view replacing it takes
+   its place immediately instead of appearing underneath and jumping up; nothing that measures the
+   layout in JS sees it. No JS knows either motion exists. */
+.dict-panel {
+    transition: opacity var(--dur-2) ease-in, display var(--dur-2) allow-discrete;
+}
+.dict-panel.hidden {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
 }
 
 /* NOTHING ANIMATES THE RESULT ROWS. The list re-renders on every keystroke, so an entrance on
