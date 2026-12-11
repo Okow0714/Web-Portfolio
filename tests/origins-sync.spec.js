@@ -10,7 +10,7 @@
 //     account ends with both totals -- a single total merged by max would keep only one of them;
 //   - a copy last merged with ANOTHER account is replaced, never uploaded into this one;
 //   - a copy older than the account's reset stamp is dropped, not uploaded back;
-//   - a finished typing round is written to the account without a reload;
+//   - a finished drawing is written to the account without a reload;
 //   - with the table missing (015 not run) the page keeps working on the device copy;
 //   - signed out, the page never asks for the table at all.
 const KEY = 'sb-upjcknjkzfhvejpdkaez-auth-token';
@@ -57,7 +57,7 @@ function fakeDb() {
     return db;
 }
 
-async function open(browser, baseUrl, db, { uid = UID, local = {}, hash = '#practice' } = {}) {
+async function open(browser, baseUrl, db, { uid = UID, local = {}, hash = '#practice-h' } = {}) {
     const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
     await ctx.addInitScript(([key, sess, local]) => {
         if (sessionStorage.getItem('planted')) return;          // plant once, survive reloads
@@ -105,26 +105,24 @@ module.exports = async function run(page, assert, baseUrl) {
         assert.deepStrictEqual(db.row.typing.xpBy, t.xpBy, 'the account holds the merged counters');
         assert.deepStrictEqual(db.row.drawing, d, 'the account holds the merged drawings');
         assert.deepStrictEqual(await store(p, 'khanjp-origins-owner'), { u: UID, r: null }, 'the copy now belongs to this account');
-        // the panels show the merged numbers without a reload
-        assert.ok(/150/.test(await p.textContent('#ty-side')), 'typing panel shows 150 points');
+        // the panel shows the merged numbers without a reload
         // あ 80, い 90, う 40: two learned (70 and up), three tried, average 70
-        const hira = await p.textContent('#pr-progress .p-hira');
+        const hira = await p.textContent('#pr-progress.p-hira');
         assert.ok(/2 \/ 46/.test(hira) && /3\D[^0-9]*70/.test(hira), 'drawing progress shows the merged kana: ' + hira);
 
-        // a finished round is written to the account on its own
+        // a finished drawing is written to the account on its own
         const before = db.writes.length;
-        await p.click('#ty-in');
-        for (let i = 0; i < 2; i++) {   // type what is asked: the hint prints each prompt's romaji
-            const roma = await p.$$eval('#ty-word .u small', es => es.map(e => e.textContent).join(''));
-            await p.keyboard.type(roma, { delay: 20 });
+        await p.waitForFunction(() => document.querySelectorAll('#pr-ghost .sd-stroke').length === 3, null, { timeout: 10000 });
+        const box = await p.locator('#pr-canvas').boundingBox();
+        for (let k = 0; k < 3; k++) {
+            await p.mouse.move(box.x + 40, box.y + 50 + k * 50); await p.mouse.down();
+            await p.mouse.move(box.x + 190, box.y + 70 + k * 50, { steps: 8 }); await p.mouse.up();
         }
-        await p.click('#ty-go');
-        await p.waitForFunction(() => !document.getElementById('ty-result').hidden, null, { timeout: 5000 });
         await p.waitForTimeout(2200);
-        assert.ok(db.writes.length > before, 'a typing round is uploaded without a reload');
-        const last = db.writes[db.writes.length - 1].typing;
-        assert.ok(last.xpBy[dev] > 100 && last.xp === last.xpBy[dev] + 50, 'the round adds to this browser\'s counter only');
-        assert.ok(last.hist.some(h => h.t > 1e12), 'the new round carries its time');
+        assert.ok(db.writes.length > before, 'a drawing is uploaded without a reload');
+        const last = db.writes[db.writes.length - 1];
+        assert.ok(last.drawing['あ'][1] === 6, 'the try is added to the merged count (5 + 1)');
+        assert.deepStrictEqual(last.typing.xpBy, t.xpBy, 'typing points ride along untouched');
         assert.deepStrictEqual(errors, [], 'no page errors (merge)');
         await ctx.close();
     }
@@ -185,7 +183,7 @@ module.exports = async function run(page, assert, baseUrl) {
         assert.strictEqual((await store(p, 'khanjp-origins-typing')).xp, 42, 'local points untouched');
         assert.deepStrictEqual(await store(p, 'khanjp-origins-draw'), local['khanjp-origins-draw'], 'local drawings untouched');
         assert.strictEqual(await store(p, 'khanjp-origins-owner'), null, 'no owner is claimed when nothing was merged');
-        assert.ok(/42/.test(await p.textContent('#ty-side')), 'the panel still shows the device\'s points');
+        assert.ok(/1 \/ 46/.test(await p.textContent('#pr-progress.p-hira')), 'the panel still shows the device\'s drawings');
         assert.deepStrictEqual(errors, [], 'no page errors (table missing)');
         await ctx.close();
     }

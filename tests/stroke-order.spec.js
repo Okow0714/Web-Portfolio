@@ -67,22 +67,18 @@ module.exports = async function run(page, assert, baseUrl) {
     assert.strictEqual(await page.locator('#mnjp-detail .kj-draw').count(), 0, 'pressing it again closes the drawer');
 
     // --- Kana Origins ---
-    await page.goto(baseUrl + '/origins.html', { waitUntil: 'networkidle' });
-    // Theory's wall: the picked kana's desk draws both of its forms
-    await page.locator('#th-wall .op-tile[data-c="2"][data-v="0"]').click();   // さ サ
-    await page.waitForSelector('#th-sh-h svg .sd-stroke');
-    const desk = await page.evaluate(() => ({
-        hira: document.querySelectorAll('#th-sh-h .sd-stroke').length,
-        kata: document.querySelectorAll('#th-sh-k .sd-stroke').length,
-    }));
-    assert.strictEqual(desk.hira, KANA_STROKES['さ'].s.length, 'さ draws all its strokes');
-    assert.strictEqual(desk.kata, KANA_STROKES['サ'].s.length, 'サ draws all its strokes');
-    // Practice's pad: the model for the same kana, and one stroke checkpoint per stroke
-    await page.locator('#tab-practice').click();
+    // Practice, hiragana: the specimen draws the picked kana stroke by stroke, the pad models every stroke
+    await page.goto(baseUrl + '/origins.html#practice-h', { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#pr-ghost .sd-stroke').length > 0, null, { timeout: 15000 });
-    const pad = await page.evaluate(() => ({ glyph: document.getElementById('pr-glyph').textContent, n: document.querySelectorAll('#pr-ghost .sd-stroke').length }));
-    assert.strictEqual(pad.glyph, 'あ', 'the pad opens on あ');
-    assert.strictEqual(pad.n, KANA_STROKES['あ'].s.length, 'the pad models every stroke of あ');
+    assert.strictEqual(await page.textContent('.ov2-t.on .g'), 'あ', 'the pad opens on あ');
+    assert.strictEqual(await page.locator('#pr-ghost .sd-stroke').count(), KANA_STROKES['あ'].s.length, 'the pad models every stroke of あ');
+    await page.locator('.ov2-set .ov2-t[data-i="2"]').click();   // さ
+    await page.waitForFunction(n => document.querySelectorAll('#op-model .sd-stroke').length === n && document.querySelectorAll('#pr-ghost .sd-stroke').length === n,
+        KANA_STROKES['さ'].s.length, { timeout: 15000 });
+    // the same column in katakana keeps its place: サ
+    await page.locator('#ov2-tab-a').click();
+    await page.waitForFunction(n => document.querySelectorAll('#pr-ghost .sd-stroke').length === n, KANA_STROKES['ア'].s.length, { timeout: 15000 });
+    assert.strictEqual(await page.textContent('.ov2-t.on .g'), 'ア', 'each script keeps its own pick');
 
     assert.deepStrictEqual(errors, [], 'no page errors');
 };
