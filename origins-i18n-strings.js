@@ -681,6 +681,7 @@ Object.assign(window.I18N_STRINGS, {
     // EVERY MONGOLIAN STRING IN THIS BLOCK IS A DRAFT BY CLAUDE, open to the owner's rewrite.
     // Lens names are origins.view.*, script names origins.seg.*; era titles are the owner's era<n>.*.
     'origins.v.core': { en: 'The Japanese alphabet', mn: 'Япон хэлний цагаан толгой' },
+    'origins.v.open': { en: 'Click to open', mn: 'Дарж нээнэ үү' },
     'origins.v.gate': { en: 'Choose a way in', mn: 'Аль талаас нь үзэх вэ' },
     'origins.v.back': { en: 'back', mn: 'буцах' },
     'origins.v.q0': { en: 'What is it for?', mn: 'Юунд хэрэглэгддэг вэ?' },

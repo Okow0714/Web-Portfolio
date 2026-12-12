@@ -747,9 +747,10 @@ look and content, without clutter, each part on one screen. The page opens on a 
 «Юунд хэрэглэгддэг вэ?», Түүх `#9b2d5c` «Хаанаас үүссэн бэ?», Дадлага `#1f6b52` «Хэрхэн бичих вэ?».
 A lens opens into the SAME three blocks in every lens (あ Хирагана, ア Катакана, 漢 Ханз), the lens
 itself the dark centre (click it to go back). A script opens its page; the hash is `#history-a`
-(old `#theory`/`#history`/`#practice` still land, on hiragana), no hash is the dial. The owner's
-opening (eyebrow, title, standfirst) shows on the dial only, to its RIGHT above 1100px (a grid on `<main>` keyed on
-`:has(> #op-hero:not([hidden]))`, so it dissolves the moment a page opens) and above it below that.
+(old `#theory`/`#history`/`#practice` still land, on hiragana), no hash is the dial. **The dial rests as ONE CLOSED BLOCK and bursts only when clicked** (2026-12-13, owner's request;
+`S.open`, `data-act="open"`, hint `origins.v.open` is a Claude draft). **The opening (eyebrow, title, standfirst)
+was removed from the page the same day at the owner's direction**; its strings stay in the strings file
+unshown, and the dial carries an `.sr-only` h1 (`origins.v.core`) so the page still has one heading.
 **Every page is one template**: the question as h1, a one-line lead, a specimen of the picked
 character read through the lens, the script's character set with each tile labelled by the lens
 (reading or meaning / source kanji or on-reading / stroke count), one figure, three numbered points.

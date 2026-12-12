@@ -56,7 +56,7 @@ body:has(.origins-main) .background-animation { display: none; }
 .origins-main { padding: 84px 0 0; color: var(--ink); }
 :where(.ov2) button { font: inherit; color: inherit; }
 .ov2 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-.ov2 [hidden], .origins-hero[hidden] { display: none; }
+.ov2 [hidden] { display: none; }
 .c-h { color: var(--hira); } .c-a { color: var(--kata); } .c-k { color: var(--ink); }
 .ov2-lab { font-size: var(--fs-12); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
 .ov2-lab.gap { margin-top: 20px; }
@@ -64,28 +64,6 @@ body:has(.origins-main) .background-animation { display: none; }
     transition: border-color var(--dur-1); }
 .ov2-btn:hover { border-color: var(--ink); }
 .ov2-btn:disabled { opacity: .45; cursor: default; border-color: var(--line-2); }
-
-/* ------------------------------------------------------------------ the opening, on the dial only */
-.origins-hero { max-width: 1072px; margin-inline: auto; padding: 10px 16px 0; text-align: center; }
-.origins-eyebrow { display: inline-block; margin: 0 0 12px; padding: 3px 10px; background: #0e6c83; color: #fff;
-    font-size: var(--fs-12); font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
-.origins-title { margin: 0 auto; font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; line-height: 1.14; text-wrap: balance; max-width: 22ch; }
-.origins-standfirst { margin: 14px auto 0; max-width: 62ch; font-size: var(--fs-16); line-height: 1.6; color: var(--muted); }
-.origins-standfirst em { font-style: normal; color: var(--ink); }
-/* On a wide screen the opening stands to the RIGHT of the dial, so both fit one screen. Only while the
-   opening is shown (the top dial): once a lens opens it is [hidden], :has() stops matching, and
-   <main> is a plain column again. */
-@media (min-width: 1101px) {
-    .origins-main:has(> #op-hero:not([hidden])) {
-        display: grid; grid-template-columns: 640px minmax(0, 420px); justify-content: center; align-items: center;
-        column-gap: 56px; min-height: calc(100dvh - 84px); box-sizing: border-box; padding-bottom: 24px;
-    }
-    .origins-main:has(> #op-hero:not([hidden])) > #op { grid-column: 1; grid-row: 1; }
-    .origins-main:has(> #op-hero:not([hidden])) .ov2-gate { margin: 0; }
-    .origins-main > #op-hero { grid-column: 2; grid-row: 1; max-width: none; margin: 0; padding: 0; text-align: left; }
-    .origins-main > #op-hero .origins-title { margin: 0; max-width: none; }
-    .origins-main > #op-hero .origins-standfirst { margin: 16px 0 0; max-width: none; }
-}
 
 /* ------------------------------------------------------------------ the dial */
 .ov2-gate { position: relative; width: 640px; height: 520px; margin: 24px auto 48px; }
@@ -103,6 +81,10 @@ button.ov2-core:hover { filter: brightness(.88); }
 .ov2-vb .n, .ov2-pb .n { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-18); line-height: 1.2; }
 .ov2-vb .q { font-size: var(--fs-14); line-height: 1.35; }
 .ov2-pb .g { font-family: var(--font-jp); font-size: 52px; line-height: 1; }
+/* At rest the dial is one closed block; a click bursts it into the three lenses (it used to burst on
+   its own, at the owner's direction it waits now). */
+button.ov2-core.is-closed { background: #0e6c83; animation: khanjpFadeIn var(--dur-3) both; gap: 8px; }
+button.ov2-core.is-closed small { opacity: 1; border-top: 1px solid rgba(255, 255, 255, .45); padding-top: 6px; }
 /* the alphabet hands its place to the three blocks it bursts into */
 .ov2-core-go { animation: ov2vanish .4s .2s cubic-bezier(.4, 0, .6, 1) both; pointer-events: none; }
 /* coming back from a lens: that lens is already home (the centre carried it there), the other two fade in */
@@ -338,6 +320,8 @@ button.ov2-core.is-out { animation: ov2home .3s cubic-bezier(.4, 0, .2, 1) forwa
     .ov2-gate > * { --dx: 0px !important; --dy: 24px !important; }
     .ov2-vb, .ov2-pb, .ov2-core { position: static; width: auto; height: 92px; }
     .ov2-core-go { display: none; }
+    /* the closed block alone: stacked, not squeezed into the row the open dial uses */
+    button.ov2-core.is-closed { flex-direction: column; height: auto; padding: 24px 16px; }
     button.ov2-core { order: -1; height: 64px; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 18px; }
     .ov2-pb { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; }
     .ov2-pb .g { font-size: var(--fs-40); }

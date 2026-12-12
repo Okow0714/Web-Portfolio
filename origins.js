@@ -87,7 +87,8 @@ const ask = (L, s) => OF('v.ask' + L, { s: sName(s), a: O('v.acc.' + s.id) });
 const SLOT = [[245, 10], [35, 355], [455, 355]], DX = [[0, 175], [210, -170], [-210, -170]];
 
 // The page's state. ch keeps the picked character per script, so it survives a change of lens.
-const S = { view: -1, sel: -1, part: 0, ch: { h: 0, a: 0, k: 0 }, era: -1, back: -1 };
+// open: the top dial has been opened by a click (it rests as one closed block until then)
+const S = { view: -1, sel: -1, part: 0, ch: { h: 0, a: 0, k: 0 }, era: -1, back: -1, open: false };
 const cur = sid => sid === 'k' ? kanji(S.ch.k) : kana(sid, S.ch[sid]);
 
 // ---------------------------------------------------------------------------
@@ -167,11 +168,18 @@ async function move(out, change, opt) {
 // ---------------------------------------------------------------------------
 const pos = (k, d) => 'left:' + SLOT[k][0] + 'px;top:' + SLOT[k][1] + 'px;--dx:' + DX[k][0] + 'px;--dy:' + DX[k][1] + 'px;--d:' + d + 'ms';
 function gate() {
+    // the page's one heading while the dial shows; each opened page has its own question as h1
+    const h1 = '<h1 class="sr-only">' + O('v.core') + '</h1>';
+    if (S.sel < 0 && S.back < 0 && !S.open) {
+        // at rest: the alphabet as one closed block, waiting for a click
+        return h1 + '<nav class="ov2-gate" aria-label="' + esc(O('v.gate')) + '"><button type="button" class="ov2-core is-closed" data-act="open" style="--dx:0px;--dy:0px">' +
+            '<span class="g" lang="ja">あア漢</span><span class="n">' + O('v.core') + '</span><small>' + O('v.open') + '</small></button></nav>';
+    }
     if (S.sel < 0) {
         // the first time, the alphabet bursts into the three lenses; coming back from a lens, that
         // lens settles home from the centre and the other two fade in where they were
         const intro = S.back < 0;
-        return '<nav class="ov2-gate' + (intro ? ' is-intro' : ' is-return') + '" aria-label="' + esc(O('v.gate')) + '">' + LENS.map((v, k) =>
+        return h1 + '<nav class="ov2-gate' + (intro ? ' is-intro' : ' is-return') + '" aria-label="' + esc(O('v.gate')) + '">' + LENS.map((v, k) =>
             '<button type="button" class="ov2-vb l-' + k + (k === S.back ? ' is-home' : '') + '" data-act="sel" data-i="' + k + '" style="' + pos(k, intro ? 250 + k * 90 : 0) + '">' +
             '<span class="n">' + lensName(k) + '</span><span class="q">' + O('v.q' + k) + '</span></button>').join('') +
             (intro ? '<div class="ov2-core ov2-core-go" aria-hidden="true"><span class="g" lang="ja">あア漢</span><span class="n">' + O('v.core') + '</span></div>' : '') + '</nav>';
@@ -319,7 +327,6 @@ function draw(opt) {
     opt = opt || {};
     if (opt.eraStay === undefined) opt.eraStay = opt.stay && S.era >= 0 && !!$('ov2-erapop');
     const active = document.activeElement, act = active && root.contains(active) && active.dataset.act ? [active.dataset.act, active.dataset.i] : null;
-    $('op-hero').hidden = S.view >= 0;
     root.className = 'ov2' + (S.view >= 0 ? ' lens-' + S.view : '');
     root.innerHTML = S.view < 0 ? gate() : view(opt);
     setHash();
@@ -472,7 +479,10 @@ function onClick(e) {
     const b = e.target.closest('[data-act]'); if (!b || !root.contains(b)) return;
     const i = +b.dataset.i, a = b.dataset.act;
     const focusOn = sel => () => { const f = root.querySelector(sel); if (f) f.focus({ preventScroll: true }); };
-    if (a === 'sel') {
+    if (a === 'open') {
+        // the closed block bursts into the three lenses
+        move(null, () => { S.open = true; }, { then: focusOn('.ov2-vb') });
+    } else if (a === 'sel') {
         // the two lenses not taken step back; the chosen one becomes the centre of its own dial
         move(() => leave(root.querySelectorAll('.ov2-vb:not([data-i="' + i + '"]), .ov2-core-go'), 'is-out', 200), () => { S.sel = i; S.back = -1; },
             { then: focusOn('.ov2-pb') });
