@@ -93,18 +93,34 @@ const cur = sid => sid === 'k' ? kanji(S.ch.k) : kana(sid, S.ch[sid]);
 // ---------------------------------------------------------------------------
 // Words of the pages
 // ---------------------------------------------------------------------------
-// three points per page: [title key, example in Japanese, line key]; the keys are origins.v.pt.*
+// Three points per page: [title key, example, line key, separator]; the keys are origins.v.pt.*, and
+// the line defaults to the title's key + 'p'. An example is one or more words, each [Japanese, mn, en]:
+// what the word MEANS in «quotes», or for a single letter what it SOUNDS like, bare. Each word's
+// translation is set directly under that word, never left to the line below to explain. A <b> in the
+// Japanese is the part the point is about.
+const Q = (mn, en) => ['«' + mn + '»', '“' + en + '”'];
 const PTS = [
-    { h: [['0h1', 'は · を · で'], ['0h2', '食べる'], ['0h3', 'ありがとう']],
-      a: [['0a1', 'テレビ'], ['0a2', 'ドキドキ'], ['0a3', 'モンゴル']],
-      k: [['0k1', '日本語'], ['0k2', '食べる'], ['0k3', '山田']] },
-    { h: [['1x1', '万葉仮名', 'era4.title'], ['1x2', '安 → あ', 'v.pt.1h2p'], ['1x3', '源氏物語', 'v.pt.1h3p']],
-      a: [['1x1', '万葉仮名', 'era4.title'], ['1x2', '阿 → ア', 'v.pt.1a2p'], ['1x3', '経', 'v.pt.1a3p']],
-      k: [['1x1', '百済', 'v.pt.1k1p'], ['1x2', '音 · 訓', 'v.pt.1k2p'], ['1x3', '漢文', 'v.pt.1k3p']] },
-    { h: [['2h1', 'の'], ['2h2', 'ぬ'], ['2h3', 'ぬ め']],
-      a: [['2a1', 'ロ'], ['2a2', 'コ'], ['2a3', 'シ ツ']],
-      k: [['2k1', '十'], ['2k2', 'とめ はね はらい'], ['2k3', '森']] },
+    { h: [['0h1', [['は', ...Q('сэдэв', 'topic')], ['を', ...Q('-ыг', 'object')], ['で', ...Q('-д', 'in')]]],
+          ['0h2', [['食<b>べる</b>', ...Q('идэх', 'eat')]]], ['0h3', [['ありがとう', ...Q('баярлалаа', 'thank you')]]]],
+      a: [['0a1', [['テレビ', ...Q('телевиз', 'television')]]], ['0a2', [['ドキドキ', ...Q('лүг лүг', 'thump-thump')]]],
+          ['0a3', [['モンゴル', ...Q('Монгол', 'Mongolia')]]]],
+      k: [['0k1', [['日本語', ...Q('япон хэл', 'Japanese')]]], ['0k2', [['<b>食</b>べる', ...Q('идэх', 'eat')]]],
+          ['0k3', [['山田', ...Q('Ямада', 'Yamada')]]]] },
+    { h: [['1x1', [['万葉仮名', ...Q('манъёгана', "man'yōgana")]], 'v.pt.1x1p'], ['1x2', [['安', 'ан', 'an'], ['あ', 'а', 'a']], 'v.pt.1h2p', '→'],
+          ['1x3', [['源氏物語', ...Q('Гэнжийн үлгэр', 'The Tale of Genji')]], 'v.pt.1h3p']],
+      a: [['1x1', [['万葉仮名', ...Q('манъёгана', "man'yōgana")]], 'v.pt.1x1p'], ['1x2', [['阿', 'а', 'a'], ['ア', 'а', 'a']], 'v.pt.1a2p', '→'],
+          ['1x3', [['経', ...Q('судар', 'scripture')]], 'v.pt.1a3p']],
+      k: [['1x1', [['百済', ...Q('Пэкжэ', 'Baekje')]], 'v.pt.1k1p'], ['1x2', [['音', ...Q('хятад дуудлага', 'Chinese reading')], ['訓', ...Q('япон үг', 'Japanese word')]], 'v.pt.1k2p'],
+          ['1x3', [['漢文', ...Q('хятад бичвэр', 'classical Chinese')]], 'v.pt.1k3p']] },
+    { h: [['2h1', [['の', 'но', 'no']]], ['2h2', [['ぬ', 'ну', 'nu']]], ['2h3', [['ぬ', 'ну', 'nu'], ['め', 'мэ', 'me']]]],
+      a: [['2a1', [['ロ', 'ро', 'ro']]], ['2a2', [['コ', 'ко', 'ko']]], ['2a3', [['シ', 'ши', 'shi'], ['ツ', 'цу', 'tsu']]]],
+      k: [['2k1', [['十', ...Q('арав', 'ten')]]], ['2k2', [['とめ', ...Q('зогсох', 'stop')], ['はね', ...Q('дэгээдэх', 'hook')], ['はらい', ...Q('сарних', 'sweep')]]],
+          ['2k3', [['森', ...Q('ой', 'forest')]]]] },
 ];
+// one example: each word over its own translation, the words side by side
+const glossed = (words, sep, cls) => '<span class="ov2-gl">' + words.map((w, j) =>
+    (j && sep ? '<span class="sep" aria-hidden="true">' + sep + '</span>' : '') +
+    '<span class="u"><span class="jp ' + (w[3] || cls) + '" lang="ja">' + w[0] + '</span><span class="tr">' + (isMn() ? w[1] : w[2]) + '</span></span>').join('') + '</span>';
 const SETS = { h: ['ねれわ', 'ぬめ', 'るろ'], a: ['シツ', 'ソン', 'クタ'], k: ['十', '小', '人'] };   // captions origins.v.set.<id><n>
 
 // the demo sentence, word by word: [text, script, reading mn, reading en, meaning mn, meaning en]
@@ -204,11 +220,13 @@ function specimen(L, s) {
     let lab, val, sub;
     if (L === 0) {
         lab = O(k ? 'v.meaning' : 'v.reading'); val = k ? x.mean : x.rd;
-        sub = k ? '<span lang="ja">' + x.kun + ' · ' + x.on + '</span>'
-            : (isMn() ? x.ro + ' · ' : '') + t(s.id === 'h' ? 'origins.legend.katakana' : 'origins.legend.hiragana') + ' <span lang="ja" class="' + (s.id === 'h' ? 'c-a' : 'c-h') + '">' + x.pair + '</span>';
+        // each reading or partner letter sits over the name of what it is
+        sub = k ? glossed([[x.kun, O('v.c.kunR'), O('v.c.kunR')], [x.on, O('v.c.onR'), O('v.c.onR')]], '', '')
+            : glossed([[x.pair, ...Array(2).fill(t(s.id === 'h' ? 'origins.legend.katakana' : 'origins.legend.hiragana')), s.id === 'h' ? 'c-a' : 'c-h']], '', '');
     } else if (L === 1) {
-        if (k) { lab = O('v.kj.' + x.r); val = '<span lang="ja">' + (x.parts || x.g) + '</span>'; sub = O('v.kj.' + x.r + 'p'); }
-        else { lab = O('v.source'); val = '<span lang="ja">' + x.src + ' → <span class="' + s.cls + '">' + x.g + '</span></span>'; sub = O('v.viaMan'); }
+        // the row's own caption is printed over the row just below, so this names the character instead
+        if (k) { lab = O('v.kj.' + x.r); val = x.parts ? '<span lang="ja">' + x.parts + '</span>' : '«' + x.mean + '»'; sub = x.parts ? '«' + x.mean + '»' : ''; }
+        else { lab = O('v.source'); val = glossed([[x.src, O('v.c.kanji'), O('v.c.kanji'), 'c-k'], [x.g, x.rd, x.rd]], '→', s.cls); sub = O('v.viaMan'); }
     } else { lab = O('v.strokes'); val = x.n || '…'; sub = O('v.watch'); }
     // the practice lens draws the character stroke by stroke; the other two set it as type
     const glyph = L === 2 ? '<span class="sheet ' + s.cls + '" id="op-model"></span><button type="button" class="ov2-replay" data-act="replay" aria-label="' + esc(O('draw.replay')) + '">↻</button>'
@@ -274,7 +292,7 @@ function page(L, P, opt) {
     return '<header class="ov2-head"><p class="ov2-eye">' + OF('v.eye', { l: lensName(L), n: P + 1 }) + '</p><h1>' + ask(L, s) + '</h1><p class="lead">' + O('v.lead.' + L + s.id) + '</p></header>' +
         '<div class="ov2-grid"><div class="left">' + specimen(L, s) + setGrid(L, s.id) + (L === 1 && S.era >= 0 ? eraPop(s, opt.eraStay) : '') + '</div>' +
         '<div class="right">' + FIG[L](s) + '<ol class="ov2-pts">' + PTS[L][s.id].map(p =>
-            '<li><b>' + O('v.pt.' + p[0]) + '</b><span class="ex ' + s.cls + '" lang="ja">' + p[1] + '</span><p>' + O(p[2] || 'v.pt.' + p[0] + 'p') + '</p></li>').join('') + '</ol></div></div>';
+            '<li><b>' + O('v.pt.' + p[0]) + '</b>' + glossed(p[1], p[3], s.cls) + '<p>' + O(p[2] || 'v.pt.' + p[0] + 'p') + '</p></li>').join('') + '</ol></div></div>';
 }
 
 function view(opt) {

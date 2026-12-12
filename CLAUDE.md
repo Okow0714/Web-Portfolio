@@ -752,6 +752,15 @@ and nothing on the page is orange, at the owner's direction; the lens colours ar
 **The page wears its own button**: `--seal` `#0e6c83`, as on the home page, and the masthead and
 footer carry it too (see the per-tool masthead note under Shared `style.css`). `--seal` lightens in
 dark mode, so the eyebrow and the dial's centre hold the deep teal in both themes.
+**Every Japanese example stands over its own translation** (2026-12-12, the owner's report: «Ямада» sat in the
+line under 山田, not under it). An example is `glossed()` in `origins.js`: each word a `.u` with the Japanese
+over a `.tr` centred on the same axis, in the lens colour -- a meaning in «quotes», a single letter's sound
+bare -- and the line under it no longer repeats the translation after a colon. The specimen uses the same
+unit (the partner kana, the kun and on readings, the source kanji). No `·` separators: a wrapped row left
+one dangling at a line end. The timeline's labels are staggered on stems so none wraps; its grid is
+`minmax(0, 1fr)`, because `nowrap` labels otherwise widen the tracks past the panel.
+`scratchpad/ko/gloss-check.js` measures every glossed word on the nine pages, both languages, three widths
+(centring, gloss below, overlap, dangling separator, column overflow, timeline collisions).
 Two things a rebuild here has to keep: `<main>`'s own blocks carry the phone gutter (`.container`
 has no inline padding at 390px), and `window.siteLang` is a **function**, not a string.
 **Count a grid's children before its columns.** This page shipped the same bug twice: a
