@@ -708,7 +708,8 @@ look and content, without clutter, each part on one screen. The page opens on a 
 A lens opens into the SAME three blocks in every lens (あ Хирагана, ア Катакана, 漢 Ханз), the lens
 itself the dark centre (click it to go back). A script opens its page; the hash is `#history-a`
 (old `#theory`/`#history`/`#practice` still land, on hiragana), no hash is the dial. The owner's
-opening (eyebrow, title, standfirst) shows on the dial only.
+opening (eyebrow, title, standfirst) shows on the dial only, to its RIGHT above 1100px (a grid on `<main>` keyed on
+`:has(> #op-hero:not([hidden]))`, so it dissolves the moment a page opens) and above it below that.
 **Every page is one template**: the question as h1, a one-line lead, a specimen of the picked
 character read through the lens, the script's character set with each tile labelled by the lens
 (reading or meaning / source kanji or on-reading / stroke count), one figure, three numbered points.

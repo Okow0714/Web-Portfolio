@@ -72,6 +72,20 @@ body:has(.origins-main) .background-animation { display: none; }
 .origins-title { margin: 0 auto; font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; line-height: 1.14; text-wrap: balance; max-width: 22ch; }
 .origins-standfirst { margin: 14px auto 0; max-width: 62ch; font-size: var(--fs-16); line-height: 1.6; color: var(--muted); }
 .origins-standfirst em { font-style: normal; color: var(--ink); }
+/* On a wide screen the opening stands to the RIGHT of the dial, so both fit one screen. Only while the
+   opening is shown (the top dial): once a lens opens it is [hidden], :has() stops matching, and
+   <main> is a plain column again. */
+@media (min-width: 1101px) {
+    .origins-main:has(> #op-hero:not([hidden])) {
+        display: grid; grid-template-columns: 640px minmax(0, 420px); justify-content: center; align-items: center;
+        column-gap: 56px; min-height: calc(100dvh - 84px); box-sizing: border-box; padding-bottom: 24px;
+    }
+    .origins-main:has(> #op-hero:not([hidden])) > #op { grid-column: 1; grid-row: 1; }
+    .origins-main:has(> #op-hero:not([hidden])) .ov2-gate { margin: 0; }
+    .origins-main > #op-hero { grid-column: 2; grid-row: 1; max-width: none; margin: 0; padding: 0; text-align: left; }
+    .origins-main > #op-hero .origins-title { margin: 0; max-width: none; }
+    .origins-main > #op-hero .origins-standfirst { margin: 16px 0 0; max-width: none; }
+}
 
 /* ------------------------------------------------------------------ the dial */
 .ov2-gate { position: relative; width: 640px; height: 520px; margin: 24px auto 48px; }
