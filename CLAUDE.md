@@ -293,9 +293,8 @@ and the tour's card and dim leave (the scrim goes at once so the page answers th
 **`hideEl()` sets the `.hidden` CLASS**: Word Match's level-select exit keyed on `[hidden]` and so
 never ran for a day. Probes, each proved failing on the previous commit: `scratchpad/ko/`
 `gc-close.js`, `gc-pick.js`, `wm-reverse.js`, `ph-reverse.js`, `rest-exits.js`.
-**Open, pre-existing**: the reader's pentagon names itself "01-р шат, ~N5, ..." while its visible
-text is "01N5" (two SVG lines joined), which axe flags under WCAG 2.5.3; fixing it needs a label
-decision, not code.
+**Fixed 2026-12-13**: the reader's pentagon is named "01 N5: 1-р шат, ..." (`reading.levelAria`, `{num} {hint}` first)
+ and an unrendered space sits between its two SVG lines, so the visible text reads "01 N5", not "01N5" (WCAG 2.5.3).
 
 **NOTHING IS SHOWN THAT WAS NOT ASKED FOR** (2026-10-31). This was shipped three times in one
 shape: the dictionary answering a search nobody had performed with the first 150 of 3,537 words
@@ -460,9 +459,8 @@ Probes: `scratchpad/lang/runtime-lang.js` (`SWITCH=1` switches in place on every
 compares a state signature; `ANIM=1`, `REPLAY=1`, `RM=1`, `AXE=1`) and `verify-fixes.js`, which
 fails four checks on 3965ed5 and none after. **Claude drafts in this pass**, open to the owner's
 rewrite: the Mongolian of the new `a11y.*` keys, `phonetics.quickTest`, `dash.editName`,
-`credits.wgNight.*`, `game.hintCost` and `tour.game.hands`. **Left open**: the masthead's
-`.brand-role` "Japanese study tools" is English on every Mongolian page and has no string; it is
-part of the logo lockup, so translating it is the owner's call.
+`credits.wgNight.*`, `game.hintCost` and `tour.game.hands`. The masthead's `.brand-role` line is translated now (`brand.role`), reusing the owner's own
+`hub.tagline` wording «Япон хэл сурах хэрэгсэл»; it is NOT part of the logo (owner, 2026-12-13).
 
 **Full-bleed pattern** (and a page's ground is painted on body ONLY: on `<main>` it draws a 1200px
 box, which is what Grammar Connect's nested boxes and Study Path's side bands were): the same token block is defined on both `body:has(.wrapper-class)` and

@@ -7,7 +7,8 @@ window.I18N_STRINGS = {
     // Without it, tabbing to the page content means tabbing past the whole masthead -- brand, two
     // nav groups and their dropdowns, language switch, theme switch, account button -- on every
     // single page, every single time.
-    'a11y.brandHome': { en: 'Khan Japanese, Japanese study tools: home', mn: 'Khan Japanese, Japanese study tools: нүүр хуудас' },
+    'a11y.brandHome': { en: 'Khan Japanese, Japanese study tools: home', mn: 'Khan Japanese, Япон хэл сурах хэрэгсэл: нүүр хуудас' },
+    'brand.role': { en: 'Japanese study tools', mn: 'Япон хэл сурах хэрэгсэл' },
     'a11y.footerHome': { en: 'Khan Japanese - home', mn: 'Khan Japanese — нүүр хуудас' },
     'a11y.mainNav': { en: 'Main', mn: 'Үндсэн цэс' },
     'a11y.accountMenu': { en: 'Account menu', mn: 'Бүртгэлийн цэс' },

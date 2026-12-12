@@ -357,7 +357,7 @@ function pentText(cls, x, y, text) {
 function pentNode(track, level, i, t, state) {
     const { done, total } = levelCompletion(track, level);
     const label = window.tf('reading.levelAria', {
-        n: level.levelNum, hint: level.hint,
+        n: level.levelNum, num: String(level.levelNum).padStart(2, '0'), hint: level.hint,
         state: window.t('reading.state' + state.charAt(0).toUpperCase() + state.slice(1)),
         done, total,
     });
@@ -375,6 +375,10 @@ function pentNode(track, level, i, t, state) {
     face.setAttribute('d', t.d);
     node.appendChild(face);
     node.appendChild(pentText('pent-n', t.cx, t.cy + (t.down ? -2 : 8.6), String(level.levelNum).padStart(2, '0')));
+    // An unrendered space between the two lines, so the visible text reads "01 N5" -- which is
+    // how the spoken name starts (reading.levelAria). Without it the lines join as "01N5", and
+    // voice control (WCAG 2.5.3) cannot match what is on screen to the name.
+    node.appendChild(document.createTextNode(' '));
     node.appendChild(pentText('pent-hint', t.cx, t.cy + (t.down ? 15 : 25.6), level.hint));
 
     if (state !== 'locked') {
