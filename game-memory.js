@@ -185,6 +185,30 @@ const boardEl = () => document.getElementById('mem-board');
 
 function wordFront(w) { return w.enMn || w.en; }
 
+// The reverse of the deal: everything on the board folds back down, the outer ring first, so
+// the deal's middle-outwards opening is undone outside-in. clearBoard() is still what removes
+// the elements -- this only moves them out of sight first. Returns how long it takes.
+const GATHER_SPREAD = 0.16;
+function gatherBoard() {
+    const board = boardEl();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    const els = Array.prototype.slice.call(
+        board.querySelectorAll('.mem-slot, .mem-tile.bonus, .mem-sparks, .mem-halo, .mem-colhead'));
+    if (!els.length) return 0;
+    const box = board.getBoundingClientRect();
+    const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+    const dist = els.map(el => {
+        const b = el.getBoundingClientRect();
+        return Math.hypot(b.left + b.width / 2 - cx, b.top + b.height / 2 - cy);
+    });
+    const far = Math.max.apply(null, dist) || 1;
+    els.forEach((el, i) => {
+        el.style.animationDelay = ((1 - dist[i] / far) * GATHER_SPREAD).toFixed(3) + 's';
+        el.classList.add('is-leaving');
+    });
+    return Math.round((GATHER_SPREAD + 0.3) * 1000);
+}
+
 function clearBoard() {
     const board = boardEl();
     Array.prototype.slice.call(
@@ -613,6 +637,8 @@ function finishHand() {
     phase = 'between';
     document.getElementById('hint-btn').disabled = true;
     say('game.mem.handCleared', { n: BONUS_PAIRS }, 'win');
+    // The cleared hand folds away just before the bonus deals onto the board.
+    window.setTimeout(() => { if (phase === 'between') gatherBoard(); }, 420);
     window.setTimeout(startBonus, 900);
 }
 
@@ -733,8 +759,9 @@ function endBonus() {
     tiles.forEach(t => {
         if (t.state !== 'gone') { t.el.classList.add('gone'); t.state = 'gone'; }
     });
-    Array.prototype.slice.call(boardEl().querySelectorAll('.mem-sparks, .mem-halo'))
-        .forEach(el => el.remove());
+    // The bonus folds away -- tiles, halos and sparks together -- rather than its sparks being
+    // snatched off the board in one frame.
+    gatherBoard();
     document.getElementById('bonus-timer').hidden = true;
 
     if (handIndex + 1 < HANDS_PER_LEVEL && (handIndex + 1) * MAIN_PAIRS < levelDeck.length) {

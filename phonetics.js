@@ -216,6 +216,7 @@ function renderGateDial() {
     if (!dial) return;
     dial.className = 'gate-dial';
     dial.innerHTML = '';
+    delete dial.dataset.level;
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 100 100');
@@ -295,7 +296,9 @@ function chooseLevel(level, btn) {
             document.getElementById('phonetics-gate-p').textContent = window.t('phonetics.pickStage');
             btn.classList.add('bursting');
             window.setTimeout(() => btn.remove(), 300);
+            dial.dataset.level = level.key;
             popStages(level.key, cps);
+            document.getElementById('phonetics-gate-back').hidden = false;
         }, INFLATE_MS);
     }, TRAVEL_MS);
 }
@@ -322,9 +325,11 @@ function popStages(levelKey, cps) {
         btn.style.top = '50%';
         btn.innerHTML = '<span class="stage-n">' + (i + 1) + '</span>'
             + '<span class="stage-c">' + escapeHtml(window.tf('phonetics.cpShapes', { n: count })) + '</span>'
-            + '<span class="stage-bar"><i style="width:' + (count ? Math.round(100 * done / count) : 0) + '%"></i></span>';
-        btn.setAttribute('aria-label', window.tf('phonetics.cpAria',
-            { n: i + 1, total: cps, count, done }));
+            + '<span class="stage-bar"><i style="width:' + (count ? Math.round(100 * done / count) : 0) + '%"></i></span>'
+            // Spoken after what is shown, not instead of it: an aria-label replacing the visible
+            // number and count hid them from voice control (WCAG 2.5.3), as on the level discs.
+            + '<span class="sr-only">, ' + escapeHtml(window.tf('phonetics.cpAria',
+                { n: i + 1, total: cps, count, done })) + '</span>';
         btn.addEventListener('click', () => { Sfx.press(); enterLevel(levelKey, i); });
         dial.appendChild(btn);
 
@@ -336,14 +341,115 @@ function popStages(levelKey, cps) {
     }
 }
 
+// THE WAY BACK (2026-12-12, the owner's rule that every entrance has its exit). The board's chip
+// goes back ONE step, the way it came: to this level's stages if it has several, and otherwise to
+// the dial with this level's disc coming home from the centre. From the stages, "All levels" runs
+// the burst in reverse -- the stages gather into the middle, the disc re-forms out of them, shrinks
+// back from its swell and travels home along its spoke while the other four, the spokes and the
+// hub come back.
 function showGate() {
+    const key = currentLevelKey;
     levelChosen = false;
     currentLevelKey = null;
     document.getElementById('phonetics-app').hidden = true;
     document.getElementById('phonetics-drill-view').hidden = true;
     document.getElementById('phonetics-gate').hidden = false;
-    renderGateDial();
+    const level = LEVEL_META.find(l => l.key === key);
+    if (level && (CHECKPOINTS[key] || 1) > 1) showStages(level);
+    else if (level && !gateStill()) homeDisc(key);
+    else { resetGateText(); renderGateDial(); }
     window.scrollTo(0, 0);
+}
+
+// No motion where the dial is a list (the phone) or where motion is asked to stop. Element
+// transitions here are CSS ones, which style.css already cuts; the timers that sequence them are
+// not, so they are skipped rather than run at zero length.
+function gateStill() {
+    return window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 620px)').matches;
+}
+
+function resetGateText() {
+    document.getElementById('phonetics-gate-h').textContent = window.t('phonetics.gateTitle');
+    document.getElementById('phonetics-gate-p').textContent = window.t('phonetics.gateHint');
+    document.getElementById('phonetics-gate-back').hidden = true;
+}
+
+function levelText(level) {
+    document.getElementById('phonetics-gate-h').textContent =
+        level.key + ' · ' + level.title.replace(/^\s*N\d\s*(?:·|&middot;|-)\s*/, '');
+}
+
+// A level's stages, standing on the dial with the level's own disc already burst -- the state
+// chooseLevel leaves the gate in.
+function showStages(level) {
+    renderGateDial();
+    const dial = document.getElementById('phonetics-gate-dial');
+    dial.classList.add('away');
+    dial.querySelectorAll('.lv').forEach(el => {
+        if (el.dataset.level === level.key) el.remove();
+        else { el.classList.add('gone'); el.inert = true; }
+    });
+    levelText(level);
+    document.getElementById('phonetics-gate-p').textContent = window.t('phonetics.pickStage');
+    dial.dataset.level = level.key;
+    popStages(level.key, CHECKPOINTS[level.key] || 1);
+    document.getElementById('phonetics-gate-back').hidden = false;
+}
+
+function returnToLevels() {
+    const dial = document.getElementById('phonetics-gate-dial');
+    const key = dial.dataset.level;
+    if (!key || dial.dataset.busy) return;
+    Sfx.tap();
+    document.getElementById('phonetics-gate-back').hidden = true;
+    if (gateStill()) { resetGateText(); renderGateDial(); return; }
+    dial.dataset.busy = '1';
+    const stages = [...dial.querySelectorAll('.stage')].reverse();
+    stages.forEach((s, k) => {
+        s.inert = true;
+        window.setTimeout(() => {
+            s.classList.remove('out');
+            s.style.left = '50%';
+            s.style.top = '50%';
+        }, k * 60);
+    });
+    window.setTimeout(() => homeDisc(key, true), 320 + stages.length * 60);
+}
+
+const HOME_MS = 700, HOME_TRAVEL_MS = 560;
+function homeDisc(key, fromStages) {
+    renderGateDial();
+    const dial = document.getElementById('phonetics-gate-dial');
+    dial.dataset.busy = '1';
+    dial.classList.add('away');
+    const discs = [...dial.querySelectorAll('.lv')];
+    const me = discs.find(b => b.dataset.level === key);
+    const home = { left: me.style.left, top: me.style.top };
+    discs.forEach(b => { if (b !== me) b.classList.add('gone'); b.inert = true; });
+    me.style.left = '50%';
+    me.style.top = '50%';
+    me.classList.add('travelling', fromStages ? 'reforming' : 'deflating');
+    levelText(LEVEL_META.find(l => l.key === key));
+    // Everything above was set before the first style pass, so none of it transitions: the
+    // disc simply starts at the centre and the others start gone.
+    void me.offsetWidth;
+    window.setTimeout(() => {
+        resetGateText();
+        me.style.left = home.left;
+        me.style.top = home.top;
+        dial.classList.remove('away');
+        discs.forEach(b => b.classList.remove('gone'));
+        window.setTimeout(() => {
+            // The same picture, drawn fresh: every disc a live control again and no state left over.
+            renderGateDial();
+            delete dial.dataset.busy;
+            // The back button that started this is gone, so the keyboard lands on the level it left.
+            const again = dial.querySelector(`.lv[data-level="${key}"]`);
+            if (again && (!document.activeElement || document.activeElement === document.body)) {
+                again.focus({ preventScroll: true });
+            }
+        }, HOME_TRAVEL_MS + 40);
+    }, fromStages ? HOME_MS : HOME_MS - 300);
 }
 
 // ---------------------------------------------------------------------------
@@ -648,7 +754,25 @@ function showNode(family, m, btn) {
         html += '<p class="nd-ex-none">' + escapeHtml(window.t('phonetics.ndNoExample')) + '</p>';
     }
 
+    // Picking another member while one is open: what the panel said fades out over what it says
+    // now, instead of being swapped in one frame under the new text's fade-in.
+    panel.querySelectorAll('.nd-ghost').forEach(g => g.remove());
+    let ghost = null;
+    if (!panel.hidden && panel.children.length
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        ghost = document.createElement('div');
+        ghost.className = 'nd-ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.inert = true;
+        ghost.style.top = panel.scrollTop + 'px';
+        ghost.append(...panel.childNodes);
+    }
     panel.innerHTML = html;
+    if (ghost) {
+        panel.appendChild(ghost);
+        ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' })
+            .onfinish = () => ghost.remove();
+    }
     panel.hidden = false;
     // The panel takes room the tree was using, so the tree has to be re-measured for it --
     // without this the sentence opened below the fold, which is the one thing it must not do.
@@ -935,6 +1059,7 @@ function closeInfoModal() {
 // Wiring
 // ---------------------------------------------------------------------------
 document.getElementById('phonetics-chip').addEventListener('click', showGate);
+document.getElementById('phonetics-gate-back').addEventListener('click', returnToLevels);
 document.getElementById('phonetics-quick').addEventListener('click', openDeckModal);
 document.getElementById('phonetics-deck-close').addEventListener('click', closeDeckModal);
 document.getElementById('phonetics-deck-modal').addEventListener('click', (e) => {

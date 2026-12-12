@@ -309,7 +309,9 @@ body:has(.phonetics-main) {
 .phon-gate-p {
     margin: 7px 0 0;
     max-width: 42ch;
-    min-height: 1.5em;
+    /* Two lines held: the hint is two lines at rest and the stage prompt one, and the dial is
+       centred under it, so the swap moved the whole dial 7px mid-burst. */
+    min-height: 2.6em;
     color: var(--text-secondary);
     font-size: var(--fs-14);
 }
@@ -398,6 +400,45 @@ body:has(.phonetics-main) {
 }
 .lv.bursting { animation: phonBurst 0.3s cubic-bezier(.22, .61, .36, 1) forwards; }
 @keyframes phonBurst { to { transform: translate(-50%, -50%) scale(2.1); opacity: 0; } }
+
+/* The way back (homeDisc in phonetics.js): the burst and the swell, each run in reverse. A disc
+   coming back from its stages re-forms out of them; one coming back from a single-stage board
+   only has the swell to undo. Then it travels home on the same left/top transition it left on. */
+.lv.reforming { animation: phonReform 0.7s cubic-bezier(.22, .61, .36, 1) forwards; }
+@keyframes phonReform {
+    0% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+    40% { transform: translate(-50%, -50%) scale(1.26); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.lv.deflating { animation: phonDeflate 0.4s cubic-bezier(.22, .61, .36, 1) forwards; }
+@keyframes phonDeflate {
+    from { transform: translate(-50%, -50%) scale(1.26); }
+    to { transform: translate(-50%, -50%) scale(1); }
+}
+
+.phon-gate-back {
+    margin: 12px 0 0;
+    min-height: 40px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: inherit;
+    font-size: var(--fs-14);
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    transition: border-color 0.15s ease, opacity var(--dur-2) ease, visibility var(--dur-2);
+}
+.phon-gate-back:hover { border-color: var(--accent); }
+.phon-gate-back:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
+/* Hidden, it still holds its row: appearing mid-burst must not push the dial down under the
+   stages as they fly out. visibility keeps it out of the tab order and the accessibility tree,
+   and transitions both ways, so it fades in and out like everything else here. */
+.phon-gate-back[hidden] { display: inline-flex; visibility: hidden; opacity: 0; }
 
 .stage {
     position: absolute;
@@ -1156,8 +1197,17 @@ html[data-contrast="darker"] .site-footer {
    pass here invented #phonetics-member, which exists nowhere in the repo -- a selector naming
    something that does not exist is silent, and the page looked exactly as restrained as one
    where the rule had been left out on purpose.) */
-#phonetics-node-detail > * {
+#phonetics-node-detail > :not(.nd-ghost) {
     animation: khanjpFadeIn var(--dur-2, 0.22s) var(--ease-out, ease) both;
+}
+/* ...and what it said before leaves under it (showNode keeps the old contents as this ghost). */
+#phonetics-node-detail { position: relative; }
+#phonetics-node-detail > .nd-ghost {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    margin-top: 11px;
+    pointer-events: none;
 }
 
 /* Phone (2026-11-15). The gate's level names were 8.3px at 0.86 opacity on a 390px phone -- the

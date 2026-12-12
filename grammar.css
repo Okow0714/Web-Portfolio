@@ -500,8 +500,8 @@ body:has(.grammar-main) {
 
 /* THE TWO STEPS (2026-11-22). .is-gate on the section is the pyramid alone; without it, the
    picked band's levels and triangle. Nothing of the second step shows before a piece is picked. */
-#gc-select-section.is-gate .gc-level-grid,
-#gc-select-section.is-gate .gc-level-record,
+#gc-select-section.is-gate .gc-level-grid:not(.gc-band-ghost),
+#gc-select-section.is-gate .gc-level-record:not(.gc-band-ghost),
 #gc-select-section.is-gate .gc-band-back,
 #gc-select-section:not(.is-gate) .gc-gate:not(.gc-gate-ghost),
 #gc-select-section:not(.is-gate) .gc-pick-hint { display: none; }
@@ -512,6 +512,19 @@ body:has(.grammar-main) {
 #gc-select-section.is-gate .gc-guest-hint { text-align: center; }
 #gc-select-section.is-gate .gc-select-row { margin-top: 18px; }
 #gc-select-section.is-gate .gc-gate { animation: khanjpFadeIn var(--dur-2, 0.22s) var(--ease-out, ease) both; }
+
+/* closeBand() draws the pyramid back itself, piece by piece, so the plain fade stands down. */
+#gc-select-section.is-return .gc-gate { animation: none; }
+
+/* What is left of a band while it folds back into its piece (closeBand). Already on screen, so
+   nothing in it may play its entrance again. */
+.gc-band-ghost {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+}
+.gc-band-ghost,
+.gc-band-ghost * { animation: none !important; }
 
 /* What is left of the pyramid while the picked piece turns over. */
 .gc-gate.gc-gate-ghost {
@@ -1667,6 +1680,21 @@ html[data-contrast="darker"] .site-footer {
 #gc-level-record > * {
     animation: khanjpFadeIn var(--dur-2, 0.22s) var(--ease-out, ease) both;
 }
+
+/* A pick inside an open band (swapLevelRecord / the tile handler): the grid and the triangle are
+   already on screen, so neither arrives again. The record's words cross-fade in JS instead. */
+.gc-level-grid.gc-settled .gc-tri-slot,
+#gc-level-record.gc-settled > * { animation: none; }
+#gc-level-record { position: relative; }
+#gc-level-record > .gc-rec-ghost {
+    position: absolute;
+    margin: 0;
+    pointer-events: none;
+    box-shadow: none;
+    filter: none;
+}
+#gc-level-record > .gc-rec-ghost::before,
+#gc-level-record > .gc-rec-ghost::after { display: none; }
 
 /* Phone (2026-11-15). The speaker sat alone in its own row above the title, which opened the page
    on an 80px empty band. It shares the title's row instead. */

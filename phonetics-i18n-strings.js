@@ -44,6 +44,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Дуудлагын бүлгүүд түвшин бүрт өөр өөр байна. Сонгосны дараа энэ хэсэг буланд багасна.'
     },
     'phonetics.gateAria': { en: '{level} — {n} shapes', mn: '{level} — {n} язгуур' },
+    'phonetics.allLevels': { en: 'All levels', mn: 'Бүх түвшин' },
     'phonetics.pickStage': { en: 'Which stage do you want to start from?', mn: 'Аль шатнаас эхлэх вэ?' },
     'phonetics.boardSub': { en: '{n} shapes · tap one to open its family', mn: '{n} язгуур · дарж бүлгийг нь нээнэ' },
     'phonetics.allShapes': { en: 'All shapes', mn: 'Бүх язгуур' },

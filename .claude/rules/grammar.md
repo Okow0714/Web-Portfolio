@@ -239,3 +239,12 @@ explains what separates them, so it is the right text under either one.
 **`grammar-data.js`'s own header is wrong about this** and has been for a while: it says `old`
 and `new` "deliberately do NOT get furigana since JLPT grammar points are essentially always
 kana". 220 of 400 `new` values and 180 `old` values carry `<ruby>`.
+
+**The band closes the way it opened** (2026-12-12). `closeBand()` clones the grid and the record as
+`.gc-band-ghost`s, draws the pyramid at once under them (`.is-return` stops the gate's own fade), and
+runs `openBand`'s motion backwards on the ghosts; the picked piece stays at opacity 0 until the
+triangle has swung into its shape. The `.is-gate ... { display: none }` rules carry
+`:not(.gc-band-ghost)` or the ghosts would be hidden the instant the class flips. A level pick is
+NOT an arrival: the grid gets `.gc-settled` so the ten do not rise again, and `swapLevelRecord()`
+keeps the triangle still and cross-fades only its words (`.gc-rec-ghost`). `scratchpad/ko/gc-close.js`
+and `gc-pick.js`.

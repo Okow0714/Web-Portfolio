@@ -294,6 +294,30 @@ body.game-playing .game-main {
     to { opacity: 0; transform: translate(var(--out-x, 0), var(--out-y, 0)) scale(.66); }
 }
 
+/* THE WAY BACK (backToTiers / returnToDial in game-gate.js). Each is one of the three above run
+   in reverse: the levels gather into the middle they burst from, the chosen tier comes out of the
+   centre at the size it swelled to and travels home, and the others return along their spokes. */
+.gate-field .hexnode.is-gathering {
+    animation: hexGather .36s cubic-bezier(.6, 0, .8, .4) forwards;
+    pointer-events: none;
+}
+@keyframes hexGather {
+    to { opacity: 0; transform: translate(var(--burst-x, 0), var(--burst-y, 0)) scale(.28); }
+}
+.gate-tiers .hexnode.is-homing {
+    animation: hexHome .62s cubic-bezier(.3, .7, .3, 1) backwards;
+    z-index: 4;
+}
+@keyframes hexHome {
+    from { transform: translate(var(--fly-x, 0), var(--fly-y, 0)) scale(1.9); opacity: .82; }
+}
+.gate-tiers .hexnode.is-returning {
+    animation: hexReturn .44s cubic-bezier(.2, .7, .3, 1) backwards;
+}
+@keyframes hexReturn {
+    from { opacity: 0; transform: translate(var(--out-x, 0), var(--out-y, 0)) scale(.66); }
+}
+
 /* --- level honeycomb --- */
 .gate-levels {
     position: relative;
@@ -764,6 +788,19 @@ body.game-playing .game-main {
 .mem-tile.miss { background: var(--crimson); color: #fff; }
 .mem-tile.miss .t-read { color: #f6d7da; }
 .mem-tile.gone { opacity: .22; pointer-events: none; animation: none; }
+
+/* THE HAND LEAVES THE WAY IT CAME (gatherBoard in game-memory.js): every card, socket, halo and
+   spark folds back down the way tileIn brought it, the outer ring first, so the next deal opens
+   onto an empty board instead of the old one blinking out under it. Specific enough to outrank
+   .mem-tile.gone's animation: none and the bonus tiles' endless rock. */
+.mem-board .is-leaving,
+.mem-board .mem-tile.is-leaving {
+    animation: tileOut .3s cubic-bezier(.5, 0, .75, 0) forwards;
+    pointer-events: none;
+}
+@keyframes tileOut {
+    to { opacity: 0; transform: scale(.42); }
+}
 
 /* The bonus round has to read as a reward and not as stage two, so its tiles never sit still.
    The scale is not decoration: at ±3° the corners of a tessellating hexagon swing about 7px,
@@ -1298,9 +1335,16 @@ html[data-contrast="darker"] .site-footer {
    leaving view is taken out of the flow at once (position: absolute), so the view replacing it takes
    its place immediately instead of appearing underneath and jumping up; nothing that measures the
    layout in JS sees it. No JS knows either motion exists. */
-#level-select-section.game-section {
+/* hideEl() sets the .hidden CLASS, not the attribute -- this rule keyed on [hidden] alone for a day
+   and so never ran: the level select stayed fully drawn for 0.22s with the board appearing under it.
+   The board has its exit here too. Its ENTRANCE is the hand dealing itself in (no fade, see above),
+   but leaving it is one event with no motion of its own, so the whole view fades. */
+#level-select-section.game-section,
+#board-section.game-section {
     transition: opacity var(--dur-2) ease-in, display var(--dur-2) allow-discrete;
 }
+#level-select-section.game-section.hidden,
+#board-section.game-section.hidden,
 #level-select-section.game-section[hidden] {
     opacity: 0;
     pointer-events: none;

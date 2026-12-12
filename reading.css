@@ -1123,6 +1123,7 @@ html[data-contrast="darker"] .site-footer {
     animation: khanjpFadeIn var(--dur-2, 0.22s) var(--ease-out, ease) both;
 }
 
+#rail-context.rail-settled > * { animation: none; }
 #rail-context .rail-chip { animation-delay: 30ms; }
 #rail-context .rail-dl { animation-delay: 60ms; }
 

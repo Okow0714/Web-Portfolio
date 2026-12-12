@@ -76,9 +76,24 @@ body:has(.settings-main) { background: var(--bg-page); }
 .set-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -5px; }
 
 /* ---- panels and rows ---- */
-.set-panel { background: var(--surface); padding: 6px 24px 18px; box-shadow: inset 0 0 0 1px var(--rule); animation: khanjpFadeIn var(--dur-2, 0.22s) ease both; }
+.set-panel { background: var(--surface); padding: 6px 24px 18px; box-shadow: inset 0 0 0 1px var(--rule); }
 .set-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .set-panel[hidden] { display: none; }
+/* EVERY ENTRANCE HAS ITS EXIT. The panel coming in fades; the one going out fades too, lifted out
+   of the flow at the top the new one takes (openTab pins it there), so the two cross rather than
+   stack. No fill mode on the entrance: `both` would hold opacity and stop the exit from running. */
+.settings-main,
+.settings-pop-body { position: relative; }
+.set-panel:not([hidden]) { animation: khanjpFadeIn var(--dur-2, 0.22s) ease; }
+.set-panel {
+    transition: opacity var(--dur-2) ease-in, display var(--dur-2) allow-discrete;
+}
+.set-panel[hidden] {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+}
 .set-h { margin: 22px 0 2px; font: 700 var(--fs-12) var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .set-danger-h { color: var(--warn); }
 .set-row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--rule); }

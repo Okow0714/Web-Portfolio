@@ -387,14 +387,111 @@ function openBand(i, piece) {
     });
 }
 
+// THE REVERSE of openBand, step for step (2026-12-12, the owner's rule that every entrance has
+// its exit). The band's levels and its record triangle are cloned as inert ghosts where they
+// stood, the pyramid is drawn under them at once, and then the ghosts run openBand's motion
+// backwards: the ten levels turn from pointing right back to pointing up and fly into the piece
+// in reverse order, the triangle's rows fade, its fill takes the band colour again and it swings
+// back over into the piece's own shape and place. The other three pieces fade in where they stand;
+// the picked one is revealed only when the triangle has become it.
 function closeBand() {
     const was = activeBand;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const row = document.querySelector('.gc-select-row');
+
+    const ghosts = [];
+    if (!still) {
+        ['gc-level-grid', 'gc-level-record'].forEach(id => {
+            const el = document.getElementById(id);
+            const b = el.getBoundingClientRect();
+            if (!b.width) return;
+            const g = el.cloneNode(true);
+            g.removeAttribute('id');
+            g.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            g.classList.add('gc-band-ghost');
+            g.setAttribute('aria-hidden', 'true');
+            g.inert = true;
+            g.style.width = b.width + 'px';
+            g.style.height = b.height + 'px';
+            ghosts.push({ g, top: b.top + window.scrollY, left: b.left });
+        });
+    }
+
     bandOpen = false;
     Sfx.tap();
     renderLevelSelect();
     window.scrollTo(0, 0);
-    const piece = document.getElementById('gc-diff-tabs').children[was];
+    const gate = document.getElementById('gc-diff-tabs');
+    const piece = gate.children[was];
     if (piece) piece.focus({ preventScroll: true });
+    if (still || !piece || !ghosts.length) return;
+
+    const section = document.getElementById('gc-select-section');
+    section.classList.add('is-return');
+    const r = row.getBoundingClientRect();
+    ghosts.forEach(({ g, top, left }) => {
+        g.style.top = (top - r.top - window.scrollY) + 'px';
+        g.style.left = (left - r.left) + 'px';
+        g.style.margin = '0';
+        row.appendChild(g);
+    });
+
+    const to = piece.getBoundingClientRect();
+    const colour = getComputedStyle(piece).getPropertyValue('--bt-solid-b').trim();
+    const upright = !piece.classList.contains('is-inverted');
+    const x = to.left + to.width / 2;
+    const y = to.top + to.height / 2;
+    const ease = 'cubic-bezier(0.7, 0, 0.7, 0.3)';  // openBand's curve, run backwards
+    const toPiece = (el) => {
+        const b = el.getBoundingClientRect();
+        return { b, shift: `translate(${x - b.left - b.width / 2}px, ${y - b.top - b.height / 2}px)` };
+    };
+
+    const slots = [...row.querySelectorAll('.gc-band-ghost .gc-tri-slot')];
+    slots.forEach((slot, k) => {
+        slot.animate([
+            { transform: 'none', opacity: 1 },
+            { opacity: 1, offset: 0.7 },
+            { transform: `${toPiece(slot).shift} rotate(-90deg) scale(0.5)`, opacity: 0 },
+        ], { duration: 420, delay: (slots.length - 1 - k) * 22, easing: ease, fill: 'forwards' });
+    });
+
+    const panel = row.querySelector('.gc-band-ghost .gc-rec-tri');
+    let last = 70 + slots.length * 22 + 420;
+    if (panel) {
+        const p = toPiece(panel);
+        // The rows inside the triangle, and whatever the record panel prints outside it.
+        const fading = [...panel.querySelectorAll(':scope > :not(.gc-rec-bg)')];
+        const record = panel.closest('.gc-band-ghost');
+        for (let a = panel; a !== record; a = a.parentElement) {
+            fading.push(...[...a.parentElement.children].filter(s => s !== a));
+        }
+        fading.forEach(el => el.animate(
+            [{ opacity: 1 }, { opacity: 0, offset: 0.38 }, { opacity: 0 }], { duration: 640, fill: 'forwards' }));
+        const bg = panel.querySelector('.gc-rec-bg');
+        if (bg) bg.animate([{}, { backgroundColor: colour, offset: 0.7 }, { backgroundColor: colour }],
+            { duration: 620, fill: 'forwards' });
+        panel.animate([
+            { transform: 'none' },
+            { transform: `${p.shift} rotate(${upright ? 180 : 0}deg) scale(${to.width / p.b.width}, ${to.height / p.b.height})` },
+        ], { duration: 560, delay: 80, easing: ease, fill: 'forwards' });
+        last = Math.max(last, 640);
+    }
+
+    // The pyramid: the three that stayed fade back where they stood; the picked piece waits for
+    // the triangle to arrive and takes over from it.
+    [...gate.children].forEach((el, k) => {
+        if (k === was) {
+            el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.97 }, { opacity: 1 }], { duration: last });
+        } else {
+            el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' });
+        }
+    });
+
+    setTimeout(() => {
+        ghosts.forEach(({ g }) => g.remove());
+        section.classList.remove('is-return');
+    }, last + 20);
 }
 
 // The two marks. Filled outlines rather than stroked lines, which is what lets a stroke
@@ -504,8 +601,10 @@ function renderLevelGrid() {
                 if (focusedLevel === levelNum) { Sfx.chunk(); openLevel(band.track, levelNum); return; }
                 Sfx.press();
                 focusedLevel = levelNum;
+                // A re-pick: the ten are already on screen, so they must not rise in again.
+                container.classList.add('gc-settled');
                 renderLevelGrid();
-                renderLevelRecord();
+                swapLevelRecord();
                 // The grid was rebuilt under the pressed tile; hand the keyboard its replacement.
                 container.querySelector('.gc-tri.focus').focus({ preventScroll: true });
             });
@@ -555,6 +654,39 @@ function renderLevelRecord() {
     host.querySelector('.gc-rec-cta').addEventListener('click', () => { Sfx.chunk(); openLevel(band.track, focusedLevel); });
 }
 
+// A pick inside the open band. The triangle stays where it is; only what it says changes, so the
+// old rows are kept as an inert ghost over the new ones and the two cross-fade -- the old text
+// leaves as the new arrives, instead of the whole triangle blinking out and fading back in.
+function swapLevelRecord() {
+    const host = document.getElementById('gc-level-record');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    host.querySelectorAll('.gc-rec-ghost').forEach(g => g.remove());
+    const old = still ? [] : [...host.children].map(el => {
+        const g = el.cloneNode(true);
+        g.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+        g.classList.add('gc-rec-ghost');
+        g.setAttribute('aria-hidden', 'true');
+        g.inert = true;
+        g.style.top = el.offsetTop + 'px';
+        g.style.left = el.offsetLeft + 'px';
+        g.style.width = el.offsetWidth + 'px';
+        return g;
+    });
+    host.classList.add('gc-settled');
+    renderLevelRecord();
+    if (still) return;
+    old.forEach(g => {
+        host.appendChild(g);
+        g.querySelector('.gc-rec-bg')?.remove();
+        const a = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
+        a.onfinish = () => g.remove();
+    });
+    [...host.children].filter(el => !el.classList.contains('gc-rec-ghost')).forEach(el => {
+        const parts = el.classList.contains('gc-rec-tri') ? el.querySelectorAll(':scope > :not(.gc-rec-bg)') : [el];
+        parts.forEach(p => p.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }));
+    });
+}
+
 function renderLevelSelect() {
     if (focusedLevel === null
         || bandOf(BANDS[activeBand].track, focusedLevel) !== activeBand) {
@@ -562,6 +694,8 @@ function renderLevelSelect() {
     }
     // The class and the guest hint first: both move the row the pyramid is measured against.
     document.getElementById('gc-select-section').classList.toggle('is-gate', !bandOpen);
+    document.getElementById('gc-level-grid').classList.remove('gc-settled');
+    document.getElementById('gc-level-record').classList.remove('gc-settled');
     const guestHint = document.getElementById('gc-guest-hint');
     // Not showEl: that one scrolls to the top, and this runs on every re-render.
     guestHint.classList.toggle('hidden', !!window.getCurrentSession());

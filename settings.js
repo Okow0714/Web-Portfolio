@@ -22,11 +22,17 @@ const tabBtns = TABS.map(n => $('set-t-' + n));
 const ON_PAGE = !!document.querySelector('main.settings-main');
 function openTab(name, focus) {
     if (!TABS.includes(name)) name = 'display';
+    // The panel that is leaving fades out where the arriving one will stand (set-panel[hidden] in
+    // settings.css lifts it out of the flow), so it is pinned to the top of whichever is first.
+    const top = Math.min(...TABS.map(n => $('set-' + n)).filter(p => !p.hidden).map(p => p.offsetTop));
     TABS.forEach((n, i) => {
         const on = n === name;
+        const panel = $('set-' + n);
         tabBtns[i].setAttribute('aria-selected', String(on));
         tabBtns[i].tabIndex = on ? 0 : -1;
-        $('set-' + n).hidden = !on;
+        if (!on && !panel.hidden && Number.isFinite(top)) panel.style.top = top + 'px';
+        if (on) panel.style.top = '';
+        panel.hidden = !on;
     });
     if (focus) tabBtns[TABS.indexOf(name)].focus();
     if (ON_PAGE && location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);

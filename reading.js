@@ -272,13 +272,25 @@ function renderRail(context) {
     document.getElementById('rail-bar-fill').style.width = total ? (100 * done / total) + '%' : '0%';
 
     const host = document.getElementById('rail-context');
-    if (!context) { host.innerHTML = ''; return; }
-    const rows = context.rows.map(r =>
-        `<dt>${escapeHtml(r[0])}</dt><dd>${escapeHtml(r[1])}</dd>`).join('');
-    host.innerHTML =
+    const rows = context ? context.rows.map(r =>
+        `<dt>${escapeHtml(r[0])}</dt><dd>${escapeHtml(r[1])}</dd>`).join('') : '';
+    const html = !context ? '' :
         `<div class="rail-k">${escapeHtml(context.k)}</div>` +
         `<p class="rail-chip">${escapeHtml(context.chip)}</p>` +
         (rows ? `<dl class="rail-dl">${rows}</dl>` : '');
+    if (host.innerHTML === html) return;   // the same block: nothing to arrive, nothing to leave
+    const kind = context ? context.k : '';
+    if (host.dataset.kind === kind) {
+        // The same block with a new number in it -- the reader calls this on EVERY word. Written
+        // in place, with no entrance: it used to fade the whole block in from nothing each word.
+        host.classList.add('rail-settled');
+        host.innerHTML = html;
+        return;
+    }
+    // A different view's block: what it said fades out over what it says now.
+    host.dataset.kind = kind;
+    host.classList.remove('rail-settled');
+    ghostSwap(host, () => { host.innerHTML = html; });
 }
 
 function railMicNote() {
@@ -365,7 +377,8 @@ function pentNode(track, level, i, t, state) {
     node.appendChild(pentText('pent-hint', t.cx, t.cy + (t.down ? 15 : 25.6), level.hint));
 
     if (state !== 'locked') {
-        const open = () => showTextList(track, level);
+        // The panel's old contents (the prompt, or another level's texts) leave as these arrive.
+        const open = () => ghostSwap(document.getElementById('text-panel'), () => showTextList(track, level));
         node.addEventListener('click', (e) => { e.preventDefault(); open(); });
         node.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }

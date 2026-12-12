@@ -79,6 +79,17 @@
     to { opacity: 1; transform: translate(-50%, -50%); }
 }
 
+/* EVERY ENTRANCE HAS ITS EXIT. The dim fades in with the card, and when the tour ends both leave
+   the way they came: tutorial.js's end() sets .is-leaving and removes them after 170ms. */
+.tour-ring { animation: tourDimIn 0.28s ease-out; }
+@keyframes tourDimIn { from { opacity: 0; } }
+.tour-ring.is-leaving { animation: tourDimOut 0.16s ease-in forwards; }
+@keyframes tourDimOut { to { opacity: 0; } }
+.tour-tip.is-leaving { animation: tourTipOut 0.16s ease-in forwards; pointer-events: none; }
+@keyframes tourTipOut { to { opacity: 0; transform: translateY(8px); } }
+.tour-tip.is-centred.is-leaving { animation-name: tourTipOutCentred; }
+@keyframes tourTipOutCentred { to { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } }
+
 .tour-count {
     display: block;
     margin-bottom: 6px;

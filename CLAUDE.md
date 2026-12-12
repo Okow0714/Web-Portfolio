@@ -273,6 +273,29 @@ names the id too. Exits are `ease-in`, which barely moves in the first 60ms -- s
 curve before calling one broken. Kana Origins does its exits in JS (`leave()` / `move()` in
 `origins.js`). `scratchpad/ko/exit-check.js` watches each page's views as they hide and reports
 display, opacity and position at 80ms and 400ms.
+**The first pass did views only, and the owner called it not enough** (2026-12-12): every MOTION a
+script plays has its reverse now, not just every view. Grammar Connect's band closes back into its
+piece (`closeBand()`: the levels and the triangle as inert ghosts running `openBand`'s motion
+backwards; the picked piece appears only when the triangle has become it). Word Match's levels
+gather into the middle and the tier node comes home swollen from the centre (`backToTiers()` /
+`returnToDial()`; the return classes STAY after the motion, because removing one hands the node
+back to `dialIn` and replays the entrance -- `chooseTier` clears them); a cleared hand and the bonus
+fold away outside-in before the next deal (`gatherBoard()`, `.is-leaving`). Phonetics' stage dial
+has a way back, "Бүх түвшин", that runs the burst in reverse (stages gather, the disc re-forms,
+deflates, travels home), and the board's chip now goes back ONE step, to that level's stages.
+**Content a script REPLACES gets `ghostSwap(host, render)`** (`shared-utils.js`, `.khanjp-ghost` in
+`style.css`): a copy of the old block, inert and id-free, laid over the new one and faded out. Used
+by the reader's text panel and rail; Grammar's record and Phonetics' member panel have their own
+copies of the same idea. **A re-render is not an arrival**: a level pick no longer replays the ten
+tiles' rise, and the reader's rail, rebuilt on EVERY word read, used to fade in from nothing each
+word -- it is written in place now unless its kind of block changes. Settings' tab panels cross,
+and the tour's card and dim leave (the scrim goes at once so the page answers the next click).
+**`hideEl()` sets the `.hidden` CLASS**: Word Match's level-select exit keyed on `[hidden]` and so
+never ran for a day. Probes, each proved failing on the previous commit: `scratchpad/ko/`
+`gc-close.js`, `gc-pick.js`, `wm-reverse.js`, `ph-reverse.js`, `rest-exits.js`.
+**Open, pre-existing**: the reader's pentagon names itself "01-р шат, ~N5, ..." while its visible
+text is "01N5" (two SVG lines joined), which axe flags under WCAG 2.5.3; fixing it needs a label
+decision, not code.
 
 **NOTHING IS SHOWN THAT WAS NOT ASKED FOR** (2026-10-31). This was shipped three times in one
 shape: the dictionary answering a search nobody had performed with the first 150 of 3,537 words

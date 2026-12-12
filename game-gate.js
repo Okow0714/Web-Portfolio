@@ -98,6 +98,8 @@ function chooseTier(jlpt, node) {
     if (gateBusy) return;
     gateBusy = true;
     activeTier = jlpt;
+    Array.prototype.forEach.call(document.getElementById('gate-tiers').children,
+        el => el.classList.remove('is-homing', 'is-returning'));
 
     const dial = document.getElementById('gate-tiers');
     const dialBox = dial.getBoundingClientRect();
@@ -281,11 +283,66 @@ window.addEventListener('resize', () => {
     fitField(field, honeycomb(MAIN_ROWS, MAIN_COLS).totalH);
 });
 
+// THE REVERSE of chooseTier + showLevelField (2026-12-12, the owner's rule that every entrance
+// has its exit). The twelve levels fly back into the middle of the honeycomb, last one first, and
+// the back button fades; then the dial is drawn with the chosen tier sitting swollen in its centre,
+// exactly where the burst left it, and it shrinks and travels home while the other four come back
+// in along their own spokes. --burst-x/y, --fly-x/y and --out-x/y are the same vectors the way in
+// used, measured again here because the dial has been rebuilt.
+const GATHER_MS = 360, GATHER_STEP = 25;
 function backToTiers() {
-    document.getElementById('gate-levels').hidden = true;
+    if (gateBusy) return;
+    const panel = document.getElementById('gate-levels');
     const dial = document.getElementById('gate-tiers');
-    dial.hidden = false;
-    renderTierDial();
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nodes = [...document.querySelectorAll('#gate-field .hexnode')];
+    if (still || panel.hidden || !nodes.length) {
+        panel.hidden = true;
+        dial.hidden = false;
+        renderTierDial();
+        return;
+    }
+    gateBusy = true;
+    nodes.forEach((n, i) => {
+        n.style.animationDelay = ((nodes.length - 1 - i) * GATHER_STEP / 1000).toFixed(3) + 's';
+        n.classList.add('is-gathering');
+    });
+    const back = document.getElementById('gate-back-btn');
+    back.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+
+    window.setTimeout(() => {
+        panel.hidden = true;
+        back.getAnimations().forEach(a => a.cancel());
+        dial.hidden = false;
+        renderTierDial();
+        returnToDial(dial);
+        gateBusy = false;
+    }, GATHER_MS + (nodes.length - 1) * GATHER_STEP);
+}
+
+function returnToDial(dial) {
+    const box = dial.getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    Array.prototype.forEach.call(dial.children, (el, i) => {
+        const b = el.getBoundingClientRect();
+        const dx = b.left + b.width / 2 - cx;
+        const dy = b.top + b.height / 2 - cy;
+        if (el.dataset.tier === activeTier) {
+            el.style.setProperty('--fly-x', (-dx) + 'px');
+            el.style.setProperty('--fly-y', (-dy) + 'px');
+            el.style.animationDelay = '0s';
+            el.classList.add('is-homing');
+        } else {
+            const len = Math.hypot(dx, dy) || 1;
+            el.style.setProperty('--out-x', (dx / len * 90).toFixed(1) + 'px');
+            el.style.setProperty('--out-y', (dy / len * 90).toFixed(1) + 'px');
+            el.style.animationDelay = (0.16 + i * 0.03).toFixed(2) + 's';
+            el.classList.add('is-returning');
+        }
+        // The classes stay after the motion ends: removing one would hand the node back to dialIn,
+        // which would play the entrance a second time. chooseTier clears them.
+    });
 }
 
 // Re-render whatever the gate is currently showing: used on an auth change (progress arrives

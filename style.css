@@ -1848,6 +1848,17 @@ html[data-contrast="darker"] .site-footer {
     from { opacity: 0; transform: translateY(6px); }
 }
 
+/* What a replaced panel said before (ghostSwap in shared-utils.js): laid over its successor and
+   faded out by script. It is already on screen, so nothing in it may make its entrance again. */
+.khanjp-ghost {
+    position: absolute !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+    z-index: 1;
+}
+.khanjp-ghost,
+.khanjp-ghost * { animation: none !important; transition: none !important; }
+
 /* The loading screen (markup and script in _chrome.html). Measured on 2026-09-17: every page is
    ready in 170-460ms on a desktop, and in 1.0-2.5s on a phone-speed CPU -- dictionary.html takes
    2.5s -- because the word data is a megabyte of plain <script src> at the end of the body, so

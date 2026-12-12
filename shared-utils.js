@@ -49,3 +49,31 @@ function stripFurigana(str) {
         .replace(/<[^>]*>/g, '')
         .trim();
 }
+
+// EVERY ENTRANCE HAS ITS EXIT, for content a script REPLACES rather than hides (2026-12-12). A
+// panel rebuilt with innerHTML used to fade its new contents in while the old ones vanished in a
+// single frame. This keeps a copy of `host` as it stood -- inert, hidden from assistive tech, its
+// ids stripped so nothing can find it -- laid exactly over the real one, runs `render`, and fades
+// the copy out on top while the new contents make their own entrance underneath. The copy is
+// appended at the END of the parent so no sibling's :nth-child changes, and nothing in it plays
+// its entrance again (.khanjp-ghost in style.css). Skipped under reduced motion, and wherever the
+// host is not on screen to be copied.
+function ghostSwap(host, render, ms) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !host || !host.offsetParent || !host.childNodes.length) { render(); return; }
+    const g = host.cloneNode(true);
+    g.removeAttribute('id');
+    g.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    g.classList.add('khanjp-ghost');
+    g.setAttribute('aria-hidden', 'true');
+    g.inert = true;
+    g.style.top = host.offsetTop + 'px';
+    g.style.left = host.offsetLeft + 'px';
+    g.style.width = host.offsetWidth + 'px';
+    g.style.height = host.offsetHeight + 'px';
+    const parent = host.parentElement;
+    render();
+    parent.appendChild(g);
+    g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms || 160, easing: 'ease-in', fill: 'forwards' })
+        .onfinish = () => g.remove();
+}

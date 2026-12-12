@@ -503,7 +503,20 @@
         window.removeEventListener('resize', reposition);
         window.removeEventListener('scroll', reposition, true);
         document.removeEventListener('keydown', onKey, true);
-        [scrim, ring, tip].forEach(n => n.remove());
+        // The scrim goes at once, so the page answers the very next click; the dim and the card
+        // leave the way the card came in (tutorial.css, .is-leaving), and are removed after.
+        scrim.remove();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            ring.remove();
+            tip.remove();
+        } else {
+            [ring, tip].forEach(n => {
+                n.classList.add('is-leaving');
+                n.inert = true;
+                n.setAttribute('aria-hidden', 'true');
+            });
+            window.setTimeout(() => { ring.remove(); tip.remove(); }, 170);
+        }
         document.body.classList.remove('tour-open');
         live = null;
         if (remember) { markSeen(sceneId); markSeen('key'); }

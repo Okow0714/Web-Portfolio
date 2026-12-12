@@ -146,3 +146,14 @@ and a load order that breaks if a name is declared twice; reaching into it from 
 to borrow ~25 lines of buffer-and-envelope would risk the game's startup for nothing a listener
 can hear. The shaping genuinely differs too — a card snap and a pencil scrape want opposite
 filters.
+
+**Every motion here has its reverse** (2026-12-12). `backToTiers()` gathers the twelve back into the
+honeycomb's middle (`.is-gathering`, last one first), then `returnToDial()` brings the tier node home
+from the centre at the size it swelled to (`.is-homing`) and the other four back along their spokes
+(`.is-returning`). Those two classes are LEFT on after the motion: removing one hands the node back to
+`.gate-tiers .hexnode`'s `dialIn` and the entrance plays a second time. `chooseTier` clears them, since
+at (0,3,0) they would outrank `.is-flying`. `gatherBoard()` folds a hand away outside-in before the
+bonus is dealt and the bonus before the next hand (`.is-leaving`, specific enough to beat
+`.mem-tile.gone`'s `animation: none` and the bonus rock); `clearBoard()` is still what removes them.
+The board view fades out on leaving like the level select -- and that select's exit had keyed on
+`[hidden]` while `hideEl()` sets `.hidden`, so it never ran until this. `scratchpad/ko/wm-reverse.js`.
