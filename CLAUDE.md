@@ -293,8 +293,8 @@ and the tour's card and dim leave (the scrim goes at once so the page answers th
 **`hideEl()` sets the `.hidden` CLASS**: Word Match's level-select exit keyed on `[hidden]` and so
 never ran for a day. Probes, each proved failing on the previous commit: `scratchpad/ko/`
 `gc-close.js`, `gc-pick.js`, `wm-reverse.js`, `ph-reverse.js`, `rest-exits.js`.
-**Fixed 2026-12-13**: the reader's pentagon is named "01 N5: 1-р шат, ..." (`reading.levelAria`, `{num} {hint}` first)
- and an unrendered space sits between its two SVG lines, so the visible text reads "01 N5", not "01N5" (WCAG 2.5.3).
+**Fixed 2026-12-13**: the reader's pentagon shows "1 N5" (no leading zero, owner 2026-12-13) and is named "1 N5: Дараагийнх, ..." (`reading.levelAria`)
+ and an unrendered space sits between its two SVG lines, so the visible text reads "1 N5", not "1N5" (WCAG 2.5.3).
 
 **NOTHING IS SHOWN THAT WAS NOT ASKED FOR** (2026-10-31). This was shipped three times in one
 shape: the dictionary answering a search nobody had performed with the first 150 of 3,537 words

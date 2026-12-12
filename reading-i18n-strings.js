@@ -30,7 +30,7 @@ Object.assign(window.I18N_STRINGS, {
     'reading.pickLevelSub': { en: 'Three texts to a level. Finish all three and the next pentagon opens.', mn: 'Шат бүр гурван текст. Гурвуулангаа дуусгавал дараагийн таван өнцөгт нээгдэнэ.' },
     'reading.levelHint': { en: 'Level {n} (~{hint})', mn: '{n}-р шат (~{hint})' },
     'reading.levelOfTexts': { en: 'Level {n} · {i} / {total}', mn: '{n}-р шат · {i} / {total}' },
-    'reading.levelAria': { en: '{num} {hint}: level {n}, {state}, {done} of {total} texts', mn: '{num} {hint}: {n}-р шат, {state}, {total} текстээс {done}' },
+    'reading.levelAria': { en: '{n} {hint}: {state}, {done} of {total} texts', mn: '{n} {hint}: {state}, {total} текстээс {done}' },
     'reading.stateDone': { en: 'Cleared', mn: 'Дууссан' },
     'reading.stateNext': { en: 'Up next', mn: 'Дараагийнх' },
     'reading.stateOpen': { en: 'Open', mn: 'Нээлттэй' },
