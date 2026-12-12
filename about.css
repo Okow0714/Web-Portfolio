@@ -122,9 +122,12 @@ body {
     position: absolute; bottom: calc(100% + 8px); left: 0; min-width: 220px;
     background: var(--surface); border: 1px solid var(--surface-edge); box-shadow: 0 16px 34px -14px rgba(35,47,43,0.35);
     box-shadow: 0 16px 34px -14px light-dark(rgba(35,47,43,0.35), rgba(0,0,0,0.6));
-    padding: 14px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: all 0.2s ease; z-index: 20;
+    /* visibility too, not just opacity: closed at opacity 0 alone, its buttons stayed in the Tab
+       order and keyboard focus went to a Log In nobody could see. visibility rides the same 0.2s,
+       so it stays visible through the fade-out and drops at the end. */
+    padding: 14px; opacity: 0; visibility: hidden; transform: translateY(6px); pointer-events: none; transition: all 0.2s ease; z-index: 20;
 }
-.about-account.open .about-account-panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.about-account.open .about-account-panel { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
 .about-account-note { margin: 0 0 10px; font-size: var(--text-xs); color: var(--ink-faint); line-height: 1.5; }
 #auth-authed { display: flex; flex-direction: column; align-items: stretch; }
 

@@ -445,6 +445,25 @@ fallback, or any overflow/overlap the previous build did not have.
 don't reach for a mono stack in page CSS, a system fallback renders Cyrillic inconsistently; the hub's
 small uppercase labels use the body face with letter-spacing instead.
 
+**A LANGUAGE SWITCH RELABELS IN PLACE; IT NEVER REBUILDS** (2026-12-13 language/animation audit).
+`i18n.js` now also translates `data-i18n-aria` (aria-label) and `data-i18n-title`, so a control's
+spoken name follows the switch -- the chrome's landmarks, the brand link, close buttons, the
+dictionary's filters all carried English names on Mongolian pages before. Every tool's
+`sitelangchange` handler relabels what is on screen rather than re-rendering it: a rebuild lost
+state (the Phonetics stage dial snapped back to the gate, a struck Grammar tile came back live),
+left labels behind (Word Match's sound buttons, the reader's title, the deck name inside a
+Phonetics round) and REPLAYED every entrance. `setSiteLang` also calls `settleNew()`, which
+finishes any finite animation the switch itself started (infinite ones are left alone), so a
+language change is not an arrival. Grammar Connect's wrong tile is now `aria-disabled`, and Word
+Match's level hexnode names itself by visible text plus an `.sr-only` tail, not an `aria-label`.
+Probes: `scratchpad/lang/runtime-lang.js` (`SWITCH=1` switches in place on every page and
+compares a state signature; `ANIM=1`, `REPLAY=1`, `RM=1`, `AXE=1`) and `verify-fixes.js`, which
+fails four checks on 3965ed5 and none after. **Claude drafts in this pass**, open to the owner's
+rewrite: the Mongolian of the new `a11y.*` keys, `phonetics.quickTest`, `dash.editName`,
+`credits.wgNight.*`, `game.hintCost` and `tour.game.hands`. **Left open**: the masthead's
+`.brand-role` "Japanese study tools" is English on every Mongolian page and has no string; it is
+part of the logo lockup, so translating it is the owner's call.
+
 **Full-bleed pattern** (and a page's ground is painted on body ONLY: on `<main>` it draws a 1200px
 box, which is what Grammar Connect's nested boxes and Study Path's side bands were): the same token block is defined on both `body:has(.wrapper-class)` and
 `.wrapper-class` (body is an ancestor and can't read a descendant's custom properties), then

@@ -769,7 +769,7 @@ document.getElementById('dict-search-btn').addEventListener('click', () => {
 function syncSearchLabels() {
     if (!window.t) return;
     const label = window.t('a11y.searchBtn');
-    ['mnjp-search-btn', 'dict-search-btn'].forEach(id => {
+    ['mnjp-search-btn', 'dict-search-btn', 'gr-search-btn'].forEach(id => {
         const b = document.getElementById(id);
         if (b) { b.setAttribute('aria-label', label); b.title = label; }
     });
@@ -799,6 +799,9 @@ function renderFilters() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'dict-filter' + (key === activeFilter ? ' active' : '');
+        // Its row is a tablist, so each filter is a tab -- as the grammar tab's level filters are.
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', key === activeFilter ? 'true' : 'false');
         btn.textContent = window.t(POS_LABEL_KEY[key]);
         btn.addEventListener('click', () => {
             activeFilter = key;
@@ -1156,7 +1159,10 @@ document.addEventListener('sitelangchange', () => {
             if (still) showGrDetail(still);
         }
     }
+    // The open word's panel is every line of it language-dependent: redraw it, not just the list.
+    const open = pickedJp && MNJP_ENTRIES.find(e => e.jp === pickedJp);
     renderMnjpList();
+    if (open) showDetail(open);
 });
 
 renderMnjpList();

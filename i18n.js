@@ -2,7 +2,8 @@
 // its own `I18N_STRINGS = { key: { en: "...", mn: "..." } }` object (in a <page>-i18n.js file
 // loaded before this script) and marks translatable elements with data-i18n="key" (swaps
 // textContent), data-i18n-html="key" (swaps innerHTML, for strings containing inline markup
-// like <a> tags), or data-i18n-placeholder="key" (swaps an input's placeholder). Selection
+// like <a> tags), data-i18n-placeholder="key" (swaps an input's placeholder), or
+// data-i18n-aria / data-i18n-title="key" (swap aria-label / title). Selection
 // persists in localStorage so it carries across page loads and matches the pattern already
 // used elsewhere on this site (e.g. reading progress, sound toggle state).
 (function () {
@@ -47,6 +48,16 @@
             const entry = strings[el.getAttribute('data-i18n-placeholder')];
             if (entry) el.placeholder = entry[lang] || entry.en;
         });
+        // Spoken names and tooltips written in the page's first language: without these they
+        // stayed Mongolian for a screen reader in English mode.
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+            const entry = strings[el.getAttribute('data-i18n-aria')];
+            if (entry) el.setAttribute('aria-label', entry[lang] || entry.en);
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+            const entry = strings[el.getAttribute('data-i18n-title')];
+            if (entry) el.setAttribute('title', entry[lang] || entry.en);
+        });
         document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.lang === lang);
         });
@@ -87,9 +98,27 @@
         Object.keys(vars || {}).forEach(k => { str = str.split('{' + k + '}').join(vars[k]); });
         return str;
     };
+    // A switch made in place is a re-render, not an arrival: the pages redraw their views on
+    // sitelangchange, and that replayed every entrance -- Kana Origins' dial burst open again,
+    // the reader's twelve pentagons faded in again, Word Match's hexagons landed again. So any
+    // finite animation the switch starts is finished at once: each element lands where it would
+    // have come to rest. Endless ones (a loader, a pulse) are left alone. Twice, because some
+    // pages redraw a frame later. The first load is an arrival and is untouched.
+    function settleNew(before) {
+        if (!document.getAnimations) return;
+        document.getAnimations().forEach(a => {
+            if (before.has(a) || a.playState === 'finished') return;
+            const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+            if (!t || t.endTime === Infinity) return;
+            try { a.finish(); } catch (e) { /* an animation with no end */ }
+        });
+    }
     window.setSiteLang = function (lang) {
         localStorage.setItem(STORAGE_KEY, lang === 'mn' ? 'mn' : 'en');
+        const before = new Set(document.getAnimations ? document.getAnimations() : []);
         applyLang(currentLang());
+        settleNew(before);
+        requestAnimationFrame(() => requestAnimationFrame(() => settleNew(before)));
     };
 
     document.addEventListener('DOMContentLoaded', () => {

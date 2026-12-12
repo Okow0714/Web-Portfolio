@@ -303,14 +303,25 @@ function chooseLevel(level, btn) {
     }, TRAVEL_MS);
 }
 
-function popStages(levelKey, cps) {
-    const dial = document.getElementById('phonetics-gate-dial');
+// What one stage node says. Written once by popStages and again, in place, on a language switch.
+function stageHTML(levelKey, i, cps) {
     const all = (QUIZ[levelKey] || []).length;
     const per = Math.ceil(all / cps);
+    const count = Math.min(per, all - i * per);
+    const chunk = levelChunks(levelKey)[i] || [];
+    const done = chunk.filter(f => quizStatus(levelKey, f.c) === 'hit').length;
+    return '<span class="stage-n">' + (i + 1) + '</span>'
+        + '<span class="stage-c">' + escapeHtml(window.tf('phonetics.cpShapes', { n: count })) + '</span>'
+        + '<span class="stage-bar"><i style="width:' + (count ? Math.round(100 * done / count) : 0) + '%"></i></span>'
+        // Spoken after what is shown, not instead of it: an aria-label replacing the visible
+        // number and count hid them from voice control (WCAG 2.5.3), as on the level discs.
+        + '<span class="sr-only">, ' + escapeHtml(window.tf('phonetics.cpAria',
+            { n: i + 1, total: cps, count, done })) + '</span>';
+}
+
+function popStages(levelKey, cps) {
+    const dial = document.getElementById('phonetics-gate-dial');
     for (let i = 0; i < cps; i++) {
-        const count = Math.min(per, all - i * per);
-        const chunk = levelChunks(levelKey)[i] || [];
-        const done = chunk.filter(f => quizStatus(levelKey, f.c) === 'hit').length;
 
         let a = -Math.PI / 2 + i * 2 * Math.PI / cps;
         if (cps === 2) a = i === 0 ? Math.PI : 0;    // two read as a choice side by side, not a stack
@@ -323,13 +334,7 @@ function popStages(levelKey, cps) {
         btn.style.setProperty('--hue', hueFor(levelKey));
         btn.style.left = '50%';
         btn.style.top = '50%';
-        btn.innerHTML = '<span class="stage-n">' + (i + 1) + '</span>'
-            + '<span class="stage-c">' + escapeHtml(window.tf('phonetics.cpShapes', { n: count })) + '</span>'
-            + '<span class="stage-bar"><i style="width:' + (count ? Math.round(100 * done / count) : 0) + '%"></i></span>'
-            // Spoken after what is shown, not instead of it: an aria-label replacing the visible
-            // number and count hid them from voice control (WCAG 2.5.3), as on the level discs.
-            + '<span class="sr-only">, ' + escapeHtml(window.tf('phonetics.cpAria',
-                { n: i + 1, total: cps, count, done })) + '</span>';
+        btn.innerHTML = stageHTML(levelKey, i, cps);
         btn.addEventListener('click', () => { Sfx.press(); enterLevel(levelKey, i); });
         dial.appendChild(btn);
 
@@ -818,7 +823,7 @@ function openDeckModal() {
             + '<span><span class="deck-t">' + escapeHtml(window.t(nameKey)) + '</span>'
             + '<span class="deck-d">' + escapeHtml(window.t(subKey)) + '</span></span>'
             + '<span class="deck-n">' + n + '</span>';
-        btn.addEventListener('click', () => { Sfx.riffle(); startRound(key, window.t(nameKey)); });
+        btn.addEventListener('click', () => { Sfx.riffle(); startRound(key, nameKey); });
         host.appendChild(btn);
     });
     showEl(document.getElementById('phonetics-deck-modal'));
@@ -826,11 +831,11 @@ function openDeckModal() {
 
 function closeDeckModal() { hideEl(document.getElementById('phonetics-deck-modal')); }
 
-let queue = [], at = 0, right = 0, wrong = 0, answered = false, deckName = '';
+let queue = [], at = 0, right = 0, wrong = 0, answered = false, deckNameKey = '';
 
-function startRound(kind, name) {
+function startRound(kind, nameKey) {
     closeDeckModal();
-    deckName = name;
+    deckNameKey = nameKey;
     queue = pool(kind).slice().sort(() => Math.random() - 0.5).slice(0, ROUND);
     at = 0; right = 0; wrong = 0; answered = false;
     document.getElementById('phonetics-app').hidden = true;
@@ -874,7 +879,7 @@ function drawCard() {
 
     const top = document.createElement('div');
     top.className = 'd-top';
-    top.innerHTML = '<span>' + escapeHtml(deckName) + ' · ' + (at + 1) + ' / ' + queue.length + '</span>'
+    top.innerHTML = '<span class="d-deck">' + escapeHtml(window.t(deckNameKey)) + ' · ' + (at + 1) + ' / ' + queue.length + '</span>'
         + '<span><b id="d-right">' + escapeHtml(window.tf('phonetics.nRight', { n: right })) + '</b> · '
         + '<i id="d-wrong">' + escapeHtml(window.tf('phonetics.nWrong', { n: wrong })) + '</i></span>';
     // The board's speaker lives in .app-top, which this view hides -- and the round is the
@@ -953,6 +958,28 @@ function drawCard() {
         check.focus();
     });
     input.focus();
+}
+
+// A language switch rewords the card where it stands. Redrawing it (as this used to) threw away
+// an answer already given: the verdict and its example word vanished, the input came back empty
+// and editable, and the button said Check while the round was waiting for Next -- so pressing it
+// skipped the question.
+function relabelCard() {
+    const card = document.getElementById('phonetics-drill-card');
+    if (at >= queue.length || !card.querySelector('.d-form')) { drawCard(); return; }
+    const set = (sel, text) => { const el = card.querySelector(sel); if (el) el.textContent = text; };
+    set('.d-deck', window.t(deckNameKey) + ' · ' + (at + 1) + ' / ' + queue.length);
+    set('#d-right', window.tf('phonetics.nRight', { n: right }));
+    set('#d-wrong', window.tf('phonetics.nWrong', { n: wrong }));
+    set('.d-exit', window.t('phonetics.exitRound'));
+    set('.d-ask', window.t('drill.ask'));
+    set('.d-check', window.t(answered ? 'drill.next' : 'drill.check'));
+    set('.d-hint', window.t(answered ? 'drill.nextHint' : 'drill.hint'));
+    // the verdict's example note is language-dependent too, so the verdict is drawn again
+    const verdict = card.querySelector('.d-verdict');
+    if (verdict) verdict.replaceWith(verdictFor(queue[at], verdict.classList.contains('ok')));
+    const input = card.querySelector('.d-in');
+    if (input) input.setAttribute('aria-label', window.t('drill.inputLabel'));
 }
 
 // The verdict carries an example word: the moment you have just tried to produce a reading is
@@ -1084,12 +1111,52 @@ window.addEventListener('resize', () => { layoutField(); layoutTree(); });
 
 // See game.js's identical comment: data-i18n only covers text set once at parse time, so a
 // language switch needs the currently-visible dynamic panes re-rendered to pick up the change.
+// A language switch relabels the gate; it does not reset it. Rebuilding the dial here used to wipe
+// a level's open stages (and the heading, which carries data-i18n, went back to "pick a level"
+// above them), so switching language at the stage dial dropped you back on the five levels.
+function relabelGate() {
+    const dial = document.getElementById('phonetics-gate-dial');
+    if (!dial) return;
+    if (!dial.classList.contains('away') && !dial.dataset.busy) { renderGateDial(); return; }
+    const flying = dial.querySelector('.lv.travelling');
+    const key = dial.dataset.level || (flying && flying.dataset.level);
+    const level = LEVEL_META.find(l => l.key === key);
+    if (!level) return;
+    levelText(level);
+    // the faded discs are rebuilt on the way home, but are still in the accessibility tree till then
+    dial.querySelectorAll('.lv').forEach(b => {
+        const m = LEVEL_META.find(l => l.key === b.dataset.level);
+        const t = b.querySelector('.lv-t'), sr = b.querySelector('.sr-only');
+        if (m && t) t.textContent = m.title.replace(/^\s*N\d\s*(?:·|&middot;|-)\s*/, '');
+        if (m && sr) sr.textContent = ', ' + window.tf('phonetics.gateAria', { level: m.key, n: (QUIZ[m.key] || []).length });
+    });
+    if (dial.dataset.level) {
+        const cps = CHECKPOINTS[key] || 1;
+        document.getElementById('phonetics-gate-p').textContent = window.t('phonetics.pickStage');
+        dial.querySelectorAll('.stage').forEach(b => { b.innerHTML = stageHTML(key, +b.dataset.stage - 1, cps); });
+    } else {
+        document.getElementById('phonetics-gate-p').textContent =
+            window.tf('phonetics.gateAria', { level: '', n: (QUIZ[key] || []).length }).replace(/^\s*—\s*/, '');
+    }
+}
+
 document.addEventListener('sitelangchange', () => {
-    renderGateDial();
+    relabelGate();
+    if (!document.getElementById('phonetics-deck-modal').classList.contains('hidden')) openDeckModal();
     if (!currentLevelKey) return;
     drawTitle();
-    if (!document.getElementById('phonetics-drill-view').hidden) { drawCard(); return; }
-    if (!document.getElementById('phonetics-tree-view').hidden) { openTree(currentFamily); return; }
+    if (!document.getElementById('phonetics-drill-view').hidden) { relabelCard(); return; }
+    if (!document.getElementById('phonetics-tree-view').hidden) {
+        // the member that was open stays open
+        const on = document.querySelector('#phonetics-tree-view .tchip.active .tchip-k');
+        const k = on && on.textContent;
+        openTree(currentFamily);
+        const m = k && currentFamily.m.find(x => x.k === k);
+        const btn = m && [...document.querySelectorAll('#phonetics-tree-view .tchip')]
+            .find(b => (b.querySelector('.tchip-k') || {}).textContent === k);
+        if (btn) showNode(currentFamily, m, btn);
+        return;
+    }
     drawField();
 });
 

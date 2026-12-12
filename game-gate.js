@@ -200,11 +200,17 @@ function showLevelField(jlpt) {
         if (!done) node.style.setProperty('--node-fill', `var(--jlpt-${jlpt.toLowerCase()})`);
 
         const theme = level.themeKey ? window.t(level.themeKey) : '';
+        const how = [gotPerfect && window.t('game.mode.perfectionist'),
+                     gotTime && window.t('game.mode.timeAttack')].filter(Boolean).join(', ');
+        // The level's full title and its marks are SPOKEN AFTER what is shown, not instead of it:
+        // an aria-label replacing the visible "01 Days and dates" hid those words from voice
+        // control, which goes by what is on screen (WCAG 2.5.3).
         node.innerHTML = `
             ${done ? '<span class="hexnode-check" aria-hidden="true">&#10003;</span>' : ''}
             <span class="hexnode-num">${String(levelNumberInTier(level)).padStart(2, '0')}</span>
             ${theme ? `<span class="hexnode-theme">${escapeHtml(theme)}</span>` : ''}
             ${done ? `<span class="hexnode-best">${escapeHtml(String(progress.best_moves))} ${escapeHtml(window.t('game.clicksShort'))}</span>` : ''}
+            <span class="sr-only">, ${escapeHtml(levelTitle(level) + (how ? ', ' + how : ''))}</span>
         `;
         node.style.setProperty('--burst-x', ((cxPct - (s.x + s.w / 2)) * 1.6).toFixed(2) + '%');
         node.style.setProperty('--burst-y',
@@ -232,10 +238,6 @@ function showLevelField(jlpt) {
             }
         }
 
-        const how = [gotPerfect && window.t('game.mode.perfectionist'),
-                     gotTime && window.t('game.mode.timeAttack')].filter(Boolean).join(', ');
-        node.setAttribute('aria-label', levelTitle(level) + (theme ? ' — ' + theme : '')
-            + (how ? ' — ' + how : ''));
         node.addEventListener('click', () => { CardSfx.knock(); startLevel(level); });
         field.appendChild(node);
     });

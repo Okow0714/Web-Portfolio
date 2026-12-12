@@ -434,6 +434,13 @@ window.addEventListener('resize', () => {
 // its own render on a language switch, or the board keeps the old language until a reload.
 document.addEventListener('sitelangchange', () => {
     if (!document.getElementById('level-select-section').classList.contains('hidden')) renderGate();
+    // Written once by script, so a switch made in place has to rewrite them: the speakers'
+    // names, the mode pop-up's title and every tile's spoken name stayed in the old language.
+    syncSoundButtons(GameAudio.getLevel());
+    if (pendingLevel && !document.getElementById('mode-modal').classList.contains('hidden')) {
+        document.getElementById('mode-modal-title').textContent = levelTitle(pendingLevel);
+    }
+    tiles.forEach(t => { if (t.el) t.el.setAttribute('aria-label', labelFor(t)); });
     if (currentLevel && tiles.length) {
         updateStats();
         renderPreviewHint();

@@ -112,7 +112,7 @@
         </script>
         <div class="site-header-wrap">
             <header class="header">
-                <a href="index.html" class="site-brand" aria-label="Khan Japanese, Japanese study tools: home">
+                <a href="index.html" class="site-brand" aria-label="Khan Japanese, Japanese study tools: home" data-i18n-aria="a11y.brandHome">
                     <span class="brand-seal" aria-hidden="true"><img src="icons/brand-mark.png" alt=""></span>
                     <span class="brand-text">
                         <span class="brand-name">Khan Japanese</span>
@@ -120,7 +120,7 @@
                     </span>
                 </a>
 
-                <nav class="header-nav" id="site-nav" aria-label="Main">
+                <nav class="header-nav" id="site-nav" aria-label="Main" data-i18n-aria="a11y.mainNav">
                     <!-- Drawer-only: on a phone the brand opens this list instead of going home,
                          so Home lives here; Study Path was only ever left out of the bar for room. -->
                     <div class="nav-item nav-drawer-only">
@@ -252,7 +252,7 @@
                 </button>
 
                 <div class="account-menu" id="account-menu">
-                    <button class="account-menu-trigger" id="account-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                    <button class="account-menu-trigger" id="account-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu" data-i18n-aria="a11y.accountMenu">
                         <span id="account-menu-avatar">
                             <!-- Decorative: the button around it already carries aria-label="Account
                                  menu". Without aria-hidden a screen reader announces the graphic as
@@ -307,7 +307,7 @@
              hooked into showEl/hideEl so all three modals get it. -->
         <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
             <div class="modal-card">
-                <button id="auth-modal-close" class="modal-close" type="button" aria-label="Close">&times;</button>
+                <button id="auth-modal-close" class="modal-close" type="button" aria-label="Close" data-i18n-aria="set.close">&times;</button>
                 <h3 id="auth-modal-title" data-i18n="auth.logIn">Log In</h3>
                 <div id="auth-oauth" class="auth-oauth hidden"></div>
                 <form id="auth-form">
@@ -347,7 +347,7 @@
 
             <section class="legal-section" id="licensing">
                 <h2 data-i18n="credits.licensing.h">Licensing</h2>
-                <p data-i18n-html="credits.licensing.p">This site's code is MIT licensed. Four of its data files — <code>game-words.js</code>, <code>phonetics-data.js</code>, <code>phonetics-kanji-index.js</code> and <code>kanji-index.js</code> — carry kanji data derived from Kanjium and KANJIDIC2 and are therefore offered under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, the same licence Kanjium uses. The full terms, including the third-party notices, are in the <a href="https://github.com/Okow0714/Web-Portfolio/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE file</a>.</p>
+                <p data-i18n-html="credits.licensing.p">This site's code is MIT licensed. Four of its data files — <code>game-words.js</code>, <code>phonetics-data.js</code>, <code>phonetics-kanji-index.js</code> and <code>kanji-index.js</code> — carry kanji data derived from Kanjium and KANJIDIC2 and are therefore offered under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, the same licence both sources use. The full terms, including the third-party notices, are in the <a href="https://github.com/Okow0714/Web-Portfolio/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE file</a>.</p>
             </section>
 
             <section class="legal-section">
@@ -388,7 +388,7 @@
             </section>
 
             <section class="legal-section" id="word-game-photos">
-                <h2 data-i18n="credits.wgPhotos.h">Word Game — background photography</h2>
+                <h2 data-i18n="credits.wgPhotos.h">Word Match — background photography</h2>
                 <ul>
                     <li><a href="https://commons.wikimedia.org/wiki/File:Himeji_Castle_0804_1.jpg" target="_blank" rel="noopener">Himeji Castle</a> — Gorgo, public domain</li>
                     <li><a href="https://commons.wikimedia.org/wiki/File:Matsumoto_Castle05s5s4592.jpg" target="_blank" rel="noopener">Matsumoto Castle</a> — 663highland, CC BY 2.5</li>
@@ -405,7 +405,7 @@
             </section>
 
             <section class="legal-section" id="word-game-music">
-                <h2 data-i18n="credits.wgMusic.h">Word Game — background music</h2>
+                <h2 data-i18n="credits.wgMusic.h">Word Match — background music</h2>
                 <ul>
                     <li><a href="https://pixabay.com/music/modern-jazz-soul-jazz-restaurant-568171/" target="_blank" rel="noopener">Soul Jazz Restaurant</a></li>
                     <li><a href="https://pixabay.com/music/modern-jazz-soul-jazz-coffee-shop-568168/" target="_blank" rel="noopener">Soul Jazz Coffee Shop</a></li>
@@ -443,7 +443,7 @@
             </section>
 
             <section class="legal-section" id="word-game-photos-night">
-                <h2>Word Game — night backgrounds (dark mode)</h2>
+                <h2 data-i18n="credits.wgNight.h">Word Match — night backgrounds (dark mode)</h2>
                 <ul>
                     <li><a href="https://commons.wikimedia.org/wiki/File:Blue_Himeji_Castle_at_night_03.jpg" target="_blank" rel="noopener">Himeji Castle</a> — Corpse Reviver, Public domain</li>
                     <li><a href="https://commons.wikimedia.org/wiki/File:Matsumoto-Castle-night-view-2019-Luka-Peternel.jpg" target="_blank" rel="noopener">Matsumoto Castle</a> — Luka Peternel, CC BY-SA 4.0</li>
@@ -456,7 +456,7 @@
                     <li><a href="https://commons.wikimedia.org/wiki/File:Milky_Way_-_View_from_Mt._Ch%C5%8Dgatake_-_29_July_2012.jpg" target="_blank" rel="noopener">Milky Way from Mt. Chōgatake</a> — Daisuke tashiro from Japan, CC BY-SA 2.0</li>
                     <li><a href="https://commons.wikimedia.org/wiki/File:A_mountain_under_the_stars_(Unsplash).jpg" target="_blank" rel="noopener">A mountain under the stars</a> — Mehmet Kürşat Değer mkd, CC0</li>
                 </ul>
-                <p>Shown in place of the daytime photographs above when the site is in dark mode. Sourced from Wikimedia Commons, resized and re-compressed for use here; no other changes made. No night photograph of Hikone Castle exists on Commons, so that level shows Hirosaki Castle instead.</p>
+                <p data-i18n="credits.wgNight.note">Shown in place of the daytime photographs above when the site is in dark mode. Sourced from Wikimedia Commons, resized and re-compressed for use here; no other changes made. No night photograph of Hikone Castle exists on Commons, so that level shows Hirosaki Castle instead.</p>
             </section>
 
             <section class="legal-section" id="grammar-connect-music">
@@ -489,7 +489,7 @@
         <div class="footer-inner">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <a href="index.html" class="footer-brand" aria-label="Khan Japanese - home">
+                    <a href="index.html" class="footer-brand" aria-label="Khan Japanese - home" data-i18n-aria="a11y.footerHome">
                         <span class="brand-seal" aria-hidden="true"><img src="icons/brand-mark.png" alt="" loading="lazy" decoding="async"></span>
                         <span class="footer-brand-name">Khan Japanese</span>
                     </a>
@@ -500,7 +500,7 @@
                     <ul class="footer-list">
                         <li><a href="path.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-path"/></svg><span data-i18n="nav.studyPath">Study Path</span></a></li>
                         <li><a href="origins.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Kana Origins</span></a></li>
-                        <li><a href="game.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span data-i18n="nav.wordGame">Word Game</span></a></li>
+                        <li><a href="game.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span data-i18n="nav.wordGame">Word Match</span></a></li>
                         <li><a href="reading.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Dokkai Reader</span></a></li>
                         <li><a href="phonetics.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Phonetics Family</span></a></li>
                         <li><a href="grammar.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Grammar Connect</span></a></li>
@@ -532,7 +532,7 @@
          .site-footer, never a child of either, so neither stacking context can trap it. A group
          tab is a <button> that opens the group's three tools in a sheet above the bar; the other
          three are plain links. build-chrome.js marks the open page from data-tab-pages. -->
-    <nav class="tabbar" id="tabbar" aria-label="Sections">
+    <nav class="tabbar" id="tabbar" aria-label="Sections" data-i18n-aria="a11y.sections">
         <a class="tab" href="index.html" data-tab-pages="index.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-home"/></svg><span class="tab-label" data-i18n="nav.home">Home</span></a>
         <span class="tab-group">
             <button type="button" class="tab" data-tab-pages="origins.html game.html phonetics.html grammar.html reading.html dictionary.html" aria-expanded="false" aria-controls="tab-sheet-tools"><svg class="tab-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span class="tab-label" data-i18n="nav.tools">Main tools</span></button>

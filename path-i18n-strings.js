@@ -6,6 +6,7 @@
 // those change, the numbers here change with them -- see the note in CLAUDE.md about user-facing
 // copy drifting away from the constants.
 Object.assign(window.I18N_STRINGS, {
+    'a11y.stagePager': { en: 'Stages', mn: 'Үе шат' },
     'path.titleSub': { en: 'Study Path', mn: 'Сурах зам' },
     'path.lede': {
         en: 'Six stages, from not knowing a single character to N1. Click any point to open that stage in full. Why the curve has this shape is explained below it.',

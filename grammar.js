@@ -131,7 +131,8 @@ function bandOf(track, levelNum) {
 }
 function bandLabel(i) { return window.t(BANDS[i].name); }
 let currentTrack = null;
-let currentLevel = null;        // the level object currently being played
+let currentLevel = null;
+let levelLabel = null;          // the board's own label, as a function so a language switch can say it again        // the level object currently being played
 let currentSentenceIndex = 0;
 let matchStarted = false;
 let tileLocked = false;         // guards against double-taps while the correct-answer animation runs
@@ -734,8 +735,9 @@ function openLevel(track, levelNum) {
     GrammarAudio.setTrack(musicPool[withinTierIndex(track, levelNum) % musicPool.length], 'level');
 
     document.getElementById('gc-cleared-list').innerHTML = `<p class="gc-cleared-empty">${escapeHtml(window.t('grammar.clearedEmptyHint'))}</p>`;
-    document.getElementById('gc-level-label').textContent = window.tf('grammar.bandLevel',
+    levelLabel = () => window.tf('grammar.bandLevel',
         { band: bandLabel(bandOf(track, levelNum)), n: levelNum - BANDS[bandOf(track, levelNum)].from + 1 });
+    document.getElementById('gc-level-label').textContent = levelLabel();
     updateTopStats();
     renderTimerDisplay();
     renderSentence(0);
@@ -836,7 +838,8 @@ function openReviewLevel(sentences) {
 
     GrammarAudio.setTrack(LEVEL_SELECT_TRACK);
     document.getElementById('gc-cleared-list').innerHTML = `<p class="gc-cleared-empty">${escapeHtml(window.t('grammar.clearedEmptyHint'))}</p>`;
-    document.getElementById('gc-level-label').textContent = window.t('grammar.reviewTitle');
+    levelLabel = () => window.t('grammar.reviewTitle');
+    document.getElementById('gc-level-label').textContent = levelLabel();
     updateTopStats();
     renderTimerDisplay();
     renderSentence(0);
@@ -1002,6 +1005,10 @@ function renderTileBank(s) {
 
 function onTileClick(btn, opt, s) {
     if (tileLocked) return;
+    // A struck-out tile is dimmed and takes no pointer, but a keyboard could still press it --
+    // and each press cost another 10s and filed another mistake. So could a second tap during
+    // its shake. aria-disabled rather than disabled, which would throw focus to the page.
+    if (btn.getAttribute('aria-disabled') === 'true') return;
     if (opt === s.new) {
         tileLocked = true;
         // The page already draws a hanko stamp ring at the tapped tile; this is that stamp's
@@ -1070,6 +1077,7 @@ function onTileClick(btn, opt, s) {
         gcFloatText(tileC.x, tileC.y - 20, '-' + TIME_PENALTY_PER_MISTAKE + 's', true);
 
         btn.classList.add('gc-tile-wrong');
+        btn.setAttribute('aria-disabled', 'true');
         window.setTimeout(() => {
             btn.classList.remove('gc-tile-wrong');
             btn.classList.add('gc-tile-disabled');
@@ -1079,14 +1087,22 @@ function onTileClick(btn, opt, s) {
     }
 }
 
+function clearedText(s) {
+    const mn = window.siteLang() === 'mn';
+    return {
+        tr: (mn && s.translationMn) ? s.translationMn : s.translation,
+        why: (mn && s.explanationMn) ? s.explanationMn : s.explanation,
+    };
+}
+
 function addClearedItem(s) {
     const list = document.getElementById('gc-cleared-list');
     const empty = list.querySelector('.gc-cleared-empty');
     if (empty) empty.remove();
     const item = document.createElement('div');
     item.className = 'gc-cleared-item';
-    const translationText = (window.siteLang() === 'mn' && s.translationMn) ? s.translationMn : s.translation;
-    const explanationText = (window.siteLang() === 'mn' && s.explanationMn) ? s.explanationMn : s.explanation;
+    const { tr: translationText, why: explanationText } = clearedText(s);
+    item.gcSentence = s;
     // The translation is a BUTTON, not a <p>: pressing it opens the explanation, so it has to
     // be reachable by keyboard and say whether it is open. The explanation starts hidden -- it
     // is the reason behind an answer you have already got right, which is worth reading when
@@ -1270,6 +1286,23 @@ async function saveProgress(session, result) {
 // language switch needs these re-run to refresh JS-rendered dynamic text immediately.
 document.addEventListener('sitelangchange', () => {
     if (!document.getElementById('gc-select-section').classList.contains('hidden')) renderLevelSelect();
+    syncSoundButtons(grammarLevel());
+    if (document.getElementById('gc-match-section').classList.contains('hidden')) return;
+    // The board is rewritten where it stands: label, hint, and each cleared row's translation
+    // and explanation, open or closed as they were.
+    if (levelLabel) {
+        document.getElementById('gc-level-label').textContent = levelLabel();
+        document.getElementById('gc-start-modal-title').textContent = levelLabel();
+    }
+    document.getElementById('gc-tile-hint').textContent = window.t('grammar.tileHint');
+    const empty = document.querySelector('#gc-cleared-list .gc-cleared-empty');
+    if (empty) empty.textContent = window.t('grammar.clearedEmptyHint');
+    document.querySelectorAll('#gc-cleared-list .gc-cleared-item').forEach(item => {
+        if (!item.gcSentence) return;
+        const { tr, why } = clearedText(item.gcSentence);
+        item.querySelector('.en').textContent = '\u201c' + tr + '\u201d';
+        item.querySelector('.why').textContent = why;
+    });
 });
 
 // The gate and the trail are sized from the window, so they have to be re-sized when it changes.

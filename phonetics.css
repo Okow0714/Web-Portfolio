@@ -267,8 +267,11 @@ body:has(.phonetics-main) {
     border-radius: 50%;
     font-weight: 700;
     font-size: var(--fs-12);
-    color: var(--bg-surface);
-    background: var(--hue, var(--accent));
+    /* A ring in the level's hue and an ink mixed from it, as the gate's discs have: pale text on
+       the bare hue measured 3.86:1 on N5 and far less on N4's yellow. */
+    color: color-mix(in srgb, var(--hue, var(--accent)) 55%, var(--text-primary));
+    background: var(--bg-surface);
+    box-shadow: inset 0 0 0 2px var(--hue, var(--accent));
 }
 
 .phon-info-btn { order: 1; font-size: var(--fs-12); padding: 5px 11px; }
@@ -551,7 +554,8 @@ body:has(.phonetics-main) {
 
 .quick:hover { filter: brightness(1.12); }
 .quick:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 2px; }
-.quick-sub { font-weight: 400; font-size: var(--fs-12); opacity: 0.82; }
+/* Not dimmed with opacity: on the night bar that took it to 3.94:1. */
+.quick-sub { font-weight: 400; font-size: var(--fs-12); }
 
 .field {
     display: grid;
@@ -920,6 +924,9 @@ body:has(.phonetics-main) {
 .d-verdict.no .d-vh { color: var(--wrong); }
 .d-va { margin: 0 0 7px; font-family: var(--font-jp); font-size: var(--fs-16); color: var(--text-primary); }
 .d-vm { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+/* The example's sound, on the verdict's tint rather than the card: the bare green measured
+   4.19:1 on the wrong-answer pink. */
+.d-verdict .ex-r b { color: color-mix(in srgb, var(--right) 70%, var(--text-primary)); }
 
 .d-vk { position: relative; font-family: var(--font-jp); font-size: var(--fs-18); line-height: 1.3; padding: 0 2px 5px; color: var(--text-primary); }
 .d-vk::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 9px; height: 2.5px; border-radius: 2px; background: var(--lv); }

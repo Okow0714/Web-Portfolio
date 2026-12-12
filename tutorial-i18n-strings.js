@@ -40,7 +40,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'tour.game.hands': {
         en: 'Four hands to a level, six pairs each. These fill in as you clear them.',
-        mn: 'Нэг шатад дөрвөн гар, гар бүрт зургаан хос. Цэвэрлэх бүрд эдгээр дүүрнэ.'
+        mn: 'Нэг шат дөрвөн багцаас бүрдэх бөгөөд багц бүрт зургаан хос байна. Багцаа цэвэрлэх бүрд эдгээр тэмдэг дүүрнэ.'
     },
     'tour.game.hint': {
         en: 'Stuck? This turns two cards over for a moment, and adds three clicks to your score.',

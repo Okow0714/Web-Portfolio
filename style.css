@@ -1975,6 +1975,12 @@ body:has(.khanjp-loader) .container {
     .khanjp-loader-bar {
         visibility: hidden;
     }
+
+    /* The drifting background shapes are motion and nothing else. The rule above cuts their
+       duration but not their 10-20s delays, so each still woke once mid-visit and jumped. */
+    .floating-shape {
+        animation: none !important;
+    }
 }
 
 /* Kept last in the file on purpose: a browser that cannot parse a nested @view-transition should

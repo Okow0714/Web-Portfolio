@@ -13,6 +13,7 @@
 // MNJP_ENTRIES. Level and text totals are owned by progress-shared.js and checked by
 // tests/progress-totals.spec.js; re-grep here when one of them moves.
 Object.assign(window.I18N_STRINGS, {
+    'a11y.toolsNav': { en: 'Tools', mn: 'Хэрэгслүүд' },
     'hub.tagline': { en: 'Tools for learning Japanese', mn: 'Япон хэл сурах хэрэгсэл' },
     'hub.heroTitle': { en: "Let's make friends with Japanese.", mn: 'Япон хэлтэй найзалцгаая' },
     'hub.heroBody': {

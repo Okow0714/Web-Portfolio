@@ -943,7 +943,7 @@ body:has(.reading-main) .container {
     min-width: 0;
     margin: 0;
     font-size: var(--fs-12);
-    color: var(--text-muted);
+    color: var(--text-secondary);   /* --text-muted measured 3.98:1 here by day, 4.23 at night */
     opacity: .8;
 }
 

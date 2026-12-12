@@ -69,7 +69,7 @@ function relabel() {
         g.setAttribute('aria-label', t(toolName[tool]) + ': ' + t(kind === 'music' ? 'set.music' : 'set.sounds'));
     });
 }
-document.addEventListener('sitelangchange', () => { relabel(); paintAll(); renderAccount(window.getCurrentSession && window.getCurrentSession()); });
+document.addEventListener('sitelangchange', () => { relabel(); paintAll(); renderAccount(window.getCurrentSession && window.getCurrentSession()); listDevices(); });
 
 // ------------------------------------------------------------------ language and display
 const langGroup = $('set-lang'), themeGroup = $('set-theme');

@@ -33,6 +33,7 @@ const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRec
 // so the window is bounded by what the transcript actually contains, and 3 was simply too few:
 // one ordinary breath is 「とても忙しかったです」, four tokens, which left the cursor a word
 // behind however well the reader was doing.
+let readerTitle = null;          // the passage heading, as a function so a language switch can say it again
 const READ_AHEAD_WORDS = 40;
 const MAX_ALTERNATIVES = 5;      // ASR's runner-up transcripts get checked too, not just its top guess
 const MIN_JUMP_TOKEN_LEN = 2;    // see the note on `distinctive` in onresult
@@ -516,7 +517,8 @@ function startText(track, level, textIndex) {
     skippedWords = [];
     renderSkippedList();
 
-    document.getElementById('reader-title').textContent = window.tf('reading.levelDashTitle', { n: level.levelNum, title: text.title });
+    readerTitle = () => window.tf('reading.levelDashTitle', { n: level.levelNum, title: text.title });
+    document.getElementById('reader-title').textContent = readerTitle();
     renderPassage();
     updateProgress();
     hideEl(document.getElementById('hint-popup'));
@@ -1063,6 +1065,7 @@ function speakButton(glyph, labelKey, onPlay) {
     btn.type = 'button';
     btn.className = 'speak-btn';
     btn.textContent = glyph;
+    btn.dataset.label = labelKey;
     btn.title = window.t(labelKey);
     btn.setAttribute('aria-label', window.t(labelKey));
     btn.addEventListener('click', (e) => { e.stopPropagation(); onPlay(); });
@@ -1595,6 +1598,12 @@ document.addEventListener('sitelangchange', () => {
     if (!document.getElementById('track-select-section').classList.contains('hidden')) renderTrackSelect();
     else if (!document.getElementById('level-select-section').classList.contains('hidden')) showLevelSelect(currentTrack);
     else if (!document.getElementById('reader-section').classList.contains('hidden')) {
+        if (readerTitle) document.getElementById('reader-title').textContent = readerTitle();
+        document.querySelectorAll('#reader-passage .reader-word[title]').forEach(s => { s.title = window.t('reading.hearWord'); });
+        document.querySelectorAll('#reader-section .speak-btn[data-label]').forEach(b => {
+            b.title = window.t(b.dataset.label);
+            b.setAttribute('aria-label', window.t(b.dataset.label));
+        });
         renderReaderRail();
         railMicNote();
         document.getElementById('reader-progress').textContent = window.tf('reading.wordsCount', {

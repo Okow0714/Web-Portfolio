@@ -1,6 +1,7 @@
 // Dokkai Reader (reading.html)-specific translation strings. Extends window.I18N_STRINGS,
 // which i18n-strings-shared.js must have already created (loaded first in reading.html).
 Object.assign(window.I18N_STRINGS, {
+    'a11y.crumbs': { en: 'Breadcrumb', mn: 'Замнал' },
     'reading.title': { en: 'Dokkai Reader', mn: 'Уншлагын дадлага' },
     'reading.micHint': { en: "Needs microphone access and works best in Chrome or Edge — other browsers don't support live speech recognition.", mn: 'Микрофон ашиглана. Chrome эсвэл Edge дээр хамгийн сайн ажиллана — бусад хөтөч яриаг шууд таних боломжгүй.' },
     'reading.guestHint': { en: "Log in to save which texts you've completed across visits.", mn: 'Дуусгасан текстүүдээ хадгалахын тулд нэвтэрнэ үү.' },
