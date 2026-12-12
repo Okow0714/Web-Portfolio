@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khan Japanese — change request picker</title>
+<!--
+  Opens automatically when this folder is opened in VS Code (.vscode/tasks.json).
+  Pick WHERE, pick WHAT KIND of change, describe it, press Copy, paste into Claude.
+  The site map below (SITE) is hand-written: when a page gains or loses a part, update it here.
+  Nothing here is published -- Jekyll skips dot-folders.
+-->
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f6f5f2, #16171b);
+    --panel: light-dark(#ffffff, #202228);
+    --line: light-dark(#dcd9d2, #34363e);
+    --ink: light-dark(#1d1e22, #ecebe7);
+    --soft: light-dark(#5c5e66, #a6a8b0);
+    --pick: light-dark(#5a55b0, #8f8ae6);
+    --pick-ink: light-dark(#ffffff, #121318);
+    --all: light-dark(#1f6b52, #5fc59f);
+    --all-ink: light-dark(#ffffff, #10231c);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding: 24px 28px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { color: var(--soft); margin: 0 0 22px; }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 26px 0 10px; }
+  h2 b { color: var(--ink); }
+
+  .cols { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: flex-start; }
+  .col { flex: 0 0 236px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .col h3 { margin: 2px 4px 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .opt { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; font: inherit; color: inherit;
+         background: none; border: 1px solid transparent; border-radius: 7px; padding: 7px 9px; cursor: pointer; }
+  .opt:hover { border-color: var(--line); }
+  .opt .more { color: var(--soft); }
+  .opt.on { background: var(--pick); color: var(--pick-ink); }
+  .opt.on .more { color: inherit; }
+  .opt.all { font-weight: 600; color: var(--all); margin-bottom: 4px; }
+  .opt.all.on { background: var(--all); color: var(--all-ink); }
+
+  .crumb { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--panel); border: 1px dashed var(--line); }
+  .crumb small { color: var(--soft); display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .chip.on { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
+  .group { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+  .group > span { width: 90px; color: var(--soft); }
+  .btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 9px 18px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: inherit; }
+  .btn.main { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
+  .areas { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+  .areas li { display: flex; justify-content: space-between; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .areas button { font: inherit; background: none; border: none; color: var(--soft); cursor: pointer; }
+  textarea { width: 100%; min-height: 120px; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  pre { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+  .note { color: var(--all); font-weight: 600; }
+  label.check { display: flex; gap: 8px; align-items: center; margin: 4px 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Change request picker</h1>
+  <p class="lead">Pick where, pick what kind of change, describe it, then press <b>Copy</b> and paste it into Claude.
+     Each column narrows the one before it. Press <b>All …</b> in any column to take everything at that level.</p>
+
+  <h2>1 · <b>Where</b></h2>
+  <div class="cols" id="cols"></div>
+  <div class="crumb" id="crumb"></div>
+  <div class="actions">
+    <button class="btn" id="add-area">+ Add this area to the list</button>
+    <span style="color:var(--soft)">(to change several areas in one request)</span>
+  </div>
+  <ul class="areas" id="areas"></ul>
+
+  <h2>2 · <b>What kind of change</b> (pick any)</h2>
+  <div class="row" id="kinds"></div>
+
+  <h2>3 · <b>Applies to</b></h2>
+  <div class="group"><span>Theme</span><div class="row" data-one="theme"></div></div>
+  <div class="group"><span>Device</span><div class="row" data-one="device"></div></div>
+  <div class="group"><span>Language</span><div class="row" data-one="lang"></div></div>
+
+  <h2>4 · <b>Describe it</b> (your own words, any language)</h2>
+  <textarea id="desc" placeholder="e.g. the bar is too dark at night, make it lighter"></textarea>
+  <label class="check"><input type="checkbox" id="preview"> Show me a preview before changing the real site</label>
+  <label class="check"><input type="checkbox" id="push" checked> Commit and push when done</label>
+
+  <h2>5 · <b>Your request</b></h2>
+  <pre id="out"></pre>
+  <div class="actions">
+    <button class="btn main" id="copy">Copy</button>
+    <button class="btn" id="reset">Start over</button>
+    <span class="note" id="copied"></span>
+  </div>
+</main>
+
+<script>
+// ── The site map ────────────────────────────────────────────────────────────
+// n: name shown · f: files where it lives (inherited by everything below) · c: what is inside.
+// A plain string is a leaf.
+const LEVELS = ['Section', 'Sub-section', 'Sub-page', 'Interface', 'Part'];
+const pageParts = ['Layout', 'Colours', 'Text / wording', 'Animation'];
+const stage = name => ({ n: name, c: ['Stage text', 'Minimap (where it sits on the curve)', 'Hours note', 'Previous / next links'] });
+const originsPage = (figure) => ['Question title & one-line lead', 'Specimen (the big character)', 'Character set grid', ...figure, 'Three numbered points', 'Translations under the examples'];
+const originsLens = (n, figure) => ({ n, c: [
+  { n: 'Hiragana page', c: originsPage(figure) },
+  { n: 'Katakana page', c: originsPage(figure) },
+  { n: 'Kanji page', c: originsPage(figure) },
+] });
+
+const SITE = [
+  { n: 'Whole site (shared parts)', f: '_chrome.html, style.css (then node build-chrome.js)', c: [
+    { n: 'Top bar (masthead)', c: [
+      { n: 'Logo + "Khan Japanese" + tagline line' },
+      { n: 'Tool tabs', c: ['Shape', 'Colours', 'Labels / icons', 'The open (current) tab', 'Hover', 'Narrow screens (icons only)'] },
+      { n: 'Language stamp (flag)' },
+      { n: 'Light / dark seal' },
+      { n: 'Account bookmark' },
+    ] },
+    { n: 'Account side menu', f: '_chrome.html, style.css, auth-shared.js', c: ['Signed-out view', 'Signed-in view (picture, email)', 'Settings links', 'Log in / Log out buttons', 'Slide in / out'] },
+    { n: 'Log-in / sign-up pop-up', f: '_chrome.html, auth-shared.js, style.css', c: ['Email + password form', 'Continue with Google', 'Two-step code', 'Error messages'] },
+    { n: 'Footer (desktop)', c: ['Brand column', 'Study tools column', 'About Me column', 'Bottom links (Data & licensing, Privacy, Terms)'] },
+    { n: 'Phone: bottom tab bar', c: ['The five tabs', 'Tools sheet (list of six tools)'] },
+    { n: 'Phone: drawer menu', c: ['Tool rows', 'Home / Study Path links', 'About Me & legal row'] },
+    { n: 'Loading screen' },
+    { n: 'Page tours & "?" help button', f: 'tutorial.js, tutorial.css, tutorial-i18n-strings.js' },
+    { n: 'Settings pop-up', f: 'settings-popup.js, settings.css, settings.js' },
+    { n: 'Motion: page changes, entrances & exits', f: 'style.css + each page css' },
+    { n: 'Fonts & text sizes', f: 'style.css, fonts/' },
+    { n: 'Colours & themes (light, dark, darker)', f: 'style.css + each page css' },
+    { n: 'Mongolian / English text', f: 'i18n.js, *-i18n-strings.js' },
+  ] },
+
+  { n: 'Home page', f: 'index.html, hub.css, hub-i18n-strings.js', c: [
+    { n: 'Desktop', c: [
+      { n: 'Six tool seals', c: ['Icon', 'Stat line', 'Hover: screenshot + description', 'Colours', 'Order / layout'] },
+      { n: 'Big wordmark & tagline' },
+      { n: 'K watermark' },
+      { n: 'Background scene (day / night, moon)' },
+      { n: 'Study Path band (below the fold)' },
+      { n: 'Top-right controls (stamp, seal, bookmark)' },
+    ] },
+    { n: 'Phone launcher', c: ['Six icon tiles', 'Study Path card', 'Top-left logo'] },
+  ] },
+
+  { n: 'Study Path', f: 'path.html, path-*.html, path.css, path-i18n-strings.js (generated -- ask before hand-editing)', c: [
+    { n: 'Map page', c: [
+      { n: 'Confidence curve', c: ['The road line', 'Stage points (discs)', 'Stage labels'] },
+      { n: 'Intro text' },
+      { n: 'Hours note' },
+      { n: 'Dunning-Kruger explanation (fold-out)' },
+    ] },
+    { n: 'Stage pages', c: [stage('Kana (path-kana)'), stage('N5'), stage('N4'), stage('N3'), stage('N2'), stage('N1')] },
+  ] },
+
+  { n: 'Kana Origins', f: 'origins.html, origins.css, origins.js, origins-i18n-strings.js', c: [
+    { n: 'Opening dial', c: ['Centre block', 'Three lens blocks', 'Title & text beside it', 'Burst / fold animation'] },
+    { n: 'Lens screen', c: ['Lens centre (back button)', 'Three script blocks'] },
+    { n: 'Script pages', c: [
+      originsLens('Theory (Онол)', ['Figure: sentence with the script lit', 'Share of writing']),
+      originsLens('History (Түүх)', ['Figure: character path', 'Era timeline', 'Era window (photos, prev / next)']),
+      originsLens('Practice (Дадлага)', ['Drawing pad & score', 'Look-alikes', 'Stroke-order drawing']),
+    ] },
+    { n: 'Bar under the top bar', c: ['Lens button', 'Script tabs', 'Question'] },
+    { n: 'Screen-edge lens switch' },
+  ] },
+
+  { n: 'Word Match', f: 'game.html, game.css, game-*.js, game.js, game-i18n-strings.js (rules: .claude/rules/word-match.md)', c: [
+    { n: 'Tier dial (first screen)', c: ['JLPT tier nodes', 'Title & hint', 'Animations'] },
+    { n: 'Level select', c: ['Level hexagons', 'Mode marks', 'Gather / return animation'] },
+    { n: 'Mode pop-up (Time Attack / Perfectionist)' },
+    { n: 'Board', c: ['Card faces (word, reading)', 'Card back', 'Deal / gather animation', 'Bonus round', 'Toolbar (sound, hint, clock, lives)', 'Hand progress marks'] },
+    { n: 'Result pop-up / failed run', c: ['Seal', 'Stats', 'Buttons'] },
+    { n: 'Sounds & music', f: 'game-audio.js, music-player.js' },
+  ] },
+
+  { n: 'Phonetics Family', f: 'phonetics.html, phonetics.css, phonetics.js, phonetics-i18n-strings.js', c: [
+    { n: 'Level dial (first screen)', c: ['JLPT discs', 'Stage burst', '"All levels" back'] },
+    { n: 'Board', c: ['Title & level chip', 'Quick Test bar', 'Tile field', 'Legend', '"What is a phonetic component?" button'] },
+    { n: 'Family tree', c: ['Core & spokes', 'Member nodes', 'Member panel (example word)', 'Adrift members'] },
+    { n: 'Quiz round', c: ['Question card', 'Answer input', 'Verdict & example', 'Right / wrong counts', 'Sound button'] },
+    { n: 'Pop-ups', c: ['Help pop-up', 'Deck pop-up'] },
+    { n: 'Sounds', f: 'desk-sfx.js' },
+  ] },
+
+  { n: 'Grammar Connect', f: 'grammar.html, grammar.css, grammar.js, grammar-data.js (rules: .claude/rules/grammar.md)', c: [
+    { n: 'Level select', c: ['Pyramid (four bands)', 'Level tiles', 'Record triangle', 'Sprout / flower marks', 'Open / close band animation'] },
+    { n: 'Start pop-up' },
+    { n: 'Match board', c: ['Sentence card & furigana', 'Answer tiles', 'Clock', 'Cleared list', 'Explanations'] },
+    { n: 'Result pop-up' },
+    { n: 'Music & sounds', f: 'music-player.js, desk-sfx.js' },
+  ] },
+
+  { n: 'Dokkai Reader', f: 'reading.html, reading.css, reading.js, reading-i18n-strings.js', c: [
+    { n: 'Side rail', c: ['Progress', 'Context block', 'Skipped words'] },
+    { n: 'Track select', c: ['Track cards'] },
+    { n: 'Level select', c: ['Pentagons', 'Texts panel'] },
+    { n: 'Reading view', c: ['Passage text', 'Word highlight', 'Bottom bar (Start / Skip)', 'Hear-the-word button', 'Microphone & voice check'] },
+    { n: 'Finished text / level complete' },
+    { n: 'Texts themselves', f: 'reading-texts.js (large -- never opened whole)' },
+  ] },
+
+  { n: 'Dictionary', f: 'dictionary.html, dictionary.css, dictionary.js, dictionary-i18n-strings.js', c: [
+    { n: 'Tab buttons' },
+    { n: 'Монгол ⇄ 日本語 tab', c: ['Search field', 'Results list', 'Recently searched', 'Detail panel', 'Kanji breakdown cards', 'Stroke-order drawing', 'Example sentences', 'Word data (mnjp-data.js)'] },
+    { n: '漢語 ⇄ 和語 tab', c: ['Search field', 'Part-of-speech filter', 'Results list', 'Detail panel'] },
+    { n: 'Grammar tab', c: ['Search field', 'Level filter', 'Results list', 'Grammar card (examples, practise link)'] },
+  ] },
+
+  { n: 'Dashboard', f: 'dashboard.html, dashboard.css, dashboard.js, dashboard-i18n-strings.js', c: [
+    'Signed-out view', 'Profile (picture, name)', 'Score vs site average', 'Per-tool progress bars', 'Streak', 'Due reviews', 'Words you keep missing', 'Grammar you keep missing',
+  ] },
+
+  { n: 'Settings page', f: 'tools/settings-page/settings.template.html (then make-settings.js + build-chrome.js), settings.css, settings.js, settings-i18n-strings.js', c: [
+    { n: 'Language & display', c: ['Language', 'Light / dark', 'Darker', 'Reading style (furigana)', 'Reset page tours'] },
+    { n: 'Audio & speech', c: ['Volume sliders', 'Music choices', 'Speaker & microphone'] },
+    { n: 'Account & contact', c: ['Profile picture', 'Name', 'Phone number', 'Two-step verification', 'Reset progress', 'Delete account'] },
+    { n: 'Tab bar' },
+  ] },
+
+  { n: 'About Me', f: 'about.html, about.css, about.js (English only, own design)', c: [
+    'Index rail (left)', 'About', 'Hobbies', 'Skills', 'Portfolio', 'Qualifications', 'Academic', 'Writing', 'Resume', 'Contact', 'Account pop-over',
+  ] },
+
+  { n: 'Legal & credits', f: 'legal.css', c: [
+    { n: 'Privacy policy', f: 'privacy.html', c: pageParts },
+    { n: 'Terms', f: 'terms.html', c: pageParts },
+    { n: 'Credits (Data & licensing)', f: 'credits.html, credits-i18n-strings.js', c: pageParts },
+    { n: 'Reset password page', f: 'reset-password.html' },
+  ] },
+];
+
+const KINDS = ['Looks / colour', 'Layout / size / position', 'Mongolian text', 'English text', 'Animation / transition',
+               'How it works', 'Something is broken', 'Add something new', 'Remove something'];
+const ONE = {
+  theme: ['Both themes', 'Light only', 'Dark only'],
+  device: ['Desktop + phone', 'Desktop only', 'Phone only'],
+  lang: ['Both languages', 'Mongolian only', 'English only'],
+};
+
+// ── State (kept between visits) ─────────────────────────────────────────────
+const KEY = 'khanjp-edit-picker';
+const blank = () => ({ path: [], areas: [], kinds: [], theme: 0, device: 0, lang: 0, desc: '', preview: false, push: true });
+let S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+const node = x => (typeof x === 'string' ? { n: x } : x);
+const ALL = 'ALL';
+
+// Walk the path: returns the chosen nodes and where the walk stopped.
+function walk(path) {
+  let list = SITE, nodes = [];
+  for (const step of path) {
+    if (step === ALL || !list) break;
+    const nd = node(list[step]);
+    if (!nd) break;
+    nodes.push(nd);
+    list = nd.c;
+  }
+  return nodes;
+}
+
+function describeArea(path) {
+  const nodes = walk(path);
+  const allAt = path.indexOf(ALL);
+  if (allAt === 0) return { text: 'The entire website (every section)', files: 'all' };
+  let text = nodes.map(x => x.n).join(' › ');
+  if (allAt > 0 || (nodes.length && nodes[nodes.length - 1].c)) text += ' (everything in it)';
+  const files = [...nodes].reverse().find(x => x.f);
+  return { text, files: files ? files.f : '' };
+}
+
+// ── Rendering ───────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+
+function renderCols() {
+  const cols = $('cols'); cols.innerHTML = '';
+  let list = SITE, parentName = null;
+  for (let d = 0; list && d <= S.path.length; d++) {
+    const col = document.createElement('div'); col.className = 'col';
+    col.innerHTML = `<h3>${d + 1}. ${LEVELS[d] || 'Detail'}</h3>`;
+    const allBtn = document.createElement('button');
+    allBtn.className = 'opt all' + (S.path[d] === ALL ? ' on' : '');
+    allBtn.textContent = d === 0 ? 'All sections (entire site)' : `All of "${parentName}"`;
+    allBtn.onclick = () => { S.path = S.path.slice(0, d).concat(ALL); update(); };
+    col.appendChild(allBtn);
+    list.forEach((raw, i) => {
+      const nd = node(raw);
+      const b = document.createElement('button');
+      b.className = 'opt' + (S.path[d] === i ? ' on' : '');
+      b.innerHTML = `<span>${nd.n}</span>${nd.c ? '<span class="more">›</span>' : ''}`;
+      b.onclick = () => { S.path = S.path.slice(0, d).concat(i); update(); };
+      col.appendChild(b);
+    });
+    cols.appendChild(col);
+    const step = S.path[d];
+    if (step === undefined || step === ALL) break;
+    const nd = node(list[step]); parentName = nd.n; list = nd.c;
+  }
+  cols.scrollLeft = cols.scrollWidth;
+  const a = describeArea(S.path);
+  $('crumb').innerHTML = S.path.length
+    ? `<b>${a.text}</b>${a.files ? `<small>Files: ${a.files}</small>` : ''}`
+    : '<small>Nothing picked yet — start in the first column.</small>';
+}
+
+function renderAreas() {
+  $('areas').innerHTML = '';
+  S.areas.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${describeArea(p).text}</span>`;
+    const x = document.createElement('button'); x.textContent = 'remove';
+    x.onclick = () => { S.areas.splice(i, 1); update(); };
+    li.appendChild(x); $('areas').appendChild(li);
+  });
+}
+
+function renderChips() {
+  $('kinds').innerHTML = '';
+  KINDS.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (S.kinds.includes(k) ? ' on' : ''); b.textContent = k;
+    b.onclick = () => { S.kinds = S.kinds.includes(k) ? S.kinds.filter(x => x !== k) : S.kinds.concat(k); update(); };
+    $('kinds').appendChild(b);
+  });
+  document.querySelectorAll('[data-one]').forEach(row => {
+    const key = row.dataset.one; row.innerHTML = '';
+    ONE[key].forEach((label, i) => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (S[key] === i ? ' on' : ''); b.textContent = label;
+      b.onclick = () => { S[key] = i; update(); };
+      row.appendChild(b);
+    });
+  });
+}
+
+function buildRequest() {
+  const paths = S.areas.length ? S.areas.slice() : [];
+  if (S.path.length && !S.areas.some(p => JSON.stringify(p) === JSON.stringify(S.path))) paths.push(S.path);
+  const lines = ['[CHANGE REQUEST — from the picker]'];
+  if (!paths.length) lines.push('Where: (not picked)');
+  paths.forEach((p, i) => {
+    const a = describeArea(p);
+    lines.push((paths.length > 1 ? `Where ${i + 1}: ` : 'Where: ') + a.text);
+    if (a.files) lines.push('  Files: ' + a.files);
+  });
+  lines.push('Kind of change: ' + (S.kinds.length ? S.kinds.join(', ') : '(any)'));
+  lines.push(`Applies to: ${ONE.theme[S.theme]} · ${ONE.device[S.device]} · ${ONE.lang[S.lang]}`);
+  lines.push('Request: ' + (S.desc.trim() || '(write what you want changed)'));
+  if (S.preview) lines.push('Show me a preview first, before changing the real site.');
+  lines.push(S.push ? 'Commit and push when done.' : 'Do NOT commit yet — let me look first.');
+  return lines.join('\n');
+}
+
+function update() {
+  save(); renderCols(); renderAreas(); renderChips();
+  $('out').textContent = buildRequest();
+  $('copied').textContent = '';
+}
+
+$('add-area').onclick = () => {
+  if (!S.path.length) return;
+  if (!S.areas.some(p => JSON.stringify(p) === JSON.stringify(S.path))) S.areas.push(S.path.slice());
+  S.path = []; update();
+};
+$('desc').value = S.desc;
+$('desc').oninput = e => { S.desc = e.target.value; save(); $('out').textContent = buildRequest(); };
+$('preview').checked = S.preview; $('preview').onchange = e => { S.preview = e.target.checked; update(); };
+$('push').checked = S.push; $('push').onchange = e => { S.push = e.target.checked; update(); };
+$('reset').onclick = () => { S = blank(); $('desc').value = ''; $('preview').checked = false; $('push').checked = true; update(); };
+$('copy').onclick = async () => {
+  const text = buildRequest();
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  $('copied').textContent = 'Copied — paste it into Claude.';
+};
+update();
+</script>
+</body>
+</html>

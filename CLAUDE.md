@@ -2026,6 +2026,16 @@ wall, and drives both pages.
 
 ## Working conventions
 
+- **The owner asks for changes through `.vscode/edit-picker.html`** (2026-12-13, at their request).
+  It opens in the browser whenever this folder is opened in VS Code (`.vscode/tasks.json`,
+  `runOn: folderOpen`; VS Code asks once to allow automatic tasks). A request pasted from it starts
+  `[CHANGE REQUEST — from the picker]` and gives Where (section › sub-section › sub-page ›
+  interface › part, or "(everything in it)" / "The entire website"), Files, Kind of change,
+  Applies to (theme · device · language), the request in the owner's words, and whether to preview
+  first and whether to commit. **Act on exactly that scope.** Its site map (`SITE` in the file) is
+  hand-written: **when a page, view or part is added, renamed or removed, update `SITE` in the same
+  commit**, or the owner can no longer point at it.
+
 - **THE OWNER'S AUDITED MONGOLIAN IS NOT TO BE CHANGED** (owner's rule, 2026-11-28: it was checked
   by a Mongolian writer). That is the copy the owner imported: 51 home page and Kana Origins strings
   (`95759f2`, `55d2e5e`, both in the strings files and inline in the HTML), the 401 kanji meanings of

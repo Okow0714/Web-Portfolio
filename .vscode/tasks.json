@@ -1,0 +1,17 @@
+{
+    // Opens the change-request picker in the default browser every time this folder is opened.
+    // The first time, VS Code may ask "Allow automatic tasks?" -- choose Allow.
+    // To open it by hand: Terminal > Run Task... > "Open change-request picker".
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Open change-request picker",
+            "type": "process",
+            "command": "cmd",
+            "args": ["/c", "start", "", "${workspaceFolder}\\.vscode\\edit-picker.html"],
+            "runOptions": { "runOn": "folderOpen" },
+            "presentation": { "reveal": "never", "close": true, "echo": false },
+            "problemMatcher": []
+        }
+    ]
+}
