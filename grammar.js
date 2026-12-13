@@ -349,6 +349,7 @@ function openBand(i, piece) {
     activeTrack = BANDS[i].track;
     focusedLevel = BANDS[i].from;
     renderLevelSelect();
+    document.getElementById('gc-select-section').classList.remove('is-return');
     window.scrollTo(0, 0);
     const first = document.querySelector('#gc-level-grid .gc-tri.focus');
     if (first) first.focus({ preventScroll: true });
@@ -489,10 +490,10 @@ function closeBand() {
         }
     });
 
-    setTimeout(() => {
-        ghosts.forEach(({ g }) => g.remove());
-        section.classList.remove('is-return');
-    }, last + 20);
+    // `.is-return` STAYS once the ghosts go: it is what holds off the pyramid's own fade-in, and
+    // taking it away here re-applied that animation from opacity 0 -- the whole pyramid blinked out
+    // and faded back in just as the triangle landed. openBand clears it, when the pyramid leaves.
+    setTimeout(() => ghosts.forEach(({ g }) => g.remove()), last + 20);
 }
 
 // The two marks. Filled outlines rather than stroked lines, which is what lets a stroke

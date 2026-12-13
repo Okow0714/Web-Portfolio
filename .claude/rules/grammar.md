@@ -242,7 +242,7 @@ kana". 220 of 400 `new` values and 180 `old` values carry `<ruby>`.
 
 **The band closes the way it opened** (2026-12-12). `closeBand()` clones the grid and the record as
 `.gc-band-ghost`s, draws the pyramid at once under them (`.is-return` stops the gate's own fade), and
-runs `openBand`'s motion backwards on the ghosts; the picked piece stays at opacity 0 until the
+runs `openBand`'s motion backwards on the ghosts (`.is-return` stays on until the next `openBand` -- removing it when the ghosts went re-applied the gate's fade-in and the whole pyramid blinked at the end, fixed 2026-12-13); the picked piece stays at opacity 0 until the
 triangle has swung into its shape. The `.is-gate ... { display: none }` rules carry
 `:not(.gc-band-ghost)` or the ghosts would be hidden the instant the class flips. A level pick is
 NOT an arrival: the grid gets `.gc-settled` so the ten do not rise again, and `swapLevelRecord()`
