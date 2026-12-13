@@ -1,0 +1,146 @@
+// The picker's map of the site: what the owner can point at. Loaded by edit-picker.html and by
+// make-shots.js (which checks every part it photographs exists here). Classic script: these
+// top-level names are shared with the page's own script.
+// ── The site map ────────────────────────────────────────────────────────────
+// n: name shown · f: files where it lives (inherited by everything below) · c: what is inside.
+// A plain string is a leaf.
+const LEVELS = ['Section', 'Sub-section', 'Sub-page', 'Interface', 'Part'];
+const pageParts = ['Layout', 'Colours', 'Text / wording', 'Animation'];
+const stage = name => ({ n: name, c: ['Stage text', 'Minimap (where it sits on the curve)', 'Hours note', 'Previous / next links'] });
+const originsPage = (figure) => ['Question title & one-line lead', 'Specimen (the big character)', 'Character set grid', ...figure, 'Three numbered points', 'Translations under the examples'];
+const originsLens = (n, figure) => ({ n, c: [
+  { n: 'Hiragana page', c: originsPage(figure) },
+  { n: 'Katakana page', c: originsPage(figure) },
+  { n: 'Kanji page', c: originsPage(figure) },
+] });
+
+const SITE = [
+  { n: 'Whole site (shared parts)', f: '_chrome.html, style.css (then node build-chrome.js)', c: [
+    { n: 'Top bar (masthead)', c: [
+      { n: 'Logo + "Khan Japanese" + tagline line' },
+      { n: 'Tool tabs', c: ['Shape', 'Colours', 'Labels / icons', 'The open (current) tab', 'Hover', 'Narrow screens (icons only)'] },
+      { n: 'Language stamp (flag)' },
+      { n: 'Light / dark seal' },
+      { n: 'Account bookmark' },
+    ] },
+    { n: 'Account side menu', f: '_chrome.html, style.css, auth-shared.js', c: ['Signed-out view', 'Signed-in view (picture, email)', 'Settings links', 'Log in / Log out buttons', 'Slide in / out'] },
+    { n: 'Log-in / sign-up pop-up', f: '_chrome.html, auth-shared.js, style.css', c: ['Email + password form', 'Continue with Google', 'Two-step code', 'Error messages'] },
+    { n: 'Footer (desktop)', c: ['Brand column', 'Study tools column', 'About Me column', 'Bottom links (Data & licensing, Privacy, Terms)'] },
+    { n: 'Phone: bottom tab bar', c: ['The five tabs', 'Tools sheet (list of six tools)'] },
+    { n: 'Phone: drawer menu', c: ['Tool rows', 'Home / Study Path links', 'About Me & legal row'] },
+    { n: 'Loading screen' },
+    { n: 'Page tours & "?" help button', f: 'tutorial.js, tutorial.css, tutorial-i18n-strings.js' },
+    { n: 'Settings pop-up', f: 'settings-popup.js, settings.css, settings.js' },
+    { n: 'Motion: page changes, entrances & exits', f: 'style.css + each page css' },
+    { n: 'Fonts & text sizes', f: 'style.css, fonts/' },
+    { n: 'Colours & themes (light, dark, darker)', f: 'style.css + each page css' },
+    { n: 'Mongolian / English text', f: 'i18n.js, *-i18n-strings.js' },
+  ] },
+
+  { n: 'Home page', f: 'index.html, hub.css, hub-i18n-strings.js', c: [
+    { n: 'Desktop', c: [
+      { n: 'Six tool seals', c: ['Icon', 'Stat line', 'Hover: screenshot + description', 'Colours', 'Order / layout'] },
+      { n: 'Big wordmark & tagline' },
+      { n: 'K watermark' },
+      { n: 'Background scene (day / night, moon)' },
+      { n: 'Study Path band (below the fold)' },
+      { n: 'Top-right controls (stamp, seal, bookmark)' },
+    ] },
+    { n: 'Phone launcher', c: ['Six icon tiles', 'Study Path card', 'Top-left logo'] },
+  ] },
+
+  { n: 'Study Path', f: 'path.html, path-*.html, path.css, path-i18n-strings.js (generated -- ask before hand-editing)', c: [
+    { n: 'Map page', c: [
+      { n: 'Confidence curve', c: ['The road line', 'Stage points (discs)', 'Stage labels'] },
+      { n: 'Intro text' },
+      { n: 'Hours note' },
+      { n: 'Dunning-Kruger explanation (fold-out)' },
+    ] },
+    { n: 'Stage pages', c: [stage('Kana (path-kana)'), stage('N5'), stage('N4'), stage('N3'), stage('N2'), stage('N1')] },
+  ] },
+
+  { n: 'Kana Origins', f: 'origins.html, origins.css, origins.js, origins-i18n-strings.js', c: [
+    { n: 'Opening dial', c: ['Closed block (click to open)', 'Three lens blocks', 'Burst / fold animation'] },
+    { n: 'Lens screen', c: ['Lens centre (back button)', 'Three script blocks'] },
+    { n: 'Script pages', c: [
+      originsLens('Theory (Онол)', ['Figure: sentence with the script lit', 'Share of writing']),
+      originsLens('History (Түүх)', ['Figure: character path', 'Era timeline', 'Era window (photos, prev / next)']),
+      originsLens('Practice (Дадлага)', ['Drawing pad & score', 'Look-alikes', 'Stroke-order drawing']),
+    ] },
+    { n: 'Bar under the top bar', c: ['Lens button', 'Script tabs', 'Question'] },
+    { n: 'Screen-edge lens switch' },
+  ] },
+
+  { n: 'Word Match', f: 'game.html, game.css, game-*.js, game.js, game-i18n-strings.js (rules: .claude/rules/word-match.md)', c: [
+    { n: 'Tier dial (first screen)', c: ['JLPT tier nodes', 'Title & hint', 'Animations'] },
+    { n: 'Level select', c: ['Level hexagons', 'Mode marks', 'Gather / return animation'] },
+    { n: 'Mode pop-up (Time Attack / Perfectionist)' },
+    { n: 'Board', c: ['Card faces (word, reading)', 'Card back', 'Deal / gather animation', 'Bonus round', 'Toolbar (sound, hint, clock, lives)', 'Hand progress marks'] },
+    { n: 'Result pop-up / failed run', c: ['Seal', 'Stats', 'Buttons'] },
+    { n: 'Sounds & music', f: 'game-audio.js, music-player.js' },
+  ] },
+
+  { n: 'Phonetics Family', f: 'phonetics.html, phonetics.css, phonetics.js, phonetics-i18n-strings.js', c: [
+    { n: 'Level dial (first screen)', c: ['JLPT discs', 'Arrival burst (JLPT circle into the levels)', 'Stage burst', '"All levels" back'] },
+    { n: 'Board', c: ['Title & level chip', 'Quick Test bar', 'Tile field', 'Legend', '"What is a phonetic component?" button'] },
+    { n: 'Family tree', c: ['Core & spokes', 'Member nodes', 'Member panel (example word)', 'Adrift members'] },
+    { n: 'Quiz round', c: ['Question card', 'Answer input', 'Verdict & example', 'Right / wrong counts', 'Sound button'] },
+    { n: 'Pop-ups', c: ['Help pop-up', 'Deck pop-up'] },
+    { n: 'Sounds', f: 'desk-sfx.js' },
+  ] },
+
+  { n: 'Grammar Connect', f: 'grammar.html, grammar.css, grammar.js, grammar-data.js (rules: .claude/rules/grammar.md)', c: [
+    { n: 'Level select', c: ['Pyramid (four bands)', 'Level tiles', 'Record triangle', 'Sprout / flower marks', 'Open / close band animation'] },
+    { n: 'Start pop-up' },
+    { n: 'Match board', c: ['Sentence card & furigana', 'Answer tiles', 'Clock', 'Cleared list', 'Explanations'] },
+    { n: 'Result pop-up' },
+    { n: 'Music & sounds', f: 'music-player.js, desk-sfx.js' },
+  ] },
+
+  { n: 'Dokkai Reader', f: 'reading.html, reading.css, reading.js, reading-i18n-strings.js', c: [
+    { n: 'Side rail', c: ['Progress', 'Context block', 'Skipped words'] },
+    { n: 'Track select', c: ['Track cards'] },
+    { n: 'Level select', c: ['Pentagons', 'Texts panel'] },
+    { n: 'Reading view', c: ['Passage text', 'Word highlight', 'Bottom bar (Start / Skip)', 'Hear-the-word button', 'Microphone & voice check'] },
+    { n: 'Finished text / level complete' },
+    { n: 'Texts themselves', f: 'reading-texts.js (large -- never opened whole)' },
+  ] },
+
+  { n: 'Dictionary', f: 'dictionary.html, dictionary.css, dictionary.js, dictionary-i18n-strings.js', c: [
+    { n: 'Tab buttons' },
+    { n: 'Монгол ⇄ 日本語 tab', c: ['Search field', 'Results list', 'Recently searched', 'Detail panel', 'Kanji breakdown cards', 'Stroke-order drawing', 'Example sentences', 'Word data (mnjp-data.js)'] },
+    { n: '漢語 ⇄ 和語 tab', c: ['Search field', 'Part-of-speech filter', 'Results list', 'Detail panel'] },
+    { n: 'Grammar tab', c: ['Search field', 'Level filter', 'Results list', 'Grammar card (examples, practise link)'] },
+  ] },
+
+  { n: 'Dashboard', f: 'dashboard.html, dashboard.css, dashboard.js, dashboard-i18n-strings.js', c: [
+    'Signed-out view', 'Profile (picture, name)', 'Score vs site average', 'Per-tool progress bars', 'Streak', 'Due reviews', 'Words you keep missing', 'Grammar you keep missing',
+  ] },
+
+  { n: 'Settings page', f: 'tools/settings-page/settings.template.html (then make-settings.js + build-chrome.js), settings.css, settings.js, settings-i18n-strings.js', c: [
+    { n: 'Language & display', c: ['Language', 'Light / dark', 'Darker', 'Reading style (furigana)', 'Reset page tours'] },
+    { n: 'Audio & speech', c: ['Volume sliders', 'Music choices', 'Speaker & microphone'] },
+    { n: 'Account & contact', c: ['Profile picture', 'Name', 'Phone number', 'Two-step verification', 'Reset progress', 'Delete account'] },
+    { n: 'Tab bar' },
+  ] },
+
+  { n: 'About Me', f: 'about.html, about.css, about.js (English only, own design)', c: [
+    'Index rail (left)', 'About', 'Hobbies', 'Skills', 'Portfolio', 'Qualifications', 'Academic', 'Writing', 'Resume', 'Contact', 'Account pop-over',
+  ] },
+
+  { n: 'Legal & credits', f: 'legal.css', c: [
+    { n: 'Privacy policy', f: 'privacy.html', c: pageParts },
+    { n: 'Terms', f: 'terms.html', c: pageParts },
+    { n: 'Credits (Data & licensing)', f: 'credits.html, credits-i18n-strings.js', c: pageParts },
+    { n: 'Reset password page', f: 'reset-password.html' },
+  ] },
+];
+
+const KINDS = ['Looks / colour', 'Layout / size / position', 'Mongolian text', 'English text', 'Animation / transition',
+               'How it works', 'Something is broken', 'Add something new', 'Remove something'];
+const ONE = {
+  theme: ['Both themes', 'Light only', 'Dark only'],
+  device: ['Desktop + phone', 'Desktop only', 'Phone only'],
+  lang: ['Both languages', 'Mongolian only', 'English only'],
+};
+

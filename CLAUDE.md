@@ -2036,9 +2036,15 @@ wall, and drives both pages.
   `[CHANGE REQUEST — from the picker]` and gives Where (section › sub-section › sub-page ›
   interface › part, or "(everything in it)" / "The entire website"), Files, Kind of change,
   Applies to (theme · device · language), the request in the owner's words, and whether to preview
-  first and whether to commit. **Act on exactly that scope.** Its site map (`SITE` in the file) is
-  hand-written: **when a page, view or part is added, renamed or removed, update `SITE` in the same
-  commit**, or the owner can no longer point at it.
+  first and whether to commit. **Act on exactly that scope.** Its site map (`SITE`, in
+  `.vscode/picker/site.js`) is hand-written: **when a page, view or part is added, renamed or removed,
+  update `SITE` in the same commit**, or the owner can no longer point at it. **The picker shows each part
+  outlined on a picture of the real page** (2026-12-13): `.vscode/picker/make-shots.js` (site served on
+  :8123) drives 68 screens, photographs them into `picker/shots/` and records each part's box in
+  `picker/shots.js`; its `PARTS` table maps a `SITE` path to a screen and a selector, and it fails on a path
+  `SITE` does not have. **Re-run it (or `make-shots.js <screen>`) when a layout or palette changes**, and
+  add a `PARTS` row for a new part -- it prints every selector that found nothing; such a part shows its
+  parent's picture, labelled as such.
 
 - **THE OWNER'S AUDITED MONGOLIAN IS NOT TO BE CHANGED** (owner's rule, 2026-11-28: it was checked
   by a Mongolian writer). That is the copy the owner imported: 51 home page and Kana Origins strings
