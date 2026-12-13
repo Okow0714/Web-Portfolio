@@ -162,9 +162,14 @@ body:has(.dictionary-main) {
     justify-content: center;
     gap: 2px;
     background: var(--star);
-    /* four points; the inner corners sit at 56% of the radius, which leaves the middle wide
-       enough for a two-word label on three lines */
-    clip-path: polygon(50% 0, 69.8% 30.2%, 100% 50%, 69.8% 69.8%, 50% 100%, 30.2% 69.8%, 0 50%, 30.2% 30.2%);
+    /* four points joined by smooth inward arcs (2026-12-13, owner's request), a mask because a
+       clip-path path() is in pixels and would not follow the star's size. Each arc runs tip to tip
+       on a circle of radius 58.1 (of 100), so its deepest point sits at 47% of the radius from the
+       middle -- room for a two-word label on three lines. A mask that resolves to nothing paints
+       NOTHING, so the arrival probe shoots the star rather than trusting computed style. */
+    --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0A58.1 58.1 0 0 0 100 50A58.1 58.1 0 0 0 50 100A58.1 58.1 0 0 0 0 50A58.1 58.1 0 0 0 50 0Z'/%3E%3C/svg%3E");
+    -webkit-mask: var(--star-mask) center / 100% 100% no-repeat;
+    mask: var(--star-mask) center / 100% 100% no-repeat;
     font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.15;
@@ -172,8 +177,8 @@ body:has(.dictionary-main) {
 }
 .dict-star-l { font-size: var(--fs-18); }
 .dict-star-l:only-child { font-size: var(--fs-21); }
-.dict-star-x { font-size: var(--fs-16); opacity: 1; }
-.dict-star-l[lang="ja"] { font-family: var(--font-jp); }
+.dict-star-x { font-size: var(--fs-16); }
+.dict-star-l[lang="ja"], .dict-star-l [lang="ja"] { font-family: var(--font-jp); }
 
 .dict-star:hover { transform: translate(-50%, -50%) scale(1.07); }
 .dict-star:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
@@ -241,6 +246,17 @@ body:has(.dictionary-main) {
     #dict-star-grammar { left: 50%; top: 83%; }
     .dict-star-l { font-size: var(--fs-16); }
     .dict-star-l:only-child { font-size: var(--fs-18); }
+    /* the curved sides narrow the top and bottom lines, so the three lines sit closer */
+    .dict-star-face { gap: 0; line-height: 1.02; }
+}
+/* a short phone (360x740): three 176px stars and the tab bar do not both fit */
+@media (max-width: 640px) and (max-height: 780px) {
+    .dict-stars { height: 486px; margin-top: 10px; }
+    .dict-star { width: 160px; }
+    .dict-star-l { font-size: var(--fs-14); }
+    .dict-star-l:only-child { font-size: var(--fs-16); }
+    #dict-star-mnjp { top: 16.5%; }
+    #dict-star-grammar { top: 83.5%; }
 }
 
 .dict-controls {
