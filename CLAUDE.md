@@ -610,7 +610,10 @@ renaming an id in a tool quietly removes a step rather than breaking anything vi
 scratchpad's `verify-tour.js` walks all six and reports the step count. The overlay is appended
 to `<body>`, never inside the page, to stay clear of `.container`'s stacking context. The tour
 never starts on top of an open `.modal-overlay`. Adding a tool means adding its scenes here.
-**Phonetics is one surface, four views** (2026-10-15): the **gate** (a dial of five JLPT discs;
+**Phonetics is one surface, four views** (2026-10-15): the **gate** (a dial of five JLPT discs; on
+arrival a JLPT disc in the middle swells and bursts into the five, with the stages' spring, and is then
+gone for good -- `renderGateDial({ burst })`, 2026-12-13 at the owner's request, skipped on a deep link,
+a phone or reduced motion;
 picking one sends its disc to the centre, swells it for a measured 1s and bursts it into that
 level's stages — a one-stage level has nothing to burst into and goes straight through), the
 **board** (title `Дуудлагын бүлэг N3-1`, a Quick Test bar, and a near-square field of solid tiles

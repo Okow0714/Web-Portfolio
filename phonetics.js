@@ -211,12 +211,18 @@ function metClass(kanji) {
 const TRAVEL_MS = 560;      // disc -> centre
 const INFLATE_MS = 1000;    // the swell, before it bursts
 
-function renderGateDial() {
+// burst: the arrival. The JLPT disc in the middle swells and bursts into the five levels, the way a
+// level's disc bursts into its stages (owner's request, 2026-12-13), and is gone after; every other
+// drawing of the dial has no middle disc at all.
+const HUB_SWELL_MS = 700;
+function renderGateDial(opt) {
+    const burst = !!(opt && opt.burst);
     const dial = document.getElementById('phonetics-gate-dial');
     if (!dial) return;
-    dial.className = 'gate-dial';
+    dial.className = 'gate-dial' + (burst ? ' intro' : '');
     dial.innerHTML = '';
     delete dial.dataset.level;
+    delete dial.dataset.busy;
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 100 100');
@@ -224,10 +230,14 @@ function renderGateDial() {
     svg.setAttribute('aria-hidden', 'true');
     dial.appendChild(svg);
 
-    const hub = document.createElement('span');
-    hub.className = 'dial-hub';
-    hub.textContent = 'JLPT';
-    dial.appendChild(hub);
+    const hub = burst ? document.createElement('span') : null;
+    if (hub) {
+        hub.className = 'dial-hub';
+        hub.setAttribute('aria-hidden', 'true');
+        hub.textContent = 'JLPT';
+        dial.appendChild(hub);
+    }
+    const discs = [];
 
     LEVEL_META.forEach((level, i) => {
         const a = -Math.PI / 2 + i * 2 * Math.PI / LEVEL_META.length;
@@ -259,7 +269,32 @@ function renderGateDial() {
                 { level: level.key, n: (QUIZ[level.key] || []).length })) + '</span>';
         btn.addEventListener('click', () => { Sfx.chunk(); chooseLevel(level, btn); });
         dial.appendChild(btn);
+        discs.push([btn, btn.style.left, btn.style.top]);
     });
+    if (!hub) return;
+
+    // Packed into the middle first, then the hub swells, bursts, and the discs spring out of it one
+    // after another, exactly as popStages() sends out a level's stages.
+    dial.dataset.busy = '1';
+    discs.forEach(([b]) => { b.classList.add('packed'); b.inert = true; b.style.left = '50%'; b.style.top = '50%'; });
+    hub.classList.add('inflating');
+    window.setTimeout(() => {
+        if (!hub.isConnected) return;               // redrawn meanwhile (a language switch)
+        hub.classList.add('bursting');
+        window.setTimeout(() => hub.remove(), 300);
+        discs.forEach(([b, x, y], i) => window.setTimeout(() => {
+            b.classList.add('popping');
+            b.classList.remove('packed');
+            b.style.left = x;
+            b.style.top = y;
+        }, 40 + i * 70));
+        window.setTimeout(() => {
+            if (!hub.isConnected && !dial.classList.contains('intro')) return;
+            dial.classList.remove('intro');
+            discs.forEach(([b]) => { b.inert = false; });
+            delete dial.dataset.busy;
+        }, 40 + discs.length * 70 + 520);
+    }, HUB_SWELL_MS);
 }
 
 function chooseLevel(level, btn) {
@@ -269,7 +304,7 @@ function chooseLevel(level, btn) {
     // not just the animation. Without it a second choice could land on top of the first and the
     // gate would claim two levels at once: the heading repainted to the new level while the old
     // level's stage nodes were still standing.
-    if (dial.classList.contains('away')) return;
+    if (dial.classList.contains('away') || dial.dataset.busy) return;
     const cps = CHECKPOINTS[level.key] || 1;
     dial.classList.add('away');
     // `inert`, not just `.gone`: the class only fades them and sets pointer-events, and
@@ -350,8 +385,7 @@ function popStages(levelKey, cps) {
 // goes back ONE step, the way it came: to this level's stages if it has several, and otherwise to
 // the dial with this level's disc coming home from the centre. From the stages, "All levels" runs
 // the burst in reverse -- the stages gather into the middle, the disc re-forms out of them, shrinks
-// back from its swell and travels home along its spoke while the other four, the spokes and the
-// hub come back.
+// back from its swell and travels home along its spoke while the other four and the spokes come back.
 function showGate() {
     const key = currentLevelKey;
     levelChosen = false;
@@ -1120,16 +1154,17 @@ function relabelGate() {
     if (!dial.classList.contains('away') && !dial.dataset.busy) { renderGateDial(); return; }
     const flying = dial.querySelector('.lv.travelling');
     const key = dial.dataset.level || (flying && flying.dataset.level);
-    const level = LEVEL_META.find(l => l.key === key);
-    if (!level) return;
-    levelText(level);
-    // the faded discs are rebuilt on the way home, but are still in the accessibility tree till then
+    // the discs: faded ones are rebuilt on the way home but are in the accessibility tree till then,
+    // and during the arrival burst all five are mid-flight and cannot be rebuilt without replaying it
     dial.querySelectorAll('.lv').forEach(b => {
         const m = LEVEL_META.find(l => l.key === b.dataset.level);
         const t = b.querySelector('.lv-t'), sr = b.querySelector('.sr-only');
         if (m && t) t.textContent = m.title.replace(/^\s*N\d\s*(?:·|&middot;|-)\s*/, '');
         if (m && sr) sr.textContent = ', ' + window.tf('phonetics.gateAria', { level: m.key, n: (QUIZ[m.key] || []).length });
     });
+    const level = LEVEL_META.find(l => l.key === key);
+    if (!level) { resetGateText(); return; }     // the arrival burst: no level picked yet
+    levelText(level);
     if (dial.dataset.level) {
         const cps = CHECKPOINTS[key] || 1;
         document.getElementById('phonetics-gate-p').textContent = window.t('phonetics.pickStage');
@@ -1192,7 +1227,11 @@ const deepLinkKanji = new URLSearchParams(window.location.search).get('kanji');
 const deepLinkTarget = deepLinkKanji ? findFamilyForKanji(deepLinkKanji) : null;
 
 readSeenLocal().forEach(p => seenFamilies.add(p));
-renderGateDial();
+// The burst plays on a plain arrival only: not where the page is about to open a level itself.
+{
+    const q = new URLSearchParams(window.location.search);
+    renderGateDial({ burst: !q.get('level') && !deepLinkTarget && !gateStill() });
+}
 
 const params = new URLSearchParams(window.location.search);
 const askedLevel = params.get('level');
