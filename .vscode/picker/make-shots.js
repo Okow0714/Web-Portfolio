@@ -89,10 +89,11 @@ const VIEWS = {
     'rd-levels': { url: 'reading.html', go: async p => { await W(600); await p.click('.track-card'); await W(1300); await p.click('a.pent'); await W(1000); } },
     'rd-reader': { url: 'reading.html', go: async p => { await W(600); await p.click('.track-card'); await W(1300); await p.click('a.pent'); await W(1000); await p.click('.text-item'); await W(1600); } },
 
+    'dc-dial': { url: 'dictionary.html', go: async () => W(1800) },
     'dc-mn': { url: 'dictionary.html?q=ус', go: async p => { await W(700); await p.click('.mnjp-entry-main'); await W(900); } },
-    'dc-wakan': { url: 'dictionary.html', go: async p => { await W(600); await p.click('#dict-tab-wakan'); await W(1600); await p.fill('#dict-search', '時'); await W(800);
+    'dc-wakan': { url: 'dictionary.html#wakan', go: async p => { await W(1600); await p.fill('#dict-search', '時'); await W(800);
         const row = await p.$('#dict-panel-wakan #dict-list button, #dict-panel-wakan .dict-entry button, #dict-panel-wakan [class*="entry-main"]'); if (row) { await row.click(); await W(700); } } },
-    'dc-gr': { url: 'dictionary.html', go: async p => { await W(600); await p.click('#dict-tab-grammar'); await W(1600); await p.fill('#gr-search', 'て'); await W(700); await p.click('.gr-entry-main'); await W(700); } },
+    'dc-gr': { url: 'dictionary.html#grammar', go: async p => { await W(1600); await p.fill('#gr-search', 'て'); await W(700); await p.click('.gr-entry-main'); await W(700); } },
 
     'dash': { url: 'dashboard.html', go: async () => W(900) },
     'set-display': { url: 'settings.html#display', go: async () => W(800) },
@@ -225,7 +226,9 @@ put(RD, 'rd-reader', { 'Reading view': '#reader-section, .reader-controls', 'Rea
     'Reading view › Hear-the-word button': '#hint-speak-btn' });
 
 const DC = 'Dictionary';
-put(DC, 'dc-mn', { '': 'ALL', 'Tab buttons': '.dict-tabs', 'Монгол ⇄ 日本語 tab': '#dict-panel-mnjp', 'Монгол ⇄ 日本語 tab › Search field': '#dict-panel-mnjp .dict-search-field',
+put(DC, 'dc-dial', { '': 'ALL', 'Section dial (first screen)': '#dict-dial', 'Section dial (first screen) › Three section stars': '#dict-stars',
+    'Section dial (first screen) › Arrival burst (middle star into the three)': '#dict-stars', 'Section dial (first screen) › Pick animation (swell and burst)': '#dict-stars' });
+put(DC, 'dc-mn', { 'Tab buttons': '#dict-tabbar', 'Tab buttons › "All sections" button': '#dict-back', 'Tab buttons › The three tabs': '.dict-tabs', 'Монгол ⇄ 日本語 tab': '#dict-panel-mnjp', 'Монгол ⇄ 日本語 tab › Search field': '#dict-panel-mnjp .dict-search-field',
     'Монгол ⇄ 日本語 tab › Results list': '#mnjp-list', 'Монгол ⇄ 日本語 tab › Recently searched': '#dict-panel-mnjp .dict-recent',
     'Монгол ⇄ 日本語 tab › Detail panel': '#mnjp-detail', 'Монгол ⇄ 日本語 tab › Kanji breakdown cards': '#mnjp-detail .kj-grid',
     'Монгол ⇄ 日本語 tab › Stroke-order drawing': '#mnjp-detail .kj-glyph' });

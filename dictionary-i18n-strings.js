@@ -89,6 +89,9 @@ Object.assign(window.I18N_STRINGS, {
     // pairing of two things, so there is nothing for a script label to say.
     // ---------------------------------------------------------------------
     'dict.tabGrammar': { en: 'Grammar', mn: 'Дүрэм' },
+    // Claude drafts (2026-12-13), open to the owner's rewrite.
+    'dict.pickSection': { en: 'Choose a section', mn: 'Хэсгээ сонгоно уу' },
+    'dict.allSections': { en: 'All sections', mn: 'Бүх хэсэг' },
     'dict.grammarSearchPlaceholder': {
         en: 'Search a point, its meaning, or an example…',
         mn: 'Дүрэм, утга, эсвэл жишээгээр хайх…'

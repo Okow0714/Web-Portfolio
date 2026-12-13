@@ -45,7 +45,7 @@ module.exports = async function run(page, assert, baseUrl) {
     // --- Dictionary ---
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(baseUrl + '/dictionary.html', { waitUntil: 'networkidle' });
+    await page.goto(baseUrl + '/dictionary.html#mnjp', { waitUntil: 'networkidle' });
     await page.fill('#mnjp-search', '申請');
     await page.locator('#mnjp-list .mnjp-entry[data-jp="申請"] .mnjp-entry-main').click();
     await page.waitForSelector('#mnjp-detail .kj-card[data-kanji="請"] .kj-glyph.is-drawn', { timeout: 5000 });

@@ -107,7 +107,8 @@ const SITE = [
   ] },
 
   { n: 'Dictionary', f: 'dictionary.html, dictionary.css, dictionary.js, dictionary-i18n-strings.js', c: [
-    { n: 'Tab buttons' },
+    { n: 'Section dial (first screen)', c: ['Three section stars', 'Arrival burst (middle star into the three)', 'Pick animation (swell and burst)'] },
+    { n: 'Tab buttons', c: ['"All sections" button', 'The three tabs'] },
     { n: 'Монгол ⇄ 日本語 tab', c: ['Search field', 'Results list', 'Recently searched', 'Detail panel', 'Kanji breakdown cards', 'Stroke-order drawing', 'Example sentences', 'Word data (mnjp-data.js)'] },
     { n: '漢語 ⇄ 和語 tab', c: ['Search field', 'Part-of-speech filter', 'Results list', 'Detail panel'] },
     { n: 'Grammar tab', c: ['Search field', 'Level filter', 'Results list', 'Grammar card (examples, practise link)'] },

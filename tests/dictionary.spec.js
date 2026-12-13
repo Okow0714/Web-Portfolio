@@ -15,6 +15,25 @@ module.exports = async function run(page, assert, baseUrl) {
     assert.ok(initial.mnjpLoaded, 'MNJP_ENTRIES should be loaded and non-empty on page load');
     assert.ok(initial.wakanNotYetLoaded, 'DICTIONARY_ENTRIES should NOT be loaded until the Wakan tab is opened');
 
+    // The page opens on the section dial (2026-12-13): three stars, no panel and no tab bar.
+    // Wait out the arrival burst: the middle star swells, bursts and is removed (about 1.3s).
+    await page.waitForSelector('.dict-star-hub', { state: 'detached', timeout: 4000 });
+    await page.waitForFunction(() => !document.getElementById('dict-stars').dataset.busy, null, { timeout: 4000 });
+    const dial = await page.evaluate(() => ({
+        stars: [...document.querySelectorAll('#dict-stars button.dict-star')].filter(b => b.getBoundingClientRect().width > 0).length,
+        hub: document.querySelectorAll('.dict-star-hub').length,
+        panels: [...document.querySelectorAll('.dict-panel')].filter(p => !p.classList.contains('hidden')).length,
+        tabbar: !document.getElementById('dict-tabbar').classList.contains('hidden'),
+    }));
+    assert.strictEqual(dial.stars, 3, 'the dial should show three section stars');
+    assert.strictEqual(dial.hub, 0, 'the middle star should be gone once it has burst');
+    assert.strictEqual(dial.panels, 0, 'no section should be open before one is picked');
+    assert.ok(!dial.tabbar, 'the tab bar should wait for a section to be picked');
+    await page.click('#dict-star-mnjp');
+    await page.waitForSelector('#dict-panel-mnjp:not(.hidden) #mnjp-search', { state: 'visible', timeout: 3000 });
+    assert.ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'mnjp-search'),
+        'picking a star should put the cursor in that section\'s search field');
+
     // Exact-match search ranking: 人 should come back as the FIRST result, not buried under
     // compounds like 外国人/殺人 that merely contain it.
     await page.fill('#mnjp-search', '人');

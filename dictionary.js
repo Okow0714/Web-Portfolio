@@ -116,9 +116,96 @@ function switchTab(tab) {
     }
 }
 
-document.getElementById('dict-tab-mnjp').addEventListener('click', () => switchTab('mnjp'));
-document.getElementById('dict-tab-wakan').addEventListener('click', () => switchTab('wakan'));
-document.getElementById('dict-tab-grammar').addEventListener('click', () => switchTab('grammar'));
+TABS.forEach(name => document.getElementById('dict-tab-' + name).addEventListener('click', () => {
+    switchTab(name);
+    history.replaceState(null, '', '#' + name);
+}));
+
+// ---------------------------------------------------------------------------
+// The section dial (2026-12-13): the page opens on three four-point stars. On arrival a star in
+// the middle swells and bursts into the three, the way Phonetics Family's JLPT disc does; picking
+// one swells and bursts it into its tab, and "All sections" runs that backwards -- the star
+// re-forms out of its burst and the other two come back. Positions live in CSS (`.dict-star`
+// per data-tab), so the phone's column needs no script; `.packed` holds a star at the centre.
+// ---------------------------------------------------------------------------
+const dialEl = document.getElementById('dict-dial');
+const starsEl = document.getElementById('dict-stars');
+const tabbarEl = document.getElementById('dict-tabbar');
+const STAR_SWELL_MS = 700, STAR_BURST_MS = 300;
+const stillMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const starOf = name => document.getElementById('dict-star-' + name);
+
+function setStarsBusy(on) {
+    if (on) starsEl.dataset.busy = '1'; else delete starsEl.dataset.busy;
+    TABS.forEach(n => { starOf(n).inert = on; });
+}
+
+function clearStar(el) { el.classList.remove('packed', 'popping', 'inflating', 'bursting', 'reforming', 'fading'); }
+
+// Arrival: the hub star is a decoration (aria-hidden) that exists only for its own burst.
+function burstFromHub() {
+    if (stillMotion()) return;
+    setStarsBusy(true);
+    const hub = document.createElement('span');
+    hub.className = 'dict-star dict-star-hub inflating';
+    hub.setAttribute('aria-hidden', 'true');
+    hub.innerHTML = `<span class="dict-star-face"><span class="dict-star-l">${escapeHtml(window.t('nav.dictionary'))}</span></span>`;
+    starsEl.appendChild(hub);
+    TABS.forEach(n => { clearStar(starOf(n)); starOf(n).classList.add('packed'); });
+    setTimeout(() => {
+        hub.classList.replace('inflating', 'bursting');
+        setTimeout(() => hub.remove(), STAR_BURST_MS);
+        TABS.forEach((n, i) => setTimeout(() => {
+            starOf(n).classList.remove('packed');
+            starOf(n).classList.add('popping');
+        }, 40 + i * 70));
+        setTimeout(() => { TABS.forEach(n => clearStar(starOf(n))); setStarsBusy(false); }, 40 + TABS.length * 70 + 520);
+    }, STAR_SWELL_MS);
+}
+
+function openSection(name, { animate = true } = {}) {
+    if (starsEl.dataset.busy) return;
+    const done = () => {
+        TABS.forEach(n => clearStar(starOf(n)));
+        setStarsBusy(false);
+        hideEl(dialEl);
+        showEl(tabbarEl);
+        switchTab(name);
+        history.replaceState(null, '', '#' + name);
+        // only a click moves focus: on a deep link it would open a phone's keyboard unasked
+        const field = animate && document.querySelector('#dict-panel-' + name + ' .dict-search');
+        if (field) field.focus({ preventScroll: true });
+    };
+    if (!animate || stillMotion()) { done(); return; }
+    setStarsBusy(true);
+    TABS.forEach(n => starOf(n).classList.add(n === name ? 'inflating' : 'fading'));
+    setTimeout(() => {
+        starOf(name).classList.replace('inflating', 'bursting');
+        setTimeout(done, STAR_BURST_MS);
+    }, STAR_SWELL_MS);
+}
+
+function backToDial() {
+    const from = activeTab;
+    TABS.forEach(n => document.getElementById('dict-panel-' + n).classList.add('hidden'));
+    hideEl(tabbarEl);
+    showEl(dialEl);
+    history.replaceState(null, '', location.pathname);
+    if (!stillMotion()) {
+        setStarsBusy(true);
+        TABS.forEach(n => { clearStar(starOf(n)); starOf(n).classList.add(n === from ? 'reforming' : 'returning'); });
+        setTimeout(() => {
+            TABS.forEach(n => starOf(n).classList.remove('reforming', 'returning'));
+            setStarsBusy(false);
+            starOf(from).focus({ preventScroll: true });
+        }, 720);
+    } else {
+        starOf(from).focus({ preventScroll: true });
+    }
+}
+
+TABS.forEach(name => starOf(name).addEventListener('click', () => openSection(name)));
+document.getElementById('dict-back').addEventListener('click', backToDial);
 
 // ---------------------------------------------------------------------------
 // Монгол ⇄ 日本語 tab (mnjp-data.js)
@@ -1175,6 +1262,13 @@ if (initialQuery) {
     mnjpQuery = initialQuery.trim();
     renderMnjpList();
 }
+
+// A link that already names a section skips the dial: ?q= is a search of the primary tab, and
+// #mnjp / #wakan / #grammar name one outright. Anything else lands on the dial and bursts.
+const initialHash = location.hash.slice(1);
+if (initialQuery) openSection('mnjp', { animate: false });
+else if (TABS.includes(initialHash)) openSection(initialHash, { animate: false });
+else burstFromHub();
 
 // Cross-tool badges need three small reads to know what is finished. Once per auth change, never
 // per keystroke -- then re-render so the badges pick up their done state. onAuthChange replays a

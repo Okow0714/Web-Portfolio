@@ -374,13 +374,29 @@
                 <h1 class="dict-title" data-i18n="dict.lookup">Үг хайх</h1>
             </div>
 
-            <div class="dict-tabs" role="tablist" aria-label="Толь бичгийн хэсэг" data-i18n-aria="a11y.dictSections">
-                <button type="button" class="dict-tab active" id="dict-tab-mnjp" role="tab" aria-selected="true">Монгол ⇄ 日本語</button>
-                <button type="button" class="dict-tab" id="dict-tab-wakan" role="tab" aria-selected="false">漢語 ⇄ 和語</button>
-                <button type="button" class="dict-tab" id="dict-tab-grammar" role="tab" aria-selected="false" data-i18n="dict.tabGrammar">Дүрэм</button>
+            <!-- The first screen is a dial, like the other tools' (2026-12-13, owner's request): a
+                 star in the middle bursts into the three sections, each a four-point star, and the
+                 one picked swells and bursts into its tab. dictionary.html?q= and #mnjp / #wakan /
+                 #grammar skip it, since those already name a section. -->
+            <section class="dict-dial" id="dict-dial" aria-labelledby="dict-dial-title">
+                <h2 class="sr-only" id="dict-dial-title" data-i18n="dict.pickSection">Хэсгээ сонгоно уу</h2>
+                <div class="dict-stars" id="dict-stars">
+                    <button type="button" class="dict-star" id="dict-star-mnjp" data-tab="mnjp"><span class="dict-star-face"><span class="dict-star-l">Монгол</span> <span class="dict-star-x">⇄</span> <span class="dict-star-l" lang="ja">日本語</span></span></button>
+                    <button type="button" class="dict-star" id="dict-star-wakan" data-tab="wakan"><span class="dict-star-face"><span class="dict-star-l" lang="ja">漢語</span> <span class="dict-star-x">⇄</span> <span class="dict-star-l" lang="ja">和語</span></span></button>
+                    <button type="button" class="dict-star" id="dict-star-grammar" data-tab="grammar"><span class="dict-star-face"><span class="dict-star-l" data-i18n="dict.tabGrammar">Дүрэм</span></span></button>
+                </div>
+            </section>
+
+            <div class="dict-tabbar hidden" id="dict-tabbar">
+                <button type="button" class="dict-back" id="dict-back"><svg class="dict-back-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 0 L12.6 7.4 L20 10 L12.6 12.6 L10 20 L7.4 12.6 L0 10 L7.4 7.4 Z"/></svg><span data-i18n="dict.allSections">Бүх хэсэг</span></button>
+                <div class="dict-tabs" role="tablist" aria-label="Толь бичгийн хэсэг" data-i18n-aria="a11y.dictSections">
+                    <button type="button" class="dict-tab active" id="dict-tab-mnjp" role="tab" aria-selected="true">Монгол ⇄ 日本語</button>
+                    <button type="button" class="dict-tab" id="dict-tab-wakan" role="tab" aria-selected="false">漢語 ⇄ 和語</button>
+                    <button type="button" class="dict-tab" id="dict-tab-grammar" role="tab" aria-selected="false" data-i18n="dict.tabGrammar">Дүрэм</button>
+                </div>
             </div>
 
-            <section class="dict-panel" id="dict-panel-mnjp">
+            <section class="dict-panel hidden" id="dict-panel-mnjp">
                 <div class="dict-layout">
                     <div class="dict-controls">
                         <div class="dict-search-wrap">

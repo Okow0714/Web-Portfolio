@@ -111,6 +111,138 @@ body:has(.dictionary-main) {
 
 .dict-panel.hidden { display: none; }
 
+/* ---------------------------------------------------------------------------------------
+   The section dial (2026-12-13, owner's request): the first screen, like the other tools'.
+   Three four-point stars, each one section in that section's own ink. The star is the FACE's
+   clip-path; the button around it stays a plain box, so the keyboard outline is never clipped
+   and the shadow (a filter) follows the star's silhouette. Everything moves by transform and
+   opacity on the stars alone -- nothing here is an ancestor of a fixed or sticky element.
+   --------------------------------------------------------------------------------------- */
+.dict-dial.hidden, .dict-tabbar.hidden { display: none; }
+.dict-dial, .dict-tabbar {
+    transition: opacity var(--dur-2) ease-in, display var(--dur-2) allow-discrete;
+}
+.dict-dial.hidden, .dict-tabbar.hidden { opacity: 0; pointer-events: none; position: absolute; inset-inline: 0; }
+.dict-tabbar:not(.hidden) { animation: khanjpFadeIn var(--dur-3, 0.42s) var(--ease-out, ease); }
+
+.dict-stars {
+    position: relative;
+    max-width: 820px;
+    height: 320px;
+    margin: 34px auto 0;
+}
+
+.dict-star {
+    --star: var(--sumi);
+    position: absolute;
+    top: 50%;
+    width: 224px;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--card);
+    cursor: pointer;
+    filter: drop-shadow(0 8px 12px light-dark(rgba(38, 36, 33, 0.22), rgba(0, 0, 0, 0.5)));
+    transition: transform 0.25s var(--ease-out);
+}
+#dict-star-mnjp { --star: var(--khukh); left: 18%; }
+#dict-star-wakan { --star: var(--terracotta); left: 50%; }
+#dict-star-grammar { --star: var(--good); left: 82%; }
+.dict-star-hub { left: 50%; pointer-events: none; z-index: 3; }
+
+.dict-star-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: var(--star);
+    /* four points; the inner corners sit at 56% of the radius, which leaves the middle wide
+       enough for a two-word label on three lines */
+    clip-path: polygon(50% 0, 69.8% 30.2%, 100% 50%, 69.8% 69.8%, 50% 100%, 30.2% 69.8%, 0 50%, 30.2% 30.2%);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+}
+.dict-star-l { font-size: var(--fs-18); }
+.dict-star-l:only-child { font-size: var(--fs-21); }
+.dict-star-x { font-size: var(--fs-16); opacity: 1; }
+.dict-star-l[lang="ja"] { font-family: var(--font-jp); }
+
+.dict-star:hover { transform: translate(-50%, -50%) scale(1.07); }
+.dict-star:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
+
+/* the arrival burst, and the pick: the same swell-and-burst Phonetics Family's discs use */
+#dict-stars .dict-star.packed { left: 50%; top: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.2); transition: none; }
+.dict-star.popping {
+    transition: left 0.5s cubic-bezier(.34, 1.56, .64, 1), top 0.5s cubic-bezier(.34, 1.56, .64, 1), opacity 0.3s ease;
+    animation: dictStarPop 0.5s cubic-bezier(.34, 1.56, .64, 1);
+}
+@keyframes dictStarPop { from { transform: translate(-50%, -50%) scale(0.2); } }
+.dict-star.inflating { animation: dictStarInflate 0.7s cubic-bezier(.22, .61, .36, 1) forwards; }
+@keyframes dictStarInflate {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    55% { transform: translate(-50%, -50%) scale(1.38); }
+    100% { transform: translate(-50%, -50%) scale(1.26); }
+}
+.dict-star.bursting { animation: dictStarBurst 0.3s cubic-bezier(.22, .61, .36, 1) forwards; }
+@keyframes dictStarBurst { to { transform: translate(-50%, -50%) scale(2.1); opacity: 0; } }
+.dict-star.fading { animation: dictStarFade 0.35s ease-in forwards; }
+@keyframes dictStarFade { to { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } }
+/* the way back: the picked star re-forms out of its burst, the other two come back */
+.dict-star.reforming { animation: dictStarReform 0.7s cubic-bezier(.22, .61, .36, 1); }
+@keyframes dictStarReform {
+    0% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+    45% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.dict-star.returning { animation: dictStarReturn 0.45s ease-out; }
+@keyframes dictStarReturn { from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } }
+
+.dict-tabbar {
+    max-width: 1100px;
+    margin: 26px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+}
+.dict-tabbar .dict-tabs { margin: 0; }
+.dict-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px 0 10px;
+    border: 1px solid var(--card-edge);
+    background: var(--card);
+    color: var(--sumi);
+    font: inherit;
+    font-size: var(--fs-14);
+    font-weight: 650;
+    cursor: pointer;
+}
+.dict-back:hover { border-color: var(--ink-soft); }
+.dict-back:focus-visible { outline: 2px solid var(--khukh); outline-offset: 2px; }
+.dict-back-star { width: 16px; height: 16px; fill: currentColor; }
+
+/* A phone: one column, the stars smaller, centred over each other. */
+@media (max-width: 640px) {
+    .dict-stars { height: 540px; margin-top: 18px; }
+    .dict-star { width: 176px; left: 50%; }
+    #dict-star-mnjp { left: 50%; top: 17%; }
+    #dict-star-wakan { top: 50%; }
+    #dict-star-grammar { left: 50%; top: 83%; }
+    .dict-star-l { font-size: var(--fs-16); }
+    .dict-star-l:only-child { font-size: var(--fs-18); }
+}
+
 .dict-controls {
     max-width: 1100px;
     margin: 28px auto 0;
