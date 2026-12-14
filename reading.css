@@ -131,17 +131,19 @@ body:has(.reading-main) {
 
 .rail-seal {
     flex: none;
-    width: 40px;
-    height: 44px;
+    width: 44px;
+    height: 42px;
+    padding-top: 4px;  /* a pentagon's centre sits below its box's middle: 55% down, not 50% */
+    box-sizing: border-box;
     display: grid;
     place-items: center;
     background: var(--accent-dark);
     color: var(--bg-page);
     font-family: var(--font-jp);
     font-size: var(--fs-16);
-    /* The seal shape the hub uses for this tool, so the button you pressed on the home page
-       and the mark at the top of this one are the same object. */
-    clip-path: polygon(50% 0, 100% 29%, 100% 71%, 50% 100%, 0 71%, 0 29%);
+    /* A regular pentagon, point up (2026-12-14, owner's request), the same shape as the twelve
+       level tiles beside it; its box is 1.902 x 1.809 of the circumradius, so 44 x 42. */
+    clip-path: polygon(50% 0, 100% 38.2%, 80.9% 100%, 19.1% 100%, 0 38.2%);
 }
 
 .rail-head-text { min-width: 0; }
