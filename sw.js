@@ -121,6 +121,7 @@ const APP_SHELL = [
     './kana-match.js',
     './phonetics-quiz-data.js',
     './reading.js',
+    './reading-alts.js',
     './desk-sfx.js',
     './grammar.js',
     './dictionary.js',

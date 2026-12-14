@@ -1762,6 +1762,35 @@ was re-shot, by the route `tools/share-cards/capture-shots.js` uses to reach the
 rebuild EVERY tool's shot and card, and Facebook caches previews -- so it wants doing
 deliberately, with a re-scrape in the Sharing Debugger after.
 
+**THE READER MATCHES EVERY SPELLING A PHONE MAY WRITE** (2026-12-15, the owner's report that many
+words were "bugged" on a phone). `findWord()` compared the recognizer's TEXT with a word's spelling
+and reading, so a word heard right but written otherwise stalled the cursor or was filed under
+Skipped Words though read correctly: kana in the passage, kanji from the phone (たくさん/沢山), the
+other kanji of a homophone (先生/先制), digits (一度/1度). Now each word carries `spellingsOf()`:
+spelling, reading, and `reading-alts.js` (`READING_ALTS`, keyed `surface|reading`, ~15KB), generated
+by `tools/build-reading-alts.js <jmdict-eng.json> <kuromoji dir>` from scriptin/jmdict-simplified
+(not committed) with kuromoji (npm, outside the repo) for dictionary forms; and the transcript's
+digits are folded to kanji numerals (`transcriptForMatch`). **The kana side is where this goes
+wrong**: by spelling alone は is also 羽 and て is 手, which let a particle find itself inside the
+next word. So particles, auxiliaries and dependent pieces get NO other spelling; a kana content word
+gets kanji only from one JMdict entry of the same part of speech, preferring a "usually kana" (uk)
+entry (いる is 居る, not 射る); cross-kanji homophones need a 3+ kana reading, a common spelling, and
+must not be a word of any passage. `tests/reading-match.spec.js` pins it (fails on the old build).
+**`reading-alts.js` is JMdict-derived, so CC BY-SA 4.0** (LICENSE section 2, five files now;
+`credits.html` has a JMdict row, its Mongolian a Claude draft). Same day, a pre-existing matcher bug:
+the repeat-consumption at the start of `matchTranscript` ate a new phrase's first kana when it equalled
+the last word read (…てい/ました then いまは); a repeat now counts only if it runs through EVERY anchor.
+**The build also audits the passage data against JMdict** into `tools/reading-audit.md` (a worklist,
+read by nothing): readings were sound (1 flag, 来 read き in 来て, correct), but ~20 English glosses
+had been looked up BY SOUND by the original generator -- 事態/自体 "refusal" (辞退), 部隊 "stage"
+(舞台), 的 "enemy" (敵), こと "Japanese harp" (琴), particles glossed "will"/"sisters"/"fruit" -- and
+their Mongolian, translated from the English, with them. Those were fixed (101 tokens; new Mongolian
+is Claude's draft except 空 тэнгэр, 機会 боломж, 事 зүйл, 人 хүн, taken from mnjp-data.js); the
+remaining flags are idioms read correctly in context. **Real-recognizer testing could not be
+automated**: Chrome driven by Playwright returns EMPTY transcripts from Google's speech service, with
+a fake microphone fed Haruka TTS audio, headless or headed. The probes are in the scratchpad's `dk/`
+(`replay.js`: five transcript styles x 425 sentences, old build vs new).
+
 **Dokkai Reader is a rail and a stage** (rebuilt 2026-10-29). `.reading-rail` is the same on
 all three views and only `.reading-stage` beside it swaps -- the same "one surface, several
 views" shape phonetics.html has, and what makes the four screens read as one tool. The rail
