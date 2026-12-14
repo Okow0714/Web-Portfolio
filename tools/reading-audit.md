@@ -5,7 +5,7 @@ Each row is a candidate, not a verdict -- JMdict is a dictionary, the passages a
 and kuromoji cuts words differently from it in places. Check each against jisho.org.
 
 Words: 4732. Kanji readings checked: 1722. English glosses checked: 2072.
-Spellings added for the matcher: 397 words.
+Spellings added for the matcher: 398 words.
 
 ## Readings JMdict does not list (1)
 

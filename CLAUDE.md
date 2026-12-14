@@ -1790,6 +1790,28 @@ remaining flags are idioms read correctly in context. **Real-recognizer testing 
 automated**: Chrome driven by Playwright returns EMPTY transcripts from Google's speech service, with
 a fake microphone fed Haruka TTS audio, headless or headed. The probes are in the scratchpad's `dk/`
 (`replay.js`: five transcript styles x 425 sentences, old build vs new).
+**THE REAL RECOGNIZER CAN BE TESTED, through `recognition.start(track)`** (same day, round two, the
+owner: "still a hard time with my PC mic"). The fake microphone never reaches Chrome's speech
+service, automated or not; a page that plays a WAV into a `MediaStreamDestination` and hands its
+track to `start()` gets Google's real transcripts, interim and final, with confidences. Installed
+Chrome launched as a plain program (`scratchpad/dk/real/server.js` + `capture.html` + `batch.js`,
+four at a time), fed Haruka TTS clean, through a weak-mic filter (-18dB, 250-3400Hz, pink noise),
+and read word by word with pauses. An English voice reading romaji was too far gone to be a test
+(Google heard "can you love your", then empty finals). Replayed into the reader
+(`replay-real.js`, `stream.js`), three faults that no synthetic transcript had shown:
+**one misheard word ended the passage** -- the search starts at the cursor and gives up after
+MAX_CHAIN_GAPS missing words, so the 2-3 words left in a sentence blocked every later sentence
+however well it was heard (stuck for good at 18/89 and 13/79); `matchFromNextSentence()` now tries a
+committed phrase that matched nothing from every word ahead up to two sentences on, taking a run of
+3+ words from a distinctive one -- after cutting off what the final RE-SENDS of words already read
+(`endOfWordsRead()`), without which it found 「たくさんありました」 again in a later sentence and
+jumped (clean voice fell 99.7% -> 96.2% until that cut). **いい is written 良い** by Google, and JMdict
+cannot say so (いい is its own kanji-less entry), so the builder's `MANUAL` adds it. **The voice
+gate threw away the first two sentences on every Start with a quiet PC mic**, then announced it had
+switched itself off; it now screens only transcripts under `GATE_MAX_CHARS` (4), since noise becomes
+a syllable, never a clause. Result on real transcripts, live -> new: clean 99.7 -> 99.7% heard,
+weak mic 89.9 -> 99.7%, weak mic word by word 90.1 -> 98.9% (the rest genuinely misheard: 実に as
+ミニ, 外の音 as 街の遠賀). Two of those captures are `tests/reading-heard.json`, replayed by the spec.
 
 **Dokkai Reader is a rail and a stage** (rebuilt 2026-10-29). `.reading-rail` is the same on
 all three views and only `.reading-stage` beside it swaps -- the same "one surface, several

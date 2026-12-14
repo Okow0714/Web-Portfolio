@@ -82,7 +82,8 @@ const VOICE_LEVEL_POLL_MS = 50;
 // floor gets learned from their own voice; every later utterance then sits below a threshold
 // derived from it. Standing down after two is still a filter, just a faster-failing one.
 const VOICE_MAX_REJECTS = 2;
-const MIN_CONFIDENCE = 0.3;       // Chrome scores finals (interim are 0); a very low one is usually noise
+const GATE_MAX_CHARS = 4;         // only transcripts shorter than this are screened by the gate
+const MIN_CONFIDENCE = 0.3;      // Chrome scores finals (interim are 0); a very low one is usually noise
 const ANCHOR_WORDS = 2;           // words behind the cursor consumed before matching; see matchTranscript()
 // How many breaks -- a word missing from the transcript, or one found but not where the phrase
 // left off -- a single match may absorb before it decides the spoken phrase has ended. Two
@@ -1407,17 +1408,21 @@ function onSpeechResult(event) {
 
     if (ttsSpeaking) return; // that is the page's own playback, not the reader
 
+    const heard = heardChunks(event);
+    if (!heard) return;
+    const { chunks, isFinal } = heard;
+
     // Nothing was actually said recently enough to explain this transcript, so it is the
     // room, not the reader. Drop it rather than walk the cursor forward on a cough.
-    if (voiceGateActive() && Date.now() - lastVoiceAt > VOICE_GRACE_MS) {
+    // ONLY A SHORT TRANSCRIPT IS SCREENED (2026-12-15). Noise turns into a syllable or two (「はい」),
+    // never into a clause of the passage; but a quiet PC microphone sits below the gate's bar
+    // while the recognizer hears it perfectly, and the gate threw away the reader's first two
+    // sentences on every Start before standing down.
+    if (chunks[0].length < GATE_MAX_CHARS && voiceGateActive() && Date.now() - lastVoiceAt > VOICE_GRACE_MS) {
         noteGateReject();
         return;
     }
     consecutiveGateRejects = 0;
-
-    const heard = heardChunks(event);
-    if (!heard) return;
-    const { chunks, isFinal } = heard;
 
     // Interim results are the recognizer's still-changing, speculative guess about an
     // utterance in progress -- it can predict text ahead of what's actually been said yet.
@@ -1439,9 +1444,70 @@ function onSpeechResult(event) {
             matchPos = matchTranscript(chunks[i], positions, false);
         }
     }
+    // Still nothing, on a committed phrase: has the reader simply moved on to the next sentence?
+    if (matchPos === -1 && isFinal) matchPos = matchFromNextSentence(chunks[0]);
     if (matchPos === -1) return;
     recordUnheardBefore(matchPos, chunks);
     advanceTo(matchPos + 1);
+}
+
+// CATCHING UP TO THE READER (2026-12-15). A word the recognizer writes some other way near the end
+// of a sentence (いい heard as 良い, 実に as ミニ) leaves the cursor there, and the reader, rightly,
+// reads on. The next sentence then arrives perfectly heard and still matched nothing: the search
+// starts at the cursor and gives up after MAX_CHAIN_GAPS missing words, and the two or three words
+// left in the old sentence were enough. Replaying Google's own transcripts showed one such word
+// stalling every remaining sentence of the passage. The same happens inside a sentence: 「外の音が
+// 急に遠くなります」 heard as 「街の 遠賀 急に遠くなります」 matched nothing at 外, and 急に遠くなります,
+// heard perfectly, was later filed as skipped. So a committed phrase that matched nothing is tried
+// from every word ahead, up to the end of the next two sentences, nearest first, and taken where
+// it reads as a run: a distinctive word (kanji, or two kana or more) found in it, and at least
+// CATCH_UP_WORDS words following on from there in order.
+const CATCH_UP_SENTENCES = 2;
+const CATCH_UP_WORDS = 3;
+function isDistinctive(w) {
+    const s = normalizeForMatch(w.surface);
+    return KANJI_CHAR.test(s) || Math.max(s.length, normalizeForMatch(w.reading || '').length) >= MIN_JUMP_TOKEN_LEN;
+}
+// Where, in a transcript, the words just read last appear in order, one straight after another:
+// the end of that run, or 0. A final result re-sends the whole phrase the cursor has already
+// followed word by word, and that part is not new reading.
+function endOfWordsRead(text) {
+    const seq = anchorIndices();
+    if (!seq.length) return 0;
+    let best = 0, from = 0, head;
+    while ((head = findWord(words[seq[0]], text, from))) {
+        let end = head.end, ok = true;
+        for (let k = 1; k < seq.length && ok; k++) {
+            const h = findWord(words[seq[k]], text, end);
+            if (h && h.at === end) end = h.end; else ok = false;
+        }
+        if (ok) best = end;
+        from = head.at + 1;
+    }
+    return best;
+}
+
+function matchFromNextSentence(fullText) {
+    // Only what follows the words already read can be new reading. Without this the catch-up
+    // found 「たくさんありました」, re-sent in the final of a sentence the cursor had already
+    // followed, again in a LATER sentence (会議がたくさんありました) and jumped there.
+    const text = fullText.slice(endOfWordsRead(fullText));
+    if (!text) return -1;
+    // the furthest word the search may start from: the end of the second sentence ahead
+    let limit = currentIdx;
+    for (let n = 0; n <= CATCH_UP_SENTENCES && limit < words.length; n++) {
+        while (limit < words.length && !/[。！？]/.test(words[limit].surface)) limit++;
+        if (n < CATCH_UP_SENTENCES) limit++;
+    }
+    for (let s = firstNonSymbolIndex(words, currentIdx + 1); s < Math.min(limit, words.length); s = firstNonSymbolIndex(words, s + 1)) {
+        if (!isDistinctive(words[s])) continue;
+        const head = findWord(words[s], text, 0);
+        if (!head) continue;
+        const positions = nextWordPositions(s, READ_AHEAD_WORDS);
+        const pos = matchTranscript(text.slice(head.at), positions, true);
+        if (pos !== -1 && positions.indexOf(pos) + 1 >= CATCH_UP_WORDS) return pos;
+    }
+    return -1;
 }
 
 // Chrome ends continuous recognition after a silence gap, so restarting is normal and
