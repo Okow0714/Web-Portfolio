@@ -589,9 +589,9 @@ body.nav-drawer-open .nav-scrim {
 
 .lang-switch .lang-switch-flag svg {
     display: block;
-    width: 18px;
-    height: 12.6px;
-    border-radius: 2px;
+    width: 20px;
+    height: 10px;
+    border-radius: 1px;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22);
 }
 
@@ -2370,7 +2370,7 @@ body:has(.khanjp-loader) .container {
     .lang-switch:not(.theme-switch):hover,
     .lang-switch:not(.theme-switch):focus-visible { transform: rotate(0deg) scale(1.08); color: #4a2c3a; }
     .lang-switch:not(.theme-switch):active { transform: rotate(0deg) scale(0.96); }
-    .lang-switch:not(.theme-switch) .lang-switch-flag svg { width: 34px; height: 22px; border-radius: 0; box-shadow: none; }
+    .lang-switch:not(.theme-switch) .lang-switch-flag svg { width: 36px; height: 18px; border-radius: 0; box-shadow: none; }
     .lang-switch:not(.theme-switch) .lang-switch-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* The seal imprint: the round mark a seal stamp leaves -- a wavy rim, a double ring with a

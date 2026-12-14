@@ -9,8 +9,10 @@
 (function () {
     // Drawn flags for the masthead language switch. Emoji flags are not an option: the
     // regional-indicator pairs render as bare letters ("GB", "MN") on Windows.
-    const FLAG_GB = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"/><path d="M0 0 L20 14 M20 0 L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0 L20 14 M20 0 L0 14" stroke="#C8102E" stroke-width="1.5"/><path d="M10 0 V14 M0 7 H20" stroke="#fff" stroke-width="4.4"/><path d="M10 0 V14 M0 7 H20" stroke="#C8102E" stroke-width="2.4"/></svg>';
-    const FLAG_MN = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#C4272F"/><rect x="6.67" width="6.66" height="14" fill="#015197"/><g fill="#F9CF02" transform="translate(3.35,1.5) scale(0.072)"><path d="M0 0 h10 v18 h-10z M-14 24 h38 v6 h-38z M-14 92 h38 v6 h-38z"/><path d="M5 34 l16 26 h-32z M5 86 l16 -26 h-32z"/><circle cx="5" cy="-14" r="8"/></g></svg>';
+    // Both drawn to their official 1:2 proportions from the Wikimedia Commons files (public
+    // domain): Flag_of_Mongolia.svg, with the full Soyombo, and Flag_of_the_United_Kingdom_(1-2).svg.
+    const FLAG_GB = '<svg viewBox="0 0 60 30"><clipPath id="khanjp-gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#khanjp-gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
+    const FLAG_MN = '<svg viewBox="0 0 1200 600" fill="#ffd300"><path d="M0 0h1200v600H0z" fill="#da2031"/><path d="M400 0h400v600H400z" fill="#0066b2"/><circle cx="200" cy="205" r="55"/><circle cx="200" cy="180" r="60" fill="#da2031"/><circle cx="200" cy="190" r="40"/><path d="M204.2035 60c-4.97 2.255-6.827 6.321-7.227 10.371-.25 3.41 1.255 7.251 1.405 10.586 0 5.739-5.938 7.629-5.938 15.82 0 2.815 2.6 5.917 2.6 13.223-.45 3.835-2.59 4.7-5 5a5 5 0 0 1-5-5 5 5 0 0 1 1.385-3.44 5 5 0 0 1 .51-.5c1.140-1.15 2.705-1.595 2.695-4.63 0-1.56-1.01-2.98-1.975-5.742-.91-2.68-.25-7.16 1.915-9.805-3.5 1.35-5.657 4.705-6.757 7.715-1.16 3.7-.15 5.831-1.74 8.906-.97 1.99-2.125 2.815-3.22 4.475-1.295 1.81-2.815 6.043-2.815 8.008a25 25 0 0 0 50 0c0-1.965-1.5-6.198-2.795-8.008-1.095-1.66-2.27-2.485-3.24-4.475-1.57-3.075-.56-5.206-1.72-8.906-1.1-3.01-3.26-6.364-6.758-7.715 2.165 2.645 2.825 7.125 1.915 9.805-.97 2.76-1.99 4.18-1.99 5.742 0 3.035 1.555 3.48 2.695 4.63a5 5 0 0 1 .51.5 5 5 0 0 1 1.385 3.44 5 5 0 0 1-5 5c-2.765-.35-4.75-1.64-5-5 0-9.626 4.12-10.240 4.12-17.363 0-10.171-9.121-14.986-9.121-22.422 0-2.52.59-6.815 4.16-10.2275zM90 270h50v240H90zm170 0h50v240h-50zm-110 0h100l-50 30zm0 40h100v20H150zm0 140h100v20H150zm0 30h100l-50 30z"/><circle cx="200" cy="390" r="50"/><g fill="#da2032"><circle cx="200" cy="363.5" r="10"/><circle cx="200" cy="416.5" r="10"/><path d="M200 334a29.5 29.5 0 0 1 0 59 23.5 23.5 0 0 0 0 47v6a29.5 29.5 0 0 1 0-59 23.5 23.5 0 0 0 0-47z"/></g></svg>';
 
     const STORAGE_KEY = 'site-lang';
 
@@ -68,10 +70,11 @@
         document.querySelectorAll('[data-lang-switch]').forEach(btn => {
             const code = btn.querySelector('.lang-switch-code');
             if (code) code.textContent = other === 'mn' ? 'МН' : 'EN';
-            // The flag names the same language the code does. Drawn, not an emoji flag: the
-            // regional-indicator pairs render as bare letters on Windows.
+            // The flag shows the language the page is IN (owner, 2026-12-15): Mongolian text,
+            // Mongolian flag. The spoken name still says what pressing it does. Drawn, not an
+            // emoji flag: the regional-indicator pairs render as bare letters on Windows.
             const flag = btn.querySelector('.lang-switch-flag');
-            if (flag) flag.innerHTML = other === 'mn' ? FLAG_MN : FLAG_GB;
+            if (flag) flag.innerHTML = lang === 'mn' ? FLAG_MN : FLAG_GB;
             // Starts with the code the button shows (EN / МН), so voice control can say it (WCAG 2.5.3).
             const label = other === 'mn' ? 'МН, Монгол хэл рүү шилжих' : 'EN, Switch to English';
             btn.setAttribute('aria-label', label);

@@ -488,7 +488,11 @@ first control and Escape returns it to the trigger -- and that focus has to WAIT
 the language toggle, now with flag emoji, plus the delete-account danger zone), with Log Out
 pinned to the bottom via `margin-top: auto`. The **language switch lives in the masthead** (`.lang-switch`, `[data-lang-switch]`, wired in
 `i18n.js`) and is reachable without an account — it is the one setting a visitor needs before
-deciding whether to sign up. It names the language it would switch *to*. The Settings modal's
+deciding whether to sign up. **Its flag shows the language the page is IN** (owner, 2026-12-15; it
+showed the target before), while its spoken name still says what pressing it does. Both flags are drawn
+at their official 1:2 from the Wikimedia Commons files (public domain), the Mongolian one with the full
+Soyombo -- the earlier one was a made-up approximation. They live in `i18n.js` (`FLAG_MN`, `FLAG_GB`)
+and the Mongolian one in `_chrome.html` too, since the pages open in Mongolian. The Settings modal's
 copy of it is gone; Settings now holds the page-tutorial reset and the delete-account danger
 zone, and is offered signed out as well as signed in — its default rule uses the masthead's `--header-*` tokens, and `.settings-lang-row
 .lang-toggle-btn` overrides with page-level tokens since a modal is a sibling of
