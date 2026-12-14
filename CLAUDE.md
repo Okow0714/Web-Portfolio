@@ -2032,7 +2032,7 @@ wall, and drives both pages.
 
 - **The owner asks for changes through `.vscode/edit-picker.html`** (2026-12-13, at their request).
   It opens in the browser whenever this folder is opened in VS Code (`.vscode/tasks.json`,
-  `runOn: folderOpen`; VS Code asks once to allow automatic tasks; the task also prints a Ctrl+clickable `file:///` link to the picker in a terminal panel, since the browser opening alone left nothing to see when it did not happen). A request pasted from it starts
+  `runOn: folderOpen`; VS Code asks once to allow automatic tasks; the task also prints a Ctrl+clickable `file:///` link to the picker in a terminal panel, since the browser opening alone left nothing to see when it did not happen). **One click, always** (2026-12-14, owner's request): a "Change request" button in VS Code's status bar, from a tiny local extension in `.vscode/picker-button/` (shown only in a folder that has the picker); `python .vscode/picker-button/build.py` zips it into a .vsix and installs it with `code --install-extension` -- rerun after editing it, then Reload Window. A request pasted from it starts
   `[CHANGE REQUEST — from the picker]` and gives Where (section › sub-section › sub-page ›
   interface › part, or "(everything in it)" / "The entire website"), Files, Kind of change,
   Applies to (theme · device · language), the request in the owner's words, and whether to preview

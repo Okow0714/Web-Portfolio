@@ -1,0 +1,15 @@
+{
+    "name": "picker-button",
+    "displayName": "Khan Japanese change-request picker button",
+    "description": "A status-bar button that opens .vscode/edit-picker.html in the browser with one click.",
+    "version": "1.0.0",
+    "publisher": "khanjp",
+    "engines": { "vscode": "^1.80.0" },
+    "main": "./extension.js",
+    "activationEvents": ["onStartupFinished"],
+    "contributes": {
+        "commands": [
+            { "command": "khanjp.openPicker", "title": "Open change-request picker" }
+        ]
+    }
+}
