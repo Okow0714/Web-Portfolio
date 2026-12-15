@@ -29,6 +29,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modules.css">
     <link rel="stylesheet" href="grammar.css">
     <link rel="stylesheet" href="tutorial.css">
     <link rel="stylesheet" href="fonts/fonts.css">
@@ -419,8 +420,8 @@
                         </button>
                     </div>
                 </div>
-                <div class="gc-match-body">
-                    <div class="gc-match-main">
+                <div class="gc-match-body" data-mod-host="gc-board">
+                    <div class="gc-match-main" data-mod="board" data-mod-name="mod.gc.board" data-mod-can="move">
                         <div class="gc-progress-dots" id="gc-progress-dots"></div>
                         <div class="gc-sentence-card">
                             <p class="gc-sentence-jp" id="gc-sentence-jp"></p>
@@ -428,7 +429,7 @@
                         <p class="gc-tile-hint" id="gc-tile-hint"></p>
                         <div class="gc-tile-bank" id="gc-tile-bank"></div>
                     </div>
-                    <div class="gc-match-side">
+                    <div class="gc-match-side" data-mod="cleared" data-mod-name="grammar.cleared" data-mod-resize="wh" data-mod-w="220 520" data-mod-scroll>
                         <div class="gc-side-label" data-i18n="grammar.cleared">Дуусгасан</div>
                         <div id="gc-cleared-list" class="gc-cleared-list"></div>
                     </div>
@@ -587,6 +588,7 @@
     <script src="music-player.js"></script>
     <script src="desk-sfx.js"></script>
     <script src="grammar-data.js"></script>
+    <script src="modules.js"></script>
     <script type="module" src="grammar.js"></script>
     <script src="tutorial.js"></script>
     <script src="pwa-register.js"></script>

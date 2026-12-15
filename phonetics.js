@@ -692,7 +692,11 @@ function layoutTree() {
     const panel = document.getElementById('phonetics-node-detail');
     const wide = window.matchMedia('(min-width: 900px)').matches;
     const vb = view.getBoundingClientRect();
-    let availH = vb.height - (head ? head.getBoundingClientRect().height : 0) - 14;
+    // The view's own padding and the gap under the head, read rather than assumed: a fixed 14 was
+    // 1px short of the wide layout's 7 + 8, so every resize grew the tree by a pixel.
+    const vs = getComputedStyle(view);
+    const gaps = (parseFloat(vs.paddingTop) || 0) + (parseFloat(vs.rowGap) || 0);
+    let availH = vb.height - (head ? head.getBoundingClientRect().height : 0) - gaps;
     // Side by side above 900px, so the panel costs width rather than height.
     if (!wide && !panel.hidden) availH -= panel.getBoundingClientRect().height + 7;
 

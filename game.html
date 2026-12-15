@@ -29,6 +29,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modules.css">
     <link rel="stylesheet" href="game.css">
     <link rel="stylesheet" href="tutorial.css">
     <link rel="stylesheet" href="fonts/fonts.css">
@@ -419,8 +420,8 @@
                     </button>
                 </div>
 
-                <div class="board-layout">
-                    <div class="board-wrap" id="board-wrap">
+                <div class="board-layout" data-mod-host="wm-board">
+                    <div class="board-wrap" id="board-wrap" data-mod="board" data-mod-name="mod.wm.board" data-mod-can="move">
                         <!-- Four hands to a level. This sits above the board rather than in the
                              toolbar's corner, because it is about THIS board: four dots by the
                              sound button read as decoration, and nothing on the page said a level
@@ -445,8 +446,8 @@
                         </div>
                     </div>
 
-                    <div class="board-side">
-                        <div class="board-stats">
+                    <div class="board-side" data-mod="side" data-mod-name="mod.wm.side" data-mod-can="move hide" data-mod-resize="w" data-mod-w="220 420" data-mod-host="wm-side" data-mod-chip="above">
+                        <div class="board-stats" data-mod="stats" data-mod-name="mod.wm.stats">
                             <span><span class="stat-k" data-i18n="game.clicks">Товшилт</span><span class="stat-v gold" id="st-clicks">0</span></span>
                             <span><span class="stat-k" data-i18n="game.pairs">Хос</span><span class="stat-v" id="st-pairs">0/6</span></span>
                             <span><span class="stat-k" data-i18n="game.misses">Алдаа</span><span class="stat-v crimson" id="st-miss">0</span></span>
@@ -455,14 +456,14 @@
                             <span id="stat-lives" hidden><span class="stat-k" data-i18n="game.mode.lives">Амь</span><span class="stat-v lives" id="st-lives"></span></span>
                         </div>
                         <p class="say" id="board-say"></p>
-                        <div class="btn-rail">
+                        <div class="btn-rail" data-mod="hint" data-mod-name="game.hint">
                             <button type="button" class="rail-btn" id="hint-btn" disabled>
                                 <span data-i18n="game.hint">Сэжүүр</span>
                                 <small data-i18n="game.hintCost">Хоёр хөзөр сөхнө · +3 товшилт</small>
                             </button>
                         </div>
 
-                        <div class="last-pair" id="last-pair" hidden>
+                        <div class="last-pair" id="last-pair" hidden data-mod="last" data-mod-name="game.lastMatch">
                             <h3 data-i18n="game.lastMatch">Сүүлийн хос</h3>
                             <div class="last-pair-jp" id="lp-jp"></div>
                             <div class="last-pair-read" id="lp-read"></div>
@@ -470,7 +471,7 @@
                             <p class="last-pair-ex" id="lp-ex"></p>
                         </div>
 
-                        <ul class="rules">
+                        <ul class="rules" data-mod="rules" data-mod-name="mod.wm.rules">
                             <li data-i18n-html="game.ruleScore">Олон товших тусам таны чансаа доошилно. Цөөн товшоорой!</li>
                             <li data-i18n-html="game.ruleHands">Шат бүр зургаан хос бүхий <b>дөрвөн багц</b> хөзрөөс бүрдэнэ.</li>
                             <li data-i18n-html="game.ruleBonus">Багц дуусмагц <b>таван секундын бонус үе</b> нээгдэнэ.</li>
@@ -673,6 +674,7 @@
     <script src="game-fx.js"></script>
     <script src="game-gate.js"></script>
     <script src="game-memory.js"></script>
+    <script src="modules.js"></script>
     <script src="game.js"></script>
     <script src="tutorial.js"></script>
     <script src="pwa-register.js"></script>

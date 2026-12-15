@@ -361,3 +361,31 @@ body:has(.dash-main) {
     animation-delay: 0.12s;
 }
 
+/* ---------------------------------------------------------------------
+   ARRANGING THE DASHBOARD (modules.js, modules.css)
+   The sections are blocks in #dash-content. At rest each is a whole row, exactly as the column
+   was -- a wrapping row of full-width items is the same picture -- and a section made narrower
+   leaves room for the next beside it, so two cards can share a row.
+   --------------------------------------------------------------------- */
+body:has(.dash-main) {
+    --mod-surface: light-dark(#fffdf8, #1f1821);
+    --mod-surface-alt: light-dark(#f4efe4, #141017);
+    --mod-border: light-dark(#e3dac6, #3a2a34);
+    --mod-border-strong: light-dark(#bfae8c, #5c4552);
+    --mod-ink-primary: light-dark(#2a1b22, #f2e9dd);
+    --mod-ink-secondary: light-dark(#5d4a53, #c3b3ac);
+    --mod-ink-muted: light-dark(#796971, #9a8a92);
+    --mod-accent: light-dark(#88682f, #e8bd6d);
+    --mod-accent-dark: light-dark(#6f531f, #f0cb87);
+    --mod-accent-tint: light-dark(rgba(201, 154, 69, 0.14), rgba(232, 189, 109, 0.16));
+    --mod-page: light-dark(#f4efe4, #141017);
+}
+#dash-content[data-mod-host] { flex-flow: row wrap !important; align-items: flex-start; }
+#dash-content > [data-mod] { flex: 1 1 100%; min-width: 0; }
+#dash-content > [data-mod].has-mod-size { box-sizing: border-box; }
+.is-mod-editing > .dash-tool-card:hover { transform: none; }
+.dash-missed.has-mod-size { overflow: auto; }
+/* Folded, a card keeps its heading. */
+#dash-content > [data-mod].is-mod-folded:not(.has-mod-fold)::before { padding: 4px 0; }
+/* The tool cards are their own small region: reordered, or one put away. */
+.dash-tools.is-mod-editing { row-gap: 18px; }

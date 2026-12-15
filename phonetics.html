@@ -29,6 +29,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modules.css">
     <link rel="stylesheet" href="phonetics.css">
     <link rel="stylesheet" href="tutorial.css">
     <link rel="stylesheet" href="fonts/fonts.css">
@@ -424,16 +425,16 @@
                 </div>
 
                 <!-- one family, opened from a tile -->
-                <div class="tree-view" id="phonetics-tree-view" hidden>
+                <div class="tree-view" id="phonetics-tree-view" hidden data-mod-host="ph-tree">
                     <div class="tree-head">
                         <button type="button" class="back" id="phonetics-tree-back"><span aria-hidden="true">&larr;</span> <span data-i18n="phonetics.allShapes">Бүх язгуур</span></button>
                         <span class="tree-count" id="phonetics-tree-count"></span>
                         <span class="tree-adrift" id="phonetics-tree-adrift" hidden></span>
                     </div>
-                    <div class="tree-room" id="phonetics-tree-room">
+                    <div class="tree-room" id="phonetics-tree-room" data-mod="tree" data-mod-name="mod.ph.tree" data-mod-can="move">
                         <div class="tree" id="tree-wrap"></div>
                     </div>
-                    <div class="node-detail" id="phonetics-node-detail" hidden></div>
+                    <div class="node-detail" id="phonetics-node-detail" hidden data-mod="member" data-mod-name="mod.ph.member" data-mod-resize="w" data-mod-w="260 560"></div>
                 </div>
             </div>
 
@@ -605,6 +606,7 @@
     <script src="phonetics-quiz-data.js"></script>
     <script src="kana-match.js"></script>
     <script src="desk-sfx.js"></script>
+    <script src="modules.js"></script>
     <script type="module" src="phonetics.js"></script>
     <script src="tutorial.js"></script>
     <script src="pwa-register.js"></script>

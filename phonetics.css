@@ -1273,3 +1273,15 @@ html[data-contrast="darker"] .site-footer {
     .lv.bursting { animation: none; }
     .gate-dial:has(.stage) .lv { display: none; }
 }
+
+/* ---------------------------------------------------------------------
+   ARRANGING THE TREE (modules.js, modules.css)
+   The member panel can sit on either side of the tree and be made wider or narrower; the tree
+   takes the rest and is laid out again for it.
+   --------------------------------------------------------------------- */
+@media (min-width: 900px) {
+    .tree-view:has(> .node-detail + .tree-room) { grid-template-columns: 330px minmax(0, 1fr); }
+    .tree-view:has(> .node-detail.has-mod-size) { grid-template-columns: minmax(0, 1fr) auto; }
+    .tree-view:has(> .node-detail.has-mod-size + .tree-room) { grid-template-columns: auto minmax(0, 1fr); }
+}
+.tree-view.is-mod-editing > .node-detail { padding-top: calc(var(--mod-chip-h) + 8px); }

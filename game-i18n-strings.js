@@ -8,6 +8,11 @@
 // this file was never loaded there).
 Object.assign(window.I18N_STRINGS, {
     'game.guestHint': { en: 'Log in to save your progress.', mn: 'Явцаа хадгалахын тулд нэвтэрнэ үү' },
+    // Names of the board's blocks while it is arranged (modules.js). Drafts by Claude.
+    'mod.wm.board': { en: 'Board', mn: 'Хөзөр' },
+    'mod.wm.side': { en: 'Side column', mn: 'Хажуугийн багана' },
+    'mod.wm.stats': { en: 'Score', mn: 'Оноо' },
+    'mod.wm.rules': { en: 'Rules', mn: 'Дүрэм' },
     'game.lastMatch': { en: 'Last pair', mn: 'Сүүлийн хос' },
 
     'game.pairsCount': { en: '{n} / {total} pairs', mn: '{n} / {total} хос' },

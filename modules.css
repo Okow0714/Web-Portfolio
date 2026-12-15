@@ -1,0 +1,207 @@
+/* modules.css -- the look of modules.js: the controls a visitor arranges a page's blocks with.
+
+   Shared by every page that has blocks. Its colours are --mod-* tokens, each falling back to the
+   name style.css and most pages use (--bg-surface, --border, --accent ...). A page whose palette
+   goes by other names maps them on body:has(.<its main>), where the controls' layer (a child of
+   <body>) can read them -- see game.css, grammar.css, dictionary.css, dashboard.css.
+   What a block looks like while it is arranged, and what folding it hides, stay in each page's own
+   stylesheet: the blocks are that page's design. */
+
+/* ---- folded and hidden, at rest ---- */
+[data-mod].is-mod-folded:not(.has-mod-fold) > * { display: none !important; }
+[data-mod].is-mod-folded:not(.has-mod-fold)::before {
+    content: attr(data-mod-title);
+    display: block;
+    font-size: var(--fs-12);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mod-ink-muted, var(--text-muted));
+}
+:not(.is-mod-editing) > [data-mod].is-mod-hidden { display: none; }
+
+
+/* ---- editing ---- */
+.is-mod-editing { --mod-chip-h: 34px; }
+.is-mod-editing > [data-mod] {
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    outline: 1px dashed var(--mod-border-strong, var(--border-strong));
+    outline-offset: 8px;
+}
+/* What a block holds takes no pointer while it is arranged -- unless it is a host of blocks itself. */
+.is-mod-editing > [data-mod]:not([data-mod-host]) > *,
+.is-mod-editing > [data-mod][data-mod-host]:not(.is-mod-editing) > * { pointer-events: none; }
+/* Scrolled to after a keyboard move: clear of the fixed masthead, with its controls above it. */
+.is-mod-editing > [data-mod] { scroll-margin-top: 120px; scroll-margin-bottom: 24px; }
+/* Room for the block's controls above its content, so they never cover what they control. */
+.is-mod-editing:not([data-mod-chip]) > [data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); }
+.is-mod-editing[data-mod-chip="above"] > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
+/* ... and below it, for a handle on its bottom edge. */
+.is-mod-editing > [data-mod].has-mod-h { padding-bottom: 24px; }
+.is-mod-editing > [data-mod].is-mod-hidden { opacity: 0.42; }
+
+.is-mod-editing > [data-mod].is-mod-dragging {
+    z-index: 5;
+    cursor: grabbing;
+    transition: none !important;
+    background-color: var(--mod-surface, var(--bg-surface));
+    outline: 2px solid var(--mod-accent, var(--accent));
+    box-shadow: 0 16px 34px light-dark(rgba(60, 20, 50, 0.2), rgba(0, 0, 0, 0.55));
+}
+html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
+
+.mod-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--mod-surface-alt, var(--bg-surface-alt));
+    opacity: 0;
+    transition: opacity var(--dur-2, 0.22s);
+}
+.mod-bar.is-on { opacity: 1; }
+.mod-hint { margin: 0; flex: 1; font-size: var(--fs-12); line-height: 1.45; color: var(--mod-ink-secondary, var(--text-secondary)); }
+.mod-reset {
+    flex: none;
+    padding: 7px 12px;
+    border: 1px solid var(--mod-border-strong, var(--border-strong));
+    border-radius: 999px;
+    background: var(--mod-surface, var(--bg-surface));
+    color: var(--mod-ink-primary, var(--text-primary));
+    font-size: var(--fs-12);
+    font-weight: 600;
+    cursor: pointer;
+}
+.mod-reset:hover { border-color: var(--mod-accent, var(--accent)); color: var(--mod-accent, var(--accent)); }
+
+/* One layer on <body> for every control, above the page and below the masthead's own menus
+   (which are hidden by track() anyway when a block scrolls under the masthead). */
+.mod-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 950;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-2, 0.22s);
+}
+.mod-layer.is-on { opacity: 1; }
+.mod-chip, .mod-size {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: auto;
+    border: 1px solid var(--mod-border-strong, var(--border-strong));
+    background: var(--mod-surface, var(--bg-surface));
+    color: var(--mod-ink-secondary, var(--text-secondary));
+    box-shadow: 0 2px 6px light-dark(rgba(60, 20, 50, 0.12), rgba(0, 0, 0, 0.4));
+}
+.mod-chip { display: flex; gap: 2px; padding: 2px; border-radius: 9px; }
+.mod-chip button, .mod-size {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+}
+.mod-chip button {
+    width: 30px;
+    height: 28px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+}
+.mod-chip button svg { width: 16px; height: 16px; }
+.mod-chip button:hover { background: var(--mod-surface-alt, var(--bg-surface-alt)); color: var(--mod-accent, var(--accent)); }
+.mod-chip button:focus-visible, .mod-size:focus-visible { outline: 2px solid var(--mod-accent, var(--accent)); outline-offset: 1px; }
+.mod-chip .mod-grip { cursor: grab; touch-action: none; }
+.mod-chip .mod-fold[aria-pressed="true"] svg { transform: rotate(-90deg); }
+.mod-chip .mod-hide[aria-pressed="true"] { color: var(--mod-accent, var(--accent)); }
+.mod-size { width: 22px; height: 46px; border-radius: 11px; cursor: ew-resize; touch-action: none; }
+.mod-size.is-h { width: 46px; height: 22px; cursor: ns-resize; }
+.mod-size[hidden] { display: none; }
+.mod-size.is-wh { width: 26px; height: 26px; border-radius: 8px; cursor: nwse-resize; }
+.mod-size.is-pane { height: 56px; }
+html.mod-sizing, html.mod-sizing * { user-select: none; }
+html.mod-sizing-w, html.mod-sizing-w * { cursor: ew-resize !important; }
+html.mod-sizing-h, html.mod-sizing-h * { cursor: ns-resize !important; }
+html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
+.mod-readout {
+    position: absolute; top: 0; left: 0;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--mod-ink-primary, var(--text-primary)); color: var(--mod-surface, var(--bg-surface));
+    font: 600 var(--fs-12) / 1.4 var(--font-body, inherit);
+    font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap;
+}
+.mod-readout.is-snap { background: var(--mod-accent, var(--accent)); color: #fff; }
+.mod-guide { position: absolute; top: 0; left: 0; border-top: 1px dashed var(--mod-accent, var(--accent)); pointer-events: none; }
+
+
+/* ---- a block given a size of its own ---- */
+/* Its own height wins over the caps the layout gives it, and it is not stretched by its row. */
+[data-mod].has-mod-size { max-height: none; box-sizing: border-box; }
+
+.mod-size svg { width: 14px; height: 14px; }
+.mod-size:hover { color: var(--mod-accent, var(--accent)); border-color: var(--mod-accent, var(--accent)); }
+
+@media (max-width: 900px) {
+    .is-mod-editing { --mod-chip-h: 46px; }
+    .mod-chip button { width: 40px; height: 40px; }
+    .mod-bar { flex: 1 1 100%; }
+}
+
+/* ---- the button and bar, on a page with no place of its own for them ----
+   A round button fixed to the bottom right of the window; while editing, the hint and Reset sit
+   in a pill beside it. Fixed, at the body's level, so no page layout moves for them. */
+.mod-fab {
+    position: fixed;
+    right: 22px;
+    bottom: calc(22px + var(--tabbar-h, 0px));
+    z-index: 960;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--mod-border-strong, var(--border-strong));
+    border-radius: 50%;
+    background: var(--mod-surface, var(--bg-surface));
+    color: var(--mod-ink-secondary, var(--text-secondary));
+    box-shadow: 0 4px 14px light-dark(rgba(40, 20, 30, 0.16), rgba(0, 0, 0, 0.5));
+    cursor: pointer;
+    transition: color var(--dur-1, 0.12s), border-color var(--dur-1, 0.12s), background-color var(--dur-1, 0.12s);
+}
+.mod-fab[hidden] { display: none; }
+.mod-fab svg, .mod-toggle svg { width: 19px; height: 19px; }
+.mod-fab:hover { color: var(--mod-accent, var(--accent)); border-color: var(--mod-accent, var(--accent)); }
+.mod-fab:focus-visible { outline: 2px solid var(--mod-accent, var(--accent)); outline-offset: 2px; }
+.mod-fab .mod-ico-done, .mod-toggle .mod-ico-done { display: none; }
+.mod-fab[aria-pressed="true"] {
+    background: var(--mod-accent-dark, var(--accent-dark));
+    border-color: var(--mod-accent-dark, var(--accent-dark));
+    color: var(--mod-page, var(--bg-page));
+}
+.mod-fab[aria-pressed="true"] .mod-ico-edit, .mod-toggle[aria-pressed="true"] .mod-ico-edit { display: none; }
+.mod-fab[aria-pressed="true"] .mod-ico-done, .mod-toggle[aria-pressed="true"] .mod-ico-done { display: inline; }
+/* Hidden while a dialog, the account panel or the phone drawer is open, like the tab bar. */
+body:has(.modal-overlay:not(.hidden)) .mod-fab,
+body:has(.account-menu.open) .mod-fab,
+body.nav-drawer-open .mod-fab { display: none; }
+.mod-bar.is-floating {
+    position: fixed;
+    right: 80px;
+    bottom: calc(22px + var(--tabbar-h, 0px));
+    z-index: 960;
+    max-width: min(560px, calc(100vw - 110px));
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 6px 6px 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--mod-border, var(--border));
+    background: var(--mod-surface, var(--bg-surface));
+    box-shadow: 0 4px 14px light-dark(rgba(40, 20, 30, 0.16), rgba(0, 0, 0, 0.5));
+}

@@ -10,6 +10,11 @@
 // Where a Japanese or linguistic term has no settled Mongolian form, the plain description is
 // used instead of a coined one.
 Object.assign(window.I18N_STRINGS, {
+    // The four parts of a page, named while they are arranged (modules.js). Drafts by Claude.
+    'mod.or.spec': { en: 'Picked character', mn: 'Сонгосон үсэг' },
+    'mod.or.set': { en: 'The whole set', mn: 'Бүх үсэг' },
+    'mod.or.fig': { en: 'Figure', mn: 'Жишээ' },
+    'mod.or.pts': { en: 'Key points', mn: 'Гол санаа' },
 
     'origins.eyebrow': { en: 'Start here · for absolute beginners', mn: 'Шинэ суралцагчид · эндээс эхэлнэ үү' },
     'origins.title': { en: 'Where kana came from', mn: 'Япон бичиг хаанаас үүссэн бэ?' },

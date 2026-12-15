@@ -1741,3 +1741,29 @@ html[data-contrast="darker"] .site-footer {
     .gc-select-row { column-gap: 14px; }
     .gc-level-record { width: 420px; }
 }
+
+/* ---------------------------------------------------------------------
+   ARRANGING THE BOARD (modules.js, modules.css)
+   The sentence and the cleared list can swap sides, and the list can be made wider, narrower,
+   taller or folded away. The columns follow whichever is first and how wide the list is.
+   --------------------------------------------------------------------- */
+body:has(.grammar-main) {
+    --mod-surface: light-dark(#fbf7ec, #241f38);
+    --mod-surface-alt: light-dark(#efe6d0, #1b1730);
+    --mod-border: light-dark(rgba(31, 42, 68, 0.16), rgba(241, 237, 224, 0.14));
+    --mod-border-strong: light-dark(rgba(31, 42, 68, 0.42), rgba(241, 237, 224, 0.38));
+    --mod-ink-primary: light-dark(#1d2740, #f1ede0);
+    --mod-ink-secondary: light-dark(rgba(29, 39, 64, 0.82), rgba(241, 237, 224, 0.82));
+    --mod-ink-muted: light-dark(rgba(29, 39, 64, 0.68), rgba(241, 237, 224, 0.66));
+    --mod-accent: light-dark(#8f2d1a, #e0705a);
+    --mod-accent-dark: light-dark(#8f2d1a, #bc4430);
+    --mod-accent-tint: light-dark(rgba(143, 45, 26, 0.1), rgba(224, 112, 90, 0.14));
+    --mod-page: light-dark(#fbf7ec, #12192b);
+}
+@media (min-width: 901px) {
+    .gc-match-body:has(> .gc-match-side:first-child) { grid-template-columns: 300px 1fr; }
+    .gc-match-body:has(> .gc-match-side.has-mod-size) { grid-template-columns: 1fr auto; }
+    .gc-match-body:has(> .gc-match-side.has-mod-size:first-child) { grid-template-columns: auto 1fr; }
+    .gc-match-body:has(> .gc-match-side.is-mod-hidden:not(.is-mod-editing *)) { grid-template-columns: 1fr; }
+}
+.gc-match-side.is-mod-folded { max-height: none; }

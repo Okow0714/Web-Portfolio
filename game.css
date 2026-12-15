@@ -1381,3 +1381,24 @@ html[data-contrast="darker"] .site-footer {
 @media (max-width: 400px) {
     .game-guest-hint { padding-inline: 50px; }   /* it ran under the speaker too */
 }
+
+/* ---------------------------------------------------------------------
+   ARRANGING THE BOARD (modules.js, modules.css)
+   The board and its side column can swap sides; the column can be made wider or narrower or put
+   away, and its own parts -- the score, the hint, the last pair, the rules -- reordered, folded
+   or hidden.
+   --------------------------------------------------------------------- */
+body:has(.game-main) {
+    --mod-surface: light-dark(#f6f1e3, #1e1a2a);
+    --mod-surface-alt: light-dark(#e4dcc7, #15131c);
+    --mod-border: light-dark(#d7c9a7, #2c2640);
+    --mod-border-strong: light-dark(#a8996f, #4a4166);
+    --mod-ink-primary: light-dark(#231c2d, #f2e8d5);
+    --mod-ink-secondary: light-dark(#4d4436, #d4cab6);
+    --mod-ink-muted: light-dark(#675e4e, #a69c89);
+    --mod-accent: light-dark(#8c6209, #f4ce7a);
+    --mod-accent-dark: light-dark(#5a55b0, #d4a64b);
+    --mod-accent-tint: light-dark(rgba(192, 138, 30, 0.14), rgba(212, 166, 75, 0.14));
+    --mod-page: light-dark(#f6f1e3, #15131c);
+}
+.board-side.is-mod-editing { display: flex; flex-direction: column; gap: 16px; }

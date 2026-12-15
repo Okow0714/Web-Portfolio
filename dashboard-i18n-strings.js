@@ -67,6 +67,9 @@ Object.assign(window.I18N_STRINGS, {
     'dash.missed.times': { en: 'missed {n}×', mn: '{n} удаа алдсан' },
     'dash.missed.picked': { en: 'you picked {word}', mn: 'оронд нь {word} гэж сонгосон' },
 
+    // Names of the page's blocks while it is arranged (modules.js). Drafts by Claude.
+    'mod.dash.profile': { en: 'Profile', mn: 'Хувийн мэдээлэл' },
+    'mod.dash.tools': { en: 'Your tools', mn: 'Хэрэгслүүд' },
     'dash.accountTitle': { en: 'Account settings', mn: 'Бүртгэлийн тохиргоо' },
     'dash.accountBody': { en: 'Your email, language, and account deletion are managed from the account menu. Password resets go through "Forgot password?" on the log-in screen.', mn: 'И-мэйл, хэл, бүртгэл устгах зэргийг бүртгэлийн цэснээс удирдана. Нууц үгээ сэргээхийг нэвтрэх цонхны "Нууц үгээ мартсан уу?" холбоосоор хийнэ.' },
     'dash.editName': { en: 'Edit display name', mn: 'Харагдах нэрийг засах' },

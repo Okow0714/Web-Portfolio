@@ -2096,6 +2096,34 @@ strings (`dict.stroke*`, `credits.kanjivgMeta`) are Claude's drafts, open to
 the owner's rewrite. `tests/stroke-order.spec.js` checks the data against `kanji-index.js` and the
 wall, and drives both pages.
 
+**PAGES CAN BE CUSTOMISED: blocks move, fold, hide and resize** (2026-12-16, built as a Dokkai Reader
+trial at the owner's request, then rolled out site-wide at their word). `modules.js` (classic,
+loaded before each page script) + `modules.css` (before each page CSS), both in `APP_SHELL`. Markup
+opts in: `data-mod-host="name"` on a container, `data-mod="id"` on each child block, plus
+`data-mod-can` (move fold hide), `data-mod-resize` (`w`/`h`/`wh`), `data-mod-w`/`-h` ranges,
+`data-mod-scroll`, `data-mod-chip` (default / `above` / `over`), `data-mod-axes`, `data-mod-pane`
+(a side panel's divider) and `data-mod-pane-edge`; the header of `modules.js` documents each.
+Wired: reader (rail, level row, track volumes), dashboard (sections; the tool cards a nested host),
+hub (the six seals, move/hide), dictionary (the aside's detail and recent, the aside's width),
+Grammar Connect's board (sentence and cleared list), Word Match's board and side column, the
+Phonetics tree (tree and member panel), Kana Origins' page template (four blocks, left and right).
+**Left alone on purpose**: Study Path, Settings, the legal pages and About -- one text column each,
+nothing to rearrange. Pages without their own toggle get a floating `.mod-fab` and a floating hint
+bar; the fab is hidden while the page has no host on screen (`scan()` follows views as they appear).
+Layout is saved per page in localStorage (`id@host` -> `{w,h}`, `@pane:<host>`), Reset clears it,
+and every save fires a window `resize` so pages that MEASURE (Phonetics' field and tree, Grammar's
+fold) re-measure. **Generic tokens are `--mod-*`**, falling back to style.css's names; pages whose
+tokens live only on their `<main>` map them on `body:has(.<main>)`. Things learned: an inner host's
+block must take the drag before its outer block (`e.__modTaken`); keyboard resizing steps from the
+STORED size, because the reduced-motion 0.01ms transition leaves the drawn size a frame behind; a
+handle's kind must follow a block moved to another host (`setKind` in `place()`); `.mod-size` sets
+`display` and so answers `[hidden]`. Phonetics' `layoutTree` subtracted a fixed 14px that was 1px
+short, so the tree grew a pixel per resize -- now padding + row gap, measured. The generic
+`mod.*` strings are in `i18n-strings-shared.js`; ALL their Mongolian and the per-page `mod.*`
+block names are Claude drafts. Probes: `scratchpad/modcheck/` (`site.js` compares every page at
+rest against main, `siteplay.js` moves/resizes by keyboard on every host, checks overlap, axe and
+reload, plus the reader suites). The phone layout is not done (owner: later).
+
 ## Working conventions
 
 - **The owner asks for changes through `.vscode/edit-picker.html`** (2026-12-13, at their request).

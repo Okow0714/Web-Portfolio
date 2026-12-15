@@ -210,7 +210,7 @@ function setGrid(L, sid) {
         }).join('') + '</div>').join('') + '</div>';
     }
     const head = HEAD[isMn() ? 'mn' : 'en'];
-    let g = '<div class="ov2-set"><div class="row hd" aria-hidden="true">' + head.map(h => '<span>' + h + '</span>').join('') + '</div>';
+    let g = '<div class="ov2-set" data-mod="set" data-mod-name="mod.or.set"><div class="row hd" aria-hidden="true">' + head.map(h => '<span>' + h + '</span>').join('') + '</div>';
     for (let r = 0; r < 5; r++) {
         g += '<div class="row">';
         for (let c = 0; c < 11; c++) {
@@ -239,7 +239,7 @@ function specimen(L, s) {
     // the practice lens draws the character stroke by stroke; the other two set it as type
     const glyph = L === 2 ? '<span class="sheet ' + s.cls + '" id="op-model"></span><button type="button" class="ov2-replay" data-act="replay" aria-label="' + esc(O('draw.replay')) + '">↻</button>'
         : '<span class="' + s.cls + '" lang="ja">' + x.g + '</span>';
-    return '<div class="ov2-spec"><div class="glyph t-' + s.id + '">' + glyph + '</div>' +
+    return '<div class="ov2-spec" data-mod="spec" data-mod-name="mod.or.spec"><div class="glyph t-' + s.id + '">' + glyph + '</div>' +
         '<div class="info" aria-live="polite"><div class="ov2-lab">' + lab + '</div><div class="val">' + val + '</div><div class="sub">' + sub + '</div></div></div>';
 }
 
@@ -247,7 +247,7 @@ const FIG = [
     function theory(s) {
         const j = RJ[s.id], rows = REG.slice(1).map((r, i) => [r[j], i + 1]).sort((a, b) => b[0] - a[0]);
         const most = rows[0], least = rows[rows.length - 1], n = Math.round(REG[0][j]);
-        return '<div class="ov2-fig"><div class="ov2-lab">' + O('v.inSentence') + '</div><div class="ov2-sent">' + WORDS.map(w => {
+        return '<div class="ov2-fig" data-mod="fig" data-mod-name="mod.or.fig"><div class="ov2-lab">' + O('v.inSentence') + '</div><div class="ov2-sent">' + WORDS.map(w => {
             const on = WID[w[1]] === s.id;
             return '<span class="w' + (on ? ' on' : '') + '"><span class="' + (on ? s.cls : '') + '" lang="ja">' + w[0] + '</span><small>' + ((isMn() ? w[4] : w[5]) || '&nbsp;') + '</small></span>';
         }).join('') + '</div>' +
@@ -261,7 +261,7 @@ const FIG = [
         const x = cur(s.id), k = s.id === 'k';
         const steps = k ? [[O('v.c.zh'), x.g, '«' + x.mean + '»'], [O('v.c.on'), x.on, O('v.c.onS')], [O('v.c.kun'), x.kun, O('v.c.kunS')]]
             : [[O('v.c.kanji'), x.src, O('v.c.kanjiS')], [O('v.c.man'), x.src, OF('v.c.manS', { r: x.rd })], [sName(s), x.g, O('v.c.' + s.id)]];
-        return '<div class="ov2-fig"><div class="ov2-lab">' + O('v.path') + '</div><div class="ov2-chain">' + steps.map((st, j) =>
+        return '<div class="ov2-fig" data-mod="fig" data-mod-name="mod.or.fig"><div class="ov2-lab">' + O('v.path') + '</div><div class="ov2-chain">' + steps.map((st, j) =>
             (j ? '<span class="arr" aria-hidden="true">→</span>' : '') + '<div class="st' + (j === 2 ? ' end' : '') + '"><span class="lab">' + st[0] + '</span><span class="g' + (j === 2 ? ' ' + s.cls : '') +
             '" lang="ja">' + st[1] + '</span><small>' + st[2] + '</small></div>').join('') + '</div>' +
             '<div class="ov2-lab gap">' + O('v.timeline') + '</div><ol class="ov2-rail">' + ERAS.map((e, j) =>
@@ -269,7 +269,7 @@ const FIG = [
                 '" aria-controls="ov2-erapop"><span class="y">' + e[0] + '</span><i aria-hidden="true"></i><span class="t">' + O('v.era.' + (j + 1)) + '</span></button></li>').join('') + '</ol></div>';
     },
     function practice(s) {
-        return '<div class="ov2-fig ov2-prac"><div><div class="ov2-lab">' + O('v.tryIt') + '</div>' +
+        return '<div class="ov2-fig ov2-prac" data-mod="fig" data-mod-name="mod.or.fig"><div><div class="ov2-lab">' + O('v.tryIt') + '</div>' +
             '<div class="ov2-padbox" id="pr-canvas-wrap"><span class="sheet is-ghost" id="pr-ghost"></span><canvas id="pr-canvas" aria-label="' + esc(O('draw.pad')) + '"></canvas></div>' +
             '<div class="ov2-padbar"><button type="button" class="ov2-btn" data-act="undo">' + O('draw.undo') + '</button><button type="button" class="ov2-btn" data-act="clear">' + O('draw.clear') + '</button></div></div>' +
             '<div><div id="pr-results" aria-live="polite"></div><div id="pr-progress" class="p-' + s.seg + '"></div>' +
@@ -298,8 +298,8 @@ function eraPop(s, stay) {
 function page(L, P, opt) {
     const s = SCR[P];
     return '<header class="ov2-head"><p class="ov2-eye">' + OF('v.eye', { l: lensName(L), n: P + 1 }) + '</p><h1>' + ask(L, s) + '</h1><p class="lead">' + O('v.lead.' + L + s.id) + '</p></header>' +
-        '<div class="ov2-grid"><div class="left">' + specimen(L, s) + setGrid(L, s.id) + (L === 1 && S.era >= 0 ? eraPop(s, opt.eraStay) : '') + '</div>' +
-        '<div class="right">' + FIG[L](s) + '<ol class="ov2-pts">' + PTS[L][s.id].map(p =>
+        '<div class="ov2-grid"><div class="left" data-mod-host="or-left" data-mod-group="origins">' + specimen(L, s) + setGrid(L, s.id) + (L === 1 && S.era >= 0 ? eraPop(s, opt.eraStay) : '') + '</div>' +
+        '<div class="right" data-mod-host="or-right" data-mod-group="origins">' + FIG[L](s) + '<ol class="ov2-pts" data-mod="pts" data-mod-name="mod.or.pts">' + PTS[L][s.id].map(p =>
             '<li><b>' + O('v.pt.' + p[0]) + '</b>' + glossed(p[1], p[3], s.cls) + '<p>' + O(p[2] || 'v.pt.' + p[0] + 'p') + '</p></li>').join('') + '</ol></div></div>';
 }
 

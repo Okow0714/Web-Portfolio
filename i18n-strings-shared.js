@@ -174,4 +174,19 @@ window.I18N_STRINGS = {
     'footer.privacyPolicy': { en: 'Privacy Policy', mn: 'Нууцлалын бодлого' },
     'footer.termsOfService': { en: 'Terms of Service', mn: 'Үйлчилгээний нөхцөл' },
     'footer.contact': { en: 'Contact', mn: 'Холбоо барих' },
+
+    // Arranging a page's blocks (modules.js), on every page that has them. The Mongolian is a
+    // draft by Claude, open to the owner's rewrite. A page may name its own button (the reader's
+    // says "panel", since its button sits on its side panel).
+    'mod.customize': { en: 'Customize this page', mn: 'Хуудсаа тохируулах' },
+    'mod.done': { en: 'Done customizing', mn: 'Тохируулж дууслаа' },
+    'mod.hint': { en: 'Drag a block to move it. Fold, hide or resize it with its buttons.', mn: 'Хэсгийг чирж байрыг нь солино. Товчоор нь хумих, нуух, хэмжээг нь өөрчилж болно.' },
+    'mod.reset': { en: 'Reset', mn: 'Анхны байдалд' },
+    'mod.move': { en: 'Move', mn: 'Зөөх' },
+    'mod.fold': { en: 'Fold', mn: 'Хумих' },
+    'mod.unfold': { en: 'Unfold', mn: 'Дэлгэх' },
+    'mod.hide': { en: 'Hide', mn: 'Нуух' },
+    'mod.show': { en: 'Show', mn: 'Харуулах' },
+    'mod.resize': { en: 'Resize', mn: 'Хэмжээг өөрчлөх' },
+    'mod.paneWidth': { en: 'Side panel width', mn: 'Хажуугийн самбарын өргөн' },
 };

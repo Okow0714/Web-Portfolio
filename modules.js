@@ -16,6 +16,8 @@
 //   data-mod-rank   its default place among the host's blocks (lower first, default 50)
 // Per host, optional:
 //   data-mod-chip="above"  each block's controls sit above it instead of inside its top
+//   data-mod-chip="over"   ... or over its top corner, with no room made for them (a tile whose
+//                          shape must not change, like the home page's seals)
 //   data-mod-bar           this host shows the hint and Reset while editing
 //   data-mod-follow        the host moves into whichever [data-mod-slot="<name>"] is in the view
 //                          on screen, so a block placed in it is there on every view
@@ -23,6 +25,7 @@
 //   data-mod-axes          the axes its blocks may be resized on here (default "wh"): the rail
 //                          sets their width itself, so it allows "h" only
 //   data-mod-pane          "min max": the host itself can be made wider or narrower (the rail)
+//   data-mod-pane-edge     "left": its handle is on its left edge (a column on the right)
 // One [data-mod-toggle] button starts and stops editing for every region at once.
 //
 // A host whose blocks are REBUILT by the page (the reader re-renders its track cards on every
@@ -52,36 +55,73 @@
         eyeOff: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
         w: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M5 5L2 8l3 3M11 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         h: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M5 5l3-3 3 3M5 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        knobs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="mod-ico-edit" d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/><circle class="mod-ico-edit" cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle class="mod-ico-edit" cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path class="mod-ico-done" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/></svg>',
         wh: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M4 9V4h5M12 7v5H7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     };
 
     const regions = [];
-    let editing = false, layer = null, raf = 0;
-    const toggle = document.querySelector('[data-mod-toggle]');
+    let editing = false, layer = null, raf = 0, floatBar = null;
+    // A page with no place of its own for the button gets one fixed to the window's corner. It is
+    // shown only while the page has something to arrange (Kana Origins' dial has nothing).
+    let toggle = document.querySelector('[data-mod-toggle]');
+    const ownFab = !toggle;
+    if (ownFab) {
+        toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'mod-fab';
+        toggle.setAttribute('data-mod-toggle', '');
+        toggle.innerHTML = ICON.knobs;
+        toggle.hidden = true;
+        document.body.appendChild(toggle);
+    }
 
     // Hosts that follow the view go to their slot first, so the region starts from where they are.
     followSlots();
-    const groups = new Map();
-    document.querySelectorAll('[data-mod-host]').forEach(h => {
-        const g = h.dataset.modGroup || h.dataset.modHost;
-        if (!groups.has(g)) groups.set(g, []);
-        groups.get(g).push(h);
-    });
-    groups.forEach((hosts, name) => regions.push(region(name, hosts)));
+    scan();
     labelToggle();
     if (toggle) toggle.addEventListener('click', () => (editing ? stopAll() : startAll()));
     document.addEventListener('sitelangchange', () => {
         labelToggle();
+        labelFloatBar();
         regions.forEach(r => r.relabel());
     });
-    // A view was shown or hidden: the following hosts go with it.
+    // A view was shown or hidden: the following hosts go with it. A page drawn by script (Kana
+    // Origins replaces its whole page on every click) brings new hosts: they become a region.
     let followQueued = false;
     new MutationObserver(() => {
         if (followQueued) return;
         followQueued = true;
-        requestAnimationFrame(() => { followQueued = false; followSlots(); });
-    }).observe(document.querySelector('main') || document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+        requestAnimationFrame(() => { followQueued = false; followSlots(); scan(); });
+    }).observe(document.querySelector('main') || document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     window.KhanModules = { regions, start: startAll, stop: stopAll };
+
+    // Every host on the page, by group. A group whose hosts changed (drawn anew, or gone) gets its
+    // region rebuilt from the saved layout; the layout itself lives in localStorage, not in the
+    // region, so nothing is lost.
+    function scan() {
+        const groups = new Map();
+        document.querySelectorAll('[data-mod-host]').forEach(h => {
+            if (h.closest('.khanjp-ghost, [inert]')) return;
+            const g = h.dataset.modGroup || h.dataset.modHost;
+            if (!groups.has(g)) groups.set(g, []);
+            groups.get(g).push(h);
+        });
+        for (let i = regions.length - 1; i >= 0; i--) {
+            const r = regions[i], now = groups.get(r.name);
+            if (now && now.length === r.hosts.length && now.every((h, k) => h === r.hosts[k])) { groups.delete(r.name); continue; }
+            r.destroy();
+            regions.splice(i, 1);
+        }
+        groups.forEach((hosts, name) => {
+            const r = region(name, hosts);
+            regions.push(r);
+            if (editing) r.start();
+        });
+        if (ownFab) {
+            toggle.hidden = !regions.length;
+            if (!regions.length && editing) stopAll();
+        }
+    }
 
     // A following host lives in the slot of the view that is showing. A view on its way out still
     // carries .hidden while its fade runs, so a slot under .hidden never counts.
@@ -106,6 +146,16 @@
         layer.className = 'mod-layer';
         document.body.appendChild(layer);
         regions.forEach(r => r.start());
+        // No host carries the hint and Reset: they go in a pill beside the corner button.
+        if (!document.querySelector('[data-mod-bar]')) {
+            floatBar = document.createElement('div');
+            floatBar.className = 'mod-bar is-floating';
+            floatBar.innerHTML = '<p class="mod-hint"></p><button type="button" class="mod-reset"></button>';
+            floatBar.querySelector('.mod-reset').addEventListener('click', resetAll);
+            document.body.appendChild(floatBar);
+            labelFloatBar();
+            requestAnimationFrame(() => floatBar && floatBar.classList.add('is-on'));
+        }
         track();
         requestAnimationFrame(() => layer && layer.classList.add('is-on'));
     }
@@ -114,6 +164,9 @@
         labelToggle();
         cancelAnimationFrame(raf);
         regions.forEach(r => r.stop());
+        const fb = floatBar;
+        floatBar = null;
+        if (fb) { fb.classList.remove('is-on'); if (RM()) fb.remove(); else setTimeout(() => fb.remove(), 200); }
         const l = layer;
         layer = null;
         l.classList.remove('is-on');
@@ -121,6 +174,19 @@
         if (toggle) toggle.focus();
     }
     function resetAll() { regions.forEach(r => r.reset()); }
+    // A page that sizes itself from the room it has (Phonetics' tree, Grammar Connect's fold)
+    // measures on a window resize. A block moved or resized changes that room as surely.
+    let relayoutQueued = false;
+    function relayout() {
+        if (relayoutQueued) return;
+        relayoutQueued = true;
+        requestAnimationFrame(() => { relayoutQueued = false; window.dispatchEvent(new Event('resize')); });
+    }
+    function labelFloatBar() {
+        if (!floatBar) return;
+        floatBar.querySelector('.mod-hint').textContent = t('mod.hint', 'Drag a block to move it. Fold, hide or resize it with its buttons.');
+        floatBar.querySelector('.mod-reset').textContent = t('mod.reset', 'Reset');
+    }
 
     // Controls follow their blocks every frame while editing, so they ride every glide and
     // scroll. Above the masthead's bottom edge they are hidden, since the layer is above it.
@@ -213,10 +279,12 @@
         apply(false);
         relabel();
 
-        // While editing, a block is something to arrange, not to use: its clicks go nowhere.
+        // While editing, a block is something to arrange, not to use: its clicks go nowhere, and a
+        // block that is a link is not dragged away by the browser.
         hosts.forEach(h => h.addEventListener('click', e => {
             if (editing && e.target.closest('[data-mod]')) { e.preventDefault(); e.stopPropagation(); }
         }, true));
+        hosts.forEach(h => h.addEventListener('dragstart', e => { if (editing) e.preventDefault(); }));
 
         // ---- state ----
         function blank() {
@@ -238,6 +306,7 @@
             return s0;
         }
         function save() {
+            relayout();
             const any = o => Object.keys(o).some(k => o[k]);
             const plain = hosts.every(h => same(state.order[hostName(h)].filter(byId), DEFAULT[hostName(h)].filter(byId))) &&
                 !any(state.fold) && !any(state.hide) && !any(state.size);
@@ -249,7 +318,7 @@
         function applySize(m) {
             if (drag && drag.m === m) return;
             if (m.dataset.modSized) {
-                ['flex', 'maxWidth', 'height', 'overflow'].forEach(k => { m.style[k] = ''; });
+                ['flex', 'width', 'maxWidth', 'height', 'overflow'].forEach(k => { m.style[k] = ''; });
                 delete m.dataset.modSized;
                 m.classList.remove('has-mod-size');
             }
@@ -257,7 +326,14 @@
             const ax = axes(m);
             if (!s || typeof s !== 'object') return;
             let any = false;
-            if (s.w && ax.includes('w')) { m.style.flex = '0 0 ' + s.w + 'px'; m.style.maxWidth = '100%'; any = true; }
+            if (s.w && ax.includes('w')) {
+                // Along a row the width is the block's flex basis; across a column or a grid it is
+                // its width.
+                if (flowsRow(m.parentElement) && !getComputedStyle(m.parentElement).display.includes('grid')) m.style.flex = '0 0 ' + s.w + 'px';
+                else m.style.width = s.w + 'px';
+                m.style.maxWidth = '100%';
+                any = true;
+            }
             if (s.h && ax.includes('h')) { m.style.height = s.h + 'px'; if ('modScroll' in m.dataset) m.style.overflow = 'auto'; any = true; }
             if (any) { m.dataset.modSized = '1'; m.classList.add('has-mod-size'); }
         }
@@ -480,8 +556,11 @@
                 const r = m.getBoundingClientRect();
                 const kind = h.dataset.axes;
                 let x = r.right - h.offsetWidth / 2, y = r.top + r.height / 2 - h.offsetHeight / 2;
+                // A block holding blocks has their controls down its middle: its handle goes low.
+                if (kind === 'w' && m.hasAttribute('data-mod-host')) y = r.bottom - h.offsetHeight - 14;
                 if (kind === 'h') { x = r.left + r.width / 2 - h.offsetWidth / 2; y = r.bottom - h.offsetHeight / 2; }
                 if (kind === 'wh') { x = r.right - h.offsetWidth + 6; y = r.bottom - h.offsetHeight + 6; }
+                if (kind === 'pane' && m.dataset.modPaneEdge === 'left') x = r.left - h.offsetWidth / 2;
                 // The panel's handle sits on its divider at the middle of the part on screen.
                 if (kind === 'pane') {
                     const lo = Math.max(r.top, top) + 140, hi = Math.min(r.bottom, window.innerHeight) - 40;
@@ -530,8 +609,11 @@
                 const room = m.parentElement.getBoundingClientRect().width;
                 w = Math.max(lo, Math.min(hi, room, w));
                 if (!free) {
-                    const near = sibs.map(o => o.width).find(v => Math.abs(v - w) < SNAP);
-                    if (near) { w = near; snapped = true; }
+                    // A neighbour's width, or a half or third of the row (so two or three share it).
+                    const g = parseFloat(getComputedStyle(m.parentElement).columnGap) || 0;
+                    const shares = flowsRow(m.parentElement) ? [(room - g) / 2, (room - 2 * g) / 3] : [];
+                    const near = sibs.map(o => o.width).concat(shares).find(v => Math.abs(v - w) < SNAP * 1.5);
+                    if (near) { w = Math.floor(near); snapped = true; }
                 }
                 s.w = Math.round(w);
             }
@@ -607,9 +689,12 @@
                 const dw = { ArrowLeft: -d, ArrowRight: d }[e.key], dh = { ArrowUp: -d, ArrowDown: d }[e.key];
                 if ((dw && !ax.includes('w')) || (dh && !ax.includes('h')) || (!dw && !dh)) return;
                 e.preventDefault();
+                // From the size it was given, not the size it is drawn at: a transition (the site's
+                // reduced-motion rule leaves a 0.01ms one on everything) can lag a frame behind.
                 const r = m.getBoundingClientRect();
+                const had = state.size[sizeKey(m)] || {};
                 m._modContentH = contentHeight(m);
-                resizeTo(m, ax, dw ? r.width + dw : null, dh ? r.height + dh : null, true);
+                resizeTo(m, ax, dw ? (had.w || r.width) + dw : null, dh ? (had.h || r.height) + dh : null, true);
                 save();
             });
             return h;
@@ -631,7 +716,8 @@
                 h.setPointerCapture(e.pointerId);
                 const w0 = host.getBoundingClientRect().width, x0 = e.clientX;
                 document.documentElement.classList.add('mod-sizing', 'mod-sizing-w');
-                const move = ev => showReadout(ev.clientX, ev.clientY, setW(w0 + ev.clientX - x0), null, false);
+                const sign = host.dataset.modPaneEdge === 'left' ? -1 : 1;
+                const move = ev => showReadout(ev.clientX, ev.clientY, setW(w0 + sign * (ev.clientX - x0)), null, false);
                 const up = () => {
                     h.removeEventListener('pointermove', move);
                     h.removeEventListener('pointerup', up);
@@ -651,7 +737,7 @@
                 const d = { ArrowLeft: -20, ArrowRight: 20 }[e.key];
                 if (!d) return;
                 e.preventDefault();
-                setW(host.getBoundingClientRect().width + d);
+                setW(host.getBoundingClientRect().width + (host.dataset.modPaneEdge === 'left' ? -d : d));
                 save();
             });
             return h;
@@ -661,6 +747,11 @@
         function onDown(e, forced) {
             if (e.button !== 0 || drag) return;
             const m = forced || e.currentTarget;
+            // A block inside a block (the game's side column is both): the innermost one moves.
+            if (!forced) {
+                if (e.__modTaken) return;
+                e.__modTaken = true;
+            }
             const r = m.getBoundingClientRect();
             drag = { m, id: m.dataset.mod, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, live: false, pid: e.pointerId, last: null, w: r.width, origin: m.parentElement };
             window.addEventListener('pointermove', onMove);
@@ -669,7 +760,8 @@
         }
         function flowsRow(h) {
             const cs = getComputedStyle(h);
-            return cs.display.includes('flex') && cs.flexDirection.startsWith('row');
+            // A grid fills its rows left to right, so it reads like a row too.
+            return cs.display.includes('grid') || (cs.display.includes('flex') && cs.flexDirection.startsWith('row'));
         }
         function target(on) { hosts.forEach(h => h.classList.toggle('is-mod-target', h === on)); }
         function onMove(e) {
@@ -753,6 +845,10 @@
             save();
         }
 
-        return { start, stop, reset, relabel, place };
+        function destroy() {
+            if (editing) stop();
+            watches.forEach(w => w.disconnect());
+        }
+        return { name: NAME, hosts, start, stop, reset, relabel, place, destroy };
     }
 })();

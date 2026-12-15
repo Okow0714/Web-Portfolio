@@ -14,6 +14,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modules.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="tutorial.css">
     <link rel="stylesheet" href="fonts/fonts.css">
@@ -338,8 +339,8 @@
                     <button class="auth-btn" type="button" onclick="document.getElementById('auth-login-btn').click()" data-i18n="auth.logIn">Log In</button>
                 </section>
 
-                <div id="dash-content" class="hidden" style="display:flex; flex-direction:column; gap:36px;">
-                    <section class="dash-profile">
+                <div id="dash-content" class="hidden" data-mod-host="dash" style="display:flex; flex-direction:column; gap:36px;">
+                    <section class="dash-profile" data-mod="profile" data-mod-name="mod.dash.profile" data-mod-resize="w" data-mod-w="320 1080">
                         <div class="dash-avatar" id="dash-avatar"></div>
                         <div>
                             <div class="dash-profile-name-row">
@@ -358,7 +359,7 @@
                         </div>
                     </section>
 
-                    <section class="dash-score-card">
+                    <section class="dash-score-card" data-mod="score" data-mod-name="dash.yourScore" data-mod-resize="wh" data-mod-w="320 1080">
                         <div class="dash-score-top">
                             <span class="dash-score-label" data-i18n="dash.yourScore">Your Score</span>
                             <span class="dash-score-value"><span id="dash-score-total">0</span> <span>/ 3000</span></span>
@@ -379,7 +380,7 @@
                         <p class="dash-score-note" id="dash-users-counted"></p>
                     </section>
 
-                    <section class="dash-streak hidden" id="dash-streak">
+                    <section class="dash-streak hidden" id="dash-streak" data-mod="streak" data-mod-name="dash.streak.title" data-mod-resize="wh" data-mod-w="320 1080">
                         <div class="dash-streak-head">
                             <div>
                                 <h2 class="dash-streak-title" data-i18n="dash.streak.title">Study streak</h2>
@@ -390,7 +391,7 @@
                         <div class="dash-streak-strip" id="dash-streak-strip" aria-hidden="true"></div>
                     </section>
 
-                    <section class="dash-due hidden" id="dash-due" aria-live="polite">
+                    <section class="dash-due hidden" id="dash-due" aria-live="polite" data-mod="due" data-mod-name="dash.due.title" data-mod-resize="wh" data-mod-w="320 1080">
                         <div class="dash-due-num" id="dash-due-count">0</div>
                         <div class="dash-due-text">
                             <h2 class="dash-due-title" data-i18n="dash.due.title">Due for review</h2>
@@ -400,8 +401,8 @@
                         <a class="dash-due-btn hidden" id="dash-due-btn" href="game.html?review=1" data-i18n="dash.due.cta">Review now →</a>
                     </section>
 
-                    <section class="dash-tools">
-                        <a class="dash-tool-card" href="game.html">
+                    <section class="dash-tools" data-mod="tools" data-mod-name="mod.dash.tools" data-mod-host="dash-tools" data-mod-chip="above" data-mod-resize="w" data-mod-w="320 1080">
+                        <a class="dash-tool-card" href="game.html" data-mod="game" data-mod-name="dash.tools.game" data-mod-can="move hide">
                             <div class="dash-tool-head">
                                 <span class="dash-tool-glyph" aria-hidden="true"><svg class="dash-tool-ico" aria-hidden="true"><use href="#t-wordmatch"/></svg></span>
                                 <h2 class="dash-tool-name" data-i18n="dash.tools.game">Word Match</h2>
@@ -410,7 +411,7 @@
                             <div class="dash-tool-track"><div class="dash-tool-fill" id="dash-game-fill" style="width:0%"></div></div>
                             <span class="dash-tool-cta" data-i18n="dash.continue">Continue →</span>
                         </a>
-                        <a class="dash-tool-card" href="grammar.html">
+                        <a class="dash-tool-card" href="grammar.html" data-mod="grammar" data-mod-name="dash.tools.grammar" data-mod-can="move hide">
                             <div class="dash-tool-head">
                                 <span class="dash-tool-glyph" aria-hidden="true"><svg class="dash-tool-ico" aria-hidden="true"><use href="#t-grammar"/></svg></span>
                                 <h2 class="dash-tool-name" data-i18n="dash.tools.grammar">Grammar Connect</h2>
@@ -419,7 +420,7 @@
                             <div class="dash-tool-track"><div class="dash-tool-fill" id="dash-grammar-fill" style="width:0%"></div></div>
                             <span class="dash-tool-cta" data-i18n="dash.continue">Continue →</span>
                         </a>
-                        <a class="dash-tool-card" href="reading.html">
+                        <a class="dash-tool-card" href="reading.html" data-mod="reading" data-mod-name="dash.tools.reading" data-mod-can="move hide">
                             <div class="dash-tool-head">
                                 <span class="dash-tool-glyph" aria-hidden="true"><svg class="dash-tool-ico" aria-hidden="true"><use href="#t-reader"/></svg></span>
                                 <h2 class="dash-tool-name" data-i18n="dash.tools.reading">Dokkai Reader</h2>
@@ -430,7 +431,7 @@
                         </a>
                     </section>
 
-                    <section class="dash-missed" id="dash-missed">
+                    <section class="dash-missed" id="dash-missed" data-mod="missed" data-mod-name="dash.missed.h" data-mod-resize="wh" data-mod-w="320 1080" data-mod-scroll>
                         <h2 data-i18n="dash.missed.h">Words you keep missing</h2>
                         <p class="dash-missed-sub" data-i18n="dash.missed.sub">Counted from every wrong pair in Word Match and every word skipped in Dokkai Reader. Grammar has its own list below.</p>
                         <p class="dash-missed-empty" id="dash-missed-empty" data-i18n="dash.missed.empty">Nothing here yet. Play a level and anything you trip over will show up.</p>
@@ -438,7 +439,7 @@
                         <a class="dash-missed-practise hidden" id="dash-missed-practise" href="game.html?review=1" data-i18n="dash.missed.practise">Practise these in Word Match &rarr;</a>
                     </section>
 
-                    <section class="dash-missed" id="dash-grammar-missed">
+                    <section class="dash-missed" id="dash-grammar-missed" data-mod="gmissed" data-mod-name="dash.gmissed.h" data-mod-resize="wh" data-mod-w="320 1080" data-mod-scroll>
                         <h2 data-i18n="dash.gmissed.h">Grammar you keep missing</h2>
                         <p class="dash-missed-sub" data-i18n="dash.gmissed.sub">Counted per grammar point, not per sentence — every sentence teaching 〜ざるをえない counts toward the same one.</p>
                         <p class="dash-missed-empty" id="dash-gmissed-empty" data-i18n="dash.gmissed.empty">Nothing here yet. Play a Grammar Connect level and anything you trip over will show up.</p>
@@ -446,7 +447,7 @@
                         <a class="dash-missed-practise hidden" id="dash-gmissed-practise" href="grammar.html?review=1" data-i18n="dash.gmissed.practise">Drill these in Grammar Connect →</a>
                     </section>
 
-                    <section class="dash-account-card">
+                    <section class="dash-account-card" data-mod="account" data-mod-name="dash.accountTitle" data-mod-resize="w" data-mod-w="320 1080">
                         <div>
                             <h2 data-i18n="dash.accountTitle">Account settings</h2>
                             <p data-i18n="dash.accountBody">Your email, language, and account deletion are managed from the account menu. Password resets go through "Forgot password?" on the log-in screen.</p>
@@ -566,6 +567,7 @@
     <script src="shared-utils.js"></script>
     <script src="auth-shared.js"></script>
     <script src="progress-shared.js"></script>
+    <script src="modules.js"></script>
     <script src="dashboard.js"></script>
     <script src="tutorial.js"></script>
     <script src="pwa-register.js"></script>

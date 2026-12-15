@@ -1,6 +1,9 @@
 // Phonetics Family (phonetics.html)-specific translation strings. Extends window.I18N_STRINGS,
 // which i18n-strings-shared.js must have already created (loaded first in phonetics.html).
 Object.assign(window.I18N_STRINGS, {
+    // The tree and its member panel, named while they are arranged (modules.js). Drafts by Claude.
+    'mod.ph.tree': { en: 'Family tree', mn: 'Бүлгийн мод' },
+    'mod.ph.member': { en: 'Picked kanji', mn: 'Сонгосон ханз' },
     'phonetics.titleMain': { en: 'Phonetics Family', mn: 'Дуудлагын бүлэг' },
     // The speaker reads out its own step, since the icon's four states are only
     // distinguishable to someone who can see them.

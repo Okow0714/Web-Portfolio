@@ -1497,3 +1497,29 @@ body:has(.dictionary-main) .container {
         font-size: var(--fs-12);
     }
 }
+
+/* ---------------------------------------------------------------------
+   ARRANGING THE SIDE COLUMN (modules.js, modules.css)
+   The picked word and the recent searches can swap places, fold and be made taller; the column
+   itself is made wider or narrower by its left edge, and the list takes what is left.
+   --------------------------------------------------------------------- */
+body:has(.dictionary-main) {
+    --mod-surface: light-dark(#faf7ef, #1e1b15);
+    --mod-surface-alt: light-dark(#eae6de, #262117);
+    --mod-border: light-dark(#e0d8c3, #332e22);
+    --mod-border-strong: light-dark(#b9ae94, #5a5140);
+    --mod-ink-primary: light-dark(#3a352c, #ece6d8);
+    --mod-ink-secondary: light-dark(#635d4f, #bdb5a3);
+    --mod-ink-muted: light-dark(#6f6651, #9a9280);
+    --mod-accent: light-dark(#a94b2b, #e0906c);
+    --mod-accent-dark: light-dark(#262421, #f0ebdd);
+    --mod-accent-tint: light-dark(#f6e8de, #33231b);
+    --mod-page: light-dark(#eee8da, #14120e);
+}
+@media (min-width: 901px) {
+    .dict-layout:has(> .dict-aside.has-pane-w) { grid-template-columns: minmax(0, 1fr) auto; }
+    .dict-aside.has-pane-w { width: var(--mod-pane-w); }
+}
+/* While the column is arranged it does not scroll itself: its blocks' controls sit outside it. */
+.dict-aside.is-mod-editing { overflow: visible; max-height: none; padding-top: 4px; }
+.dict-aside > [data-mod].has-mod-size { overflow-y: auto; }

@@ -1364,38 +1364,8 @@ html[data-contrast="darker"] .site-footer {
 /* ---- the level row: the pack can be made wider or narrower, the panel takes the rest ---- */
 .level-pack { max-width: 100%; }
 
-/* ---- folded and hidden, at rest ---- */
-[data-mod].is-mod-folded:not(.has-mod-fold) > * { display: none !important; }
-[data-mod].is-mod-folded:not(.has-mod-fold)::before {
-    content: attr(data-mod-title);
-    display: block;
-    font-size: var(--fs-12);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-:not(.is-mod-editing) > [data-mod].is-mod-hidden { display: none; }
-
-/* ---- editing ---- */
-.is-mod-editing { --mod-chip-h: 34px; }
-.is-mod-editing > [data-mod] {
-    position: relative;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    outline: 1px dashed var(--border-strong);
-    outline-offset: 8px;
-}
-.is-mod-editing > [data-mod] > * { pointer-events: none; }
-/* Scrolled to after a keyboard move: clear of the fixed masthead, with its controls above it. */
-.is-mod-editing > [data-mod] { scroll-margin-top: 120px; scroll-margin-bottom: 24px; }
-/* Room for the block's controls above its content, so they never cover what they control. */
-.is-mod-editing:not([data-mod-chip="above"]) > [data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); }
-.is-mod-editing[data-mod-chip="above"] > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
-/* ... and below it, for a handle on its bottom edge. */
-.is-mod-editing > [data-mod].has-mod-h { padding-bottom: 24px; }
-.is-mod-editing > [data-mod].is-mod-hidden { opacity: 0.42; }
+/* ---- editing, the reader's own ----
+   A volume does not lift under the pointer while it is being arranged. */
 .is-mod-editing .track-card:hover { transform: none; }
 /* The rail's dividers: the dashed box is the edge now. Coloured out, not removed. */
 .reading-rail.is-mod-editing > [data-mod] { border-top-color: transparent; border-radius: 10px; }
@@ -1408,107 +1378,6 @@ html[data-contrast="darker"] .site-footer {
     text-transform: uppercase;
     color: var(--text-muted);
 }
-.is-mod-editing > [data-mod].is-mod-dragging {
-    z-index: 5;
-    cursor: grabbing;
-    transition: none !important;
-    background-color: var(--bg-surface);
-    outline: 2px solid var(--accent);
-    box-shadow: 0 16px 34px light-dark(rgba(60, 20, 50, 0.2), rgba(0, 0, 0, 0.55));
-}
-html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
-html.mod-sizing, html.mod-sizing * { cursor: ew-resize !important; user-select: none; }
-
-.mod-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--bg-surface-alt);
-    opacity: 0;
-    transition: opacity var(--dur-2, 0.22s);
-}
-.mod-bar.is-on { opacity: 1; }
-.mod-hint { margin: 0; flex: 1; font-size: var(--fs-12); line-height: 1.45; color: var(--text-secondary); }
-.mod-reset {
-    flex: none;
-    padding: 7px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    font-size: var(--fs-12);
-    font-weight: 600;
-    cursor: pointer;
-}
-.mod-reset:hover { border-color: var(--accent); color: var(--accent); }
-
-/* One layer on <body> for every control, above the page and below the masthead's own menus
-   (which are hidden by track() anyway when a block scrolls under the masthead). */
-.mod-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 950;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--dur-2, 0.22s);
-}
-.mod-layer.is-on { opacity: 1; }
-.mod-chip, .mod-size {
-    position: absolute;
-    top: 0;
-    left: 0;
-    pointer-events: auto;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-    box-shadow: 0 2px 6px light-dark(rgba(60, 20, 50, 0.12), rgba(0, 0, 0, 0.4));
-}
-.mod-chip { display: flex; gap: 2px; padding: 2px; border-radius: 9px; }
-.mod-chip button, .mod-size {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    cursor: pointer;
-}
-.mod-chip button {
-    width: 30px;
-    height: 28px;
-    border: 0;
-    border-radius: 7px;
-    background: none;
-    color: inherit;
-}
-.mod-chip button svg { width: 16px; height: 16px; }
-.mod-chip button:hover { background: var(--bg-surface-alt); color: var(--accent); }
-.mod-chip button:focus-visible, .mod-size:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.mod-chip .mod-grip { cursor: grab; touch-action: none; }
-.mod-chip .mod-fold[aria-pressed="true"] svg { transform: rotate(-90deg); }
-.mod-chip .mod-hide[aria-pressed="true"] { color: var(--accent); }
-.mod-size { width: 22px; height: 46px; border-radius: 11px; cursor: ew-resize; touch-action: none; }
-.mod-size.is-h { width: 46px; height: 22px; cursor: ns-resize; }
-.mod-size[hidden] { display: none; }
-.mod-size.is-wh { width: 26px; height: 26px; border-radius: 8px; cursor: nwse-resize; }
-.mod-size.is-pane { height: 56px; }
-html.mod-sizing, html.mod-sizing * { user-select: none; }
-html.mod-sizing-w, html.mod-sizing-w * { cursor: ew-resize !important; }
-html.mod-sizing-h, html.mod-sizing-h * { cursor: ns-resize !important; }
-html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
-.mod-readout {
-    position: absolute; top: 0; left: 0;
-    padding: 3px 8px; border-radius: 6px;
-    background: var(--text-primary); color: var(--bg-surface);
-    font: 600 var(--fs-12) / 1.4 var(--font-body, inherit);
-    font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap;
-}
-.mod-readout.is-snap { background: var(--accent); color: #fff; }
-.mod-guide { position: absolute; top: 0; left: 0; border-top: 1px dashed var(--accent); pointer-events: none; }
-
-/* ---- a block given a size of its own ---- */
-/* Its own height wins over the caps the layout gives it, and it is not stretched by its row. */
-[data-mod].has-mod-size { max-height: none; box-sizing: border-box; }
 .track-grid > [data-mod].has-mod-size,
 .stage-zone > [data-mod].has-mod-size { align-self: flex-start; }
 /* What a block holds follows its size: a volume keeps its bar and count on its floor and its
@@ -1521,12 +1390,4 @@ html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
 /* The side panel made wider or narrower by its divider (an emptied panel still narrows). */
 @media (min-width: 901px) {
     .reading-rail.has-pane-w { flex: 0 0 var(--mod-pane-w); max-width: none; min-width: 0; }
-}
-.mod-size svg { width: 14px; height: 14px; }
-.mod-size:hover { color: var(--accent); border-color: var(--accent); }
-
-@media (max-width: 900px) {
-    .is-mod-editing { --mod-chip-h: 46px; }
-    .mod-chip button { width: 40px; height: 40px; }
-    .mod-bar { flex: 1 1 100%; }
 }
