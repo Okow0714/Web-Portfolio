@@ -279,7 +279,9 @@ function run(tk) {
     // JMdict files いい (good) as an entry of its own with no kanji, and 良い under よい, so nothing
     // above learns that a phone writes the いい of 気持ちのいい as 良い -- which Google does, every
     // time (found by replaying its real transcripts). Added by hand, merged with anything found.
-    const MANUAL = { 'いい|いい': ['良い', 'よい', '好い'] };
+    // ともに is a particle phrase to kuromoji and so gets nothing above, but Google writes と共に (real
+    // speakers, FLEURS, 2026-12-15).
+    const MANUAL = { 'いい|いい': ['良い', 'よい', '好い'], 'ともに|ともに': ['共に'], 'とともに|とともに': ['と共に'] };
     for (const [k, v] of Object.entries(MANUAL)) alts[k] = [...new Set([...(alts[k] || []), ...v])];
 
     // ---- write reading-alts.js ----

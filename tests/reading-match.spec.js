@@ -7,6 +7,7 @@
 //   - numbers in digits (一度や二度 as 1度や2度)
 //   - an all-kana sentence opening with the kana the last one ended on (…てい/ました then いまは),
 //     whose い was eaten as a "repeat" of the previous word
+//   - two misheard words in one sentence, which lost the rest of it (real speakers, FLEURS)
 // and one guard the other way: a particle must never gain a kanji spelling (は as 羽, て as 手),
 // or it finds itself inside the next word (手伝って) and drags the cursor on.
 module.exports = async function run(page, assert, baseUrl) {
@@ -81,6 +82,21 @@ module.exports = async function run(page, assert, baseUrl) {
         assert.deepStrictEqual(extra, [], `${key}: words Google heard correctly were filed as skipped`);
     }
 
+    // TWO MISHEARD WORDS IN ONE SENTENCE, the shape real speakers produced most often (Google's
+    // FLEURS recordings, 2026-12-15: 「ラッカ・シンが…バジャンを歌いました」 heard 「落下 神が…パジャマを
+    // 歌いました」). The first miss and the jump past it used the match's whole gap allowance, so it
+    // stopped at the second and the rest of the sentence, heard perfectly, was lost.
+    await page.goto(`${baseUrl}/reading.html?text=foundation-l9-2`);
+    await page.waitForFunction(() => document.querySelectorAll('#reader-passage .reader-word').length > 0);
+    await page.evaluate(() => document.getElementById('reader-mic-btn').click());
+    await page.waitForFunction(() => window.__rec && window.__rec.started);
+    await page.evaluate(() => window.__say('毎日億まで働いていた同僚が最近は停止に帰るようになりました'));
+    const twice = await page.evaluate(() => ({ cur: window.__cursor(),
+        skipped: [...document.querySelectorAll('#skipped-list li')].map(li => li.textContent.trim()) }));
+    assert.ok(twice.cur >= 20, `two misheard words (遅く, 定時) stopped the reader at word ${twice.cur} of the sentence's 20`);
+    assert.deepStrictEqual(twice.skipped.map(s => s.slice(0, 2)).sort(), ['定時', '遅く'].sort(),
+        `only the two misheard words may be filed as skipped, got: ${twice.skipped.join(', ')}`);
+
     // A QUIET PC MICROPHONE: the voice gate hears nothing (a silent stream) while the recognizer
     // hears the reader perfectly. The first sentence must count -- it used to be thrown away, and
     // the second too, before the gate stood down -- while a stray syllable, which is what a cough
@@ -108,5 +124,5 @@ module.exports = async function run(page, assert, baseUrl) {
     const alts = await page.evaluate(() => READING_ALTS);
     for (const p of ['は|は', 'て|て', 'に|に', 'を|を', 'が|が', 'ました|ました', 'い|い', 'です|です'])
         assert.ok(!alts[p], `the grammar piece ${p.split('|')[0]} must have no other spelling, has ${alts[p]}`);
-    console.log(`      reader matcher: homophones, kana-as-kanji, digits, all-kana repeats and 2 passages of real recognizer output all followed; ${Object.keys(alts).length} words carry other spellings, no particle does`);
+    console.log(`      reader matcher: homophones, kana-as-kanji, digits, all-kana repeats, two misheard words in one sentence and 2 passages of real recognizer output all followed; ${Object.keys(alts).length} words carry other spellings, no particle does`);
 };

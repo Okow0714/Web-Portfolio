@@ -1449,6 +1449,17 @@ function onSpeechResult(event) {
     if (matchPos === -1) return;
     recordUnheardBefore(matchPos, chunks);
     advanceTo(matchPos + 1);
+    // A SECOND MISHEARD WORD IN ONE PHRASE (2026-12-15, found on real people's recordings, FLEURS).
+    // 「ラッカ・シンが先頭に立ってバジャンを歌いました」 heard as 「落下 神が先頭に立ってパジャマを歌いました」:
+    // the first name and the jump past it spent the gap allowance, the match stopped at 立って, and
+    // 「を歌いました」, heard perfectly, was later filed as skipped. So a committed phrase is followed on
+    // past the word it stopped at, as long as what comes after it still reads as a run.
+    for (let more = 0; isFinal && more < 3 && currentIdx < words.length; more++) {
+        const next = matchFromNextSentence(chunks[0]);
+        if (next === -1) break;
+        recordUnheardBefore(next, chunks);
+        advanceTo(next + 1);
+    }
 }
 
 // CATCHING UP TO THE READER (2026-12-15). A word the recognizer writes some other way near the end
@@ -1505,7 +1516,10 @@ function matchFromNextSentence(fullText) {
         if (!head) continue;
         const positions = nextWordPositions(s, READ_AHEAD_WORDS);
         const pos = matchTranscript(text.slice(head.at), positions, true);
-        if (pos !== -1 && positions.indexOf(pos) + 1 >= CATCH_UP_WORDS) return pos;
+        // The last words of a passage cannot make a run of three: there, two reaching its end will do
+        // (「様相を呈し始めます」 heard 「様相を呈示 始めます」 left the reader one word from the end).
+        const run = positions.indexOf(pos) + 1;
+        if (pos !== -1 && (run >= CATCH_UP_WORDS || (run >= 2 && firstNonSymbolIndex(words, pos + 1) >= words.length))) return pos;
     }
     return -1;
 }
