@@ -379,7 +379,7 @@
                  swaps. The skipped-word list lives here rather than inside the reader, so the
                  words you could not pronounce are still on screen when you come back to pick
                  the next level. -->
-            <aside class="reading-rail" data-mod-host="reading-rail" data-mod-bar>
+            <aside class="reading-rail" data-mod-host="reading-rail" data-mod-group="reading-side" data-mod-bar>
                 <div class="rail-head">
                     <span class="rail-seal" aria-hidden="true"><svg class="seal-mark" aria-hidden="true"><use href="#i-reader"/></svg></span>
                     <span class="rail-head-text">
@@ -421,6 +421,10 @@
                     <!-- The mic line is NOT a description and stays: it is the one thing a
                          visitor has to know BEFORE pressing anything, since the page does not
                          work at all in a browser without speech recognition. -->
+                    <!-- Where the rail's blocks can be put in the stage (modules.js). Each view has the
+                         same two slots; the two drop areas move into the view on screen, so a block put
+                         there is on every view. Empty, an area takes no space. -->
+                    <div class="stage-slot" data-mod-slot="stage-top"><div class="stage-zone" data-mod-host="stage-top" data-mod-group="reading-side" data-mod-follow data-mod-drop="mod.dropHere"></div></div>
                     <h2 class="sr-only" data-i18n="reading.tracks">Зам</h2>
                     <div class="track-grid" id="track-grid" data-mod-host="reading-tracks">
                         <!-- The two notices, as a margin note beside the volumes (renderTrackSelect puts the
@@ -433,6 +437,7 @@
                             <p id="reading-guest-hint" class="reading-guest-hint hidden" data-i18n="reading.guestHint">Дуусгасан текстүүдээ хадгалахын тулд нэвтэрнэ үү.</p>
                         </aside>
                     </div>
+                    <div class="stage-slot" data-mod-slot="stage-bottom"><div class="stage-zone" data-mod-host="stage-bottom" data-mod-group="reading-side" data-mod-follow data-mod-drop="mod.dropHere"></div></div>
                 </section>
 
                 <!-- Level select. The level's three texts open BESIDE the pentagons, not on a
@@ -445,6 +450,7 @@
                     </nav>
                     <h2 class="reading-title" data-i18n="reading.pickLevel">Шатаа сонгоно уу</h2>
                     <p class="reading-subtitle" data-i18n="reading.pickLevelSub">Шат бүр гурван текст. Гурвуулангаа дуусгавал дараагийн таван өнцөгт нээгдэнэ.</p>
+                    <div class="stage-slot" data-mod-slot="stage-top"></div>
                     <div class="level-row" data-mod-host="reading-levels">
                         <div class="level-pack" data-mod="pack" data-mod-name="mod.pack" data-mod-can="move size" data-mod-size="300 600">
                             <div id="reading-level-grid" class="pent-grid"></div>
@@ -455,6 +461,7 @@
                             <div class="text-list" id="text-list"></div>
                         </section>
                     </div>
+                    <div class="stage-slot" data-mod-slot="stage-bottom"></div>
                 </section>
 
                 <!-- Reader -->
@@ -464,6 +471,7 @@
                         <div class="reader-title" id="reader-title"></div>
                         <div class="reader-progress" id="reader-progress"></div>
                     </div>
+                    <div class="stage-slot" data-mod-slot="stage-top"></div>
                     <div class="reader-body">
                         <div class="reader-passage-wrap">
                             <p id="reader-passage" class="reader-passage"></p>
@@ -474,6 +482,7 @@
                             </div>
                         </div>
                     </div>
+                    <div class="stage-slot" data-mod-slot="stage-bottom"></div>
                     <div class="reader-controls">
                         <button id="reader-mic-btn" class="auth-btn" type="button"><span aria-hidden="true">&#127908;</span> <span data-i18n="reading.startReading">Унших эхлэх</span></button>
                         <button id="reader-skip-btn" class="ghost-btn" type="button"><span data-i18n="reading.skipWord">Үг алгасах</span> <span aria-hidden="true">&rarr;</span></button>

@@ -1303,6 +1303,64 @@ html[data-contrast="darker"] .site-footer {
 .reading-rail > .rail-skipped[data-mod] { flex: 0 1 auto; }
 .reading-rail > .rail-foot.is-mod-last { margin-top: auto; }
 
+/* ---- the stage's two drop areas: the rail's blocks, set out in the stage ----
+   One above the view's main content and one below it, on every view (modules.js moves them into
+   the slots of the view on screen). Empty and at rest an area is not drawn at all, so the page is
+   unchanged until something is put there. A block in the stage stops being a rail row and
+   becomes a card in the stage's own material, and several sit side by side: the rail's narrow
+   column was the only reason they were stacked. */
+.stage-zone { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; }
+.stage-zone:not(.has-mods):not(.is-mod-editing) { display: none; }
+[data-mod-slot="stage-top"] > .stage-zone { margin: 22px 0 4px; }
+[data-mod-slot="stage-bottom"] > .stage-zone { margin-top: 30px; }
+.stage-zone > .rail-block[data-mod],
+.stage-zone > .rail-foot[data-mod] {
+    flex: 1 1 250px;
+    max-width: 440px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+/* The microphone line is one short status: a pill, not a card. */
+.stage-zone > .rail-foot[data-mod] { flex: 0 0 auto; align-self: center; padding: 10px 18px; border-radius: 999px; }
+.stage-zone > .rail-skipped[data-mod] { max-height: 320px; overflow-y: auto; }
+
+/* Editing: an area is a dashed target, labelled while it is empty, lit while a block is over it. */
+.stage-zone.is-mod-editing {
+    min-height: 92px;
+    padding: 16px;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 12px;
+    transition: background-color var(--dur-1, 0.12s), border-color var(--dur-1, 0.12s);
+}
+.stage-zone.is-mod-editing:not(.has-mods)::before {
+    content: attr(data-mod-drop-label);
+    margin: auto;
+    font-size: var(--fs-14);
+    color: var(--text-muted);
+}
+.stage-zone.is-mod-target { border-color: var(--accent); background: var(--accent-tint); }
+.reading-rail.is-mod-target { background-color: var(--bg-surface-alt); }
+.stage-zone.is-mod-editing > .rail-foot[data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); border-radius: 14px; }
+
+/* ---- an emptied rail steps aside ----
+   With every block moved into the stage (or hidden), a 300px column of nothing is left. It narrows
+   to the seal alone, and the knob stays on its edge; the stage takes the width back. While
+   editing it keeps its width, so there is somewhere to drag a block home to. Desktop only: on a
+   phone the rail is a row under the stage, not a column. */
+@media (min-width: 901px) {
+    .reading-rail:not(.is-mod-editing):not(:has(> [data-mod]:not(.is-mod-hidden))) {
+        flex: 0 0 auto;
+        min-width: 0;
+        max-width: none;
+        width: 92px;
+    }
+    .reading-rail:not(.is-mod-editing):not(:has(> [data-mod]:not(.is-mod-hidden))) .rail-head-text { display: none; }
+}
+
 /* ---- the level row: the pack can be made wider or narrower, the panel takes the rest ---- */
 .level-pack { max-width: 100%; }
 
@@ -1330,6 +1388,8 @@ html[data-contrast="darker"] .site-footer {
     outline-offset: 8px;
 }
 .is-mod-editing > [data-mod] > * { pointer-events: none; }
+/* Scrolled to after a keyboard move: clear of the fixed masthead, with its controls above it. */
+.is-mod-editing > [data-mod] { scroll-margin-top: 120px; scroll-margin-bottom: 24px; }
 /* Room for the block's controls above its content, so they never cover what they control. */
 .is-mod-editing:not([data-mod-chip="above"]) > [data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); }
 .is-mod-editing[data-mod-chip="above"] > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
@@ -1337,8 +1397,8 @@ html[data-contrast="darker"] .site-footer {
 .is-mod-editing .track-card:hover { transform: none; }
 /* The rail's dividers: the dashed box is the edge now. Coloured out, not removed. */
 .reading-rail.is-mod-editing > [data-mod] { border-top-color: transparent; border-radius: 10px; }
-.reading-rail.is-mod-editing > [data-mod].rail-block:empty { display: block; min-height: 18px; }
-.reading-rail.is-mod-editing > [data-mod].rail-block:empty::before {
+.is-mod-editing > [data-mod].rail-block:empty { display: block; min-height: 18px; }
+.is-mod-editing > [data-mod].rail-block:empty::before {
     content: attr(data-mod-title);
     font-size: var(--fs-12);
     font-weight: 600;

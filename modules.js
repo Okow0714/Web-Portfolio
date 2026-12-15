@@ -1,17 +1,24 @@
 // modules.js -- let a visitor rearrange, fold, hide and resize the blocks of a page.
 //
-// TRIAL (branch try/modular-reader). Any element with data-mod-host="<name>" is a region; each
-// child with data-mod="<id>" is a block in it. Per block, optional:
+// TRIAL (branch try/modular-reader). Any element with data-mod-host="<name>" holds blocks; each
+// child with data-mod="<id>" is one. Hosts sharing data-mod-group="<g>" form ONE region: a block
+// can be dragged from any of them into any other (the rail's blocks into the stage).
+// Per block, optional:
 //   data-mod-name   an i18n key for the block's name (else data-mod-title is used as written)
 //   data-mod-can    which of "move fold hide size" it allows (default "move fold hide")
 //   data-mod-fold   present: the page's own CSS says what folding hides (default: everything,
 //                   and the block shows just its name)
 //   data-mod-size   "min max": its width can be dragged between these, in px
-// On the region, data-mod-chip="above" puts each block's controls above it instead of inside.
-// One [data-mod-toggle] button starts and stops editing for every region at once, and the
-// region holding [data-mod-bar] shows the hint and Reset while editing.
+//   data-mod-rank   its default place among the host's blocks (lower first, default 50)
+// Per host, optional:
+//   data-mod-chip="above"  each block's controls sit above it instead of inside its top
+//   data-mod-bar           this host shows the hint and Reset while editing
+//   data-mod-follow        the host moves into whichever [data-mod-slot="<name>"] is in the view
+//                          on screen, so a block placed in it is there on every view
+//   data-mod-drop          an i18n key for the empty host's "drop here" label
+// One [data-mod-toggle] button starts and stops editing for every region at once.
 //
-// A region whose blocks are REBUILT by the page (the reader re-renders its track cards on every
+// A host whose blocks are REBUILT by the page (the reader re-renders its track cards on every
 // visit and language switch) is watched: new blocks are put back in the visitor's order.
 //
 // Rules this keeps, from CLAUDE.md:
@@ -43,14 +50,40 @@
     let editing = false, layer = null, raf = 0;
     const toggle = document.querySelector('[data-mod-toggle]');
 
-    document.querySelectorAll('[data-mod-host]').forEach(h => regions.push(region(h)));
+    // Hosts that follow the view go to their slot first, so the region starts from where they are.
+    followSlots();
+    const groups = new Map();
+    document.querySelectorAll('[data-mod-host]').forEach(h => {
+        const g = h.dataset.modGroup || h.dataset.modHost;
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(h);
+    });
+    groups.forEach((hosts, name) => regions.push(region(name, hosts)));
     labelToggle();
     if (toggle) toggle.addEventListener('click', () => (editing ? stopAll() : startAll()));
     document.addEventListener('sitelangchange', () => {
         labelToggle();
         regions.forEach(r => r.relabel());
     });
+    // A view was shown or hidden: the following hosts go with it.
+    let followQueued = false;
+    new MutationObserver(() => {
+        if (followQueued) return;
+        followQueued = true;
+        requestAnimationFrame(() => { followQueued = false; followSlots(); });
+    }).observe(document.querySelector('main') || document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     window.KhanModules = { regions, start: startAll, stop: stopAll };
+
+    // A following host lives in the slot of the view that is showing. A view on its way out still
+    // carries .hidden while its fade runs, so a slot under .hidden never counts.
+    function followSlots() {
+        document.querySelectorAll('[data-mod-host][data-mod-follow]').forEach(host => {
+            const slots = Array.from(document.querySelectorAll('[data-mod-slot="' + host.dataset.modHost + '"]'));
+            const live = slots.find(s => !s.closest('.hidden,[hidden]') && s.getClientRects().length) ||
+                slots.find(s => !s.closest('.hidden,[hidden]'));
+            if (live && host.parentElement !== live) live.appendChild(host);
+        });
+    }
 
     function labelToggle() {
         if (!toggle) return;
@@ -83,104 +116,127 @@
     // Controls follow their blocks every frame while editing, so they ride every glide and
     // scroll. Above the masthead's bottom edge they are hidden, since the layer is above it.
     function track() {
-        const top = (document.querySelector('.site-header-wrap') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom;
+        const head = document.querySelector('.site-header-wrap');
+        const top = head ? head.getBoundingClientRect().bottom : 0;
         regions.forEach(r => r.place(top));
         raf = requestAnimationFrame(track);
     }
 
-    function region(host) {
-        const NAME = host.dataset.modHost;
+    function region(NAME, hosts) {
         const KEY = 'khanjp-modules-' + NAME;
+        const hostName = h => h.dataset.modHost;
+        const hostByName = n => hosts.find(h => hostName(h) === n);
         // A cross-fade copy (ghostSwap, .khanjp-ghost) keeps the block's attributes: not a block.
-        const mods = () => Array.from(host.querySelectorAll(':scope > [data-mod]:not(.khanjp-ghost)'));
-        const byId = id => host.querySelector(':scope > [data-mod="' + CSS.escape(id) + '"]:not(.khanjp-ghost)');
+        const SEL = ':scope > [data-mod]:not(.khanjp-ghost)';
+        const modsIn = h => Array.from(h.querySelectorAll(SEL));
+        const mods = () => hosts.flatMap(modsIn);
+        const byId = id => mods().find(m => m.dataset.mod === id) || null;
         const can = (m, k) => (m.dataset.modCan || 'move fold hide').split(/\s+/).includes(k);
-        // The default order is the page's own: DOM order, except that a block may name its place
-        // with data-mod-rank (lower first, default 50). A block the page does not rebuild keeps
-        // its place that way even when the visitor has moved it and the page re-renders the rest.
-        const defaultOrder = () => mods().map((m, i) => [m.dataset.mod, m.dataset.modRank === undefined ? 50 : +m.dataset.modRank, i])
-            .sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]);
-        let DEFAULT = defaultOrder();
+        const rank = m => (m.dataset.modRank === undefined ? 50 : +m.dataset.modRank);
+
+        // The default layout is the page's own: each host's blocks in DOM order, except that a
+        // block may name its place with data-mod-rank. Read once, before anything is moved.
+        const DEFAULT = {};
+        hosts.forEach(h => {
+            DEFAULT[hostName(h)] = modsIn(h).map((m, i) => [m.dataset.mod, rank(m), i])
+                .sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]);
+        });
+        const knownDefault = id => hosts.some(h => DEFAULT[hostName(h)].includes(id));
         // The page rebuilt some blocks. Ids already known keep their default place -- the DOM
-        // now shows the visitor's order, not the page's. A brand-new id goes after the nearest
-        // known block that comes before it in the page as rendered.
+        // now shows the visitor's order, not the page's. A brand-new id joins its host's default
+        // after the nearest known block that comes before it as rendered.
         function learnDefault() {
-            const dom = mods().map(m => m.dataset.mod);
-            dom.forEach((id, i) => {
-                if (DEFAULT.includes(id)) return;
-                const prev = dom.slice(0, i).reverse().find(x => DEFAULT.includes(x));
-                const next = dom.slice(i + 1).find(x => DEFAULT.includes(x));
-                const at = prev ? DEFAULT.indexOf(prev) + 1 : next ? DEFAULT.indexOf(next) : DEFAULT.length;
-                DEFAULT.splice(at, 0, id);
+            hosts.forEach(h => {
+                const list = DEFAULT[hostName(h)];
+                const dom = modsIn(h).map(m => m.dataset.mod);
+                dom.forEach((id, i) => {
+                    if (knownDefault(id)) return;
+                    const prev = dom.slice(0, i).reverse().find(x => list.includes(x));
+                    const next = dom.slice(i + 1).find(x => list.includes(x));
+                    list.splice(prev ? list.indexOf(prev) + 1 : next ? list.indexOf(next) : list.length, 0, id);
+                });
             });
         }
+
         let state = load();
+        const listed = id => hosts.some(h => state.order[hostName(h)].includes(id));
+        const listOf = id => hosts.map(hostName).find(n => state.order[n].includes(id));
         let bar = null;
         const chips = new Map();
         const handles = new Map();
-
-        // The page rebuilt this region's blocks: their order as rendered is the new default,
-        // and the visitor's own order goes back on top of it.
-        const watch = new MutationObserver(recs => {
-            if (!recs.some(r => [...r.addedNodes].some(n => n.nodeType === 1 && n.hasAttribute('data-mod') && !n.classList.contains('khanjp-ghost')))) return;
-            learnDefault();
-            apply(false);
-            relabel();
-            if (editing) { unbind(); bind(); }
+        const watches = hosts.map(h => {
+            const w = new MutationObserver(recs => {
+                if (!recs.some(r => [...r.addedNodes].some(n => n.nodeType === 1 && n.hasAttribute('data-mod') && !n.classList.contains('khanjp-ghost')))) return;
+                learnDefault();
+                apply(false);
+                relabel();
+                if (editing) { unbind(); bind(); }
+            });
+            w.observe(h, { childList: true });
+            return w;
         });
-        watch.observe(host, { childList: true });
         apply(false);
         relabel();
 
         // While editing, a block is something to arrange, not to use: its clicks go nowhere.
-        host.addEventListener('click', e => {
+        hosts.forEach(h => h.addEventListener('click', e => {
             if (editing && e.target.closest('[data-mod]')) { e.preventDefault(); e.stopPropagation(); }
-        }, true);
+        }, true));
 
         // ---- state ----
-        function blank() { return { order: DEFAULT.slice(), fold: {}, hide: {}, size: {} }; }
+        function blank() {
+            const order = {};
+            hosts.forEach(h => { order[hostName(h)] = DEFAULT[hostName(h)].slice(); });
+            return { order, fold: {}, hide: {}, size: {} };
+        }
         function load() {
+            const s0 = blank();
             try {
                 const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-                if (s && Array.isArray(s.order)) return { order: s.order, fold: s.fold || {}, hide: s.hide || {}, size: s.size || {} };
+                if (s && s.order && typeof s.order === 'object') {
+                    // An older single-host store kept a plain list.
+                    const order = Array.isArray(s.order) ? { [hostName(hosts[0])]: s.order } : s.order;
+                    hosts.forEach(h => { if (!Array.isArray(order[hostName(h)])) order[hostName(h)] = []; });
+                    return { order, fold: s.fold || {}, hide: s.hide || {}, size: s.size || {} };
+                }
             } catch (e) { /* a broken store is the default layout */ }
-            return blank();
+            return s0;
         }
         function save() {
             const any = o => Object.keys(o).some(k => o[k]);
-            const plain = same(state.order.filter(byId), DEFAULT.filter(byId)) && !any(state.fold) && !any(state.hide) && !any(state.size);
+            const plain = hosts.every(h => same(state.order[hostName(h)].filter(byId), DEFAULT[hostName(h)].filter(byId))) &&
+                !any(state.fold) && !any(state.hide) && !any(state.size);
             // The default layout is not stored: a visitor who never customises leaves no trace.
             if (plain) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(state));
         }
         function same(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
 
-        // Blocks in the visitor's order, with any the page added since kept in its own order.
+        // Every block where the visitor put it. The saved lists are only ever ADDED to, never
+        // rewritten from what happens to be on the page: at load the reader has not drawn its
+        // volumes yet, and rewriting then lost where they belonged.
         function apply(animate) {
             const before = animate ? rects() : null;
-            const present = mods().map(m => m.dataset.mod);
-            // The saved order is only ever ADDED to, never rewritten from what happens to be on
-            // the page: at load the reader has not drawn its volumes yet, and rewriting then lost
-            // where they belonged. A block not in it yet goes where the default puts it.
-            const known = state.order.slice();
-            present.forEach(id => {
-                if (known.includes(id)) return;
-                const d = DEFAULT.indexOf(id);
-                const after = DEFAULT.slice(0, d).reverse().find(x => known.includes(x));
-                known.splice(after ? known.indexOf(after) + 1 : 0, 0, id);
+            mods().forEach(m => {
+                const id = m.dataset.mod;
+                if (listed(id)) return;
+                const home = hosts.map(hostName).find(n => DEFAULT[n].includes(id)) || hostName(m.parentElement);
+                const list = state.order[home];
+                const d = DEFAULT[home];
+                const after = d.slice(0, d.indexOf(id)).reverse().find(x => list.includes(x));
+                list.splice(after ? list.indexOf(after) + 1 : 0, 0, id);
             });
-            state.order = known;
-            const order = known.filter(id => present.includes(id));
-            const first = mods()[0];
-            let after = first ? first.previousElementSibling : null;
-            order.forEach(id => {
-                const el = byId(id);
-                const want = after ? after.nextElementSibling : host.firstElementChild;
-                if (want !== el) { if (after) after.after(el); else host.prepend(el); }
-                after = el;
+            hosts.forEach(h => {
+                const want = state.order[hostName(h)].map(byId).filter(Boolean);
+                if (!same(modsIn(h), want)) want.forEach(el => h.appendChild(el));
             });
             // Our own moves are not the page rebuilding anything: drop their records here, or the
-            // observer (which runs later) would take the visitor's order for the page's default.
-            watch.takeRecords();
+            // observers (which run later) would take them for new blocks.
+            watches.forEach(w => w.takeRecords());
+            hosts.forEach(h => {
+                const shown = modsIn(h).filter(m => !state.hide[m.dataset.mod] || editing);
+                modsIn(h).forEach(m => m.classList.toggle('is-mod-last', m === shown[shown.length - 1]));
+                h.classList.toggle('has-mods', modsIn(h).length > 0);
+            });
             mods().forEach(m => {
                 const id = m.dataset.mod;
                 m.classList.toggle('is-mod-folded', !!state.fold[id]);
@@ -188,13 +244,11 @@
                 if ('modFold' in m.dataset) m.classList.add('has-mod-fold');
                 if (can(m, 'size')) m.style.flexBasis = state.size[id] ? state.size[id] + 'px' : '';
             });
-            // The last block shown, for a page that anchors its footer to the bottom (the rail).
-            const shown = mods().filter(m => !state.hide[m.dataset.mod] || editing);
-            mods().forEach(m => m.classList.toggle('is-mod-last', m === shown[shown.length - 1]));
             if (before) glide(before);
         }
         function relabel() {
             mods().forEach(m => { if (m.dataset.modName) m.setAttribute('data-mod-title', t(m.dataset.modName, m.dataset.mod)); });
+            hosts.forEach(h => { if (h.dataset.modDrop) h.setAttribute('data-mod-drop-label', t(h.dataset.modDrop, 'Drop a block here')); });
             if (bar) {
                 bar.querySelector('.mod-hint').textContent = t('mod.hint', 'Drag a block to move it. Fold, hide or resize it with its buttons.');
                 bar.querySelector('.mod-reset').textContent = t('mod.reset', 'Reset');
@@ -224,7 +278,7 @@
             mods().forEach(m => {
                 if (m === skip) return;
                 const a = before.get(m), b = m.getBoundingClientRect();
-                if (!a) return;
+                if (!a || (!b.width && !b.height)) return;
                 const dx = a.left - b.left, dy = a.top - b.top;
                 if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
                 m.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], GLIDE);
@@ -233,21 +287,22 @@
 
         // ---- editing ----
         function start() {
-            host.classList.add('is-mod-editing');
+            hosts.forEach(h => h.classList.add('is-mod-editing'));
             apply(false);
-            if (host.hasAttribute('data-mod-bar')) {
+            const barHost = hosts.find(h => h.hasAttribute('data-mod-bar'));
+            if (barHost) {
                 bar = document.createElement('div');
                 bar.className = 'mod-bar';
                 bar.innerHTML = '<p class="mod-hint"></p><button type="button" class="mod-reset"></button>';
                 bar.querySelector('.mod-reset').addEventListener('click', resetAll);
-                host.insertBefore(bar, mods()[0]);
+                barHost.insertBefore(bar, modsIn(barHost)[0] || null);
                 requestAnimationFrame(() => bar && bar.classList.add('is-on'));
             }
             bind();
             relabel();
         }
         function stop() {
-            host.classList.remove('is-mod-editing');
+            hosts.forEach(h => h.classList.remove('is-mod-editing'));
             apply(false);
             unbind();
             const b = bar;
@@ -281,6 +336,30 @@
             save();
             relabel();
         }
+        // Move id to host `to`, before `ref` (an id in that host) or at the end when ref is null.
+        function moveTo(id, to, ref) {
+            hosts.forEach(h => { const l = state.order[hostName(h)]; const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); });
+            const list = state.order[to];
+            const j = ref ? list.indexOf(ref) : -1;
+            if (j >= 0) list.splice(j, 0, id); else list.push(id);
+        }
+        // Keyboard: one step through the blocks shown, crossing into the next host at either end.
+        function step(id, dir) {
+            const names = hosts.map(hostName);
+            const from = listOf(id);
+            let hi = names.indexOf(from);
+            if (hi < 0) return false;
+            const shownIn = n => state.order[n].filter(x => { const el = byId(x); return el && el.getClientRects().length; });
+            const here = shownIn(from);
+            const i = here.indexOf(id);
+            if (dir < 0 && i > 0) { moveTo(id, from, here[i - 1]); return true; }
+            if (dir > 0 && i < here.length - 1) { moveTo(id, from, here[i + 2] || null); return true; }
+            hi += dir;
+            if (hi < 0 || hi >= names.length) return false;
+            const there = shownIn(names[hi]);
+            if (dir > 0) moveTo(id, names[hi], there[0] || null); else moveTo(id, names[hi], null);
+            return true;
+        }
         function chip(m) {
             const c = document.createElement('div');
             c.className = 'mod-chip';
@@ -290,22 +369,22 @@
             if (can(m, 'fold')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-fold">' + ICON.fold + '</button>');
             if (can(m, 'hide')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-hide"></button>');
             const q = s => c.querySelector(s);
-            if (q('.mod-fold')) q('.mod-fold').addEventListener('click', () => flip('fold', m.dataset.mod));
-            if (q('.mod-hide')) q('.mod-hide').addEventListener('click', () => flip('hide', m.dataset.mod));
+            if (q('.mod-fold')) q('.mod-fold').addEventListener('click', () => flip('fold', id));
+            if (q('.mod-hide')) q('.mod-hide').addEventListener('click', () => flip('hide', id));
             if (q('.mod-grip')) {
                 q('.mod-grip').addEventListener('pointerdown', e => onDown(e, m));
                 q('.mod-grip').addEventListener('keydown', e => {
-                    const step = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
-                    if (!step) return;
+                    const dir = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+                    if (!dir) return;
                     e.preventDefault();
-                    const order = state.order.filter(byId);
-                    const i = order.indexOf(id), j = i + step;
-                    if (j < 0 || j >= order.length) return;
-                    order.splice(i, 1);
-                    order.splice(j, 0, id);
-                    state.order = order.concat(state.order.filter(x => !byId(x)));
+                    if (!step(id, dir)) return;
                     apply(true);
                     save();
+                    // Follow the block to where it landed: it may now be off-screen (the area over
+                    // the volumes, scrolled under the masthead), and its controls are hidden there,
+                    // which would take the keyboard's focus with them.
+                    byId(id).scrollIntoView({ block: 'nearest' });
+                    place(document.querySelector('.site-header-wrap') ? document.querySelector('.site-header-wrap').getBoundingClientRect().bottom : 0);
                     q('.mod-grip').focus();
                 });
             }
@@ -325,7 +404,8 @@
                 const r = m.getBoundingClientRect();
                 const off = (!r.width && !r.height) || r.top < top;
                 c.style.visibility = off ? 'hidden' : '';
-                const y = host.dataset.modChip === 'above' ? r.top - c.offsetHeight - 6 : r.top;
+                const above = m.parentElement && m.parentElement.dataset.modChip === 'above';
+                const y = above ? r.top - c.offsetHeight - 6 : r.top;
                 if (!off) c.style.transform = `translate(${Math.round(r.right + sx - c.offsetWidth)}px, ${Math.round(y + sy)}px)`;
             });
             handles.forEach((h, m) => {
@@ -367,10 +447,10 @@
                 h.addEventListener('pointercancel', up);
             });
             h.addEventListener('keydown', e => {
-                const step = { ArrowLeft: -20, ArrowRight: 20 }[e.key];
-                if (!step) return;
+                const d = { ArrowLeft: -20, ArrowRight: 20 }[e.key];
+                if (!d) return;
                 e.preventDefault();
-                setW(m.getBoundingClientRect().width + step);
+                setW(m.getBoundingClientRect().width + d);
                 save();
             });
             return h;
@@ -382,11 +462,16 @@
             if (e.button !== 0 || drag) return;
             const m = forced || e.currentTarget;
             const r = m.getBoundingClientRect();
-            drag = { m, id: m.dataset.mod, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, live: false, pid: e.pointerId, last: null };
+            drag = { m, id: m.dataset.mod, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, live: false, pid: e.pointerId, last: null, w: r.width, origin: m.parentElement };
             window.addEventListener('pointermove', onMove);
             window.addEventListener('pointerup', onUp);
             window.addEventListener('pointercancel', onUp);
         }
+        function flowsRow(h) {
+            const cs = getComputedStyle(h);
+            return cs.display.includes('flex') && cs.flexDirection.startsWith('row');
+        }
+        function target(on) { hosts.forEach(h => h.classList.toggle('is-mod-target', h === on)); }
         function onMove(e) {
             if (!drag || e.pointerId !== drag.pid) return;
             const m = drag.m;
@@ -398,29 +483,47 @@
             }
             e.preventDefault();
             follow(e);
-            const hit = document.elementsFromPoint(e.clientX, e.clientY)
-                .map(el => el.closest && el.closest('[data-mod]'))
-                .find(el => el && el !== m && el.parentElement === host);
-            if (!hit) { drag.last = null; return; }
-            const r = hit.getBoundingClientRect();
-            const row = getComputedStyle(host).flexDirection.startsWith('row') || getComputedStyle(host).display.includes('inline') ||
-                getComputedStyle(host).display === 'block';
-            const before = row ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2;
-            const key = hit.dataset.mod + (before ? '<' : '>');
+            // What is under the pointer, minus the block being carried (it is under it too, and
+            // still belongs to the host it came from).
+            const under = document.elementsFromPoint(e.clientX, e.clientY).filter(el => !m.contains(el));
+            const hit = under.map(el => el.closest && el.closest('[data-mod]'))
+                .find(el => el && el !== m && hosts.includes(el.parentElement));
+            const zone = hit ? hit.parentElement : under.map(el => el.closest && el.closest('[data-mod-host]')).find(h => hosts.includes(h));
+            target(zone && zone !== drag.origin ? zone : null);
+            if (!zone) { drag.last = null; return; }
+            let key, ref;
+            if (hit) {
+                const r = hit.getBoundingClientRect();
+                const before = flowsRow(zone) ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2;
+                key = hit.dataset.mod + (before ? '<' : '>');
+                const list = state.order[hostName(zone)].filter(x => x !== drag.id && byId(x));
+                ref = before ? hit.dataset.mod : (list[list.indexOf(hit.dataset.mod) + 1] || null);
+            } else {
+                // Over a host but not over a block: the end of that host.
+                if (zone === m.parentElement && modsIn(zone).length > 1) { drag.last = null; return; }
+                key = hostName(zone) + '$';
+                ref = null;
+            }
             if (key === drag.last) return;
             drag.last = key;
-            const order = state.order.filter(x => x !== drag.id && byId(x));
-            order.splice(order.indexOf(hit.dataset.mod) + (before ? 0 : 1), 0, drag.id);
-            if (same(order, state.order.filter(byId))) return;
+            const from = listOf(drag.id), was = state.order[from].slice();
+            moveTo(drag.id, hostName(zone), ref);
+            if (from === hostName(zone) && same(state.order[from], was)) return;
             const snap = rects();
-            state.order = order.concat(state.order.filter(x => !byId(x)));
             apply(false);
             glide(snap, m);
             follow(e);
         }
-        // The dragged block sits under the pointer wherever the layout has put it.
+        // The dragged block sits under the pointer wherever the layout has put it. It is held at
+        // the width it was picked up at, so crossing into a host of another width does not
+        // reflow it under the pointer; it takes the new host's width when it is dropped.
         function follow(e) {
             const m = drag.m;
+            if (!drag.held) {
+                drag.held = { width: m.style.width, flex: m.style.flex };
+                m.style.width = drag.w + 'px';
+                m.style.flex = '0 0 ' + drag.w + 'px';
+            }
             m.style.transform = '';
             const r = m.getBoundingClientRect();
             const x = e.clientX - drag.dx - r.left, y = e.clientY - drag.dy - r.top;
@@ -431,14 +534,22 @@
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', onUp);
             window.removeEventListener('pointercancel', onUp);
-            const { m, live } = drag;
+            const { m, live, held } = drag;
             drag = null;
+            target(null);
             if (!live) return;
             document.documentElement.classList.remove('mod-grabbing');
-            const from = m.style.transform;
+            const a = m.getBoundingClientRect();
             m.style.transform = '';
+            if (held) { m.style.width = held.width; m.style.flex = held.flex; }
+            apply(false);                       // the saved width (if any) back on, is-mod-last
             m.classList.remove('is-mod-dragging');
-            if (!RM()) m.animate([{ transform: from }, { transform: 'none' }], GLIDE);
+            const b = m.getBoundingClientRect();
+            if (!RM() && b.width) {
+                // From where it was let go, at the size it was let go, into its place.
+                m.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${(a.width / b.width).toFixed(3)}, ${(a.height / b.height).toFixed(3)})` },
+                    { transformOrigin: '0 0', transform: 'none' }], GLIDE);
+            }
             save();
         }
 

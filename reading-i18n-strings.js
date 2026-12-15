@@ -36,6 +36,7 @@ Object.assign(window.I18N_STRINGS, {
     'mod.micNote': { en: 'Microphone note', mn: 'Микрофоны сануулга' },
     'mod.guestNote': { en: 'Log-in note', mn: 'Нэвтрэх сануулга' },
     'mod.notes': { en: 'Before you start', mn: 'Эхлэхээс өмнө' },
+    'mod.dropHere': { en: 'Drag a block from the side panel here', mn: 'Хажуугийн самбараас хэсгийг энд чирж оруулна уу' },
     'mod.pack': { en: 'Levels', mn: 'Шатууд' },
     'mod.texts': { en: 'Texts', mn: 'Текстүүд' },
     'mod.mic': { en: 'Microphone', mn: 'Микрофон' },
