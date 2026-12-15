@@ -379,16 +379,17 @@
                  swaps. The skipped-word list lives here rather than inside the reader, so the
                  words you could not pronounce are still on screen when you come back to pick
                  the next level. -->
-            <aside class="reading-rail">
+            <aside class="reading-rail" data-mod-host="reading-rail">
                 <div class="rail-head">
                     <span class="rail-seal" aria-hidden="true"><svg class="seal-mark" aria-hidden="true"><use href="#i-reader"/></svg></span>
                     <span class="rail-head-text">
                         <span class="rail-wordmark" data-i18n="reading.title">Уншлагын дадлага</span>
                         <span class="rail-romaji" aria-hidden="true">&#35501;&#35299; &middot; DOKKAI</span>
                     </span>
+                    <button type="button" class="mod-toggle" data-mod-toggle aria-pressed="false" aria-label="Тохируулах"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mod-ico-edit" d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/><circle class="mod-ico-edit" cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle class="mod-ico-edit" cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path class="mod-ico-done" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/></svg></button>
                 </div>
 
-                <div class="rail-block">
+                <div class="rail-block" data-mod="progress" data-mod-name="reading.railTotal">
                     <div class="rail-kv">
                         <span class="rail-k" data-i18n="reading.railTotal">Нийт явц</span>
                         <span class="rail-v"><b id="rail-done">0</b> / <span id="rail-total">72</span></span>
@@ -398,16 +399,16 @@
                 </div>
 
                 <!-- Built by renderRail(): the track on the level select, the text in the reader. -->
-                <div class="rail-block" id="rail-context"></div>
+                <div class="rail-block" id="rail-context" data-mod="context" data-mod-name="mod.context"></div>
 
-                <div class="rail-block rail-skipped">
+                <div class="rail-block rail-skipped" data-mod="skipped" data-mod-name="reading.skippedWords">
                     <h3 class="rail-k" data-i18n="reading.skippedWords">Алгассан үгс</h3>
                     <p id="skipped-empty" class="skipped-empty" data-i18n="reading.skippedEmptyHint">Дуу таних систем шууд сонсохгүй алгассан үгс энд харагдана.</p>
                     <ul id="skipped-list" class="skipped-list"></ul>
                     <p id="speak-unavailable" class="skipped-empty hidden" data-i18n="reading.noJaVoice">Энэ төхөөрөмжид япон хэлний хоолой суугаагүй тул үгсийг сонсох боломжгүй. Системийнхээ тохиргооноос япон хэлний багц нэмбэл ажиллана.</p>
                 </div>
 
-                <p class="rail-foot"><span class="rail-dot" aria-hidden="true"></span><span id="rail-mic-note" data-i18n="reading.railMicReady">Микрофон бэлэн</span></p>
+                <p class="rail-foot" data-mod="mic" data-mod-name="mod.mic"><span class="rail-dot" aria-hidden="true"></span><span id="rail-mic-note" data-i18n="reading.railMicReady">Микрофон бэлэн</span></p>
             </aside>
 
             <div class="reading-stage">
@@ -602,6 +603,7 @@
     <script src="word-stats.js"></script>
     <script src="reading-texts.js"></script>
     <script src="reading-alts.js"></script>
+    <script src="modules.js"></script>
     <script type="module" src="reading.js"></script>
     <script src="tutorial.js"></script>
     <script src="pwa-register.js"></script>

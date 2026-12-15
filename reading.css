@@ -1163,3 +1163,171 @@ html[data-contrast="darker"] .site-footer {
 
 /* seal marks (2026-11-16): the rail seal wears the reader's own icon, not 読 */
 .rail-seal .seal-mark { width: 24px; height: 24px; }
+
+/* ---------------------------------------------------------------------
+   THE MODULAR RAIL (trial, branch try/modular-reader; modules.js)
+
+   At rest the only addition is .mod-toggle at the end of the rail head: it is shorter than the
+   seal beside it, so the head's height and everything under it stay where they were. Editing
+   lays a separate layer of controls over the blocks -- never inside them, because
+   #rail-context is rebuilt with innerHTML. Only the dragged block is transformed; the rail
+   is a sibling of the reader's fixed bar, not its ancestor.
+   --------------------------------------------------------------------- */
+.rail-head:has(.mod-toggle) { position: relative; }
+/* Out of the flow, so the head keeps exactly the width it had (in flow, the Mongolian name
+   wrapped and moved the whole rail), and on a desktop not over the head either: that name ends
+   13px short of the edge. It sits ON the rail's divider instead, in the rail's right padding and
+   the stage's left padding, where nothing is drawn. */
+.mod-toggle {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: calc(-1 * var(--mod-rail-pad, 24px) - 15px);
+    translate: 0 -50%;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color var(--dur-1, 0.12s), border-color var(--dur-1, 0.12s), background-color var(--dur-1, 0.12s);
+}
+@media (max-width: 968px) { .reading-rail { --mod-rail-pad: 20px; } }
+@media (max-width: 900px) {
+    /* Under the stage the head is a full-width row with room to spare. */
+    .mod-toggle { right: 0; width: 40px; height: 40px; }
+}
+.mod-toggle svg { width: 17px; height: 17px; }
+.mod-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.mod-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mod-toggle .mod-ico-done { display: none; }
+.mod-toggle[aria-pressed="true"] { background: var(--accent-dark); border-color: var(--accent-dark); color: var(--bg-page); }
+.mod-toggle[aria-pressed="true"] .mod-ico-edit { display: none; }
+.mod-toggle[aria-pressed="true"] .mod-ico-done { display: inline; }
+
+/* A folded block keeps only its name, set in the rail's own label style. */
+[data-mod].is-mod-folded > * { display: none !important; }
+[data-mod].is-mod-folded::before {
+    content: attr(data-mod-title);
+    display: block;
+    font-size: var(--fs-12);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.rail-foot.is-mod-folded { display: block; }
+[data-mod].is-mod-hidden { display: none; }
+
+/* ---- editing ---- */
+.reading-rail.is-mod-editing { position: relative; }
+.is-mod-editing [data-mod] {
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    border-radius: 10px;
+    outline: 1px dashed var(--border-strong);
+    outline-offset: 8px;
+}
+.is-mod-editing [data-mod] > * { pointer-events: none; }
+/* The dashed box is the edge now; the block's own divider inside it read as a double rule.
+   Coloured out, not removed, so nothing moves. */
+.is-mod-editing [data-mod] { border-top-color: transparent; padding-top: calc(var(--mod-chip-h) + 8px); }
+/* Room for the block's chip ABOVE its content, so a chip never covers what it controls. */
+.reading-rail { --mod-chip-h: 34px; }
+.is-mod-editing [data-mod].is-mod-hidden { display: block; opacity: 0.42; }
+.is-mod-editing .rail-foot.is-mod-hidden:not(.is-mod-folded) { display: flex; }
+.is-mod-editing [data-mod].rail-block:empty { display: block; min-height: 18px; }
+.is-mod-editing [data-mod].rail-block:empty::before {
+    content: attr(data-mod-title);
+    font-size: var(--fs-12);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.is-mod-editing [data-mod].is-mod-dragging {
+    z-index: 5;
+    cursor: grabbing;
+    background: var(--bg-surface);
+    outline: 2px solid var(--accent);
+    box-shadow: 0 14px 30px light-dark(rgba(60, 20, 50, 0.18), rgba(0, 0, 0, 0.5));
+}
+html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
+
+.mod-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-surface-alt);
+    opacity: 0;
+    transition: opacity var(--dur-2, 0.22s);
+}
+.mod-bar.is-on { opacity: 1; }
+.mod-hint { margin: 0; flex: 1; font-size: var(--fs-12); line-height: 1.45; color: var(--text-secondary); }
+.mod-reset {
+    flex: none;
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: var(--fs-12);
+    font-weight: 600;
+    cursor: pointer;
+}
+.mod-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+.mod-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    opacity: 0;
+    transition: opacity var(--dur-2, 0.22s);
+}
+.mod-layer.is-on { opacity: 1; }
+.mod-chip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background: var(--bg-surface);
+    box-shadow: 0 2px 6px light-dark(rgba(60, 20, 50, 0.12), rgba(0, 0, 0, 0.4));
+    pointer-events: auto;
+}
+.mod-chip button {
+    width: 30px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.mod-chip button svg { width: 16px; height: 16px; }
+.mod-chip button:hover { background: var(--bg-surface-alt); color: var(--accent); }
+.mod-chip button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mod-chip .mod-grip { cursor: grab; touch-action: none; }
+.mod-chip .mod-fold[aria-pressed="true"] svg { transform: rotate(-90deg); }
+.mod-chip .mod-hide[aria-pressed="true"] { color: var(--accent); }
+
+@media (max-width: 900px) {
+    .mod-chip button { width: 40px; height: 40px; }
+    .reading-rail { --mod-chip-h: 46px; }
+    .mod-bar { flex: 1 1 100%; }
+}

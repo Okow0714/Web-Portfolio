@@ -21,6 +21,18 @@ Object.assign(window.I18N_STRINGS, {
     'reading.railWords': { en: 'Words', mn: 'Үг' },
     'reading.railLevel': { en: 'Level', mn: 'Түвшин' },
     'reading.railMicReady': { en: 'Microphone ready', mn: 'Микрофон бэлэн' },
+    // The modular rail (trial). Mongolian is Claude's draft.
+    'mod.customize': { en: 'Customize this panel', mn: 'Самбараа тохируулах' },
+    'mod.done': { en: 'Done customizing', mn: 'Тохируулж дууслаа' },
+    'mod.hint': { en: 'Drag a block to move it. Fold or hide it with its buttons.', mn: 'Хэсгийг чирж байрыг нь солино. Товчоор нь хумих эсвэл нууж болно.' },
+    'mod.reset': { en: 'Reset', mn: 'Анхны байдалд' },
+    'mod.move': { en: 'Move', mn: 'Зөөх' },
+    'mod.fold': { en: 'Fold', mn: 'Хумих' },
+    'mod.unfold': { en: 'Unfold', mn: 'Дэлгэх' },
+    'mod.hide': { en: 'Hide', mn: 'Нуух' },
+    'mod.show': { en: 'Show', mn: 'Харуулах' },
+    'mod.context': { en: 'Where you are', mn: 'Одоогийн байрлал' },
+    'mod.mic': { en: 'Microphone', mn: 'Микрофон' },
     'reading.railMicNo': { en: 'This browser cannot listen', mn: 'Энэ хөтөч сонсох боломжгүй' },
 
     // --- the pentagon level select -------------------------------------------
