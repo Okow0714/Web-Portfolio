@@ -379,7 +379,7 @@
                  swaps. The skipped-word list lives here rather than inside the reader, so the
                  words you could not pronounce are still on screen when you come back to pick
                  the next level. -->
-            <aside class="reading-rail" data-mod-host="reading-rail">
+            <aside class="reading-rail" data-mod-host="reading-rail" data-mod-bar>
                 <div class="rail-head">
                     <span class="rail-seal" aria-hidden="true"><svg class="seal-mark" aria-hidden="true"><use href="#i-reader"/></svg></span>
                     <span class="rail-head-text">
@@ -421,10 +421,18 @@
                     <!-- The mic line is NOT a description and stays: it is the one thing a
                          visitor has to know BEFORE pressing anything, since the page does not
                          work at all in a browser without speech recognition. -->
-                    <p class="reading-mic-hint" data-i18n="reading.micHint">Микрофон ашиглана. Chrome эсвэл Edge дээр хамгийн сайн ажиллана — бусад хөтөч яриаг шууд таних боломжгүй.</p>
-                    <p id="reading-guest-hint" class="reading-guest-hint hidden" data-i18n="reading.guestHint">Дуусгасан текстүүдээ хадгалахын тулд нэвтэрнэ үү.</p>
                     <h2 class="sr-only" data-i18n="reading.tracks">Зам</h2>
-                    <div class="track-grid" id="track-grid"></div>
+                    <div class="track-grid" id="track-grid" data-mod-host="reading-tracks">
+                        <!-- The two notices, as a margin note beside the volumes (renderTrackSelect puts the
+                             volumes in front of it). The mic line is still the one thing a visitor
+                             must know before pressing anything; it is first in the note and the
+                             rail's foot says the same in one line. -->
+                        <aside class="track-notes" data-mod="notes" data-mod-name="mod.notes" data-mod-rank="99">
+                            <svg class="track-notes-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/></svg>
+                            <p class="reading-mic-hint" data-i18n="reading.micHint">Микрофон ашиглана. Chrome эсвэл Edge дээр хамгийн сайн ажиллана — бусад хөтөч яриаг шууд таних боломжгүй.</p>
+                            <p id="reading-guest-hint" class="reading-guest-hint hidden" data-i18n="reading.guestHint">Дуусгасан текстүүдээ хадгалахын тулд нэвтэрнэ үү.</p>
+                        </aside>
+                    </div>
                 </section>
 
                 <!-- Level select. The level's three texts open BESIDE the pentagons, not on a
@@ -437,12 +445,12 @@
                     </nav>
                     <h2 class="reading-title" data-i18n="reading.pickLevel">Шатаа сонгоно уу</h2>
                     <p class="reading-subtitle" data-i18n="reading.pickLevelSub">Шат бүр гурван текст. Гурвуулангаа дуусгавал дараагийн таван өнцөгт нээгдэнэ.</p>
-                    <div class="level-row">
-                        <div class="level-pack">
+                    <div class="level-row" data-mod-host="reading-levels">
+                        <div class="level-pack" data-mod="pack" data-mod-name="mod.pack" data-mod-can="move size" data-mod-size="300 600">
                             <div id="reading-level-grid" class="pent-grid"></div>
                             <ul class="pent-legend" id="pent-legend"></ul>
                         </div>
-                        <section class="text-panel" id="text-panel" aria-live="polite">
+                        <section class="text-panel" id="text-panel" aria-live="polite" data-mod="texts" data-mod-name="mod.texts" data-mod-can="move">
                             <h3 id="text-list-title" class="text-panel-title"></h3>
                             <div class="text-list" id="text-list"></div>
                         </section>

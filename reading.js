@@ -350,24 +350,51 @@ function railMicNote() {
 // ---------------------------------------------------------------------------
 function renderTrackSelect() {
     const container = document.getElementById('track-grid');
-    container.innerHTML = '';
+    // Only the volumes are rebuilt: the margin note beside them is static markup.
+    container.querySelectorAll('.track-card').forEach(n => n.remove());
+    const notes = container.querySelector('.track-notes');
     READING_TRACKS.forEach(track => {
         const { done, total } = trackCompletion(track);
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'track-card';
+        // A block the visitor can arrange (modules.js): it keeps its name, range and count when
+        // folded, and loses its miniature pack and bar.
+        card.dataset.mod = track.id;
+        card.dataset.modFold = '';
+        card.dataset.modTitle = trackTitle(track);
+        // "Суурь · N5 → N3": the name and the range are the owner's one string, split at the dot.
+        const range = (trackTitle(track).split('·')[1] || '').trim();
         card.innerHTML = `
-            <h2>${escapeHtml(trackTitle(track))}</h2>
-            <div class="track-meta">${escapeHtml(window.tf('reading.textsComplete', { done, total }))}</div>
+            <h2 class="track-name">${escapeHtml(trackTitleShort(track))}</h2>
+            <span class="track-range">${escapeHtml(range)}</span>
+            ${trackMini(track)}
+            <span class="track-progress" aria-hidden="true"><span style="width:${total ? (100 * done / total).toFixed(1) : 0}%"></span></span>
+            <span class="track-meta">${escapeHtml(window.tf('reading.textsComplete', { done, total }))}</span>
         `;
         card.addEventListener('click', () => showLevelSelect(track));
-        container.appendChild(card);
+        container.insertBefore(card, notes);
     });
 
     const guestHint = document.getElementById('reading-guest-hint');
     if (window.getCurrentSession()) hideEl(guestHint); else showEl(guestHint);
     renderRail(null);
     railMicNote();
+}
+
+// The track's own level select in miniature: the same packing and the same four states, so the
+// volume says where you are in it before it is opened. Decorative -- the card's text says it.
+function levelStates(track) {
+    let next = -1;
+    track.levels.forEach((lv, i) => { if (next < 0 && pentState(track, lv, i) === 'open') next = i; });
+    return track.levels.map((lv, i) => (i === next ? 'next' : pentState(track, lv, i)));
+}
+
+function trackMini(track) {
+    const { tiles, w, h } = pentLayout(track.levels.length);
+    const states = levelStates(track);
+    return `<svg class="track-mini" viewBox="-4 -4 ${w + 8} ${h + 8}" aria-hidden="true" focusable="false">` +
+        tiles.map((t, i) => `<path class="is-${states[i]}" d="${t.d}"/>`).join('') + '</svg>';
 }
 
 function backToTrackSelect() {

@@ -1165,13 +1165,13 @@ html[data-contrast="darker"] .site-footer {
 .rail-seal .seal-mark { width: 24px; height: 24px; }
 
 /* ---------------------------------------------------------------------
-   THE MODULAR RAIL (trial, branch try/modular-reader; modules.js)
+   CUSTOMISATION (trial, branch try/modular-reader; modules.js)
 
-   At rest the only addition is .mod-toggle at the end of the rail head: it is shorter than the
-   seal beside it, so the head's height and everything under it stay where they were. Editing
-   lays a separate layer of controls over the blocks -- never inside them, because
-   #rail-context is rebuilt with innerHTML. Only the dragged block is transformed; the rail
-   is a sibling of the reader's fixed bar, not its ancestor.
+   Four regions take part: the rail's blocks, the two notices under the track heading, the two
+   track volumes, and the level row (pack and texts panel). One knob on the rail's divider
+   starts editing for all of them. Its controls live in ONE layer on <body>, laid over the
+   blocks, never inside them -- the page rebuilds the track cards and the rail's middle block
+   with innerHTML. Only the dragged block is ever transformed.
    --------------------------------------------------------------------- */
 .rail-head:has(.mod-toggle) { position: relative; }
 /* Out of the flow, so the head keeps exactly the width it had (in flow, the Mongolian name
@@ -1209,9 +1209,106 @@ html[data-contrast="darker"] .site-footer {
 .mod-toggle[aria-pressed="true"] .mod-ico-edit { display: none; }
 .mod-toggle[aria-pressed="true"] .mod-ico-done { display: inline; }
 
-/* A folded block keeps only its name, set in the rail's own label style. */
-[data-mod].is-mod-folded > * { display: none !important; }
-[data-mod].is-mod-folded::before {
+/* ---- THE TRACK VOLUMES ----
+   Two full-width bars said two lines of text across 700px. Stood upright, each is a volume:
+   its name, its range, its own twelve-pentagon pack in miniature (the same geometry and the
+   same four states as the level select it opens), and how far through it you are. The width
+   they give back is the room a visitor can now arrange. */
+.track-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 26px;
+    max-width: none;
+}
+.track-card {
+    flex: 1 1 210px;
+    width: auto;
+    max-width: 290px;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 22px 22px 20px;
+    border-top: 3px solid var(--accent);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.track-card .track-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-26);
+    line-height: 1.15;
+    color: var(--text-primary);
+}
+.track-range {
+    margin-top: 6px;
+    font-size: var(--fs-14);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+.track-mini { display: block; width: 100%; height: auto; margin: 22px 0 20px; }
+.track-mini path { stroke-width: 3; }
+.track-mini .is-done { fill: var(--accent-dark); }
+.track-mini .is-next { fill: var(--accent); }
+.track-mini .is-open { fill: var(--bg-surface); stroke: var(--border-strong); }
+.track-mini .is-locked { fill: var(--bg-surface-alt); stroke: var(--border); }
+.track-progress {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.track-progress > span { display: block; height: 100%; background: var(--accent); }
+.track-card .track-meta { margin-top: 9px; font-size: var(--fs-12); white-space: normal; }
+/* The margin note: the two notices, which used to run 570px wide above the volumes for two
+   short sentences, set as a third upright card beside them. Tinted and unshadowed, so it reads
+   as a note about the volumes rather than a third one to pick. */
+.track-grid { align-items: stretch; }
+.track-notes {
+    flex: 1 1 190px;
+    max-width: 260px;
+    box-sizing: border-box;
+    padding: 22px 20px;
+    background: var(--accent-tint);
+    border: 1px solid var(--border);
+    color: var(--accent-dark);
+}
+.track-notes-ico { display: block; width: 26px; height: 26px; margin-bottom: 14px; }
+.track-notes .reading-mic-hint,
+.track-notes .reading-guest-hint {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    line-height: 1.55;
+}
+.track-notes .reading-guest-hint { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.track-grid > [data-mod].is-mod-folded { align-self: flex-start; }
+/* Folded, a volume keeps its name, range and count: a short card, not a bare label. */
+.track-card.is-mod-folded .track-mini,
+.track-card.is-mod-folded .track-progress { display: none; }
+.track-card.is-mod-folded .track-meta { margin-top: 12px; }
+
+/* ---- the rail: the microphone line sits at the bottom only while it is the last block ----
+   The original lets the skipped-words block grow to push the foot down. Moved, that block kept
+   growing and shoved whatever came after it to the bottom of the rail. Now nothing grows, and
+   the foot takes the free space above itself only when it is last; any other order stacks from
+   the top. The default layout measures pixel-identical either way. */
+.reading-rail > .rail-skipped[data-mod] { flex: 0 1 auto; }
+.reading-rail > .rail-foot.is-mod-last { margin-top: auto; }
+
+/* ---- the level row: the pack can be made wider or narrower, the panel takes the rest ---- */
+.level-pack { max-width: 100%; }
+
+/* ---- folded and hidden, at rest ---- */
+[data-mod].is-mod-folded:not(.has-mod-fold) > * { display: none !important; }
+[data-mod].is-mod-folded:not(.has-mod-fold)::before {
     content: attr(data-mod-title);
     display: block;
     font-size: var(--fs-12);
@@ -1220,30 +1317,28 @@ html[data-contrast="darker"] .site-footer {
     text-transform: uppercase;
     color: var(--text-muted);
 }
-.rail-foot.is-mod-folded { display: block; }
-[data-mod].is-mod-hidden { display: none; }
+:not(.is-mod-editing) > [data-mod].is-mod-hidden { display: none; }
 
 /* ---- editing ---- */
-.reading-rail.is-mod-editing { position: relative; }
-.is-mod-editing [data-mod] {
+.is-mod-editing { --mod-chip-h: 34px; }
+.is-mod-editing > [data-mod] {
     position: relative;
     cursor: grab;
     touch-action: none;
     user-select: none;
-    border-radius: 10px;
     outline: 1px dashed var(--border-strong);
     outline-offset: 8px;
 }
-.is-mod-editing [data-mod] > * { pointer-events: none; }
-/* The dashed box is the edge now; the block's own divider inside it read as a double rule.
-   Coloured out, not removed, so nothing moves. */
-.is-mod-editing [data-mod] { border-top-color: transparent; padding-top: calc(var(--mod-chip-h) + 8px); }
-/* Room for the block's chip ABOVE its content, so a chip never covers what it controls. */
-.reading-rail { --mod-chip-h: 34px; }
-.is-mod-editing [data-mod].is-mod-hidden { display: block; opacity: 0.42; }
-.is-mod-editing .rail-foot.is-mod-hidden:not(.is-mod-folded) { display: flex; }
-.is-mod-editing [data-mod].rail-block:empty { display: block; min-height: 18px; }
-.is-mod-editing [data-mod].rail-block:empty::before {
+.is-mod-editing > [data-mod] > * { pointer-events: none; }
+/* Room for the block's controls above its content, so they never cover what they control. */
+.is-mod-editing:not([data-mod-chip="above"]) > [data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); }
+.is-mod-editing[data-mod-chip="above"] > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
+.is-mod-editing > [data-mod].is-mod-hidden { opacity: 0.42; }
+.is-mod-editing .track-card:hover { transform: none; }
+/* The rail's dividers: the dashed box is the edge now. Coloured out, not removed. */
+.reading-rail.is-mod-editing > [data-mod] { border-top-color: transparent; border-radius: 10px; }
+.reading-rail.is-mod-editing > [data-mod].rail-block:empty { display: block; min-height: 18px; }
+.reading-rail.is-mod-editing > [data-mod].rail-block:empty::before {
     content: attr(data-mod-title);
     font-size: var(--fs-12);
     font-weight: 600;
@@ -1251,14 +1346,16 @@ html[data-contrast="darker"] .site-footer {
     text-transform: uppercase;
     color: var(--text-muted);
 }
-.is-mod-editing [data-mod].is-mod-dragging {
+.is-mod-editing > [data-mod].is-mod-dragging {
     z-index: 5;
     cursor: grabbing;
-    background: var(--bg-surface);
+    transition: none !important;
+    background-color: var(--bg-surface);
     outline: 2px solid var(--accent);
-    box-shadow: 0 14px 30px light-dark(rgba(60, 20, 50, 0.18), rgba(0, 0, 0, 0.5));
+    box-shadow: 0 16px 34px light-dark(rgba(60, 20, 50, 0.2), rgba(0, 0, 0, 0.55));
 }
 html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
+html.mod-sizing, html.mod-sizing * { cursor: ew-resize !important; user-select: none; }
 
 .mod-bar {
     display: flex;
@@ -1285,49 +1382,55 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
 }
 .mod-reset:hover { border-color: var(--accent); color: var(--accent); }
 
+/* One layer on <body> for every control, above the page and below the masthead's own menus
+   (which are hidden by track() anyway when a block scrolls under the masthead). */
 .mod-layer {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    z-index: 950;
     pointer-events: none;
-    z-index: 6;
     opacity: 0;
     transition: opacity var(--dur-2, 0.22s);
 }
 .mod-layer.is-on { opacity: 1; }
-.mod-chip {
+.mod-chip, .mod-size {
     position: absolute;
     top: 0;
     left: 0;
-    display: flex;
-    gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--border-strong);
-    border-radius: 9px;
-    background: var(--bg-surface);
-    box-shadow: 0 2px 6px light-dark(rgba(60, 20, 50, 0.12), rgba(0, 0, 0, 0.4));
     pointer-events: auto;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    box-shadow: 0 2px 6px light-dark(rgba(60, 20, 50, 0.12), rgba(0, 0, 0, 0.4));
+}
+.mod-chip { display: flex; gap: 2px; padding: 2px; border-radius: 9px; }
+.mod-chip button, .mod-size {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
 }
 .mod-chip button {
     width: 30px;
     height: 28px;
-    display: grid;
-    place-items: center;
-    padding: 0;
     border: 0;
     border-radius: 7px;
     background: none;
-    color: var(--text-secondary);
-    cursor: pointer;
+    color: inherit;
 }
 .mod-chip button svg { width: 16px; height: 16px; }
 .mod-chip button:hover { background: var(--bg-surface-alt); color: var(--accent); }
-.mod-chip button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mod-chip button:focus-visible, .mod-size:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .mod-chip .mod-grip { cursor: grab; touch-action: none; }
 .mod-chip .mod-fold[aria-pressed="true"] svg { transform: rotate(-90deg); }
 .mod-chip .mod-hide[aria-pressed="true"] { color: var(--accent); }
+.mod-size { width: 22px; height: 46px; border-radius: 11px; cursor: ew-resize; touch-action: none; }
+.mod-size svg { width: 14px; height: 14px; }
+.mod-size:hover { color: var(--accent); border-color: var(--accent); }
 
 @media (max-width: 900px) {
+    .is-mod-editing { --mod-chip-h: 46px; }
     .mod-chip button { width: 40px; height: 40px; }
-    .reading-rail { --mod-chip-h: 46px; }
     .mod-bar { flex: 1 1 100%; }
 }
