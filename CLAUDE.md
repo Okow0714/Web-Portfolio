@@ -2104,9 +2104,15 @@ opts in: `data-mod-host="name"` on a container, `data-mod="id"` on each child bl
 `data-mod-scroll`, `data-mod-chip` (default / `above` / `over`), `data-mod-axes`, `data-mod-pane`
 (a side panel's divider) and `data-mod-pane-edge`; the header of `modules.js` documents each.
 Wired: reader (rail, level row, track volumes), dashboard (sections; the tool cards a nested host),
-hub (the six seals, move/hide), dictionary (the aside's detail and recent, the aside's width),
+hub (the six seals: move, hide, and size, each capped at its own cell), dictionary (the aside's detail and recent, the aside's width),
 Grammar Connect's board (sentence and cleared list), Word Match's board and side column, the
-Phonetics tree (tree and member panel), Kana Origins' page template (four blocks, left and right).
+Phonetics tree (tree and member panel), Kana Origins' page template (four blocks, left and right, all
+resizable, and the left column by its divider; while editing the columns lay out with one even gap,
+since at rest the spacing is each block's own margin and a moved block landed flush on the next one's
+controls). **Every page that shows the hint must have handles** -- Home and Origins shipped with move
+only, under a hint promising resizing, and the owner's report was simply "i cant resize". While the
+floating bar is up the body pads 96px, or the last block's corner handle sits under it unreachable.
+`scratchpad/modcheck/mousedrag.js` drags every handle with a REAL mouse, no reduced motion.
 **Left alone on purpose**: Study Path, Settings, the legal pages and About -- one text column each,
 nothing to rearrange. Pages without their own toggle get a floating `.mod-fab` and a floating hint
 bar; the fab is hidden while the page has no host on screen (`scan()` follows views as they appear).

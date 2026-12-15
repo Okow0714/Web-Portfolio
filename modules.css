@@ -191,6 +191,9 @@ html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
 body:has(.modal-overlay:not(.hidden)) .mod-fab,
 body:has(.account-menu.open) .mod-fab,
 body.nav-drawer-open .mod-fab { display: none; }
+/* While the floating bar and button are up, the page can scroll its last block clear of them:
+   they are fixed over the bottom corner, where the last block keeps its resize handle. */
+body:has(> .mod-bar.is-floating) { padding-bottom: calc(var(--tabbar-h, 0px) + 96px); }
 .mod-bar.is-floating {
     position: fixed;
     right: 80px;

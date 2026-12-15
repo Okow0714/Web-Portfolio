@@ -159,7 +159,7 @@ button.ov2-core.is-out { animation: ov2home .3s cubic-bezier(.4, 0, .2, 1) forwa
 .ov2-spec .sub [lang="ja"] { font-family: var(--font-jp); font-size: var(--fs-16); }
 
 /* the character set: the same tiles for all three scripts, labelled by the lens */
-.ov2-set .row { display: grid; grid-template-columns: repeat(11, 44px); gap: 4px; margin-bottom: 4px; }
+.ov2-set .row { display: grid; grid-template-columns: repeat(11, minmax(0, 44px)); gap: 4px; margin-bottom: 4px; }
 .ov2-set .row.hd span { font-size: var(--fs-12); font-weight: 600; color: var(--faint); text-align: center; }
 .ov2-set .cap { font-size: var(--fs-12); color: var(--faint); margin: 8px 0 4px; } .ov2-set .cap:first-child { margin-top: 0; }
 .ov2-set .cap b { color: var(--ink); font-weight: 600; margin-right: 8px; }
@@ -309,6 +309,18 @@ button.ov2-core.is-out { animation: ov2home .3s cubic-bezier(.4, 0, .2, 1) forwa
 .origins-main .sd-num { fill: var(--faint); font-size: 8px; font-family: var(--font-body, sans-serif); }
 
 /* ------------------------------------------------------------------ narrower screens */
+/* Customised (modules.js): the left column takes the width its divider was dragged to, and a
+   character set made wider or narrower lets its tiles follow. */
+@media (min-width: 1101px) {
+    .ov2-grid:has(> .left.has-pane-w) { grid-template-columns: auto minmax(0, 1fr); }
+    .ov2-grid > .left.has-pane-w { width: var(--mod-pane-w); }
+}
+.left.has-pane-w .ov2-set .row, .ov2-set.has-mod-size .row { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+/* While editing, the blocks keep one even gap whatever order they are put in: at rest the spacing
+   is each block's own margin, so a moved block could land flush against the next one's controls. */
+.ov2-grid > .is-mod-editing { display: flex; flex-direction: column; gap: 22px; }
+.ov2-grid > .is-mod-editing > [data-mod] { margin: 0; }
+
 @media (max-width: 1100px) {
     .ov2-grid { grid-template-columns: 1fr; }
     .ov2-grid .left { max-width: 524px; }

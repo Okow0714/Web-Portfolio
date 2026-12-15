@@ -991,3 +991,5 @@ body:has(.hub-main) {
 .hub-sheet.is-mod-editing > .hub-seal { outline-offset: 4px; }
 /* While it is arranged a seal does not open its picture on hover. */
 .hub-sheet.is-mod-editing > .hub-seal .hub-seal-shot { opacity: 0 !important; }
+/* A seal made smaller sits in the middle of its cell; it can never grow past it (max-width 100%). */
+.hub-sheet > .hub-seal.has-mod-size { justify-self: center; align-self: center; }
