@@ -33,6 +33,7 @@ Object.assign(window.I18N_STRINGS, {
     'mod.show': { en: 'Show', mn: 'Харуулах' },
     'mod.context': { en: 'Where you are', mn: 'Одоогийн байрлал' },
     'mod.resize': { en: 'Resize', mn: 'Хэмжээг өөрчлөх' },
+    'mod.paneWidth': { en: 'Side panel width', mn: 'Хажуугийн самбарын өргөн' },
     'mod.micNote': { en: 'Microphone note', mn: 'Микрофоны сануулга' },
     'mod.guestNote': { en: 'Log-in note', mn: 'Нэвтрэх сануулга' },
     'mod.notes': { en: 'Before you start', mn: 'Эхлэхээс өмнө' },

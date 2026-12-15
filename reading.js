@@ -362,6 +362,8 @@ function renderTrackSelect() {
         // folded, and loses its miniature pack and bar.
         card.dataset.mod = track.id;
         card.dataset.modFold = '';
+        card.dataset.modResize = 'wh';
+        card.dataset.modW = '170 420';
         card.dataset.modTitle = trackTitle(track);
         // "Суурь · N5 → N3": the name and the range are the owner's one string, split at the dot.
         const range = (trackTitle(track).split('·')[1] || '').trim();

@@ -8,7 +8,11 @@
 //   data-mod-can    which of "move fold hide size" it allows (default "move fold hide")
 //   data-mod-fold   present: the page's own CSS says what folding hides (default: everything,
 //                   and the block shows just its name)
-//   data-mod-size   "min max": its width can be dragged between these, in px
+//   data-mod-resize which axes it can be resized on: "w", "h" or "wh" (default none)
+//   data-mod-w      "min max" width in px (default 180 900); data-mod-size is the old name
+//   data-mod-h      "min max" height in px (default: its content's height, 900). A block that
+//                   cannot be shorter than what it holds stops at its content; one marked
+//   data-mod-scroll scrolls instead (a list).
 //   data-mod-rank   its default place among the host's blocks (lower first, default 50)
 // Per host, optional:
 //   data-mod-chip="above"  each block's controls sit above it instead of inside its top
@@ -16,6 +20,9 @@
 //   data-mod-follow        the host moves into whichever [data-mod-slot="<name>"] is in the view
 //                          on screen, so a block placed in it is there on every view
 //   data-mod-drop          an i18n key for the empty host's "drop here" label
+//   data-mod-axes          the axes its blocks may be resized on here (default "wh"): the rail
+//                          sets their width itself, so it allows "h" only
+//   data-mod-pane          "min max": the host itself can be made wider or narrower (the rail)
 // One [data-mod-toggle] button starts and stops editing for every region at once.
 //
 // A host whose blocks are REBUILT by the page (the reader re-renders its track cards on every
@@ -43,7 +50,9 @@
         fold: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         eye: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>',
         eyeOff: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-        size: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M5 5L2 8l3 3M11 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        w: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M5 5L2 8l3 3M11 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        h: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M5 5l3-3 3 3M5 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        wh: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M4 9V4h5M12 7v5H7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     };
 
     const regions = [];
@@ -133,6 +142,31 @@
         const byId = id => mods().find(m => m.dataset.mod === id) || null;
         const can = (m, k) => (m.dataset.modCan || 'move fold hide').split(/\s+/).includes(k);
         const rank = m => (m.dataset.modRank === undefined ? 50 : +m.dataset.modRank);
+        // ---- sizes ----
+        // A size belongs to a block IN a host: the skipped words made tall in the rail are not
+        // made tall by being carried into the stage.
+        const sizeKey = m => m.dataset.mod + '@' + hostName(m.parentElement);
+        const axes = m => {
+            const own = m.dataset.modResize !== undefined ? m.dataset.modResize : (can(m, 'size') ? 'w' : '');
+            const here = (m.parentElement && m.parentElement.dataset.modAxes) || 'wh';
+            return ['w', 'h'].filter(a => own.includes(a) && here.includes(a)).join('');
+        };
+        const limits = (m, a) => {
+            const raw = a === 'w' ? (m.dataset.modW || m.dataset.modSize || '180 900') : (m.dataset.modH || '0 900');
+            const [lo, hi] = raw.split(/\s+/).map(Number);
+            return [lo || 0, hi || 900];
+        };
+        // The height a block needs for what it holds, measured with no height of its own and not
+        // stretched by its row.
+        function contentHeight(m) {
+            const h = m.style.height, as = m.style.alignSelf;
+            m.style.height = 'auto';
+            m.style.alignSelf = 'flex-start';
+            const v = m.getBoundingClientRect().height;
+            m.style.height = h;
+            m.style.alignSelf = as;
+            return v;
+        }
 
         // The default layout is the page's own: each host's blocks in DOM order, except that a
         // block may name its place with data-mod-rank. Read once, before anything is moved.
@@ -159,6 +193,7 @@
         }
 
         let state = load();
+        let drag = null;   // the block being carried, if any (apply leaves its size alone)
         const listed = id => hosts.some(h => state.order[hostName(h)].includes(id));
         const listOf = id => hosts.map(hostName).find(n => state.order[n].includes(id));
         let bar = null;
@@ -211,6 +246,28 @@
         }
         function same(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
 
+        function applySize(m) {
+            if (drag && drag.m === m) return;
+            if (m.dataset.modSized) {
+                ['flex', 'maxWidth', 'height', 'overflow'].forEach(k => { m.style[k] = ''; });
+                delete m.dataset.modSized;
+                m.classList.remove('has-mod-size');
+            }
+            const s = state.size[sizeKey(m)];
+            const ax = axes(m);
+            if (!s || typeof s !== 'object') return;
+            let any = false;
+            if (s.w && ax.includes('w')) { m.style.flex = '0 0 ' + s.w + 'px'; m.style.maxWidth = '100%'; any = true; }
+            if (s.h && ax.includes('h')) { m.style.height = s.h + 'px'; if ('modScroll' in m.dataset) m.style.overflow = 'auto'; any = true; }
+            if (any) { m.dataset.modSized = '1'; m.classList.add('has-mod-size'); }
+        }
+        function applyPane(h) {
+            if (!h.dataset.modPane) return;
+            const s = state.size['@pane:' + hostName(h)];
+            if (s && s.w) { h.style.setProperty('--mod-pane-w', s.w + 'px'); h.classList.add('has-pane-w'); }
+            else { h.style.removeProperty('--mod-pane-w'); h.classList.remove('has-pane-w'); }
+        }
+
         // Every block where the visitor put it. The saved lists are only ever ADDED to, never
         // rewritten from what happens to be on the page: at load the reader has not drawn its
         // volumes yet, and rewriting then lost where they belonged.
@@ -242,8 +299,9 @@
                 m.classList.toggle('is-mod-folded', !!state.fold[id]);
                 m.classList.toggle('is-mod-hidden', !!state.hide[id]);
                 if ('modFold' in m.dataset) m.classList.add('has-mod-fold');
-                if (can(m, 'size')) m.style.flexBasis = state.size[id] ? state.size[id] + 'px' : '';
+                applySize(m);
             });
+            hosts.forEach(applyPane);
             if (before) glide(before);
         }
         function relabel() {
@@ -268,7 +326,8 @@
                 const h = c.querySelector('.mod-hide');
                 if (h) h.innerHTML = state.hide[id] ? ICON.eyeOff : ICON.eye;
             });
-            handles.forEach((h, m) => h.setAttribute('aria-label', t('mod.resize', 'Resize') + ': ' + (m.getAttribute('data-mod-title') || m.dataset.mod)));
+            handles.forEach((h, m) => h.setAttribute('aria-label', m.dataset.modPane ? t('mod.paneWidth', 'Panel width') :
+                t('mod.resize', 'Resize') + ': ' + (m.getAttribute('data-mod-title') || m.dataset.mod)));
         }
 
         // ---- motion ----
@@ -315,11 +374,17 @@
                 chips.set(m, c);
                 layer.appendChild(c);
                 if (can(m, 'move')) m.addEventListener('pointerdown', onDown);
-                if (can(m, 'size')) {
+                if (m.dataset.modResize || can(m, 'size')) {
                     const h = handle(m);
                     handles.set(m, h);
                     layer.appendChild(h);
                 }
+            });
+            hosts.forEach(h => {
+                if (!h.dataset.modPane) return;
+                const p = paneHandle(h);
+                handles.set(h, p);
+                layer.appendChild(p);
             });
             relabel();
         }
@@ -327,6 +392,7 @@
             mods().forEach(m => m.removeEventListener('pointerdown', onDown));
             chips.forEach(c => c.remove());
             handles.forEach(h => h.remove());
+            mods().forEach(m => m.classList.remove('has-mod-h'));
             chips.clear();
             handles.clear();
         }
@@ -409,55 +475,189 @@
                 if (!off) c.style.transform = `translate(${Math.round(r.right + sx - c.offsetWidth)}px, ${Math.round(y + sy)}px)`;
             });
             handles.forEach((h, m) => {
+                if (h.dataset.axes !== 'pane') setKind(h, axes(m));
+                if (h.hidden) return;
                 const r = m.getBoundingClientRect();
-                const off = (!r.width && !r.height) || r.bottom < top;
+                const kind = h.dataset.axes;
+                let x = r.right - h.offsetWidth / 2, y = r.top + r.height / 2 - h.offsetHeight / 2;
+                if (kind === 'h') { x = r.left + r.width / 2 - h.offsetWidth / 2; y = r.bottom - h.offsetHeight / 2; }
+                if (kind === 'wh') { x = r.right - h.offsetWidth + 6; y = r.bottom - h.offsetHeight + 6; }
+                // The panel's handle sits on its divider at the middle of the part on screen.
+                if (kind === 'pane') {
+                    const lo = Math.max(r.top, top) + 140, hi = Math.min(r.bottom, window.innerHeight) - 40;
+                    y = Math.max(lo, Math.min(hi, (lo + hi) / 2)) - h.offsetHeight / 2;
+                }
+                const off = (!r.width && !r.height) || y + h.offsetHeight / 2 < top;
                 h.style.visibility = off ? 'hidden' : '';
-                if (!off) h.style.transform = `translate(${Math.round(r.right + sx - h.offsetWidth / 2)}px, ${Math.round(r.top + sy + r.height / 2 - h.offsetHeight / 2)}px)`;
+                if (!off) h.style.transform = `translate(${Math.round(x + sx)}px, ${Math.round(y + sy)}px)`;
             });
         }
 
-        // ---- resize: the width handle on the block's right edge ----
+        // ---- resize ----
+        // One handle per block: on its right edge for width, its bottom edge for height, its
+        // corner for both. While it is dragged a readout gives the size, and the block snaps to a
+        // neighbour's width or height, or lines its bottom up with a neighbour's, within a few
+        // pixels -- with a guide drawn along the line it snapped to. Alt drags without snapping.
+        // Double-click (or Delete) gives the block back its own size.
+        const SNAP = 8;
+        let readout = null, guide = null;
+        function showReadout(x, y, w, h, snapped) {
+            if (!readout) { readout = document.createElement('div'); readout.className = 'mod-readout'; layer.appendChild(readout); }
+            readout.textContent = (w ? Math.round(w) : '') + (w && h ? ' × ' : '') + (h ? Math.round(h) : '');
+            readout.classList.toggle('is-snap', !!snapped);
+            readout.style.transform = `translate(${Math.round(x + window.scrollX + 14)}px, ${Math.round(y + window.scrollY + 14)}px)`;
+        }
+        function showGuide(r) {
+            if (!r) { if (guide) guide.hidden = true; return; }
+            if (!guide) { guide = document.createElement('div'); guide.className = 'mod-guide'; layer.appendChild(guide); }
+            guide.hidden = false;
+            guide.style.transform = `translate(${Math.round(r.x + window.scrollX)}px, ${Math.round(r.y + window.scrollY)}px)`;
+            guide.style.width = Math.round(r.w) + 'px';
+            guide.style.height = Math.round(r.h) + 'px';
+        }
+        function endReadout() {
+            if (readout) { readout.remove(); readout = null; }
+            if (guide) { guide.remove(); guide = null; }
+        }
+        function resizeTo(m, ax, w, h, free) {
+            const key = sizeKey(m);
+            const s = Object.assign({}, state.size[key]);
+            const r = m.getBoundingClientRect();
+            const sibs = modsIn(m.parentElement).filter(o => o !== m && o.getClientRects().length).map(o => o.getBoundingClientRect());
+            let snapped = false, line = null;
+            if (ax.includes('w') && w != null) {
+                const [lo, hi] = limits(m, 'w');
+                const room = m.parentElement.getBoundingClientRect().width;
+                w = Math.max(lo, Math.min(hi, room, w));
+                if (!free) {
+                    const near = sibs.map(o => o.width).find(v => Math.abs(v - w) < SNAP);
+                    if (near) { w = near; snapped = true; }
+                }
+                s.w = Math.round(w);
+            }
+            if (ax.includes('h') && h != null) {
+                const [lo, hi] = limits(m, 'h');
+                const floor = 'modScroll' in m.dataset ? Math.max(lo, 80) : Math.max(lo, m._modContentH || 0);
+                h = Math.max(floor, Math.min(hi, h));
+                if (!free) {
+                    // Line the bottom up with a neighbour's, or match its height.
+                    const b = sibs.find(o => Math.abs(r.top + h - o.bottom) < SNAP && r.top + (o.bottom - r.top) >= floor);
+                    const eq = sibs.find(o => Math.abs(o.height - h) < SNAP && o.height >= floor);
+                    if (b) { h = b.bottom - r.top; snapped = true; line = { x: Math.min(r.left, b.left), y: b.bottom, w: Math.max(r.right, b.right) - Math.min(r.left, b.left), h: 0 }; }
+                    else if (eq) { h = eq.height; snapped = true; }
+                }
+                s.h = Math.round(h);
+            }
+            state.size[key] = s;
+            applySize(m);
+            return { w: ax.includes('w') ? s.w : null, h: ax.includes('h') ? s.h : null, snapped, line };
+        }
+        // The handle's kind follows the host the block is in now (place() keeps it current).
+        function setKind(h, ax) {
+            if (h.dataset.axes === ax) return;
+            h.dataset.axes = ax;
+            h.className = 'mod-size' + (ax ? ' is-' + ax : '');
+            h.innerHTML = ax ? ICON[ax] : '';
+            h.hidden = !ax;
+            h.m.classList.toggle('has-mod-h', ax.includes('h'));
+        }
         function handle(m) {
             const h = document.createElement('button');
             h.type = 'button';
-            h.className = 'mod-size';
-            h.innerHTML = ICON.size;
-            const [lo, hi] = (m.dataset.modSize || '200 600').split(/\s+/).map(Number);
-            const setW = w => {
-                w = Math.round(Math.max(lo, Math.min(hi, w)));
-                state.size[m.dataset.mod] = w;
-                m.style.flexBasis = w + 'px';
-            };
+            h.m = m;
+            h.dataset.for = m.dataset.mod;
+            setKind(h, axes(m));
             h.addEventListener('pointerdown', e => {
-                if (e.button !== 0) return;
+                const ax = h.dataset.axes;
+                if (e.button !== 0 || !ax) return;
                 e.preventDefault();
                 h.setPointerCapture(e.pointerId);
-                const x0 = e.clientX, w0 = m.getBoundingClientRect().width;
-                document.documentElement.classList.add('mod-sizing');
-                const move = ev => setW(w0 + ev.clientX - x0);
+                const r0 = m.getBoundingClientRect();
+                m._modContentH = contentHeight(m);
+                const x0 = e.clientX, y0 = e.clientY;
+                document.documentElement.classList.add('mod-sizing', 'mod-sizing-' + ax);
+                const move = ev => {
+                    // Only an axis actually moved (or already sized) is fixed: dragging a corner
+                    // straight down leaves the width to the layout.
+                    const had = state.size[sizeKey(m)] || {};
+                    const dx = ev.clientX - x0, dy = ev.clientY - y0;
+                    const res = resizeTo(m, ax, (had.w || Math.abs(dx) >= 2) ? r0.width + dx : null,
+                        (had.h || Math.abs(dy) >= 2) ? r0.height + dy : null, ev.altKey);
+                    showReadout(ev.clientX, ev.clientY, res.w, res.h, res.snapped);
+                    showGuide(res.line);
+                };
                 const up = () => {
                     h.removeEventListener('pointermove', move);
                     h.removeEventListener('pointerup', up);
                     h.removeEventListener('pointercancel', up);
-                    document.documentElement.classList.remove('mod-sizing');
+                    document.documentElement.classList.remove('mod-sizing', 'mod-sizing-' + ax);
+                    endReadout();
                     save();
                 };
                 h.addEventListener('pointermove', move);
                 h.addEventListener('pointerup', up);
                 h.addEventListener('pointercancel', up);
             });
+            const natural = () => { delete state.size[sizeKey(m)]; applySize(m); save(); };
+            h.addEventListener('dblclick', natural);
             h.addEventListener('keydown', e => {
+                const ax = h.dataset.axes;
+                if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); natural(); return; }
+                const d = e.shiftKey ? 4 : 20;
+                const dw = { ArrowLeft: -d, ArrowRight: d }[e.key], dh = { ArrowUp: -d, ArrowDown: d }[e.key];
+                if ((dw && !ax.includes('w')) || (dh && !ax.includes('h')) || (!dw && !dh)) return;
+                e.preventDefault();
+                const r = m.getBoundingClientRect();
+                m._modContentH = contentHeight(m);
+                resizeTo(m, ax, dw ? r.width + dw : null, dh ? r.height + dh : null, true);
+                save();
+            });
+            return h;
+        }
+        // The host itself made wider or narrower: the rail, by its divider.
+        function paneHandle(host) {
+            const h = document.createElement('button');
+            h.type = 'button';
+            h.className = 'mod-size is-pane';
+            h.dataset.axes = 'pane';
+            h.dataset.for = '@pane:' + hostName(host);
+            h.innerHTML = ICON.w;
+            const [lo, hi] = host.dataset.modPane.split(/\s+/).map(Number);
+            const key = '@pane:' + hostName(host);
+            const setW = w => { state.size[key] = { w: Math.round(Math.max(lo, Math.min(hi, w))) }; applyPane(host); return state.size[key].w; };
+            h.addEventListener('pointerdown', e => {
+                if (e.button !== 0) return;
+                e.preventDefault();
+                h.setPointerCapture(e.pointerId);
+                const w0 = host.getBoundingClientRect().width, x0 = e.clientX;
+                document.documentElement.classList.add('mod-sizing', 'mod-sizing-w');
+                const move = ev => showReadout(ev.clientX, ev.clientY, setW(w0 + ev.clientX - x0), null, false);
+                const up = () => {
+                    h.removeEventListener('pointermove', move);
+                    h.removeEventListener('pointerup', up);
+                    h.removeEventListener('pointercancel', up);
+                    document.documentElement.classList.remove('mod-sizing', 'mod-sizing-w');
+                    endReadout();
+                    save();
+                };
+                h.addEventListener('pointermove', move);
+                h.addEventListener('pointerup', up);
+                h.addEventListener('pointercancel', up);
+            });
+            const natural = () => { delete state.size[key]; applyPane(host); save(); };
+            h.addEventListener('dblclick', natural);
+            h.addEventListener('keydown', e => {
+                if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); natural(); return; }
                 const d = { ArrowLeft: -20, ArrowRight: 20 }[e.key];
                 if (!d) return;
                 e.preventDefault();
-                setW(m.getBoundingClientRect().width + d);
+                setW(host.getBoundingClientRect().width + d);
                 save();
             });
             return h;
         }
 
         // ---- drag ----
-        let drag = null;
         function onDown(e, forced) {
             if (e.button !== 0 || drag) return;
             const m = forced || e.currentTarget;

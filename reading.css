@@ -1393,6 +1393,8 @@ html[data-contrast="darker"] .site-footer {
 /* Room for the block's controls above its content, so they never cover what they control. */
 .is-mod-editing:not([data-mod-chip="above"]) > [data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); }
 .is-mod-editing[data-mod-chip="above"] > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
+/* ... and below it, for a handle on its bottom edge. */
+.is-mod-editing > [data-mod].has-mod-h { padding-bottom: 24px; }
 .is-mod-editing > [data-mod].is-mod-hidden { opacity: 0.42; }
 .is-mod-editing .track-card:hover { transform: none; }
 /* The rail's dividers: the dashed box is the edge now. Coloured out, not removed. */
@@ -1486,6 +1488,40 @@ html.mod-sizing, html.mod-sizing * { cursor: ew-resize !important; user-select: 
 .mod-chip .mod-fold[aria-pressed="true"] svg { transform: rotate(-90deg); }
 .mod-chip .mod-hide[aria-pressed="true"] { color: var(--accent); }
 .mod-size { width: 22px; height: 46px; border-radius: 11px; cursor: ew-resize; touch-action: none; }
+.mod-size.is-h { width: 46px; height: 22px; cursor: ns-resize; }
+.mod-size[hidden] { display: none; }
+.mod-size.is-wh { width: 26px; height: 26px; border-radius: 8px; cursor: nwse-resize; }
+.mod-size.is-pane { height: 56px; }
+html.mod-sizing, html.mod-sizing * { user-select: none; }
+html.mod-sizing-w, html.mod-sizing-w * { cursor: ew-resize !important; }
+html.mod-sizing-h, html.mod-sizing-h * { cursor: ns-resize !important; }
+html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
+.mod-readout {
+    position: absolute; top: 0; left: 0;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--text-primary); color: var(--bg-surface);
+    font: 600 var(--fs-12) / 1.4 var(--font-body, inherit);
+    font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap;
+}
+.mod-readout.is-snap { background: var(--accent); color: #fff; }
+.mod-guide { position: absolute; top: 0; left: 0; border-top: 1px dashed var(--accent); pointer-events: none; }
+
+/* ---- a block given a size of its own ---- */
+/* Its own height wins over the caps the layout gives it, and it is not stretched by its row. */
+[data-mod].has-mod-size { max-height: none; box-sizing: border-box; }
+.track-grid > [data-mod].has-mod-size,
+.stage-zone > [data-mod].has-mod-size { align-self: flex-start; }
+/* What a block holds follows its size: a volume keeps its bar and count on its floor and its
+   map in the middle of what is left; a list scrolls. */
+.track-card.has-mod-size .track-mini { margin-block: auto; padding-block: 12px; box-sizing: content-box; min-height: 0; flex: 0 1 auto; }
+.track-card.has-mod-size .track-progress { margin-top: auto; }
+.track-card.has-mod-size .track-mini + .track-progress { margin-top: 0; }
+.track-notes.has-mod-size { overflow: auto; }
+.level-pack.has-mod-size .pent-pack, .level-pack.has-mod-size svg { max-width: 100%; }
+/* The side panel made wider or narrower by its divider (an emptied panel still narrows). */
+@media (min-width: 901px) {
+    .reading-rail.has-pane-w { flex: 0 0 var(--mod-pane-w); max-width: none; min-width: 0; }
+}
 .mod-size svg { width: 14px; height: 14px; }
 .mod-size:hover { color: var(--accent); border-color: var(--accent); }
 
