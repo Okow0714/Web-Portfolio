@@ -1764,6 +1764,6 @@ body:has(.grammar-main) {
     .gc-match-body:has(> .gc-match-side:first-child) { grid-template-columns: 300px 1fr; }
     .gc-match-body:has(> .gc-match-side.has-mod-size) { grid-template-columns: 1fr auto; }
     .gc-match-body:has(> .gc-match-side.has-mod-size:first-child) { grid-template-columns: auto 1fr; }
-    .gc-match-body:has(> .gc-match-side.is-mod-hidden:not(.is-mod-editing *)) { grid-template-columns: 1fr; }
+    .gc-match-body:has(> .gc-match-side.is-mod-hidden) { grid-template-columns: 1fr; }
 }
 .gc-match-side.is-mod-folded { max-height: none; }

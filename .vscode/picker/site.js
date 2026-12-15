@@ -28,7 +28,7 @@ const SITE = [
     { n: 'Footer (desktop)', c: ['Brand column', 'Study tools column', 'About Me column', 'Bottom links (Data & licensing, Privacy, Terms)'] },
     { n: 'Phone: bottom tab bar', c: ['The five tabs', 'Tools sheet (list of six tools)'] },
     { n: 'Phone: drawer menu', c: ['Tool rows', 'Home / Study Path links', 'About Me & legal row'] },
-    { n: 'Page customization (move / fold / hide / resize blocks)', f: 'modules.js, modules.css, then each page\'s data-mod attributes and CSS', c: ['Customize button (floating, or in the reader rail)', 'Block chips (move, fold, hide)', 'Resize handles and the size readout', 'Side-panel divider', 'Drop areas', 'Hint bar and Reset'] },
+    { n: 'Page customization (move / fold / remove / resize blocks)', f: 'modules.js, modules.css, then each page\'s data-mod attributes and CSS', c: ['Customize button (floating, or in the reader rail)', 'Block chips (move, fold, remove)', 'Removed-blocks list (put back)', 'Resize handles and the size readout', 'Side-panel divider', 'Drop areas', 'Hint bar and Reset'] },
     { n: 'Loading screen' },
     { n: 'Page tours & "?" help button', f: 'tutorial.js, tutorial.css, tutorial-i18n-strings.js' },
     { n: 'Settings pop-up', f: 'settings-popup.js, settings.css, settings.js' },

@@ -2096,7 +2096,7 @@ strings (`dict.stroke*`, `credits.kanjivgMeta`) are Claude's drafts, open to
 the owner's rewrite. `tests/stroke-order.spec.js` checks the data against `kanji-index.js` and the
 wall, and drives both pages.
 
-**PAGES CAN BE CUSTOMISED: blocks move, fold, hide and resize** (2026-12-16, built as a Dokkai Reader
+**PAGES CAN BE CUSTOMISED: blocks move, fold, are removed and resize** (2026-12-16, built as a Dokkai Reader
 trial at the owner's request, then rolled out site-wide at their word). `modules.js` (classic,
 loaded before each page script) + `modules.css` (before each page CSS), both in `APP_SHELL`. Markup
 opts in: `data-mod-host="name"` on a container, `data-mod="id"` on each child block, plus
@@ -2116,6 +2116,11 @@ floating bar is up the body pads 96px, or the last block's corner handle sits un
 **Left alone on purpose**: Study Path, Settings, the legal pages and About -- one text column each,
 nothing to rearrange. Pages without their own toggle get a floating `.mod-fab` and a floating hint
 bar; the fab is hidden while the page has no host on screen (`scan()` follows views as they appear).
+**Hide became REMOVE** (2026-12-16, owner's request): the chip's ✕ takes the block off the page at once,
+while editing too (it used to stay on screen dimmed), and the hint bar lists every removed block as a
+"+ name" button that puts it back (`renderTray()`; focus moves to that button, and back to the block's
+chip on restore). It is still `data-mod-can="hide"` and `state.hide` underneath, so saved layouts carry
+over. `scratchpad/modcheck/remove.js` walks remove / put back / Done / reload / Reset on every page.
 Layout is saved per page in localStorage (`id@host` -> `{w,h}`, `@pane:<host>`), Reset clears it,
 and every save fires a window `resize` so pages that MEASURE (Phonetics' field and tree, Grammar's
 fold) re-measure. **Generic tokens are `--mod-*`**, falling back to style.css's names; pages whose

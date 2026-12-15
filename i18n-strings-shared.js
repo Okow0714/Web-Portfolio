@@ -180,13 +180,14 @@ window.I18N_STRINGS = {
     // says "panel", since its button sits on its side panel).
     'mod.customize': { en: 'Customize this page', mn: 'Хуудсаа тохируулах' },
     'mod.done': { en: 'Done customizing', mn: 'Тохируулж дууслаа' },
-    'mod.hint': { en: 'Drag a block to move it. Fold, hide or resize it with its buttons.', mn: 'Хэсгийг чирж байрыг нь солино. Товчоор нь хумих, нуух, хэмжээг нь өөрчилж болно.' },
+    'mod.hint': { en: 'Drag a block to move it. Fold, remove or resize it with its buttons.', mn: 'Хэсгийг чирж байрыг нь солино. Товчоор нь хумих, хасах, хэмжээг нь өөрчилж болно.' },
     'mod.reset': { en: 'Reset', mn: 'Анхны байдалд' },
     'mod.move': { en: 'Move', mn: 'Зөөх' },
     'mod.fold': { en: 'Fold', mn: 'Хумих' },
     'mod.unfold': { en: 'Unfold', mn: 'Дэлгэх' },
-    'mod.hide': { en: 'Hide', mn: 'Нуух' },
-    'mod.show': { en: 'Show', mn: 'Харуулах' },
+    'mod.remove': { en: 'Remove', mn: 'Хасах' },
+    'mod.removed': { en: 'Removed:', mn: 'Хассан:' },
+    'mod.restore': { en: 'Put back', mn: 'Буцааж нэмэх' },
     'mod.resize': { en: 'Resize', mn: 'Хэмжээг өөрчлөх' },
     'mod.paneWidth': { en: 'Side panel width', mn: 'Хажуугийн самбарын өргөн' },
 };

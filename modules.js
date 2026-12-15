@@ -1,11 +1,13 @@
-// modules.js -- let a visitor rearrange, fold, hide and resize the blocks of a page.
+// modules.js -- let a visitor rearrange, fold, remove and resize the blocks of a page.
 //
 // TRIAL (branch try/modular-reader). Any element with data-mod-host="<name>" holds blocks; each
 // child with data-mod="<id>" is one. Hosts sharing data-mod-group="<g>" form ONE region: a block
 // can be dragged from any of them into any other (the rail's blocks into the stage).
 // Per block, optional:
 //   data-mod-name   an i18n key for the block's name (else data-mod-title is used as written)
-//   data-mod-can    which of "move fold hide size" it allows (default "move fold hide")
+//   data-mod-can    which of "move fold hide size" it allows (default "move fold hide"). "hide"
+//                   is the REMOVE button: the block leaves the page, and the hint bar lists it
+//                   with a button that puts it back (stored as state.hide, the old name).
 //   data-mod-fold   present: the page's own CSS says what folding hides (default: everything,
 //                   and the block shows just its name)
 //   data-mod-resize which axes it can be resized on: "w", "h" or "wh" (default none)
@@ -51,8 +53,8 @@
     const ICON = {
         grip: '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="4" r="1.3"/><circle cx="10" cy="4" r="1.3"/><circle cx="6" cy="8" r="1.3"/><circle cx="10" cy="8" r="1.3"/><circle cx="6" cy="12" r="1.3"/><circle cx="10" cy="12" r="1.3"/></g></svg>',
         fold: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        eye: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>',
-        eyeOff: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+        remove: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+        add: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
         w: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M5 5L2 8l3 3M11 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         h: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M5 5l3-3 3 3M5 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         knobs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="mod-ico-edit" d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/><circle class="mod-ico-edit" cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle class="mod-ico-edit" cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path class="mod-ico-done" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/></svg>',
@@ -84,6 +86,7 @@
         labelToggle();
         labelFloatBar();
         regions.forEach(r => r.relabel());
+        renderTray();
     });
     // A view was shown or hidden: the following hosts go with it. A page drawn by script (Kana
     // Origins replaces its whole page on every click) brings new hosts: they become a region.
@@ -150,12 +153,13 @@
         if (!document.querySelector('[data-mod-bar]')) {
             floatBar = document.createElement('div');
             floatBar.className = 'mod-bar is-floating';
-            floatBar.innerHTML = '<p class="mod-hint"></p><button type="button" class="mod-reset"></button>';
+            floatBar.innerHTML = '<p class="mod-hint"></p><button type="button" class="mod-reset"></button><div class="mod-tray" hidden></div>';
             floatBar.querySelector('.mod-reset').addEventListener('click', resetAll);
             document.body.appendChild(floatBar);
             labelFloatBar();
             requestAnimationFrame(() => floatBar && floatBar.classList.add('is-on'));
         }
+        renderTray();
         track();
         requestAnimationFrame(() => layer && layer.classList.add('is-on'));
     }
@@ -173,7 +177,39 @@
         if (RM()) l.remove(); else setTimeout(() => l.remove(), 200);
         if (toggle) toggle.focus();
     }
-    function resetAll() { regions.forEach(r => r.reset()); }
+    function resetAll() { regions.forEach(r => r.reset()); renderTray(); }
+
+    // The blocks taken off the page, each with a button that puts it back. They are listed in the
+    // one bar on screen: the page's own (the reader's rail) or the floating pill.
+    function renderTray(focusId) {
+        if (!editing) return;
+        const bar = floatBar || document.querySelector('.mod-bar');
+        if (!bar) return;
+        let tray = bar.querySelector('.mod-tray');
+        if (!tray) { tray = document.createElement('div'); tray.className = 'mod-tray'; bar.appendChild(tray); }
+        const gone = [];
+        regions.forEach(r => r.removed().forEach(g => gone.push(g)));
+        tray.hidden = !gone.length;
+        bar.classList.toggle('has-tray', gone.length > 0);
+        tray.innerHTML = gone.length ? '<span class="mod-tray-label"></span>' : '';
+        if (!gone.length) return;
+        tray.firstChild.textContent = t('mod.removed', 'Removed');
+        gone.forEach(g => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'mod-restore';
+            b.dataset.for = g.id;
+            b.innerHTML = ICON.add + '<span></span>';
+            b.lastChild.textContent = g.name;
+            b.setAttribute('aria-label', t('mod.restore', 'Put back') + ': ' + g.name);
+            b.addEventListener('click', () => g.restore());
+            tray.appendChild(b);
+        });
+        if (focusId) {
+            const f = tray.querySelector('[data-for="' + focusId + '"]') || tray.querySelector('button');
+            if (f) f.focus();
+        }
+    }
     // A page that sizes itself from the room it has (Phonetics' tree, Grammar Connect's fold)
     // measures on a window resize. A block moved or resized changes that room as surely.
     let relayoutQueued = false;
@@ -184,7 +220,7 @@
     }
     function labelFloatBar() {
         if (!floatBar) return;
-        floatBar.querySelector('.mod-hint').textContent = t('mod.hint', 'Drag a block to move it. Fold, hide or resize it with its buttons.');
+        floatBar.querySelector('.mod-hint').textContent = t('mod.hint', 'Drag a block to move it. Fold, remove or resize it with its buttons.');
         floatBar.querySelector('.mod-reset').textContent = t('mod.reset', 'Reset');
     }
 
@@ -366,7 +402,7 @@
             // observers (which run later) would take them for new blocks.
             watches.forEach(w => w.takeRecords());
             hosts.forEach(h => {
-                const shown = modsIn(h).filter(m => !state.hide[m.dataset.mod] || editing);
+                const shown = modsIn(h).filter(m => !state.hide[m.dataset.mod]);
                 modsIn(h).forEach(m => m.classList.toggle('is-mod-last', m === shown[shown.length - 1]));
                 h.classList.toggle('has-mods', modsIn(h).length > 0);
             });
@@ -384,7 +420,7 @@
             mods().forEach(m => { if (m.dataset.modName) m.setAttribute('data-mod-title', t(m.dataset.modName, m.dataset.mod)); });
             hosts.forEach(h => { if (h.dataset.modDrop) h.setAttribute('data-mod-drop-label', t(h.dataset.modDrop, 'Drop a block here')); });
             if (bar) {
-                bar.querySelector('.mod-hint').textContent = t('mod.hint', 'Drag a block to move it. Fold, hide or resize it with its buttons.');
+                bar.querySelector('.mod-hint').textContent = t('mod.hint', 'Drag a block to move it. Fold, remove or resize it with its buttons.');
                 bar.querySelector('.mod-reset').textContent = t('mod.reset', 'Reset');
             }
             chips.forEach((c, m) => {
@@ -398,9 +434,7 @@
                 };
                 set('.mod-grip', 'mod.move', 'Move');
                 set('.mod-fold', state.fold[id] ? 'mod.unfold' : 'mod.fold', state.fold[id] ? 'Unfold' : 'Fold', !!state.fold[id]);
-                set('.mod-hide', state.hide[id] ? 'mod.show' : 'mod.hide', state.hide[id] ? 'Show' : 'Hide', !!state.hide[id]);
-                const h = c.querySelector('.mod-hide');
-                if (h) h.innerHTML = state.hide[id] ? ICON.eyeOff : ICON.eye;
+                set('.mod-remove', 'mod.remove', 'Remove');
             });
             handles.forEach((h, m) => h.setAttribute('aria-label', m.dataset.modPane ? t('mod.paneWidth', 'Panel width') :
                 t('mod.resize', 'Resize') + ': ' + (m.getAttribute('data-mod-title') || m.dataset.mod)));
@@ -509,10 +543,10 @@
             const id = m.dataset.mod;
             if (can(m, 'move')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-grip">' + ICON.grip + '</button>');
             if (can(m, 'fold')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-fold">' + ICON.fold + '</button>');
-            if (can(m, 'hide')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-hide"></button>');
+            if (can(m, 'hide')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-remove">' + ICON.remove + '</button>');
             const q = s => c.querySelector(s);
             if (q('.mod-fold')) q('.mod-fold').addEventListener('click', () => flip('fold', id));
-            if (q('.mod-hide')) q('.mod-hide').addEventListener('click', () => flip('hide', id));
+            if (q('.mod-remove')) q('.mod-remove').addEventListener('click', () => removeBlock(id));
             if (q('.mod-grip')) {
                 q('.mod-grip').addEventListener('pointerdown', e => onDown(e, m));
                 q('.mod-grip').addEventListener('keydown', e => {
@@ -539,6 +573,34 @@
             glide(before);
             save();
             relabel();
+        }
+        // Remove: the block fades and shrinks a little, then leaves the page; the ones after it
+        // glide up into its room. Putting it back runs the same motion the other way.
+        const OUT = { duration: 180, easing: 'ease-in' }, IN = { duration: 220, easing: 'ease-out' };
+        function removeBlock(id) {
+            const m = byId(id);
+            if (!m || state.hide[id]) return;
+            const go = () => { flip('hide', id); renderTray(id); };
+            if (RM()) return go();
+            m.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.96)' }], OUT).finished.then(go, go);
+        }
+        function restore(id) {
+            if (!state.hide[id]) return;
+            flip('hide', id);
+            renderTray();
+            const m = byId(id);
+            if (!m) return;
+            if (!RM()) m.animate([{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], IN);
+            m.scrollIntoView({ block: 'nearest', behavior: RM() ? 'auto' : 'smooth' });
+            const c = chips.get(m), b = c && (c.querySelector('.mod-remove') || c.querySelector('button'));
+            if (b) requestAnimationFrame(() => b.focus({ preventScroll: true }));
+        }
+        function removed() {
+            return mods().filter(m => state.hide[m.dataset.mod] && can(m, 'hide')).map(m => ({
+                id: m.dataset.mod,
+                name: m.getAttribute('data-mod-title') || m.dataset.mod,
+                restore: () => restore(m.dataset.mod),
+            }));
         }
         function place(top) {
             const sx = window.scrollX, sy = window.scrollY;
@@ -849,6 +911,6 @@
             if (editing) stop();
             watches.forEach(w => w.disconnect());
         }
-        return { name: NAME, hosts, start, stop, reset, relabel, place, destroy };
+        return { name: NAME, hosts, start, stop, reset, relabel, place, destroy, removed };
     }
 })();

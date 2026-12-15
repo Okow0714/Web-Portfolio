@@ -18,7 +18,8 @@
     text-transform: uppercase;
     color: var(--mod-ink-muted, var(--text-muted));
 }
-:not(.is-mod-editing) > [data-mod].is-mod-hidden { display: none; }
+/* A removed block is off the page, while editing too; the hint bar lists it to put back. */
+[data-mod].is-mod-hidden { display: none !important; }
 
 
 /* ---- editing ---- */
@@ -41,7 +42,6 @@
 .is-mod-editing[data-mod-chip="above"] > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
 /* ... and below it, for a handle on its bottom edge. */
 .is-mod-editing > [data-mod].has-mod-h { padding-bottom: 24px; }
-.is-mod-editing > [data-mod].is-mod-hidden { opacity: 0.42; }
 
 .is-mod-editing > [data-mod].is-mod-dragging {
     z-index: 5;
@@ -77,6 +77,29 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
     cursor: pointer;
 }
 .mod-reset:hover { border-color: var(--mod-accent, var(--accent)); color: var(--mod-accent, var(--accent)); }
+
+/* The removed blocks, each a button that puts it back. */
+.mod-bar { flex-wrap: wrap; }
+.mod-tray { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mod-tray[hidden] { display: none; }
+.mod-tray-label { font-size: var(--fs-12); font-weight: 600; color: var(--mod-ink-muted, var(--text-muted)); margin-right: 2px; }
+.mod-restore {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 4px 12px 4px 9px;
+    border: 1px dashed var(--mod-border-strong, var(--border-strong));
+    border-radius: 999px;
+    background: var(--mod-surface, var(--bg-surface));
+    color: var(--mod-ink-primary, var(--text-primary));
+    font-size: var(--fs-12);
+    font-weight: 600;
+    cursor: pointer;
+}
+.mod-restore svg { width: 13px; height: 13px; flex: none; }
+.mod-restore:hover { border-style: solid; border-color: var(--mod-accent, var(--accent)); color: var(--mod-accent, var(--accent)); }
+.mod-restore:focus-visible { outline: 2px solid var(--mod-accent, var(--accent)); outline-offset: 1px; }
 
 /* One layer on <body> for every control, above the page and below the masthead's own menus
    (which are hidden by track() anyway when a block scrolls under the masthead). */
@@ -120,7 +143,7 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
 .mod-chip button:focus-visible, .mod-size:focus-visible { outline: 2px solid var(--mod-accent, var(--accent)); outline-offset: 1px; }
 .mod-chip .mod-grip { cursor: grab; touch-action: none; }
 .mod-chip .mod-fold[aria-pressed="true"] svg { transform: rotate(-90deg); }
-.mod-chip .mod-hide[aria-pressed="true"] { color: var(--mod-accent, var(--accent)); }
+.mod-chip .mod-remove:hover { color: light-dark(#a3242c, #ff9a9a); }
 .mod-size { width: 22px; height: 46px; border-radius: 11px; cursor: ew-resize; touch-action: none; }
 .mod-size.is-h { width: 46px; height: 22px; cursor: ns-resize; }
 .mod-size[hidden] { display: none; }
@@ -193,6 +216,8 @@ body:has(.account-menu.open) .mod-fab,
 body.nav-drawer-open .mod-fab { display: none; }
 /* While the floating bar and button are up, the page can scroll its last block clear of them:
    they are fixed over the bottom corner, where the last block keeps its resize handle. */
+/* With removed blocks listed under the hint, the pill becomes a rounded card. */
+.mod-bar.is-floating.has-tray { border-radius: 18px; padding: 8px 8px 10px 16px; row-gap: 8px; }
 body:has(> .mod-bar.is-floating) { padding-bottom: calc(var(--tabbar-h, 0px) + 96px); }
 .mod-bar.is-floating {
     position: fixed;
