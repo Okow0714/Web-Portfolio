@@ -1812,6 +1812,19 @@ switched itself off; it now screens only transcripts under `GATE_MAX_CHARS` (4),
 a syllable, never a clause. Result on real transcripts, live -> new: clean 99.7 -> 99.7% heard,
 weak mic 89.9 -> 99.7%, weak mic word by word 90.1 -> 98.9% (the rest genuinely misheard: 実に as
 ミニ, 外の音 as 街の遠賀). Two of those captures are `tests/reading-heard.json`, replayed by the spec.
+**Round three, REAL PEOPLE (same day, the owner's "outsource the voice test")**: Google's FLEURS
+(`google/fleurs`, ja_jp dev, CC BY 4.0, used only as a test, nothing of it ships): 178 clips (90
+sentences, several speakers each; clips with digits or Latin letters left out), each one a passage
+tokenised by kuromoji, alternatives built by the real builder, captured as recorded and through the
+weak-mic filter (`scratchpad/fl/`: `make-texts.js`, `batch-fl2.js`, `replay-fl2.js`). Two more faults:
+**two misheard words in one sentence** spent the gap allowance and lost the rest of it, so a final is
+now followed on with `matchFromNextSentence()` after its match too; and **the last two words of a
+passage** could not make CATCH_UP_WORDS, so a run reaching the end counts at two. Plus と共に for
+とともに (`MANUAL`). Words heard, pre-fix / live / new: real recordings 79.7 / 90.2 / 97.5%, weak mic
+75.4 / 85.8 / 97.3%; the ~2.5% left are words Google wrote as other words (神殿 for 森林, 掲示 for 提示).
+**Capture etiquette**: `server.js` gives each Chrome a fresh throwaway profile and an off-screen
+window, three at a time -- eight on-screen Chromes force-killed onto reused profiles flooded the
+owner's PC with "profile error" dialogs.
 
 **Dokkai Reader is a rail and a stage** (rebuilt 2026-10-29). `.reading-rail` is the same on
 all three views and only `.reading-stage` beside it swaps -- the same "one surface, several
