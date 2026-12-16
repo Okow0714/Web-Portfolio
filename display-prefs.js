@@ -74,6 +74,28 @@
         if (mq.addEventListener) mq.addEventListener('change', onSystem);
     }
 
+    // ---- look: Bento-box (the site as built) or Glass-sphere (glass.css) ----------------
+    // Stamped here for the same reason as the theme: before the first paint. No value is Bento-box.
+    const LOOK_KEY = 'khanjp-look';
+    function applyLook(look) {
+        if (look === 'glass') document.documentElement.setAttribute('data-look', 'glass');
+        else document.documentElement.removeAttribute('data-look');
+    }
+    applyLook(read(LOOK_KEY));
+    window.getLook = () => (read(LOOK_KEY) === 'glass' ? 'glass' : 'bento');
+    window.setLook = function (look) {
+        const next = look === 'glass' ? 'glass' : null;
+        write(LOOK_KEY, next);
+        applyLook(next);
+        document.dispatchEvent(new CustomEvent('displayprefchange', { detail: { look: window.getLook() } }));
+    };
+    // another tab changed it: follow, so two open tabs never wear different looks
+    window.addEventListener('storage', (e) => {
+        if (e.key !== LOOK_KEY) return;
+        applyLook(e.newValue);
+        document.dispatchEvent(new CustomEvent('displayprefchange', { detail: { look: window.getLook() } }));
+    });
+
     window.getDarkerTheme = () => read(DARKER_KEY) === '1';
     window.setDarkerTheme = function (on) {
         write(DARKER_KEY, on ? '1' : null);

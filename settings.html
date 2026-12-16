@@ -17,6 +17,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="glass.css">
     <link rel="stylesheet" href="fonts/fonts.css">
     <!-- In <head> on purpose: it sets the ground colour before the first paint. -->
     <script src="display-prefs.js"></script>
@@ -353,6 +354,12 @@
                     <div class="set-text"><h2 class="set-label" data-i18n="set.theme">Өдөр эсвэл шөнө</h2><p data-i18n="set.themeNote">Төхөөрөмжийг дагавал утас, компьютерийнхээ тохиргоотой хамт солигдоно.</p></div>
                     <div class="set-seg" role="group" aria-label="Өдөр эсвэл шөнө" data-aria="set.theme" id="set-theme">
                         <button type="button" data-v="" data-i18n="set.themeDevice">Төхөөрөмжийг дагах</button><button type="button" data-v="light" data-i18n="set.themeDay">Өдөр</button><button type="button" data-v="dark" data-i18n="set.themeNight">Шөнө</button>
+                    </div>
+                </div>
+                <div class="set-row">
+                    <div class="set-text"><h2 class="set-label" data-i18n="set.look">Харагдах хэлбэр</h2><p data-i18n="set.lookNote">Бэнто хайрцаг загварт хэсэг бүр хатуу, дөрвөлжин байна. Шилэн бөмбөлөг загварт хэсгүүд зөөлөн, тунгалаг шил шиг болно. Өнгө, байршил хэвээрээ.</p></div>
+                    <div class="set-seg" role="group" aria-label="Харагдах хэлбэр" data-aria="set.look" data-aria="set.look" id="set-look">
+                        <button type="button" data-v="bento" data-i18n="set.lookBento">Бэнто хайрцаг</button><button type="button" data-v="glass" data-i18n="set.lookGlass">Шилэн бөмбөлөг</button>
                     </div>
                 </div>
                 <div class="set-row">

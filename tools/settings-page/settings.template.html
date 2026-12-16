@@ -17,6 +17,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="glass.css">
     <link rel="stylesheet" href="fonts/fonts.css">
     <!-- In <head> on purpose: it sets the ground colour before the first paint. -->
     <script src="display-prefs.js"></script>
@@ -63,6 +64,12 @@
                     <div class="set-text"><h2 class="set-label" data-i18n="set.theme">{{set.theme}}</h2><p data-i18n="set.themeNote">{{set.themeNote}}</p></div>
                     <div class="set-seg" role="group" aria-label="{{set.theme}}" id="set-theme">
                         <button type="button" data-v="" data-i18n="set.themeDevice">{{set.themeDevice}}</button><button type="button" data-v="light" data-i18n="set.themeDay">{{set.themeDay}}</button><button type="button" data-v="dark" data-i18n="set.themeNight">{{set.themeNight}}</button>
+                    </div>
+                </div>
+                <div class="set-row">
+                    <div class="set-text"><h2 class="set-label" data-i18n="set.look">{{set.look}}</h2><p data-i18n="set.lookNote">{{set.lookNote}}</p></div>
+                    <div class="set-seg" role="group" aria-label="{{set.look}}" data-aria="set.look" id="set-look">
+                        <button type="button" data-v="bento" data-i18n="set.lookBento">{{set.lookBento}}</button><button type="button" data-v="glass" data-i18n="set.lookGlass">{{set.lookGlass}}</button>
                     </div>
                 </div>
                 <div class="set-row">

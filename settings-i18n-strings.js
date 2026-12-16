@@ -12,6 +12,11 @@ Object.assign(window.I18N_STRINGS, {
     'set.lang': { en: 'Site language', mn: 'Сайтын хэл' },
     'set.langNote': { en: 'Also switchable from the stamp in the header.', mn: 'Толгой хэсгийн маркаас ч сольж болно.' },
     'set.theme': { en: 'Day or night', mn: 'Өдөр эсвэл шөнө' },
+    // set.look*: Mongolian drafted by Claude (2026-12-17), open to the owner's rewrite
+    'set.look': { en: 'Look', mn: 'Харагдах хэлбэр' },
+    'set.lookNote': { en: 'Bento-box keeps every panel solid and square. Glass-sphere turns them into soft, see-through glass. Colours and layout stay the same.', mn: 'Бэнто хайрцаг загварт хэсэг бүр хатуу, дөрвөлжин байна. Шилэн бөмбөлөг загварт хэсгүүд зөөлөн, тунгалаг шил шиг болно. Өнгө, байршил хэвээрээ.' },
+    'set.lookBento': { en: 'Bento-box', mn: 'Бэнто хайрцаг' },
+    'set.lookGlass': { en: 'Glass-sphere', mn: 'Шилэн бөмбөлөг' },
     'set.themeNote': { en: 'Following the device switches with your phone or computer.', mn: 'Төхөөрөмжийг дагавал утас, компьютерийнхээ тохиргоотой хамт солигдоно.' },
     'set.themeDevice': { en: 'Follow device', mn: 'Төхөөрөмжийг дагах' },
     'set.themeDay': { en: 'Day', mn: 'Өдөр' },

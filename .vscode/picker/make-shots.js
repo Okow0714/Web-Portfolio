@@ -245,7 +245,7 @@ put('Dashboard', 'dash', { '': 'ALL', 'Signed-out view': '#dash-guest' });
 
 const ST = 'Settings page';
 put(ST, 'set-display', { '': 'ALL', 'Tab bar': '.set-tabs', 'Language & display': '#set-display', 'Language & display › Language': '.set-row:has(#set-lang)',
-    'Language & display › Light / dark': '.set-row:has(#set-theme)', 'Language & display › Darker': '.set-row:has(#darker-toggle-btn)',
+    'Language & display › Light / dark': '.set-row:has(#set-theme)', 'Language & display › Look (Bento-box / Glass-sphere)': '.set-row:has(#set-look)', 'Language & display › Darker': '.set-row:has(#darker-toggle-btn)',
     'Language & display › Reading style (furigana)': '.set-row:has(.set-seg)', 'Language & display › Reset page tours': '.set-row:has(#tutorial-reset-btn)' });
 put(ST, 'set-audio', { 'Audio & speech': '#set-audio', 'Audio & speech › Volume sliders': '.set-mix',
     'Audio & speech › Music choices': '.set-row:has(#set-select), .set-row:has(#set-flow)', 'Audio & speech › Speaker & microphone': '.set-row:has(#set-mic), .set-row:has(#set-spk)' });

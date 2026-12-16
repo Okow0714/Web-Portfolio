@@ -76,6 +76,11 @@ const langGroup = $('set-lang'), themeGroup = $('set-theme');
 onPick(langGroup, (v) => window.setSiteLang && window.setSiteLang(v));
 onPick(themeGroup, (v) => window.setTheme && window.setTheme(v || null));
 document.addEventListener('themechange', () => paint(themeGroup, (window.getTheme && window.getTheme()) || ''));
+const lookGroup = $('set-look');
+if (lookGroup) {
+    onPick(lookGroup, (v) => window.setLook && window.setLook(v));
+    document.addEventListener('displayprefchange', () => paint(lookGroup, window.getLook ? window.getLook() : 'bento'));
+}
 
 // ------------------------------------------------------------------ audio
 const flowNote = $('set-flow-note');
@@ -145,6 +150,7 @@ onPick($('set-tts'), (v) => { A.setTtsSpeed(v); paint($('set-tts'), v); });
 function paintAll() {
     paint(langGroup, window.siteLang ? window.siteLang() : 'mn');
     paint(themeGroup, (window.getTheme && window.getTheme()) || '');
+    if (lookGroup) paint(lookGroup, window.getLook ? window.getLook() : 'bento');
     if (!A) return;
     document.querySelectorAll('input[data-vol]').forEach(input => { const [tool, kind] = input.dataset.vol.split(':'); input.value = A.volume(tool, kind); showVol(input); });
     paint($('set-select'), A.selectMusic());

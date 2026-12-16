@@ -1,0 +1,199 @@
+/* glass.css -- the Glass-sphere look (2026-12-17, the owner's call: two looks for the whole site,
+   chosen in Settings; the site as it was is Bento-box).
+
+   Applies ONLY under html[data-look="glass"], which display-prefs.js stamps before the first paint
+   from localStorage 'khanjp-look'. Loaded on every page AFTER that page's own stylesheet, so it can
+   restyle the page's surfaces without any page file knowing it exists.
+
+   What changes is the MATERIAL, never the palette or the layout (each page's colours and layout
+   stay its own, the standing rule): the page ground gains two or three soft washes of that page's
+   own seal colour, and each page's panels become a translucent pane of their OWN surface colour,
+   blurred, rounded, with a light edge and a soft shadow.
+   Every pane rule is written :where(html[data-look="glass"] <scope>) <element>, so it weighs exactly
+   what the page's own base rule weighs and, loaded later, wins only that tie: a page's selected,
+   active and hover states (.ov2-t.on, .tchip.active ...) keep their own fills.
+   Three rules this file keeps:
+   - backdrop-filter makes an element the containing block of its fixed descendants (as a transform
+     does). It is therefore put only on panels holding no fixed element; the masthead, the tab bar,
+     the account panel and every view wrapper are left alone.
+   - list rows that can number in the hundreds (dictionary results) get translucency and the edge
+     but no blur: a blur per row is a repaint per row on every scroll.
+   - shapes cut by clip-path (hexes, pentagons, triangles, the stamp) are not touched; the edge and
+     radius would be clipped away and the blur would sit outside the shape. */
+
+html[data-look="glass"] {
+    --glass-fill: 68%;
+    --glass-fill-row: 70%;
+    --glass-r: 18px;
+    --glass-r-sm: 12px;
+    --glass-blur: blur(18px) saturate(1.45);
+    --glass-edge: light-dark(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.13));
+    --glass-shadow: 0 14px 34px -12px light-dark(rgb(28 22 40 / 0.20), rgb(0 0 0 / 0.55)),
+                    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.07));
+    --glass-c1: #4a2c3a;
+    --glass-c2: #c99a45;
+}
+
+/* ---- each page's own two colours: its home-page seal and one partner already on that page */
+html[data-look="glass"] body:has(.origins-main)    { --glass-c1: #0e6c83; --glass-c2: #6a3fa0; }
+html[data-look="glass"] body:has(.game-main)       { --glass-c1: #5a55b0; --glass-c2: #c99a45; }
+html[data-look="glass"] body:has(.phonetics-main)  { --glass-c1: #1f6b52; --glass-c2: #2f8fa0; }
+html[data-look="glass"] body:has(.grammar-main)    { --glass-c1: #b0432f; --glass-c2: #c99a45; }
+html[data-look="glass"] body:has(.reading-main)    { --glass-c1: #6b1f52; --glass-c2: #b0577f; }
+html[data-look="glass"] body:has(.dictionary-main) { --glass-c1: #2a4d73; --glass-c2: #b5502e; }
+html[data-look="glass"] body:has(.path-main),
+html[data-look="glass"] body:has(.path-stage-main) { --glass-c1: #b07a1f; --glass-c2: #4a2c3a; }
+
+/* at night a seal colour on a near-black ground is invisible, so the washes there are the seal lifted toward white */
+html[data-look="glass"] body {
+    --glass-glow1: color-mix(in srgb, var(--glass-c1) 70%, #ffffff);
+    --glass-glow2: color-mix(in srgb, var(--glass-c2) 75%, #ffffff);
+}
+
+/* ---- the ground: soft washes behind the panes, fixed so they stay put while the page scrolls.
+   The hub has its own picture behind it and keeps it. */
+html[data-look="glass"] body:not(:has(.hub-main)) {
+    background-image:
+        radial-gradient(ellipse 46% 40% at 8% 14%, light-dark(color-mix(in srgb, var(--glass-c1) 38%, transparent), color-mix(in srgb, var(--glass-glow1) 50%, transparent)), transparent 72%),
+        radial-gradient(ellipse 40% 44% at 94% 36%, light-dark(color-mix(in srgb, var(--glass-c2) 34%, transparent), color-mix(in srgb, var(--glass-glow2) 38%, transparent)), transparent 72%),
+        radial-gradient(ellipse 54% 36% at 46% 104%, light-dark(color-mix(in srgb, var(--glass-c1) 28%, transparent), color-mix(in srgb, var(--glass-glow1) 34%, transparent)), transparent 72%) !important;
+    background-attachment: fixed !important;
+}
+
+/* some pages paint their ground on <main> as well as on body (same colour); as glass the washes must show through */
+html[data-look="glass"] body:not(:has(.hub-main)) main { background-color: transparent; }
+
+/* the drifting squares behind every page were hidden under that ground; glass has its washes instead */
+:where(html[data-look="glass"]) .background-animation { display: none; }
+
+/* ======================================================================= panes, by page token */
+
+/* dictionary (--card) */
+:where(html[data-look="glass"]) :is(.dict-tabs, .dict-search, .dict-filter, .dict-detail, .dict-recent, .dict-back) {
+    background-color: color-mix(in srgb, var(--card) var(--glass-fill), transparent);
+}
+:where(html[data-look="glass"]) :is(.mnjp-entry, .dict-entry, .gr-entry) {
+    background-color: color-mix(in srgb, var(--card) var(--glass-fill-row), transparent);
+}
+
+/* dashboard (--surface) */
+:where(html[data-look="glass"]) :is(.dash-score-card, .dash-tool-card, .dash-account-card, .dash-streak, .dash-due, .dash-missed) {
+    background-color: color-mix(in srgb, var(--surface) var(--glass-fill), transparent);
+}
+
+/* settings (--surface) */
+:where(html[data-look="glass"] .settings-main) .set-panel,
+:where(html[data-look="glass"] .settings-pop-body) .set-panel {
+    background-color: color-mix(in srgb, var(--surface) var(--glass-fill), transparent);
+}
+
+/* Word Match (--panel) */
+:where(html[data-look="glass"] .game-main) :is(.board-toolbar, .board-stats, .hand-track, .rail-btn, .gate-back, .ghost-btn) {
+    background-color: color-mix(in srgb, var(--panel) var(--glass-fill), transparent);
+}
+
+/* Grammar Connect (--card / --rec-surface) */
+:where(html[data-look="glass"]) :is(.gc-sentence-card, .gc-match-side) {
+    background-color: color-mix(in srgb, var(--card) var(--glass-fill), transparent);
+}
+:where(html[data-look="glass"]) .gc-tile {
+    background-color: color-mix(in srgb, var(--card) var(--glass-fill-row), transparent);
+}
+
+/* Phonetics Family (--bg-surface) */
+:where(html[data-look="glass"] .phonetics-main) :is(.node-detail, .drill-card, .deck, .phon-chip, .phon-gate-back, .back) {
+    background-color: color-mix(in srgb, var(--bg-surface) var(--glass-fill), transparent);
+}
+
+/* Dokkai Reader (--bg-surface); .reader-controls is itself fixed, which a backdrop-filter on it does not disturb */
+:where(html[data-look="glass"] .reading-main) :is(.reading-rail, .track-card, .text-panel, .reader-progress, .reader-passage-wrap, .hint-popup, .reader-controls) {
+    background-color: color-mix(in srgb, var(--bg-surface) var(--glass-fill), transparent);
+}
+:where(html[data-look="glass"] .reading-main) .text-item {
+    background-color: color-mix(in srgb, var(--bg-surface) var(--glass-fill-row), transparent);
+}
+
+/* Kana Origins (--surface) */
+:where(html[data-look="glass"] .origins-main) :is(.ov2-fig, .ov2-padbox, .ov2-erapop, .ov2-bar, .ov2-btn) {
+    background-color: color-mix(in srgb, var(--surface) var(--glass-fill), transparent);
+}
+:where(html[data-look="glass"] .origins-main) .ov2-t {
+    background-color: color-mix(in srgb, var(--surface) var(--glass-fill-row), transparent);
+}
+
+/* Study Path (--paper-raised) */
+:where(html[data-look="glass"]) :is(.path-card, .pstage-back, .pstage-pager a) {
+    background-color: color-mix(in srgb, var(--paper-raised) var(--glass-fill), transparent);
+}
+
+/* home desk: plain blocks are hub paper, tool blocks their own seal */
+:where(html[data-look="glass"]) .desk-blk {
+    background: light-dark(color-mix(in srgb, var(--hub-paper) 95%, transparent), color-mix(in srgb, var(--hub-paper) 90%, transparent));
+}
+:where(html[data-look="glass"]) .desk-blk.is-tool {
+    background: linear-gradient(158deg, color-mix(in srgb, var(--seal) 86%, transparent), color-mix(in srgb, color-mix(in srgb, var(--seal) 72%, #1b1319) 90%, transparent));
+}
+:where(html[data-look="glass"]) :is(.desk-menu, .hub-sheet-link) {
+    background-color: color-mix(in srgb, var(--hub-paper) 80%, transparent);
+}
+
+/* About Me (its own --surface; it loads no style.css but does load this file) */
+:where(html[data-look="glass"]) :is(.hobby-card, .writing-card, .download-card, .about-contact-form-card) {
+    background-color: color-mix(in srgb, var(--surface) var(--glass-fill), transparent);
+}
+
+/* shared modals: a light pane over the dimmed page */
+:where(html[data-look="glass"]) .modal-card {
+    background-color: color-mix(in srgb, var(--bg-surface, #fff) 84%, transparent);
+}
+
+/* ======================================================================= the material itself */
+
+/* blurred panes: one per panel, never per list row */
+html[data-look="glass"] :is(
+    .dict-tabs, .dict-search, .dict-filter, .dict-detail, .dict-recent,
+    .dash-score-card, .dash-tool-card, .dash-account-card, .dash-streak, .dash-due, .dash-missed,
+    .settings-main .set-panel, .settings-pop-body .set-panel,
+    .game-main .board-toolbar, .game-main .board-stats, .game-main .hand-track,
+    .gc-sentence-card, .gc-match-side,
+    .phonetics-main .node-detail, .phonetics-main .drill-card,
+    .reading-main .reading-rail, .reading-main .track-card, .reading-main .text-panel, .reading-main .reader-passage-wrap, .reading-main .reader-controls, .reading-main .hint-popup,
+    .origins-main .ov2-fig, .origins-main .ov2-padbox, .origins-main .ov2-erapop, .origins-main .ov2-bar,
+    .path-card,
+    .desk-blk, .desk-menu,
+    .hobby-card, .writing-card, .download-card, .about-contact-form-card,
+    .modal-card
+) {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-color: var(--glass-edge);
+    border-radius: var(--glass-r);
+    box-shadow: var(--glass-shadow);
+}
+
+/* the smaller panes and rows: the edge and a smaller radius, no blur */
+html[data-look="glass"] :is(
+    .dict-back, .mnjp-entry, .dict-entry, .gr-entry,
+    .game-main .rail-btn, .game-main .gate-back, .game-main .ghost-btn,
+    .gc-tile,
+    .phonetics-main .deck, .phonetics-main .phon-chip, .phonetics-main .phon-gate-back, .phonetics-main .back,
+    .reading-main .text-item, .reading-main .reader-progress,
+    .origins-main .ov2-t, .origins-main .ov2-btn,
+    .pstage-back, .pstage-pager a,
+    .hub-sheet-link
+) {
+    border-color: var(--glass-edge);
+    border-radius: var(--glass-r-sm);
+}
+
+/* buttons that live on a pane turn soft-cornered with it */
+:where(html[data-look="glass"]) :is(.auth-btn, .set-btn, .set-seg, .set-in, .set-sel, .desk-cust, .desk-cta, .dict-search-btn) {
+    border-radius: var(--glass-r-sm);
+}
+:where(html[data-look="glass"] .set-seg) > button:first-child { border-start-start-radius: var(--glass-r-sm); border-end-start-radius: var(--glass-r-sm); }
+:where(html[data-look="glass"] .set-seg) > button:last-child { border-start-end-radius: var(--glass-r-sm); border-end-end-radius: var(--glass-r-sm); }
+
+/* the browsers that cannot blur get a fuller pane instead of a see-through one */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html[data-look="glass"] { --glass-fill: 92%; --glass-fill-row: 94%; }
+}

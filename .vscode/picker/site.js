@@ -35,6 +35,7 @@ const SITE = [
     { n: 'Motion: page changes, entrances & exits', f: 'style.css + each page css' },
     { n: 'Fonts & text sizes', f: 'style.css, fonts/' },
     { n: 'Colours & themes (light, dark, darker)', f: 'style.css + each page css' },
+    { n: 'Look: Bento-box / Glass-sphere', f: 'glass.css, display-prefs.js (the switch is in Settings)' },
     { n: 'Mongolian / English text', f: 'i18n.js, *-i18n-strings.js' },
   ] },
 
@@ -120,7 +121,7 @@ const SITE = [
   ] },
 
   { n: 'Settings page', f: 'tools/settings-page/settings.template.html (then make-settings.js + build-chrome.js), settings.css, settings.js, settings-i18n-strings.js', c: [
-    { n: 'Language & display', c: ['Language', 'Light / dark', 'Darker', 'Reading style (furigana)', 'Reset page tours'] },
+    { n: 'Language & display', c: ['Language', 'Light / dark', 'Look (Bento-box / Glass-sphere)', 'Darker', 'Reading style (furigana)', 'Reset page tours'] },
     { n: 'Audio & speech', c: ['Volume sliders', 'Music choices', 'Speaker & microphone'] },
     { n: 'Account & contact', c: ['Profile picture', 'Name', 'Phone number', 'Two-step verification', 'Reset progress', 'Delete account'] },
     { n: 'Tab bar' },

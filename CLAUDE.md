@@ -462,6 +462,24 @@ rewrite: the Mongolian of the new `a11y.*` keys, `phonetics.quickTest`, `dash.ed
 `credits.wgNight.*`, `game.hintCost` and `tour.game.hands`. The masthead's `.brand-role` line is translated now (`brand.role`), reusing the owner's own
 `hub.tagline` wording «Япон хэл сурах хэрэгсэл»; it is NOT part of the logo (owner, 2026-12-13).
 
+**TWO LOOKS: BENTO-BOX AND GLASS-SPHERE** (2026-12-17, the owner's call, from the survey plan of 12-15). The
+site as built is Bento-box; Glass-sphere is `glass.css`, chosen in Settings › Language and display
+(`#set-look`, `set.look*` strings, their Mongolian Claude drafts) and stored in `khanjp-look`, which
+`display-prefs.js` stamps as `html[data-look="glass"]` before the first paint (`getLook`/`setLook`; another
+tab's `storage` event follows). Device-only for now, NOT synced to the account. `glass.css` is linked on
+every page AFTER the page's own CSS, right before `fonts/fonts.css` (the settings template too), and is in
+`APP_SHELL`. It changes the MATERIAL only: soft washes of the page's own seal colour on the ground (lifted
+toward white at night), every `<main>` ground transparent and `.background-animation` hidden so they show,
+and each page's panels a translucent pane of their OWN surface token, blurred, rounded, with a light edge.
+**Every pane rule is `:where(html[data-look="glass"] <scope>) <element>`**, weighing exactly what the page's
+base rule weighs, so selected/active/hover states still win -- written with full weight first, it painted
+over Kana Origins' picked tile (1.03:1). Blur only on panels, never on list rows, never on an ancestor of a
+fixed element (`backdrop-filter` makes a containing block, as a transform does); clip-path shapes untouched.
+`light-dark()` takes colours only: a percentage inside it dropped the desk's whole background. Checker:
+`scratchpad/glass/check.js` (fixed-in-blur, and 556 text samples measured against the real pixels behind
+them in both looks and both themes, so a ratio that is the same in Bento is reported as pre-existing).
+Adding a page or panel: add its selectors to both the fill list and the material list.
+
 **Full-bleed pattern** (and a page's ground is painted on body ONLY: on `<main>` it draws a 1200px
 box, which is what Grammar Connect's nested boxes and Study Path's side bands were): the same token block is defined on both `body:has(.wrapper-class)` and
 `.wrapper-class` (body is an ancestor and can't read a descendant's custom properties), then
