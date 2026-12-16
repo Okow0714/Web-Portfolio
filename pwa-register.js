@@ -35,6 +35,19 @@ if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(locatio
         sw.addEventListener('message', (event) => {
             const data = event.data || {};
             if (data.type === 'khanjp-release-ready') return ask('khanjp-status');
+            // Opened live on a new release and handed a file of the old one: reload onto the saved,
+            // whole release (the worker will not serve that release live again).
+            if (data.type === 'khanjp-release-mixed') {
+                if (used || oneTimeUrl || somethingOpen()) return;
+                try {
+                    const done = location.pathname + '@mixed' + data.stamp;
+                    if (sessionStorage.getItem(RELOADED_KEY) === done) return;
+                    sessionStorage.setItem(RELOADED_KEY, done);
+                } catch (e) {
+                    return;
+                }
+                return location.reload();
+            }
             if (data.type !== 'khanjp-release' || !data.mine || data.mine >= data.current) return;
             if (used || oneTimeUrl || somethingOpen()) return;
             try {

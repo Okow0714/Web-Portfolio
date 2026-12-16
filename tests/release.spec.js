@@ -6,7 +6,7 @@
 //
 // What it holds the system to:
 //   1. a repeat visit costs no round trip per file
-//   2. after a deploy an unused page moves to the new release by itself, html and css together
+//   2. a page opened after a deploy is the new release on its first load, html and css together
 //   3. a page in use is never reloaded and never mixes releases
 //   4. a half-arrived or older deploy is never served
 //   5. it works offline, and stores no query strings (they can carry sign-in codes) and no audio
@@ -124,9 +124,10 @@ module.exports = async function run(page, assert) {
         let loads = 0;
         p.on('load', () => loads++);
         await p.goto(base + 'grammar.html');
-        await until('an unused page shows release 2, html and css', () => isOn(p, 2));
+        assert.ok(await isOn(p, 2), 'a page opened after a deploy showed the old release: ' + await shown(p));
         await sleep(1500);
-        assert.ok(loads <= 2, `reloaded more than once (${loads} loads)`);
+        assert.ok(await isOn(p, 2));
+        assert.strictEqual(loads, 1, `it reloaded (${loads} loads)`);
         await p.close();
 
         // ---- 3. a page in use stays put and whole

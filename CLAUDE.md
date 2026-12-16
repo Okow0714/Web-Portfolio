@@ -1674,6 +1674,16 @@ are in Cache Storage, since idle workers are stopped). Each navigation HEADs `ma
 newer stamp downloads `APP_SHELL` plus whatever this visitor had already used into its own cache,
 every file checked against the stamp, and becomes current only when all of it arrived. An OLDER
 stamp (a CDN edge behind) is ignored.
+**A page opened after a deploy is the new release AT ONCE** (2026-12-17, the owner: "it opens the old
+one until i refresh"): the reload below never fired in practice, because downloading the release takes
+seconds and any click or scroll in that time counts as use. So a navigation now waits for the probe
+(at most `NAV_WAIT` 800ms; an answer under 1s old is reused) and, if a newer stamp exists, fetches that
+page from the network and pins it to the new release, whose files then come from the network, each
+saved once its stamp checks. If one answers with another stamp (an edge behind), the page gets
+`khanjp-release-mixed` and reloads once onto the saved release, which that worker no longer serves
+live (`edgeBehind`). Cost: every navigation waits one HEAD round trip. `tests/release.spec.js` step 2
+now requires one load showing the new release; it fails on the previous worker, and step 4 fails with
+the mixed reload switched off.
 **The worker never reloads a page; `pwa-register.js` does, and only one not used yet** (no trusted
 pointer, key, wheel or input), once per release, never with a modal or typed text open or a
 one-time code in the URL. A page in use keeps its release until its next navigation. The stateless

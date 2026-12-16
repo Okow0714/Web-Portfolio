@@ -4,9 +4,17 @@
 // to the second (measured on all 317 deployed files, HEAD and GET, both encodings). That stamp is
 // the version. There is nothing to bump, generate or remember on a push.
 //
-// SERVING. A page is answered from the saved release at once, with no round trip, and stays PINNED
-// to the release it opened with: its styles, scripts and later lazy loads come from that release,
-// so a page can never be half old and half new.
+// SERVING. A page is answered from the saved release and stays PINNED to the release it opened
+// with: its styles, scripts and later lazy loads come from that release, so a page can never be
+// half old and half new.
+//
+// OPENING AFTER A DEPLOY (2026-12-17, the owner: "it opens the old one until i refresh"). A
+// navigation first asks for the stamp, waiting at most NAV_WAIT (an answer from the last
+// PROBE_FRESH ms is reused). If a newer release exists, the page is fetched from the network and
+// pinned to that release while it downloads in the background; its files come from the network,
+// each kept once checked against the stamp. Should one of them answer for another release (a CDN
+// edge behind), the page is told to reload and that release is not served live again from this
+// worker; the reload gets the saved release, whole. Offline or slow, the saved release as before.
 //
 // UPDATING. Each navigation asks one question in the background (HEAD manifest.json: what is the
 // stamp now?). A newer stamp downloads into a cache of its own, every file checked against that
@@ -158,6 +166,8 @@ const STATE_KEY = ORIGIN + '/__release';
 const PIN_KEY = ORIGIN + '/__pin/';
 const PROBE = ORIGIN + '/manifest.json';
 const FILE_TIMEOUT = 30000;
+const NAV_WAIT = 800;
+const PROBE_FRESH = 1000;
 const PARALLEL = 8;
 // Same byte count means same file for a compressed binary, so these are copied into a new release
 // without being downloaded again. Never text: a colour edit leaves a stylesheet the same size.
@@ -292,11 +302,44 @@ async function tidy(state) {
     }
 }
 
+// What is the newest stamp? One HEAD shared by everyone asking at once; an answer is reused for
+// PROBE_FRESH ms unless `fresh` is set. Throws offline.
+let probeMemo = null;
+function probeLatest(fresh) {
+    if (probeMemo && (probeMemo.pending || (!fresh && Date.now() - probeMemo.at < PROBE_FRESH))) return probeMemo.stamp;
+    const memo = { at: 0, pending: true };
+    memo.stamp = fetchFile(PROBE, 'HEAD').then(({ response }) => {
+        memo.at = Date.now();
+        return stampOf(response);
+    }).finally(() => { memo.pending = false; });
+    memo.stamp.catch(() => { if (probeMemo === memo) probeMemo = null; });
+    probeMemo = memo;
+    return memo.stamp;
+}
+
+// A release that answered one of its files with another release's: never served live again.
+let edgeBehind = 0;
+
+// The page from release `latest`, straight from the network, or null to use the saved release.
+async function liveNavigation(event, key, latest) {
+    let response;
+    try {
+        response = await fetch(event.request.url, { cache: 'no-store', credentials: 'same-origin', redirect: 'manual' });
+    } catch (e) {
+        return null;
+    }
+    if (response.status !== 200 || response.type !== 'basic' || stampOf(response) !== latest) return null;
+    if (event.resultingClientId) event.waitUntil(setPin(event.resultingClientId, latest));
+    const copy = response.clone();
+    event.waitUntil(cacheOf(latest).then((c) => c.put(key, copy)).catch(() => {}));
+    return servable(response);
+}
+
 async function checkForRelease() {
     for (let attempt = 0; attempt < 3; attempt++) {
         if (attempt) await pause(3000);
         let latest;
-        try { latest = stampOf((await fetchFile(PROBE, 'HEAD')).response); } catch (e) { return; }   // offline
+        try { latest = await probeLatest(attempt > 0); } catch (e) { return; }   // offline
         const state = await getState();
         // Not newer includes OLDER: a CDN edge behind the others must not roll a visitor back.
         if (!latest || (state && latest <= state.current)) return;
@@ -346,6 +389,13 @@ async function answer(event, url, navigating) {
         const state = await getState();
         if (navigating) {
             stamp = state ? state.current : 0;
+            if (stamp) {
+                const latest = await Promise.race([probeLatest().catch(() => 0), pause(NAV_WAIT).then(() => 0)]);
+                if (latest > stamp && latest !== edgeBehind) {
+                    const live = await liveNavigation(event, key, latest);
+                    if (live) return live;
+                }
+            }
             if (stamp && event.resultingClientId) event.waitUntil(setPin(event.resultingClientId, stamp));
         } else {
             stamp = (await getPin(event.clientId)) || (state ? state.current : 0);
@@ -365,6 +415,15 @@ async function answer(event, url, navigating) {
         if (stamp && stampOf(response) === stamp) {
             const copy = response.clone();
             event.waitUntil(cacheOf(stamp).then((c) => c.put(key, copy)).catch(() => {}));
+        } else if (stamp && !navigating && event.clientId) {
+            // A page opened live on a release not saved whole yet, given another release's file.
+            const state = await getState().catch(() => null);
+            if (stamp > (state ? state.current : 0)) {
+                edgeBehind = stamp;
+                event.waitUntil(self.clients.get(event.clientId)
+                    .then((page) => page && page.postMessage({ type: 'khanjp-release-mixed', stamp }))
+                    .catch(() => {}));
+            }
         }
         return response.redirected ? response : servable(response);
     } catch (e) {
