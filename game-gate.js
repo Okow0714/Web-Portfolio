@@ -268,6 +268,8 @@ const FIELD_BOTTOM_GAP = 18;  // a little air under the last row, not flush with
 
 function fitField(field, totalH) {
     if (!field || field.offsetParent === null) return;
+    // A width the visitor set with the customise handles wins over the fit to the window.
+    if (field.closest('.has-mod-size')) { field.style.maxWidth = 'none'; return; }
     const top = field.getBoundingClientRect().top;
     const room = window.innerHeight - top - FIELD_BOTTOM_GAP;
     const widthForRoom = room / (totalH / 100);

@@ -4,6 +4,9 @@ Object.assign(window.I18N_STRINGS, {
     // The tree and its member panel, named while they are arranged (modules.js). Drafts by Claude.
     'mod.ph.tree': { en: 'Family tree', mn: 'Бүлгийн мод' },
     'mod.ph.member': { en: 'Picked kanji', mn: 'Сонгосон ханз' },
+    'mod.ph.head': { en: 'Heading', mn: 'Гарчиг' },
+    'mod.ph.dial': { en: 'Level dial', mn: 'Түвшний дугуй' },
+    'mod.ph.field': { en: 'Field of shapes', mn: 'Язгуурын талбай' },
     'phonetics.titleMain': { en: 'Phonetics Family', mn: 'Дуудлагын бүлэг' },
     // The speaker reads out its own step, since the icon's four states are only
     // distinguishable to someone who can see them.

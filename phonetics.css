@@ -326,6 +326,15 @@ body:has(.phonetics-main) {
     margin-top: 10px;
 }
 
+.phon-gate-head,
+.phon-gate-dialwrap { display: flex; flex-direction: column; align-items: center; }
+/* The dial's own width moved onto its wrapper, which is the block a visitor resizes; the discs
+   are placed in percentages, so the dial keeps its shape at any width. */
+.phon-gate-dialwrap { width: min(100%, 62vh, 420px); }
+.phon-gate-dialwrap > .gate-dial { width: 100%; }
+/* A field the visitor sized stays centred; layoutField() measures it and sizes the tiles. */
+.field-view.has-mod-size { margin-inline: auto; }
+
 .gate-dial svg {
     position: absolute;
     inset: 0;
@@ -970,6 +979,7 @@ body:has(.phonetics-main) {
    the radial arrangement, are dropped rather than redrawn. */
 @media (max-width: 620px) {
     .gate-dial { aspect-ratio: auto; width: 100%; display: grid; gap: 7px; margin-top: 14px; }
+    .phon-gate-dialwrap { width: 100%; }
     .gate-dial svg,
     .gate-dial .dial-hub { display: none; }
     .lv, .stage {

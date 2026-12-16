@@ -391,15 +391,15 @@
                 </div>
                 <p id="game-guest-hint" class="game-guest-hint hidden" data-i18n="game.guestHint">Явцаа хадгалахын тулд нэвтэрнэ үү</p>
 
-                <div class="gate">
-                    <div class="gate-head">
+                <div class="gate" data-mod-host="wm-gate" data-mod-chip="above">
+                    <div class="gate-head" data-mod="head" data-mod-name="mod.wm.head" data-mod-can="move hide">
                         <!-- The page's h1, and the tour's help anchor: .game-title is gone, so
                              tutorial.js's HELP_ANCHOR points here instead. A missing anchor is
                              skipped in silence, which is how the ? button would vanish. -->
                         <h1 class="game-title" data-i18n="game.gateTitle">Түвшнээ сонгоно уу</h1>
                     </div>
-                    <div class="gate-tiers" id="gate-tiers"></div>
-                    <div class="gate-levels" id="gate-levels" hidden>
+                    <div class="gate-tiers" id="gate-tiers" data-mod="tiers" data-mod-name="mod.wm.tiers" data-mod-can="move" data-mod-resize="w" data-mod-w="360 640"></div>
+                    <div class="gate-levels" id="gate-levels" hidden data-mod="levels" data-mod-name="mod.wm.levels" data-mod-can="move" data-mod-resize="w" data-mod-w="320 760">
                         <button type="button" class="gate-back" id="gate-back-btn">
                             <span aria-hidden="true">&larr;</span>
                             <span data-i18n="game.allTiers">Бүх түвшин</span>

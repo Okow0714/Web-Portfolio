@@ -11,6 +11,7 @@ Object.assign(window.I18N_STRINGS, {
     // languages and needs no translation, but what it measures does.
     // The picked word's panel, named while the side column is arranged (modules.js). Draft by Claude.
     'mod.dict.detail': { en: 'Picked word', mn: 'Сонгосон үг' },
+    'mod.dict.stars': { en: 'Section stars', mn: 'Хэсгийн одод' },
     'dict.recentTitle': { en: 'Recent searches', mn: 'Сүүлд хайсан' },
     'dict.recentEmpty': { en: 'Words you search will show up here.', mn: 'Хайсан үгс чинь энд харагдана.' },
     'dict.recentClear': { en: 'Clear', mn: 'Цэвэрлэх' },

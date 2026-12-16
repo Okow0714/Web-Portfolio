@@ -2121,6 +2121,18 @@ while editing too (it used to stay on screen dimmed), and the hint bar lists eve
 "+ name" button that puts it back (`renderTray()`; focus moves to that button, and back to the block's
 chip on restore). It is still `data-mod-can="hide"` and `state.hide` underneath, so saved layouts carry
 over. `scratchpad/modcheck/remove.js` walks remove / put back / Done / reload / Reset on every page.
+**The FIRST screens are customisable too** (2026-12-16, owner: "how about word match section etc?"):
+the corner button showed on Word Match's, Phonetics', Grammar's and the dictionary's first screens with
+nothing on them to arrange, because it counted hosts in hidden views; `fabState()` now shows it only
+while a host is ON SCREEN. Blocks there: Word Match's heading, tier dial and level honeycomb (both
+resize; `fitField()` steps aside for a sized field); Phonetics' gate heading and dial (the dial is
+WRAPPED in `.phon-gate-dialwrap`, since `renderGateDial()` rewrites the dial's className) and the
+board's field (width; `layoutField()` sizes the tiles to it); Grammar's heading, pyramid (wrapped in
+`.gc-gate-wrap`, which hugs it; `renderDiffTabs()` measures the ROW unless the wrapper was sized, then
+the wrapper, with no fold or 460 cap) and the band's levels and record card (move); the dictionary's
+star dial (stars scale in `cqw`). Grammar's band ghosts are inert CLONES of blocks, so `modules.js`
+skips `[inert]` children. Kana Origins' dial is one closed block and keeps no button. Probes:
+`scratchpad/modcheck/entry.js`, `entry-play.js`, `gc-swap.js`, `axe-entry.js`, `site-entry.js`.
 Layout is saved per page in localStorage (`id@host` -> `{w,h}`, `@pane:<host>`), Reset clears it,
 and every save fires a window `resize` so pages that MEASURE (Phonetics' field and tree, Grammar's
 fold) re-measure. **Generic tokens are `--mod-*`**, falling back to style.css's names; pages whose

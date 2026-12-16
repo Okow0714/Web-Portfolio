@@ -380,17 +380,23 @@
             <!-- Asked once, on arrival. Picking a level sends its disc to the middle of the dial,
                  where it swells and bursts into that level's stages; a level with only one stage
                  has nothing to burst into and goes straight through to the board. -->
-            <section class="phon-gate" id="phonetics-gate">
-                <h1 class="phon-gate-h" id="phonetics-gate-h" data-i18n="phonetics.gateTitle">Түвшингээ сонгоно уу</h1>
-                <p class="phon-gate-p" id="phonetics-gate-p" data-i18n="phonetics.gateHint">Дуудлагын бүлгүүд түвшин бүрт өөр өөр байна. Сонгосны дараа энэ хэсэг буланд багасна.</p>
-                <button type="button" class="phon-gate-back" id="phonetics-gate-back" hidden><span aria-hidden="true">&larr;</span> <span data-i18n="phonetics.allLevels">Бүх түвшин</span></button>
-                <div class="gate-dial" id="phonetics-gate-dial"></div>
+            <section class="phon-gate" id="phonetics-gate" data-mod-host="ph-gate" data-mod-chip="above">
+                <!-- Two blocks the visitor can arrange (modules.js). The dial is wrapped, not made a
+                     block itself, because renderGateDial() rewrites its className on every draw. -->
+                <div class="phon-gate-head" data-mod="head" data-mod-name="mod.ph.head" data-mod-can="move hide">
+                    <h1 class="phon-gate-h" id="phonetics-gate-h" data-i18n="phonetics.gateTitle">Түвшингээ сонгоно уу</h1>
+                    <p class="phon-gate-p" id="phonetics-gate-p" data-i18n="phonetics.gateHint">Дуудлагын бүлгүүд түвшин бүрт өөр өөр байна. Сонгосны дараа энэ хэсэг буланд багасна.</p>
+                </div>
+                <div class="phon-gate-dialwrap" data-mod="dial" data-mod-name="mod.ph.dial" data-mod-can="move" data-mod-resize="w" data-mod-w="300 640">
+                    <button type="button" class="phon-gate-back" id="phonetics-gate-back" hidden><span aria-hidden="true">&larr;</span> <span data-i18n="phonetics.allLevels">Бүх түвшин</span></button>
+                    <div class="gate-dial" id="phonetics-gate-dial"></div>
+                </div>
             </section>
 
             <!-- The board. Nothing is open yet: a field of shapes, and the test across the top
                  of it. The field sizes itself to what is left of the window, so the whole stage
                  is visible without scrolling. -->
-            <div class="phon-app" id="phonetics-app" hidden>
+            <div class="phon-app" id="phonetics-app" hidden data-mod-host="ph-board" data-mod-chip="above">
                 <div class="app-top">
                     <button type="button" class="phon-chip" id="phonetics-chip">
                         <span class="phon-chip-dot" id="phonetics-chip-dot" aria-hidden="true"></span>
@@ -409,7 +415,7 @@
                 <p class="phon-sub" id="phonetics-sub"></p>
 
                 <!-- the field of shapes -->
-                <div class="field-view" id="phonetics-field-view">
+                <div class="field-view" id="phonetics-field-view" data-mod="field" data-mod-name="mod.ph.field" data-mod-can="size" data-mod-resize="w" data-mod-w="360 1200">
                     <div class="field-stack" id="phonetics-stack">
                         <button type="button" class="quick" id="phonetics-quick">
                             <span data-i18n="phonetics.quickTest">Түргэн шалгалт</span>

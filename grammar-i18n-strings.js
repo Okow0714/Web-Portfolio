@@ -3,6 +3,10 @@
 Object.assign(window.I18N_STRINGS, {
     // The sentence column, named while the board is arranged (modules.js). Draft by Claude.
     'mod.gc.board': { en: 'Sentence', mn: 'Өгүүлбэр' },
+    'mod.gc.head': { en: 'Heading', mn: 'Гарчиг' },
+    'mod.gc.gate': { en: 'Pyramid', mn: 'Пирамид' },
+    'mod.gc.levels': { en: 'Levels', mn: 'Шатууд' },
+    'mod.gc.record': { en: 'Level card', mn: 'Шатны карт' },
     'grammar.cleared': { en: 'Cleared', mn: 'Дуусгасан' },
     'grammar.mistakes': { en: 'Mistakes', mn: 'Алдаа' },
     'grammar.startModalDesc': { en: "Ten sentences, four grammar tiles each. Tap the tile that keeps the sentence's meaning unchanged. The timer starts when you hit Start.", mn: 'Арван өгүүлбэр, тус бүрт дөрвөн дүрмийн хавтан. Өгүүлбэрийн утгыг өөрчлөхгүй хавтанг дарна уу. Эхлүүлэх товч дарахад цаг эхэлнэ.' },

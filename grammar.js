@@ -286,9 +286,15 @@ function renderDiffTabs() {
     // Sized to the room it has, not to a constant: at 390px a fixed 330 leaves nothing either
     // side, and the page clips rather than scrolls, so anything past the edge is simply gone.
     // Height matters as much as width now that the gate shares a row with the trail.
-    const avail = (container.parentElement && container.parentElement.clientWidth) || GATE_S;
+    // The pyramid's wrapper hugs it (so the customise handle sits on its edge), so the room is the
+    // ROW's width -- unless the visitor sized the wrapper, and then that width is the pyramid's:
+    // no cap from the fold or from GATE_S.
+    const wrap = container.parentElement;
+    const sized = !!(wrap && wrap.classList.contains('has-mod-size'));
+    const room = sized ? wrap : container.closest('.gc-select-row');
+    const avail = (room && room.clientWidth) || GATE_S;
     const byH = roomBelow(container, 180) / (Math.sqrt(3) / 2);
-    const S = Math.max(190, Math.min(GATE_S, avail - 4, byH));
+    const S = sized ? Math.max(190, avail - 4) : Math.max(190, Math.min(GATE_S, avail - 4, byH));
     const SH = Math.round(S * Math.sqrt(3) / 2);
     const SLOT = [[0, SH / 2, false], [S / 4, SH / 2, true], [S / 2, SH / 2, false], [S / 4, 0, false]];
     container.style.width = S + 'px';

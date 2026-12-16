@@ -504,7 +504,15 @@ body:has(.grammar-main) {
 #gc-select-section.is-gate .gc-level-record:not(.gc-band-ghost),
 #gc-select-section.is-gate .gc-band-back,
 #gc-select-section:not(.is-gate) .gc-gate:not(.gc-gate-ghost),
-#gc-select-section:not(.is-gate) .gc-pick-hint { display: none; }
+#gc-select-section:not(.is-gate) .gc-pick-hint,
+#gc-select-section:not(.is-gate) .gc-gate-wrap { display: none; }
+
+/* Customisation (modules.js): the heading's two lines travel together, and the pyramid sits in a
+   wrapper that takes the row's width, so renderDiffTabs() measures the same room it always has. */
+/* It hugs its lines, so its controls sit by the heading and not over the speaker in the corner. */
+.gc-head { display: flex; flex-direction: column; align-self: flex-start; max-width: 100%; }
+#gc-select-section.is-gate .gc-head { align-self: center; align-items: center; }
+.gc-gate-wrap { flex: none; display: flex; justify-content: center; min-width: 0; }
 
 #gc-select-section.is-gate .gc-title { align-self: center; text-align: center; }
 #gc-select-section.is-gate .tour-help-btn { align-self: center; margin-left: 0; }

@@ -132,6 +132,11 @@ body:has(.dictionary-main) {
     margin: 34px auto 0;
 }
 
+/* Sized by the visitor (modules.js): the dial keeps its proportions and the stars grow with it,
+   in the same 224/820 share of the width they have at rest. */
+.dict-stars.has-mod-size { container-type: inline-size; height: auto; aspect-ratio: 820 / 320; }
+.dict-stars.has-mod-size .dict-star { width: 27.3cqw; }
+
 .dict-star {
     --star: var(--sumi);
     position: absolute;

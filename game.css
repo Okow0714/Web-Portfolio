@@ -326,6 +326,10 @@ body.game-playing .game-main {
     margin: 0 auto;
 }
 .gate-levels[hidden] { display: none !important; }
+/* Sized by the visitor (modules.js): the width they chose is the width, not the stylesheet's
+   560 cap, and fitField() leaves it alone. The dial's nodes are placed in percentages, so a
+   wider or narrower dial keeps its circle with no help. */
+.gate-levels.has-mod-size { max-width: none; }
 
 .gate-back {
     display: inline-flex;

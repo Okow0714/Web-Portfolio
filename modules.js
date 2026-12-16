@@ -120,10 +120,18 @@
             regions.push(r);
             if (editing) r.start();
         });
-        if (ownFab) {
-            toggle.hidden = !regions.length;
-            if (!regions.length && editing) stopAll();
-        }
+        fabState();
+    }
+    // The corner button shows only while something on SCREEN can be arranged: a host inside a
+    // view that is hidden (Word Match's board, behind its level select) offers nothing to press.
+    function shownHost(h) {
+        return !h.closest('.hidden,[hidden]') && h.getClientRects().length > 0;
+    }
+    function fabState() {
+        if (!ownFab) return;
+        const any = regions.some(r => r.hosts.some(shownHost));
+        toggle.hidden = !any;
+        if (!any && editing) stopAll();
     }
 
     // A following host lives in the slot of the view that is showing. A view on its way out still
@@ -238,7 +246,8 @@
         const hostName = h => h.dataset.modHost;
         const hostByName = n => hosts.find(h => hostName(h) === n);
         // A cross-fade copy (ghostSwap, .khanjp-ghost) keeps the block's attributes: not a block.
-        const SEL = ':scope > [data-mod]:not(.khanjp-ghost)';
+        // Grammar Connect's band ghosts are inert clones of blocks: not blocks either.
+        const SEL = ':scope > [data-mod]:not(.khanjp-ghost):not([inert])';
         const modsIn = h => Array.from(h.querySelectorAll(SEL));
         const mods = () => hosts.flatMap(modsIn);
         const byId = id => mods().find(m => m.dataset.mod === id) || null;

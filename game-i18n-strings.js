@@ -13,6 +13,9 @@ Object.assign(window.I18N_STRINGS, {
     'mod.wm.side': { en: 'Side column', mn: 'Хажуугийн багана' },
     'mod.wm.stats': { en: 'Score', mn: 'Оноо' },
     'mod.wm.rules': { en: 'Rules', mn: 'Дүрэм' },
+    'mod.wm.head': { en: 'Heading', mn: 'Гарчиг' },
+    'mod.wm.tiers': { en: 'Level dial', mn: 'Түвшний дугуй' },
+    'mod.wm.levels': { en: 'Levels', mn: 'Шатууд' },
     'game.lastMatch': { en: 'Last pair', mn: 'Сүүлийн хос' },
 
     'game.pairsCount': { en: '{n} / {total} pairs', mn: '{n} / {total} хос' },
