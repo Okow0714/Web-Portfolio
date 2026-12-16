@@ -31,6 +31,11 @@
     user-select: none;
     outline: 1px dashed var(--mod-border-strong, var(--border-strong));
     outline-offset: 8px;
+    transition: outline-color var(--dur-1, 0.12s);
+}
+/* The block under the pointer says it can be picked up. */
+@media (hover: hover) {
+    .is-mod-editing > [data-mod]:hover:not(:has([data-mod]:hover)) { outline-style: solid; outline-color: var(--mod-accent, var(--accent)); }
 }
 /* What a block holds takes no pointer while it is arranged -- unless it is a host of blocks itself. */
 .is-mod-editing > [data-mod]:not([data-mod-host]) > *,
@@ -38,8 +43,8 @@
 /* Scrolled to after a keyboard move: clear of the fixed masthead, with its controls above it. */
 .is-mod-editing > [data-mod] { scroll-margin-top: 120px; scroll-margin-bottom: 24px; }
 /* Room for the block's controls above its content, so they never cover what they control. */
-.is-mod-editing:not([data-mod-chip]) > [data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); }
-.is-mod-editing[data-mod-chip="above"] > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
+.is-mod-editing:not([data-mod-chip]):not(.is-mod-grid) > [data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); }
+.is-mod-editing[data-mod-chip="above"]:not(.is-mod-grid) > [data-mod] { margin-top: calc(var(--mod-chip-h) + 14px); }
 /* ... and below it, for a handle on its bottom edge. */
 .is-mod-editing > [data-mod].has-mod-h { padding-bottom: 24px; }
 
@@ -49,7 +54,7 @@
     transition: none !important;
     background-color: var(--mod-surface, var(--bg-surface));
     outline: 2px solid var(--mod-accent, var(--accent));
-    box-shadow: 0 16px 34px light-dark(rgba(60, 20, 50, 0.2), rgba(0, 0, 0, 0.55));
+    box-shadow: 0 22px 48px light-dark(rgba(40, 20, 35, 0.3), rgba(0, 0, 0, 0.6));
 }
 html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
 
@@ -107,7 +112,9 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 950;
+    /* Above the floating hint bar and button (960): a handle near the window's bottom edge must
+       not be covered by them. The layer takes no pointer but on its controls. */
+    z-index: 965;
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--dur-2, 0.22s);
@@ -164,6 +171,64 @@ html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
 .mod-guide { position: absolute; top: 0; left: 0; border-top: 1px dashed var(--mod-accent, var(--accent)); pointer-events: none; }
 
 
+/* ---- a host laid out as a grid of cells (data-mod-grid) ---- */
+/* Each block takes the cells modules.js gives it; the page's own spacing between them is the
+   grid's gap. Stated with !important because each page's own layout of the host is a rule of
+   higher specificity than this one, and the grid replaces it wholesale. */
+[data-mod-host].is-mod-grid {
+    display: grid !important;
+    grid-template-columns: repeat(var(--mod-cols, 24), minmax(0, 1fr)) !important;
+    grid-auto-rows: 22px;
+    gap: 10px !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    align-content: start !important;
+}
+/* A hidden view stays hidden: the grid's display must not outrank [hidden] or .hidden. */
+[data-mod-host].is-mod-grid:is([hidden], .hidden) { display: none !important; }
+[data-mod-host].is-mod-grid > :not([data-mod]):not(.mod-bar) { grid-column: 1 / -1; }
+[data-mod-host].is-mod-grid > .mod-bar { grid-column: 1 / -1; }
+[data-mod-host].is-mod-grid > .is-mod-cell {
+    margin: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    flex: none !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
+    box-sizing: border-box;
+}
+[data-mod-host].is-mod-grid > .is-mod-cell.is-mod-measure { align-self: start !important; }
+/* While editing, the snap points: a dot at the corner of every cell, under the blocks. */
+.is-mod-editing.is-mod-grid { position: relative; isolation: isolate; }
+.is-mod-editing.is-mod-grid::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--mod-pl, 0px) - 5px);
+    top: calc(var(--mod-pt, 0px) - 5px);
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--mod-border-strong, var(--border-strong)) 1.5px, transparent 2px);
+    background-size: var(--mod-px, 40px) 32px;
+    background-position: 0 0;
+    opacity: 0.9;
+}
+.is-mod-editing.is-mod-grid > [data-mod] { outline-offset: 2px; padding-top: 0; }
+.is-mod-editing.is-mod-grid > [data-mod].has-mod-h { padding-bottom: 0; }
+/* Where a carried block will land. */
+.mod-slot {
+    position: absolute; top: 0; left: 0;
+    border: 2px dashed var(--mod-accent, var(--accent));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--mod-accent, var(--accent)) 10%, transparent);
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
 /* ---- a block given a size of its own ---- */
 /* Its own height wins over the caps the layout gives it, and it is not stretched by its row. */
 [data-mod].has-mod-size { max-height: none; box-sizing: border-box; }
@@ -219,6 +284,8 @@ body.nav-drawer-open .mod-fab { display: none; }
 /* With removed blocks listed under the hint, the pill becomes a rounded card. */
 .mod-bar.is-floating.has-tray { border-radius: 18px; padding: 8px 8px 10px 16px; row-gap: 8px; }
 body:has(> .mod-bar.is-floating) { padding-bottom: calc(var(--tabbar-h, 0px) + 96px); }
+/* ... and to the left edge while a block's control is under it (modules.js dodgeBar). */
+.mod-bar.is-floating.is-left { right: auto; left: 22px; }
 .mod-bar.is-floating {
     position: fixed;
     right: 80px;

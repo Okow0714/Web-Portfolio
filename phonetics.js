@@ -691,6 +691,20 @@ function layoutTree() {
     const head = view.querySelector('.tree-head');
     const panel = document.getElementById('phonetics-node-detail');
     const wide = window.matchMedia('(min-width: 900px)').matches;
+    // Out of a grid cell again (modules.js): the tree it was given there must not hold the view
+    // open, or the view measures that tree and keeps it.
+    const inCell = room.classList.contains('is-mod-cell');
+    // It takes back the size it had before it went in.
+    const wrap = document.getElementById('tree-wrap');
+    if (!inCell && room.dataset.wasCell !== undefined) {
+        const was = room.dataset.wasCell;
+        delete room.dataset.wasCell;
+        if (was) wrap.style.setProperty('--ts', was);
+        // Laid out in a cell from the start (a saved layout), it had no size before: it measures
+        // twice, from its own default and then from that, as it does when the page loads.
+        else { wrap.style.removeProperty('--ts'); layoutTree(); }
+    }
+    if (inCell && room.dataset.wasCell === undefined) room.dataset.wasCell = wrap.style.getPropertyValue('--ts');
     const vb = view.getBoundingClientRect();
     // The view's own padding and the gap under the head, read rather than assumed: a fixed 14 was
     // 1px short of the wide layout's 7 + 8, so every resize grew the tree by a pixel.
@@ -701,7 +715,10 @@ function layoutTree() {
     if (!wide && !panel.hidden) availH -= panel.getBoundingClientRect().height + 7;
 
     const availW = room.getBoundingClientRect().width;
-    const s = Math.max(200, Math.min(availW, availH));
+    // Placed in a cell of the customisable grid (modules.js): the tree is a square as wide as its
+    // cell, and the cell's height follows it. Sized from the view's height there, it would grow the
+    // grid's rows, which would grow the view, without end.
+    const s = inCell ? Math.max(200, availW) : Math.max(200, Math.min(availW, availH));
     document.getElementById('tree-wrap').style.setProperty('--ts', s.toFixed(1) + 'px');
 }
 

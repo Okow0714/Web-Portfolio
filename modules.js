@@ -28,6 +28,11 @@
 //                          sets their width itself, so it allows "h" only
 //   data-mod-pane          "min max": the host itself can be made wider or narrower (the rail)
 //   data-mod-pane-edge     "left": its handle is on its left edge (a column on the right)
+//   data-mod-grid          "<columns>": once arranged, the host is a grid of small cells. Every
+//                          block has a place and a size in cells, can go into any free cell (empty
+//                          space too) and be sized one cell at a time; a block it lands on moves
+//                          down out of its way. Until then the page's own layout stands: starting
+//                          to edit measures where each block is and turns that into cells.
 // One [data-mod-toggle] button starts and stops editing for every region at once.
 //
 // A host whose blocks are REBUILT by the page (the reader re-renders its track cards on every
@@ -49,7 +54,13 @@
         const v = typeof window.t === 'function' ? window.t(k) : '';
         return v && v !== k ? v : fb;
     };
-    const GLIDE = { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+    const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+    const GLIDE = { duration: 280, easing: EASE };
+    // The lift a block takes when it is picked up, as on a phone's home screen.
+    const LIFT = 1.04;
+    // Sizes go in steps, like tiles on a grid: a quarter or a third of the row across, a row of
+    // 58px down (the survey preview's desk). Alt drags free.
+    const ROW_STEP = 58, MIN_STEP_GAP = 24;
     const ICON = {
         grip: '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="4" r="1.3"/><circle cx="10" cy="4" r="1.3"/><circle cx="6" cy="8" r="1.3"/><circle cx="10" cy="8" r="1.3"/><circle cx="6" cy="12" r="1.3"/><circle cx="10" cy="12" r="1.3"/></g></svg>',
         fold: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -176,6 +187,8 @@
         labelToggle();
         cancelAnimationFrame(raf);
         regions.forEach(r => r.stop());
+        // The editing styles are gone: pages that measure (the Phonetics tree) measure again.
+        relayout();
         const fb = floatBar;
         floatBar = null;
         if (fb) { fb.classList.remove('is-on'); if (RM()) fb.remove(); else setTimeout(() => fb.remove(), 200); }
@@ -252,12 +265,22 @@
         const mods = () => hosts.flatMap(modsIn);
         const byId = id => mods().find(m => m.dataset.mod === id) || null;
         const can = (m, k) => (m.dataset.modCan || 'move fold hide').split(/\s+/).includes(k);
+        const isGrid = h => !!(h && h.dataset && h.dataset.modGrid);
+        // In a grid every block can be moved and sized: the grid is what keeps the page in order.
+        const canMove = m => can(m, 'move') || isGrid(m.parentElement);
+        // The grid's cells: 10px apart, rows of 22px (see ---- grid ---- below).
+        const GAP = 10, ROW = 22, PY = ROW + GAP;
+        const temp = {};   // measured on starting to edit; kept only once something changes
+        const gridOn = h => isGrid(h) && window.innerWidth >= 861;
+        const gridOf = h => (gridOn(h) && ((state.grid && state.grid[hostName(h)]) || temp[hostName(h)])) || null;
+        let slot = null;   // where a block carried in a grid will land
         const rank = m => (m.dataset.modRank === undefined ? 50 : +m.dataset.modRank);
         // ---- sizes ----
         // A size belongs to a block IN a host: the skipped words made tall in the rail are not
         // made tall by being carried into the stage.
         const sizeKey = m => m.dataset.mod + '@' + hostName(m.parentElement);
         const axes = m => {
+            if (isGrid(m.parentElement)) return 'wh';
             const own = m.dataset.modResize !== undefined ? m.dataset.modResize : (can(m, 'size') ? 'w' : '');
             const here = (m.parentElement && m.parentElement.dataset.modAxes) || 'wh';
             return ['w', 'h'].filter(a => own.includes(a) && here.includes(a)).join('');
@@ -273,7 +296,9 @@
             const h = m.style.height, as = m.style.alignSelf;
             m.style.height = 'auto';
             m.style.alignSelf = 'flex-start';
+            m.classList.add('is-mod-measure');   // a grid cell stretches it otherwise
             const v = m.getBoundingClientRect().height;
+            m.classList.remove('is-mod-measure');
             m.style.height = h;
             m.style.alignSelf = as;
             return v;
@@ -323,6 +348,21 @@
         });
         apply(false);
         relabel();
+        // A grid host shown, or its blocks drawn, after the layout was applied: lay it out again.
+        // (var: applyGrid runs once before this line, when the region is first laid out)
+        var gridWatch = new ResizeObserver(entries => {
+            entries.forEach(en => {
+                const h = en.target.matches('[data-mod-grid]') ? en.target : en.target.parentElement && en.target.parentElement.closest('[data-mod-grid]');
+                if (!h || !hosts.includes(h) || !isGrid(h) || h._modQueued || (drag && drag.origin === h)) return;
+                h._modQueued = true;
+                requestAnimationFrame(() => { h._modQueued = false; if (gridOf(h) || h.classList.contains('is-mod-grid')) { applyGrid(h); watches.forEach(w => w.takeRecords()); } });
+            });
+        });
+        hosts.filter(isGrid).forEach(h => {
+            gridWatch.observe(h);
+            modsIn(h).forEach(m => gridWatch.observe(m));
+            h.addEventListener('mod-regrid', () => requestAnimationFrame(() => { if (gridOf(h)) { applyGrid(h); watches.forEach(w => w.takeRecords()); } }));
+        });
 
         // While editing, a block is something to arrange, not to use: its clicks go nowhere, and a
         // block that is a link is not dragged away by the browser.
@@ -335,7 +375,7 @@
         function blank() {
             const order = {};
             hosts.forEach(h => { order[hostName(h)] = DEFAULT[hostName(h)].slice(); });
-            return { order, fold: {}, hide: {}, size: {} };
+            return { order, fold: {}, hide: {}, size: {}, grid: {} };
         }
         function load() {
             const s0 = blank();
@@ -345,7 +385,7 @@
                     // An older single-host store kept a plain list.
                     const order = Array.isArray(s.order) ? { [hostName(hosts[0])]: s.order } : s.order;
                     hosts.forEach(h => { if (!Array.isArray(order[hostName(h)])) order[hostName(h)] = []; });
-                    return { order, fold: s.fold || {}, hide: s.hide || {}, size: s.size || {} };
+                    return { order, fold: s.fold || {}, hide: s.hide || {}, size: s.size || {}, grid: s.grid || {} };
                 }
             } catch (e) { /* a broken store is the default layout */ }
             return s0;
@@ -354,7 +394,7 @@
             relayout();
             const any = o => Object.keys(o).some(k => o[k]);
             const plain = hosts.every(h => same(state.order[hostName(h)].filter(byId), DEFAULT[hostName(h)].filter(byId))) &&
-                !any(state.fold) && !any(state.hide) && !any(state.size);
+                !any(state.fold) && !any(state.hide) && !any(state.size) && !any(state.grid);
             // The default layout is not stored: a visitor who never customises leaves no trace.
             if (plain) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(state));
         }
@@ -362,6 +402,7 @@
 
         function applySize(m) {
             if (drag && drag.m === m) return;
+            if (m.classList.contains('is-mod-cell')) return;   // its grid cell is its size
             if (m.dataset.modSized) {
                 ['flex', 'width', 'maxWidth', 'height', 'overflow'].forEach(k => { m.style[k] = ''; });
                 delete m.dataset.modSized;
@@ -387,6 +428,148 @@
             const s = state.size['@pane:' + hostName(h)];
             if (s && s.w) { h.style.setProperty('--mod-pane-w', s.w + 'px'); h.classList.add('has-pane-w'); }
             else { h.style.removeProperty('--mod-pane-w'); h.classList.remove('has-pane-w'); }
+        }
+
+        // ---- grid ----
+        function own(h) {
+            // The layout being changed becomes the visitor's own.
+            const n = hostName(h);
+            if (!state.grid[n]) { state.grid[n] = temp[n] || {}; delete temp[n]; }
+            return state.grid[n];
+        }
+        function metrics(h) {
+            const cs = getComputedStyle(h), r = h.getBoundingClientRect();
+            const f = k => parseFloat(cs[k]) || 0;
+            const W = r.width - f('paddingLeft') - f('paddingRight') - f('borderLeftWidth') - f('borderRightWidth');
+            const C = +h.dataset.modGrid || 24;
+            const cw = (W - (C - 1) * GAP) / C;
+            return { left: r.left + f('borderLeftWidth') + f('paddingLeft'), top: r.top + f('borderTopWidth') + f('paddingTop'), C, cw, px: cw + GAP, py: PY,
+                pl: f('paddingLeft'), pt: f('paddingTop') };
+        }
+        function shownMods(h) { return modsIn(h).filter(m => !state.hide[m.dataset.mod] && m.getClientRects().length); }
+        function overlap(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
+        function copy(L) { return JSON.parse(JSON.stringify(L || {})); }
+        // The block `first` keeps its place; every block it covers moves down below it, and so on
+        // down the page. Only the blocks on screen take part (a view's hidden block keeps its cell).
+        function settle(L, ids, first) {
+            const order = ids.filter(id => L[id]).sort((a, b) => (a === first ? -1 : b === first ? 1 : L[a].y - L[b].y || L[a].x - L[b].x));
+            const placed = [];
+            order.forEach(id => {
+                const p = L[id];
+                for (let i = 0; i < 400; i++) { const o = placed.find(q => overlap(p, q)); if (!o) break; p.y = o.y + o.h; }
+                placed.push(p);
+            });
+        }
+        // A layout about to be changed takes the heights as drawn: a saved height is only the
+        // visitor's where they set one (uh), and pushing from any other would push by the wrong
+        // number of rows.
+        function drawnHeights(L, h) {
+            const D = h._modR;
+            if (D) Object.keys(L).forEach(id => { if (D[id] && !L[id].uh) L[id].h = D[id].h; });
+            return L;
+        }
+        function measureGrid(h) {
+            const g = metrics(h), L = {};
+            shownMods(h).forEach(m => {
+                const r = m.getBoundingClientRect();
+                const x = Math.max(0, Math.min(g.C - 1, Math.round((r.left - g.left) / g.px)));
+                L[m.dataset.mod] = {
+                    x, w: Math.max(1, Math.min(g.C - x, Math.round((r.width + GAP) / g.px))),
+                    y: Math.max(0, Math.round((r.top - g.top) / g.py)), h: Math.max(1, Math.ceil((r.height + GAP) / g.py - 0.2)),
+                };
+            });
+            settle(L, Object.keys(L));
+            return L;
+        }
+        function setCell(m, p) {
+            m.classList.add('is-mod-cell', 'has-mod-size');
+            m.style.gridColumn = (p.x + 1) + ' / span ' + p.w;
+            m.style.gridRow = (p.y + 1) + ' / span ' + p.h;
+        }
+        function clearCell(m) {
+            if (!m.classList.contains('is-mod-cell')) return;
+            m.classList.remove('is-mod-cell', 'has-mod-size');
+            m.style.gridColumn = '';
+            m.style.gridRow = '';
+        }
+        // The fewest rows a block can have at its width: what it holds (a list may scroll instead).
+        function floorRows(m) {
+            const px = 'modScroll' in m.dataset ? 80 : contentHeight(m);
+            return Math.max(1, Math.ceil((px + GAP) / PY - 0.05));
+        }
+        function applyGrid(h) {
+            const L = gridOf(h);
+            if (!L) {
+                if (h.classList.contains('is-mod-grid')) {
+                    h.classList.remove('is-mod-grid');
+                    ['--mod-cols', '--mod-px', '--mod-pl', '--mod-pt', 'grid-template-rows'].forEach(k => h.style.removeProperty(k));
+                }
+                modsIn(h).forEach(clearCell);
+                return;
+            }
+            const g = metrics(h);
+            h.classList.add('is-mod-grid');
+            h.style.setProperty('--mod-cols', g.C);
+            h.style.setProperty('--mod-px', g.px + 'px');
+            h.style.setProperty('--mod-pl', g.pl + 'px');
+            h.style.setProperty('--mod-pt', g.pt + 'px');
+            modsIn(h).forEach(m => { if (state.hide[m.dataset.mod]) clearCell(m); });
+            const shown = shownMods(h);
+            const ids = shown.map(m => m.dataset.mod);
+            // A block with no cell yet (a view shown for the first time) goes in the first free
+            // place from the top that it fits.
+            shown.forEach(m => {
+                const id = m.dataset.mod;
+                if (L[id]) return;
+                const w = Math.max(1, Math.min(g.C, Math.round((m.getBoundingClientRect().width + GAP) / g.px) || g.C));
+                const p = { x: 0, y: 0, w, h: 1 };
+                const others = ids.filter(o => o !== id && L[o]).map(o => L[o]);
+                search: for (let y = 0; y < 400; y++) for (let x = 0; x + w <= g.C; x++) {
+                    p.x = x; p.y = y;
+                    if (!others.some(o => overlap(p, o))) break search;
+                }
+                L[id] = p;
+            });
+            shown.forEach(m => setCell(m, L[m.dataset.mod]));
+            // A cell keeps its size while what it holds grows: watch what it holds too.
+            if (gridWatch) shown.forEach(m => [...m.children].forEach(c => gridWatch.observe(c)));
+            // A block not on screen yet keeps its cell for when it is; one with none spans the row
+            // rather than falling into a single column.
+            modsIn(h).forEach(m => {
+                if (shown.includes(m) || state.hide[m.dataset.mod]) return;
+                if (L[m.dataset.mod]) setCell(m, L[m.dataset.mod]);
+                else { m.classList.add('is-mod-cell', 'has-mod-size'); m.style.gridColumn = '1 / -1'; m.style.gridRow = ''; }
+            });
+            // What is drawn is worked out from what the visitor chose (L, which is what is saved),
+            // never written back into it: heights follow what each block holds -- exactly, unless
+            // the visitor gave a block a height of its own (uh), which is then never less than what
+            // it holds -- and a block that grows onto another pushes it down, for this drawing only.
+            // So the page after a reload is the page before it.
+            const R = copy(L);
+            shown.forEach(m => {
+                const p = R[m.dataset.mod], f = floorRows(m);
+                p.h = p.uh ? Math.max(p.h, f) : f;
+            });
+            settle(R, ids, drag && drag.m && ids.includes(drag.id) ? drag.id : undefined);
+            shown.forEach(m => setCell(m, R[m.dataset.mod]));
+            h._modR = R;
+            // Rows enough for every block, and while editing a few empty ones to drop into.
+            const bottom = shown.reduce((a, m) => Math.max(a, R[m.dataset.mod].y + R[m.dataset.mod].h), 1);
+            const rows = 'repeat(' + (bottom + (editing ? 6 : 0)) + ', ' + ROW + 'px)';
+            if (h.style.gridTemplateRows !== rows) {
+                h.style.gridTemplateRows = rows;
+                // A grid that is a block of another grid (the dashboard's tool cards) has grown or
+                // shrunk inside its cell, which does not change the cell: tell the grid around it.
+                const outer = h.matches('[data-mod]') && h.parentElement && h.parentElement.closest('[data-mod-grid]');
+                if (outer) outer.dispatchEvent(new CustomEvent('mod-regrid'));
+            }
+            // The page is read in the order it is seen: top to bottom, left to right.
+            const want = modsIn(h).slice().sort((a, b) => {
+                const p = R[a.dataset.mod] || L[a.dataset.mod], q = R[b.dataset.mod] || L[b.dataset.mod];
+                if (!p || !q) return 0;
+                return p.y - q.y || p.x - q.x;
+            });
+            if (!same(modsIn(h), want)) { want.forEach(el => h.appendChild(el)); state.order[hostName(h)] = want.map(m => m.dataset.mod).concat(state.order[hostName(h)].filter(id => !byId(id))); }
         }
 
         // Every block where the visitor put it. The saved lists are only ever ADDED to, never
@@ -423,6 +606,8 @@
                 applySize(m);
             });
             hosts.forEach(applyPane);
+            hosts.forEach(applyGrid);
+            watches.forEach(w => w.takeRecords());
             if (before) glide(before);
         }
         function relabel() {
@@ -465,6 +650,8 @@
 
         // ---- editing ----
         function start() {
+            // Measured before the editing styles make room for the controls.
+            hosts.forEach(h => { if (gridOn(h) && !state.grid[hostName(h)]) temp[hostName(h)] = measureGrid(h); });
             hosts.forEach(h => h.classList.add('is-mod-editing'));
             apply(false);
             const barHost = hosts.find(h => h.hasAttribute('data-mod-bar'));
@@ -480,6 +667,7 @@
             relabel();
         }
         function stop() {
+            Object.keys(temp).forEach(k => delete temp[k]);
             hosts.forEach(h => h.classList.remove('is-mod-editing'));
             apply(false);
             unbind();
@@ -492,8 +680,8 @@
                 const c = chip(m);
                 chips.set(m, c);
                 layer.appendChild(c);
-                if (can(m, 'move')) m.addEventListener('pointerdown', onDown);
-                if (m.dataset.modResize || can(m, 'size')) {
+                if (canMove(m)) m.addEventListener('pointerdown', onDown);
+                if (m.dataset.modResize || can(m, 'size') || isGrid(m.parentElement)) {
                     const h = handle(m);
                     handles.set(m, h);
                     layer.appendChild(h);
@@ -509,6 +697,7 @@
         }
         function unbind() {
             mods().forEach(m => m.removeEventListener('pointerdown', onDown));
+            if (slot) { slot.remove(); slot = null; }
             chips.forEach(c => c.remove());
             handles.forEach(h => h.remove());
             mods().forEach(m => m.classList.remove('has-mod-h'));
@@ -517,6 +706,14 @@
         }
         function reset() {
             state = blank();
+            Object.keys(temp).forEach(k => delete temp[k]);
+            if (editing) {
+                // Measured from the page's own layout, as on starting to edit.
+                hosts.forEach(h => h.classList.remove('is-mod-editing'));
+                apply(false);
+                hosts.forEach(h => { if (gridOn(h)) temp[hostName(h)] = measureGrid(h); });
+                hosts.forEach(h => h.classList.add('is-mod-editing'));
+            }
             apply(true);
             save();
             relabel();
@@ -550,7 +747,7 @@
             c.className = 'mod-chip';
             c.dataset.for = m.dataset.mod;
             const id = m.dataset.mod;
-            if (can(m, 'move')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-grip">' + ICON.grip + '</button>');
+            if (canMove(m)) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-grip">' + ICON.grip + '</button>');
             if (can(m, 'fold')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-fold">' + ICON.fold + '</button>');
             if (can(m, 'hide')) c.insertAdjacentHTML('beforeend', '<button type="button" class="mod-remove">' + ICON.remove + '</button>');
             const q = s => c.querySelector(s);
@@ -562,6 +759,36 @@
                     const dir = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
                     if (!dir) return;
                     e.preventDefault();
+                    if (gridOf(m.parentElement)) {
+                        // One cell at a time, in the arrow's direction.
+                        const h = m.parentElement, L = drawnHeights(own(h), h), p = L[id], g = metrics(h);
+                        if (!p) return;
+                        const D = h._modR || L, here = D[id] || p;
+                        let dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
+                        // At the row's edge (a block as wide as the row), sideways means the next or
+                        // the previous block: it swaps with the one below or above.
+                        if (dx && Math.max(0, Math.min(g.C - p.w, here.x + dx)) === here.x) { dy = dx; dx = 0; }
+                        const nx = Math.max(0, Math.min(g.C - p.w, here.x + dx)), ny = Math.max(0, here.y + dy);
+                        if (nx === here.x && ny === here.y) return;
+                        const snap = rects();
+                        const ids = shownMods(h).map(x => x.dataset.mod);
+                        // One cell -- or, if that runs into the next block, past it: the two swap.
+                        const hit = ids.filter(o => o !== id).find(o => D[o] && L[o] && overlap({ x: nx, y: ny, w: here.w, h: here.h }, D[o]));
+                        if (hit) {
+                            const q = D[hit], b = L[hit];
+                            if (dy > 0) { b.y = here.y; p.y = here.y + q.h; }
+                            else if (dy < 0) { p.y = q.y; b.y = q.y + here.h; }
+                            else if (dx > 0) { b.x = here.x; p.x = Math.min(g.C - p.w, here.x + q.w); b.y = q.y; p.y = here.y; }
+                            else { p.x = q.x; b.x = Math.min(g.C - q.w, q.x + here.w); }
+                        } else { p.x = nx; p.y = ny; }
+                        settle(L, ids, id);
+                        apply(false);
+                        glide(snap);
+                        save();
+                        byId(id).scrollIntoView({ block: 'nearest' });
+                        q('.mod-grip').focus();
+                        return;
+                    }
                     if (!step(id, dir)) return;
                     apply(true);
                     save();
@@ -613,14 +840,6 @@
         }
         function place(top) {
             const sx = window.scrollX, sy = window.scrollY;
-            chips.forEach((c, m) => {
-                const r = m.getBoundingClientRect();
-                const off = (!r.width && !r.height) || r.top < top;
-                c.style.visibility = off ? 'hidden' : '';
-                const above = m.parentElement && m.parentElement.dataset.modChip === 'above';
-                const y = above ? r.top - c.offsetHeight - 6 : r.top;
-                if (!off) c.style.transform = `translate(${Math.round(r.right + sx - c.offsetWidth)}px, ${Math.round(y + sy)}px)`;
-            });
             handles.forEach((h, m) => {
                 if (h.dataset.axes !== 'pane') setKind(h, axes(m));
                 if (h.hidden) return;
@@ -641,6 +860,55 @@
                 h.style.visibility = off ? 'hidden' : '';
                 if (!off) h.style.transform = `translate(${Math.round(x + sx)}px, ${Math.round(y + sy)}px)`;
             });
+            // Controls go where they cover nothing: in a grid the blocks are 10px apart, and a
+            // block's controls can land on the resize corner of the one above or beside it. Each
+            // chip tries its places in turn and takes the first clear of every handle and of the
+            // chips already placed.
+            const taken = [];
+            // Every region's handles: a block of one host sits next to the blocks of another.
+            // Every region's handles: a block of one host sits next to the blocks of another. And the
+            // other regions' chips (this region's are added as they are placed).
+            const mine = new Set(chips.values());
+            document.querySelectorAll('.mod-layer .mod-size, .mod-layer .mod-chip').forEach(h => {
+                if (mine.has(h) || h.hidden || h.style.visibility === 'hidden') return;
+                const b = h.getBoundingClientRect();
+                if (b.width) taken.push(b);
+            });
+            const clear = (x, y, w, hgt) => !taken.some(b => x < b.right + 2 && b.left - 2 < x + w && y < b.bottom + 2 && b.top - 2 < y + hgt);
+            chips.forEach((c, m) => {
+                const r = m.getBoundingClientRect();
+                const off = (!r.width && !r.height) || r.top < top;
+                c.style.visibility = off ? 'hidden' : '';
+                if (off) return;
+                const inGrid = m.classList.contains('is-mod-cell');
+                const above = !inGrid && m.parentElement && m.parentElement.dataset.modChip === 'above';
+                const cw = c.offsetWidth, ch = c.offsetHeight;
+                let spots;
+                if (!inGrid) spots = [[r.right - cw, above ? r.top - ch - 6 : r.top]];
+                else {
+                    // A block holding blocks keeps its own along its bottom edge, clear of theirs.
+                    const edge = m.hasAttribute('data-mod-host') ? r.bottom - ch / 2 : r.top - ch / 2;
+                    spots = [[r.left + 10, edge], [r.right - cw - 40, edge], [r.left + 10, edge + ch / 2 + 4], [r.right - cw - 40, edge + ch / 2 + 4]];
+                }
+                const [x, y] = spots.find(([sx, sy]) => clear(sx, sy, cw, ch)) || spots[0];
+                taken.push({ left: x, top: y, right: x + cw, bottom: y + ch });
+                c.style.transform = `translate(${Math.round(x + sx)}px, ${Math.round(y + sy)}px)`;
+            });
+            dodgeBar(taken);
+        }
+        // The floating hint bar moves to the window's left edge while a control is under it.
+        function dodgeBar(rs) {
+            const fb = document.querySelector('.mod-bar.is-floating');
+            if (!fb) return;
+            const was = fb.classList.contains('is-left');
+            fb.classList.remove('is-left');
+            const b = fb.getBoundingClientRect();
+            // Every control on the page, every region's: the bar is one for all of them.
+            const all = [...document.querySelectorAll('.mod-layer .mod-chip, .mod-layer .mod-size')]
+                .filter(el => !el.hidden && el.style.visibility !== 'hidden').map(el => el.getBoundingClientRect()).concat(rs);
+            const under = all.some(q => q.width && q.left < b.right && b.left < q.right && q.top < b.bottom && b.top < q.bottom);
+            fb.classList.toggle('is-left', under);
+            void was;
         }
 
         // ---- resize ----
@@ -651,9 +919,11 @@
         // Double-click (or Delete) gives the block back its own size.
         const SNAP = 8;
         let readout = null, guide = null;
-        function showReadout(x, y, w, h, snapped) {
+        function showReadout(x, y, w, h, snapped, cols) {
             if (!readout) { readout = document.createElement('div'); readout.className = 'mod-readout'; layer.appendChild(readout); }
-            readout.textContent = (w ? Math.round(w) : '') + (w && h ? ' × ' : '') + (h ? Math.round(h) : '');
+            // In a grid: columns of the row, and rows.
+            readout.textContent = cols ? w + '/' + cols + ' × ' + h
+                : (w ? Math.round(w) : '') + (w && h ? ' × ' : '') + (h ? Math.round(h) : '');
             readout.classList.toggle('is-snap', !!snapped);
             readout.style.transform = `translate(${Math.round(x + window.scrollX + 14)}px, ${Math.round(y + window.scrollY + 14)}px)`;
         }
@@ -669,7 +939,21 @@
             if (readout) { readout.remove(); readout = null; }
             if (guide) { guide.remove(); guide = null; }
         }
+        // The sizes a block may take: inside [lo, hi], none closer than MIN_STEP_GAP to another.
+        function steps(list, lo, hi) {
+            const out = [];
+            list.filter(v => v >= lo - 0.5 && v <= hi + 0.5).sort((a, b) => a - b)
+                .forEach(v => { if (!out.length || v - out[out.length - 1] >= MIN_STEP_GAP) out.push(v); });
+            return out;
+        }
+        function nearest(list, v) {
+            let best = null;
+            list.forEach(x => { if (best == null || Math.abs(x - v) < Math.abs(best - v)) best = x; });
+            return best;
+        }
         function resizeTo(m, ax, w, h, free) {
+            const prev = Object.assign({}, state.size[sizeKey(m)]);
+            const before = free ? null : rects();
             const key = sizeKey(m);
             const s = Object.assign({}, state.size[key]);
             const r = m.getBoundingClientRect();
@@ -678,13 +962,14 @@
             if (ax.includes('w') && w != null) {
                 const [lo, hi] = limits(m, 'w');
                 const room = m.parentElement.getBoundingClientRect().width;
-                w = Math.max(lo, Math.min(hi, room, w));
+                const top = Math.min(hi, room);
+                w = Math.max(Math.min(lo, top), Math.min(top, w));
                 if (!free) {
-                    // A neighbour's width, or a half or third of the row (so two or three share it).
-                    const g = parseFloat(getComputedStyle(m.parentElement).columnGap) || 0;
-                    const shares = flowsRow(m.parentElement) ? [(room - g) / 2, (room - 2 * g) / 3] : [];
-                    const near = sibs.map(o => o.width).concat(shares).find(v => Math.abs(v - w) < SNAP * 1.5);
-                    if (near) { w = Math.floor(near); snapped = true; }
+                    const g = parseFloat(getComputedStyle(m.parentElement).columnGap) || 14;
+                    const cand = [lo, top].concat(sibs.map(o => o.width));
+                    [4, 3, 2].forEach(n => { for (let k = 1; k <= n; k++) cand.push(k * (room - (n - 1) * g) / n + (k - 1) * g); });
+                    const pick = nearest(steps(cand, Math.min(lo, top), top), w);
+                    if (pick != null) { snapped = Math.abs(pick - w) > 0.5; w = Math.floor(pick); }
                 }
                 s.w = Math.round(w);
             }
@@ -693,16 +978,24 @@
                 const floor = 'modScroll' in m.dataset ? Math.max(lo, 80) : Math.max(lo, m._modContentH || 0);
                 h = Math.max(floor, Math.min(hi, h));
                 if (!free) {
-                    // Line the bottom up with a neighbour's, or match its height.
-                    const b = sibs.find(o => Math.abs(r.top + h - o.bottom) < SNAP && r.top + (o.bottom - r.top) >= floor);
-                    const eq = sibs.find(o => Math.abs(o.height - h) < SNAP && o.height >= floor);
-                    if (b) { h = b.bottom - r.top; snapped = true; line = { x: Math.min(r.left, b.left), y: b.bottom, w: Math.max(r.right, b.right) - Math.min(r.left, b.left), h: 0 }; }
-                    else if (eq) { h = eq.height; snapped = true; }
+                    // Rows of ROW_STEP above what it needs, or a neighbour's bottom or height.
+                    const cand = [floor, hi];
+                    for (let v = floor + ROW_STEP; v < hi; v += ROW_STEP) cand.push(v);
+                    sibs.forEach(o => { cand.push(o.height); cand.push(o.bottom - r.top); });
+                    const pick = nearest(steps(cand, floor, hi), h);
+                    if (pick != null) {
+                        h = pick;
+                        const b = sibs.find(o => Math.abs(r.top + h - o.bottom) < 1);
+                        snapped = true;
+                        if (b) line = { x: Math.min(r.left, b.left), y: b.bottom, w: Math.max(r.right, b.right) - Math.min(r.left, b.left), h: 0 };
+                    }
                 }
                 s.h = Math.round(h);
             }
             state.size[key] = s;
             applySize(m);
+            // A step taken: the blocks around it slide into their new places.
+            if (before && (prev.w !== s.w || prev.h !== s.h)) glide(before, m);
             return { w: ax.includes('w') ? s.w : null, h: ax.includes('h') ? s.h : null, snapped, line };
         }
         // The handle's kind follows the host the block is in now (place() keeps it current).
@@ -729,6 +1022,40 @@
                 m._modContentH = contentHeight(m);
                 const x0 = e.clientX, y0 = e.clientY;
                 document.documentElement.classList.add('mod-sizing', 'mod-sizing-' + ax);
+                const gh = m.parentElement;
+                if (gridOf(gh)) {
+                    const L0 = drawnHeights(copy(own(gh)), gh), id = m.dataset.mod, g = metrics(gh), p0 = L0[id];
+                    const lo = Math.max(1, Math.ceil((limits(m, 'w')[0] * 0.5 + GAP) / g.px));
+                    const gmove = ev => {
+                        const L = copy(L0), p = L[id];
+                        p.w = Math.max(Math.min(lo, g.C - p.x), Math.min(g.C - p.x, Math.round((r0.width + ev.clientX - x0 + GAP) / g.px)));
+                        const nh = Math.max(1, Math.round((r0.height + ev.clientY - y0 + GAP) / g.py));
+                        if (nh !== p0.h) { p.h = nh; p.uh = true; }
+                        const cur = state.grid[hostName(gh)][id];
+                        if (cur.w !== p.w || cur.h !== p.h) {
+                            const snap = rects();
+                            settle(L, shownMods(gh).map(x => x.dataset.mod), id);
+                            state.grid[hostName(gh)] = L;
+                            apply(false);
+                            glide(snap, m);
+                        }
+                        const now = (gh._modR && gh._modR[id]) || state.grid[hostName(gh)][id];
+                        showReadout(ev.clientX, ev.clientY, now.w, now.h, true, g.C);
+                    };
+                    const gup = () => {
+                        h.removeEventListener('pointermove', gmove);
+                        h.removeEventListener('pointerup', gup);
+                        h.removeEventListener('pointercancel', gup);
+                        document.documentElement.classList.remove('mod-sizing', 'mod-sizing-' + ax);
+                        endReadout();
+                        save();
+                    };
+                    void p0;
+                    h.addEventListener('pointermove', gmove);
+                    h.addEventListener('pointerup', gup);
+                    h.addEventListener('pointercancel', gup);
+                    return;
+                }
                 const move = ev => {
                     // Only an axis actually moved (or already sized) is fixed: dragging a corner
                     // straight down leaves the width to the layout.
@@ -751,12 +1078,33 @@
                 h.addEventListener('pointerup', up);
                 h.addEventListener('pointercancel', up);
             });
-            const natural = () => { delete state.size[sizeKey(m)]; applySize(m); save(); };
+            const natural = () => {
+                if (gridOf(m.parentElement)) { const p = own(m.parentElement)[m.dataset.mod]; if (p) { p.h = 1; delete p.uh; apply(true); save(); } return; }
+                delete state.size[sizeKey(m)]; applySize(m); save();
+            };
             h.addEventListener('dblclick', natural);
             h.addEventListener('keydown', e => {
                 const ax = h.dataset.axes;
                 if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); natural(); return; }
+                if (gridOf(m.parentElement)) {
+                    const gh = m.parentElement, g = metrics(gh);
+                    const dw = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, dhh = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
+                    if (!dw && !dhh) return;
+                    e.preventDefault();
+                    const L = drawnHeights(own(gh), gh), p = L[m.dataset.mod];
+                    if (!p) return;
+                    const snap = rects();
+                    p.w = Math.max(1, Math.min(g.C - p.x, p.w + dw));
+                    const drawn = (gh._modR && gh._modR[m.dataset.mod]) || p;
+                    if (dhh) { p.h = Math.max(1, drawn.h + dhh); p.uh = true; }
+                    settle(L, shownMods(gh).map(x => x.dataset.mod), m.dataset.mod);
+                    apply(false);
+                    glide(snap, m);
+                    save();
+                    return;
+                }
                 const d = e.shiftKey ? 4 : 20;
+                const stepped = !e.shiftKey;
                 const dw = { ArrowLeft: -d, ArrowRight: d }[e.key], dh = { ArrowUp: -d, ArrowDown: d }[e.key];
                 if ((dw && !ax.includes('w')) || (dh && !ax.includes('h')) || (!dw && !dh)) return;
                 e.preventDefault();
@@ -765,7 +1113,17 @@
                 const r = m.getBoundingClientRect();
                 const had = state.size[sizeKey(m)] || {};
                 m._modContentH = contentHeight(m);
-                resizeTo(m, ax, dw ? (had.w || r.width) + dw : null, dh ? (had.h || r.height) + dh : null, true);
+                if (stepped) {
+                    // One step at a time: aim past half a step, and the nearest step is the next.
+                    const cur = dw ? (had.w || r.width) : (had.h || r.height);
+                    let v = cur + (dw ? dw : dh) * 3;
+                    for (let i = 0; i < 40; i++) {
+                        const res = resizeTo(m, ax, dw ? v : null, dh ? v : null, false);
+                        const now = dw ? res.w : res.h;
+                        if (Math.abs(now - cur) > 1 || v < -2000 || v > 4000) break;
+                        v += (dw ? dw : dh);
+                    }
+                } else resizeTo(m, ax, dw ? (had.w || r.width) + dw : null, dh ? (had.h || r.height) + dh : null, true);
                 save();
             });
             return h;
@@ -839,13 +1197,16 @@
             if (!drag || e.pointerId !== drag.pid) return;
             const m = drag.m;
             if (!drag.live) {
-                if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return;
+                if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 3) return;
                 drag.live = true;
+                drag.t0 = performance.now();
                 m.classList.add('is-mod-dragging');
                 document.documentElement.classList.add('mod-grabbing');
             }
             e.preventDefault();
+            drag.lastE = { clientX: e.clientX, clientY: e.clientY };
             follow(e);
+            if (gridOf(drag.origin) && m.parentElement === drag.origin) { gridMove(e); return; }
             // What is under the pointer, minus the block being carried (it is under it too, and
             // still belongs to the host it came from).
             const under = document.elementsFromPoint(e.clientX, e.clientY).filter(el => !m.contains(el));
@@ -857,9 +1218,16 @@
             let key, ref;
             if (hit) {
                 const r = hit.getBoundingClientRect();
-                const before = flowsRow(zone) ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2;
-                key = hit.dataset.mod + (before ? '<' : '>');
                 const list = state.order[hostName(zone)].filter(x => x !== drag.id && byId(x));
+                // In its own host a block swaps the moment it is carried onto another (no dead
+                // half to cross first): it takes that block's place. Into another host, the side
+                // of the block it is over decides.
+                const own = state.order[hostName(zone)];
+                const before = zone === m.parentElement
+                    ? own.indexOf(hit.dataset.mod) < own.indexOf(drag.id)
+                    : (flowsRow(zone) ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2);
+                key = hit.dataset.mod;
+                if (zone !== m.parentElement) key += before ? '<' : '>';
                 ref = before ? hit.dataset.mod : (list[list.indexOf(hit.dataset.mod) + 1] || null);
             } else {
                 // Over a host but not over a block: the end of that host.
@@ -877,6 +1245,40 @@
             glide(snap, m);
             follow(e);
         }
+        // In a grid the block's corner picks the cell it goes to; whatever it lands on moves down
+        // out of its way, and comes back when it moves on (each step starts from the layout the
+        // drag began with).
+        function gridMove(e) {
+            const m = drag.m, h = drag.origin, g = metrics(h);
+            if (!drag.base) drag.base = drawnHeights(copy(own(h)), h);
+            const p0 = drag.base[drag.id];
+            if (!p0) return;
+            const x = Math.max(0, Math.min(g.C - p0.w, Math.round((e.clientX - drag.dx - g.left) / g.px)));
+            const y = Math.max(0, Math.round((e.clientY - drag.dy - g.top) / g.py));
+            const cur = state.grid[hostName(h)][drag.id];
+            if (!cur || cur.x !== x || cur.y !== y) {
+                const L = copy(drag.base);
+                L[drag.id].x = x; L[drag.id].y = y;
+                settle(L, shownMods(h).map(o => o.dataset.mod), drag.id);
+                const snap = rects();
+                state.grid[hostName(h)] = L;
+                apply(false);
+                glide(snap, m);
+            }
+            follow(e);
+            showSlot(m);
+        }
+        // Where the block will land: its cell, outlined under it.
+        function showSlot(m) {
+            if (!slot) { slot = document.createElement('div'); slot.className = 'mod-slot'; layer.appendChild(slot); }
+            const tr = m.style.transform;
+            m.style.transform = '';
+            const r = m.getBoundingClientRect();
+            m.style.transform = tr;
+            slot.style.transform = `translate(${Math.round(r.left + window.scrollX)}px, ${Math.round(r.top + window.scrollY)}px)`;
+            slot.style.width = Math.round(r.width) + 'px';
+            slot.style.height = Math.round(r.height) + 'px';
+        }
         // The dragged block sits under the pointer wherever the layout has put it. It is held at
         // the width it was picked up at, so crossing into a host of another width does not
         // reflow it under the pointer; it takes the new host's width when it is dropped.
@@ -890,7 +1292,12 @@
             m.style.transform = '';
             const r = m.getBoundingClientRect();
             const x = e.clientX - drag.dx - r.left, y = e.clientY - drag.dy - r.top;
-            m.style.transform = RM() ? `translate(${x}px, ${y}px)` : `translate(${x}px, ${y}px) scale(1.03)`;
+            // It grows into the lift over 160ms rather than jumping to it.
+            const k = RM() ? 1 : 1 + (LIFT - 1) * Math.min(1, (performance.now() - (drag.t0 || 0)) / 160);
+            m.style.transform = `translate(${x}px, ${y}px) scale(${k.toFixed(4)})`;
+            if (k < LIFT && !RM() && !drag.liftRaf) {
+                drag.liftRaf = requestAnimationFrame(() => { if (drag && drag.m === m) { drag.liftRaf = 0; follow(drag.lastE || e); } });
+            }
         }
         function onUp(e) {
             if (!drag || e.pointerId !== drag.pid) return;
@@ -900,6 +1307,7 @@
             const { m, live, held } = drag;
             drag = null;
             target(null);
+            if (slot) { slot.remove(); slot = null; }
             if (!live) return;
             document.documentElement.classList.remove('mod-grabbing');
             const a = m.getBoundingClientRect();
@@ -918,6 +1326,7 @@
 
         function destroy() {
             if (editing) stop();
+            gridWatch.disconnect();
             watches.forEach(w => w.disconnect());
         }
         return { name: NAME, hosts, start, stop, reset, relabel, place, destroy, removed };

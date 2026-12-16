@@ -2133,6 +2133,32 @@ the wrapper, with no fold or 460 cap) and the band's levels and record card (mov
 star dial (stars scale in `cqw`). Grammar's band ghosts are inert CLONES of blocks, so `modules.js`
 skips `[inert]` children. Kana Origins' dial is one closed block and keeps no button. Probes:
 `scratchpad/modcheck/entry.js`, `entry-play.js`, `gc-swap.js`, `axe-entry.js`, `site-entry.js`.
+**A GRID OF SNAP POINTS** (2026-12-16, the owner: "smaller snap points ... empty space that cant be used
+because it has no snappoints. Without full snappoint control, the modular control has not much use").
+A host with `data-mod-grid="<columns>"` (24 on most, 12 for the dashboard's tool cards, 6 in Word Match's
+side column) is, once arranged, a CSS grid of cells 10px apart with 22px rows: each block has a place and
+a size in cells (`state.grid[host][id]` = `{x,y,w,h,uh}`), goes into ANY free cell including empty space,
+and is sized a cell at a time; a block it lands on moves down (`settle()`) and comes back when the carried
+block moves on (each drag step starts from the layout the drag began with). Untouched, the page keeps its
+own layout: starting to edit MEASURES each block into cells (`measureGrid`, before the editing styles
+add room for the controls), and nothing is stored until something changes. While editing, dots mark the
+cells and a dashed slot shows where a carried block lands. **What is drawn is computed from what is
+saved, never written back**: heights follow content exactly unless the visitor set one (`uh`), and
+pushes caused by growth are for that drawing only -- writing them back made the page differ before and
+after a reload. Three traps: the grid's `display: grid !important` outranks `[hidden]`/`.hidden`, so
+it answers both (Phonetics' hidden gate came back over the tree); `contentHeight()` must un-stretch a
+cell (`.is-mod-measure`) or it measures the cell and a block can be shrunk below what it holds; and a
+self-sizing block cannot measure its HOST in a grid -- Phonetics' tree sized from the view's height grew
+the rows that grew the view, so in a cell it is a square as wide as the cell (`layoutTree`). Controls
+straddle a grid block's top edge on the LEFT (the next block's chip covered the corner handle at 10px), a
+block holding blocks has them on its bottom edge. Grids are off below 861px. Not grids, on purpose: the
+reader and Kana Origins (their blocks cross between hosts, which a grid does not take), the hub's seals
+(fixed cells) and the dictionary's side panel. Outside a grid, resizing now goes in STEPS (quarters and
+thirds of the row, 58px rows, a neighbour's size; Alt drags free), the picked-up block grows into a 1.04
+lift over 160ms, and in its own host it swaps the moment it is carried onto another block. Probe:
+`scratchpad/modcheck/grid-all.js` (move, resize, no overlap, reload identical, Reset stores nothing, on
+seven screens). Phonetics' tree measures 645 at rest on a fresh load and 610 after a Reset: the 645 is the
+tree's own first measure overshooting the window by 35px (the page scrolls), pre-existing.
 Layout is saved per page in localStorage (`id@host` -> `{w,h}`, `@pane:<host>`), Reset clears it,
 and every save fires a window `resize` so pages that MEASURE (Phonetics' field and tree, Grammar's
 fold) re-measure. **Generic tokens are `--mod-*`**, falling back to style.css's names; pages whose
