@@ -273,6 +273,12 @@
         const temp = {};   // measured on starting to edit; kept only once something changes
         const gridOn = h => isGrid(h) && window.innerWidth >= 861;
         const gridOf = h => (gridOn(h) && ((state.grid && state.grid[hostName(h)]) || temp[hostName(h)])) || null;
+        // A host with data-mod-screen is laid out over the whole screen, not over the column the
+        // page gives it: the window's width less an edge of PAD on each side, and ("wh", the
+        // default) rows down to the bottom of the window. "w" is the width only, for a host that
+        // holds another such host below it.
+        const PAD = 24;
+        const screenOf = h => (gridOn(h) && h.dataset.modScreen !== undefined) ? (h.dataset.modScreen || 'wh') : '';
         let slot = null;   // where a block carried in a grid will land
         const rank = m => (m.dataset.modRank === undefined ? 50 : +m.dataset.modRank);
         // ---- sizes ----
@@ -358,6 +364,13 @@
                 requestAnimationFrame(() => { h._modQueued = false; if (gridOf(h) || h.classList.contains('is-mod-grid')) { applyGrid(h); watches.forEach(w => w.takeRecords()); } });
             });
         });
+        // A screen host is as wide as the window, so a new window size is a new drawing.
+        const onWinResize = () => hosts.forEach(h => {
+            if (!(h._modBleed || (screenOf(h) && gridOf(h))) || h._modQueued) return;
+            h._modQueued = true;
+            requestAnimationFrame(() => { h._modQueued = false; applyGrid(h); watches.forEach(w => w.takeRecords()); });
+        });
+        window.addEventListener('resize', onWinResize);
         hosts.filter(isGrid).forEach(h => {
             gridWatch.observe(h);
             modsIn(h).forEach(m => gridWatch.observe(m));
@@ -440,13 +453,69 @@
         function metrics(h) {
             const cs = getComputedStyle(h), r = h.getBoundingClientRect();
             const f = k => parseFloat(cs[k]) || 0;
-            const W = r.width - f('paddingLeft') - f('paddingRight') - f('borderLeftWidth') - f('borderRightWidth');
             const C = +h.dataset.modGrid || 24;
+            // A screen host is measured as it WILL be laid out, so that starting to edit (which
+            // measures before the host is widened) and every later drawing agree on the cells.
+            if (screenOf(h)) {
+                const W = document.documentElement.clientWidth - 2 * PAD;
+                const cw = (W - (C - 1) * GAP) / C;
+                return { left: PAD, top: r.top + f('borderTopWidth') + f('paddingTop'), C, cw, px: cw + GAP, py: PY, pl: 0, pt: f('paddingTop') };
+            }
+            const W = r.width - f('paddingLeft') - f('paddingRight') - f('borderLeftWidth') - f('borderRightWidth');
             const cw = (W - (C - 1) * GAP) / C;
             return { left: r.left + f('borderLeftWidth') + f('paddingLeft'), top: r.top + f('borderTopWidth') + f('paddingTop'), C, cw, px: cw + GAP, py: PY,
                 pl: f('paddingLeft'), pt: f('paddingTop') };
         }
-        function shownMods(h) { return modsIn(h).filter(m => !state.hide[m.dataset.mod] && m.getClientRects().length); }
+        // Widen a screen host to the window, or give it back to the page. Whatever clips it on the
+        // way up (Word Match's main, Grammar Connect's section) shows its overflow meanwhile.
+        const BLEED = ['box-sizing', 'width', 'max-width', 'min-width', 'padding-left', 'padding-right', 'align-self', 'justify-self', 'flex', 'margin-left', 'margin-right'];
+        function bleed(h, on) {
+            if (!on) {
+                if (!h._modBleed) return;
+                BLEED.forEach(k => h.style.removeProperty(k));
+                h._modBleed.forEach(a => a.classList.remove('mod-unclip'));
+                h._modBleed = null;
+                return;
+            }
+            if (!h._modBleed) {
+                h._modBleed = [];
+                for (let a = h.parentElement; a && a !== document.body; a = a.parentElement) {
+                    if (getComputedStyle(a).overflowX !== 'visible') { a.classList.add('mod-unclip'); h._modBleed.push(a); }
+                }
+            }
+            const set = (k, v) => h.style.setProperty(k, v, 'important');
+            set('box-sizing', 'border-box');
+            set('width', (document.documentElement.clientWidth - 2 * PAD) + 'px');
+            set('max-width', 'none');
+            set('min-width', '0');
+            set('padding-left', '0');
+            set('padding-right', '0');
+            set('align-self', 'flex-start');
+            set('justify-self', 'start');
+            set('flex', 'none');
+            set('margin-right', '0');
+            // Twice: a first move can change what the parent does with the rest of the row.
+            for (let i = 0; i < 2; i++) {
+                const off = PAD - h.getBoundingClientRect().left;
+                if (Math.abs(off) < 0.5) break;
+                set('margin-left', ((parseFloat(getComputedStyle(h).marginLeft) || 0) + off) + 'px');
+            }
+        }
+        // What a grid lays out: its blocks, and whatever else the page put straight in the host (a
+        // heading row, a hint, another host). Those are PINS: laid out like a block, a whole row
+        // wide and as tall as what they hold, so the grid puts them somewhere rather than in a
+        // single 22px row -- but nothing picks them up. A pin's id is its place among them.
+        function pinsIn(h) {
+            // (Out of the flow -- absolute or fixed -- a child takes no place in a grid either.)
+            return [...h.children].filter(c => !c.matches('[data-mod], .mod-bar, .mod-slot, script, template, style') && !/^(absolute|fixed)$/.test(getComputedStyle(c).position))
+                .map((c, i) => { c.dataset.modPin = '~' + i; return c; });
+        }
+        function cid(el) { return el.dataset.mod || el.dataset.modPin; }
+        function cellsIn(h) { return modsIn(h).concat(pinsIn(h)); }
+        function shownMods(h) {
+            return modsIn(h).filter(m => !state.hide[m.dataset.mod] && m.getClientRects().length)
+                .concat(pinsIn(h).filter(c => c.getClientRects().length));
+        }
         function overlap(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
         function copy(L) { return JSON.parse(JSON.stringify(L || {})); }
         // The block `first` keeps its place; every block it covers moves down below it, and so on
@@ -473,8 +542,11 @@
             shownMods(h).forEach(m => {
                 const r = m.getBoundingClientRect();
                 const x = Math.max(0, Math.min(g.C - 1, Math.round((r.left - g.left) / g.px)));
+                if (m.dataset.modPin) { L[cid(m)] = { x: 0, w: g.C, y: Math.max(0, Math.round((r.top - g.top) / g.py)), h: Math.max(1, Math.ceil((r.height + GAP) / g.py - 0.2)) }; return; }
+                // Width rounded UP: a cell narrower than the block would wrap what it holds (a
+                // heading onto two lines) and push everything under it down.
                 L[m.dataset.mod] = {
-                    x, w: Math.max(1, Math.min(g.C - x, Math.round((r.width + GAP) / g.px))),
+                    x, w: Math.max(1, Math.min(g.C - x, Math.ceil((r.width + GAP) / g.px - 0.08))),
                     y: Math.max(0, Math.round((r.top - g.top) / g.py)), h: Math.max(1, Math.ceil((r.height + GAP) / g.py - 0.2)),
                 };
             });
@@ -500,13 +572,15 @@
         function applyGrid(h) {
             const L = gridOf(h);
             if (!L) {
+                bleed(h, false);
                 if (h.classList.contains('is-mod-grid')) {
                     h.classList.remove('is-mod-grid');
                     ['--mod-cols', '--mod-px', '--mod-pl', '--mod-pt', 'grid-template-rows'].forEach(k => h.style.removeProperty(k));
                 }
-                modsIn(h).forEach(clearCell);
+                cellsIn(h).forEach(clearCell);
                 return;
             }
+            bleed(h, !!screenOf(h));
             const g = metrics(h);
             h.classList.add('is-mod-grid');
             h.style.setProperty('--mod-cols', g.C);
@@ -515,13 +589,13 @@
             h.style.setProperty('--mod-pt', g.pt + 'px');
             modsIn(h).forEach(m => { if (state.hide[m.dataset.mod]) clearCell(m); });
             const shown = shownMods(h);
-            const ids = shown.map(m => m.dataset.mod);
+            const ids = shown.map(cid);
             // A block with no cell yet (a view shown for the first time) goes in the first free
             // place from the top that it fits.
             shown.forEach(m => {
-                const id = m.dataset.mod;
+                const id = cid(m);
                 if (L[id]) return;
-                const w = Math.max(1, Math.min(g.C, Math.round((m.getBoundingClientRect().width + GAP) / g.px) || g.C));
+                const w = m.dataset.modPin ? g.C : Math.max(1, Math.min(g.C, Math.round((m.getBoundingClientRect().width + GAP) / g.px) || g.C));
                 const p = { x: 0, y: 0, w, h: 1 };
                 const others = ids.filter(o => o !== id && L[o]).map(o => L[o]);
                 search: for (let y = 0; y < 400; y++) for (let x = 0; x + w <= g.C; x++) {
@@ -530,7 +604,7 @@
                 }
                 L[id] = p;
             });
-            shown.forEach(m => setCell(m, L[m.dataset.mod]));
+            shown.forEach(m => setCell(m, L[cid(m)]));
             // A cell keeps its size while what it holds grows: watch what it holds too.
             if (gridWatch) shown.forEach(m => [...m.children].forEach(c => gridWatch.observe(c)));
             // A block not on screen yet keeps its cell for when it is; one with none spans the row
@@ -547,20 +621,30 @@
             // So the page after a reload is the page before it.
             const R = copy(L);
             shown.forEach(m => {
-                const p = R[m.dataset.mod], f = floorRows(m);
+                const p = R[cid(m)], f = floorRows(m);
                 p.h = p.uh ? Math.max(p.h, f) : f;
             });
             settle(R, ids, drag && drag.m && ids.includes(drag.id) ? drag.id : undefined);
-            shown.forEach(m => setCell(m, R[m.dataset.mod]));
+            shown.forEach(m => setCell(m, R[cid(m)]));
             h._modR = R;
             // Rows enough for every block, and while editing a few empty ones to drop into.
-            const bottom = shown.reduce((a, m) => Math.max(a, R[m.dataset.mod].y + R[m.dataset.mod].h), 1);
-            const rows = 'repeat(' + (bottom + (editing ? 6 : 0)) + ', ' + ROW + 'px)';
+            const bottom = shown.reduce((a, m) => Math.max(a, R[cid(m)].y + R[cid(m)].h), 1);
+            // While editing, a few empty rows to drop into -- two for a grid that is itself a block
+            // of another (the dashboard's tool cards), whose spare rows push the page down.
+            const nested = h.matches('[data-mod]') && h.parentElement && h.parentElement.closest('[data-mod-grid]');
+            let need = bottom + (editing ? (nested ? 2 : 6) : 0);
+            // A screen host has cells down to the bottom of the window, so the empty part of the
+            // first screen is room to put a block in.
+            if (screenOf(h).includes('h')) {
+                const top = h.getBoundingClientRect().top + window.scrollY + g.pt;
+                need = Math.max(need, Math.floor((window.innerHeight - top - PAD + GAP) / PY));
+            }
+            const rows = 'repeat(' + need + ', ' + ROW + 'px)';
             if (h.style.gridTemplateRows !== rows) {
                 h.style.gridTemplateRows = rows;
                 // A grid that is a block of another grid (the dashboard's tool cards) has grown or
                 // shrunk inside its cell, which does not change the cell: tell the grid around it.
-                const outer = h.matches('[data-mod]') && h.parentElement && h.parentElement.closest('[data-mod-grid]');
+                const outer = (h.matches('[data-mod]') || h.dataset.modPin) && h.parentElement && h.parentElement.closest('[data-mod-grid]');
                 if (outer) outer.dispatchEvent(new CustomEvent('mod-regrid'));
             }
             // The page is read in the order it is seen: top to bottom, left to right.
@@ -771,9 +855,10 @@
                         const nx = Math.max(0, Math.min(g.C - p.w, here.x + dx)), ny = Math.max(0, here.y + dy);
                         if (nx === here.x && ny === here.y) return;
                         const snap = rects();
-                        const ids = shownMods(h).map(x => x.dataset.mod);
+                        const ids = shownMods(h).map(cid);
                         // One cell -- or, if that runs into the next block, past it: the two swap.
-                        const hit = ids.filter(o => o !== id).find(o => D[o] && L[o] && overlap({ x: nx, y: ny, w: here.w, h: here.h }, D[o]));
+                        // (A pin does not swap; it is pushed down like any block landed on.)
+                        const hit = ids.filter(o => o !== id && o[0] !== '~').find(o => D[o] && L[o] && overlap({ x: nx, y: ny, w: here.w, h: here.h }, D[o]));
                         if (hit) {
                             const q = D[hit], b = L[hit];
                             if (dy > 0) { b.y = here.y; p.y = here.y + q.h; }
@@ -1034,7 +1119,7 @@
                         const cur = state.grid[hostName(gh)][id];
                         if (cur.w !== p.w || cur.h !== p.h) {
                             const snap = rects();
-                            settle(L, shownMods(gh).map(x => x.dataset.mod), id);
+                            settle(L, shownMods(gh).map(cid), id);
                             state.grid[hostName(gh)] = L;
                             apply(false);
                             glide(snap, m);
@@ -1097,7 +1182,7 @@
                     p.w = Math.max(1, Math.min(g.C - p.x, p.w + dw));
                     const drawn = (gh._modR && gh._modR[m.dataset.mod]) || p;
                     if (dhh) { p.h = Math.max(1, drawn.h + dhh); p.uh = true; }
-                    settle(L, shownMods(gh).map(x => x.dataset.mod), m.dataset.mod);
+                    settle(L, shownMods(gh).map(cid), m.dataset.mod);
                     apply(false);
                     glide(snap, m);
                     save();
@@ -1259,7 +1344,7 @@
             if (!cur || cur.x !== x || cur.y !== y) {
                 const L = copy(drag.base);
                 L[drag.id].x = x; L[drag.id].y = y;
-                settle(L, shownMods(h).map(o => o.dataset.mod), drag.id);
+                settle(L, shownMods(h).map(cid), drag.id);
                 const snap = rects();
                 state.grid[hostName(h)] = L;
                 apply(false);
@@ -1326,6 +1411,8 @@
 
         function destroy() {
             if (editing) stop();
+            window.removeEventListener('resize', onWinResize);
+            hosts.forEach(h => bleed(h, false));
             gridWatch.disconnect();
             watches.forEach(w => w.disconnect());
         }

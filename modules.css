@@ -184,8 +184,11 @@ html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
     justify-items: stretch !important;
     align-content: start !important;
 }
-/* A hidden view stays hidden: the grid's display must not outrank [hidden] or .hidden. */
-[data-mod-host].is-mod-grid:is([hidden], .hidden) { display: none !important; }
+/* What would clip a screen-wide grid (modules.js, bleed()) shows its overflow meanwhile. */
+.mod-unclip { overflow: visible !important; }
+/* A hidden view stays hidden, and a removed block that is itself a grid (Word Match's side
+   column) leaves: the grid's display must not outrank [hidden], .hidden or the removal. */
+[data-mod-host].is-mod-grid:is([hidden], .hidden, .is-mod-hidden) { display: none !important; }
 [data-mod-host].is-mod-grid > :not([data-mod]):not(.mod-bar) { grid-column: 1 / -1; }
 [data-mod-host].is-mod-grid > .mod-bar { grid-column: 1 / -1; }
 [data-mod-host].is-mod-grid > .is-mod-cell {

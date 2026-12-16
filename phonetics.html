@@ -380,7 +380,7 @@
             <!-- Asked once, on arrival. Picking a level sends its disc to the middle of the dial,
                  where it swells and bursts into that level's stages; a level with only one stage
                  has nothing to burst into and goes straight through to the board. -->
-            <section class="phon-gate" id="phonetics-gate" data-mod-host="ph-gate" data-mod-chip="above" data-mod-grid="24">
+            <section class="phon-gate" id="phonetics-gate" data-mod-host="ph-gate" data-mod-chip="above" data-mod-grid="48" data-mod-screen>
                 <!-- Two blocks the visitor can arrange (modules.js). The dial is wrapped, not made a
                      block itself, because renderGateDial() rewrites its className on every draw. -->
                 <div class="phon-gate-head" data-mod="head" data-mod-name="mod.ph.head" data-mod-can="move hide">
@@ -431,7 +431,7 @@
                 </div>
 
                 <!-- one family, opened from a tile -->
-                <div class="tree-view" id="phonetics-tree-view" hidden data-mod-host="ph-tree" data-mod-grid="24">
+                <div class="tree-view" id="phonetics-tree-view" hidden data-mod-host="ph-tree" data-mod-grid="48" data-mod-screen>
                     <div class="tree-head">
                         <button type="button" class="back" id="phonetics-tree-back"><span aria-hidden="true">&larr;</span> <span data-i18n="phonetics.allShapes">Бүх язгуур</span></button>
                         <span class="tree-count" id="phonetics-tree-count"></span>
