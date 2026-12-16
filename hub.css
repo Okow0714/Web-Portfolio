@@ -969,27 +969,3 @@ body:has(.hub-main)::before {
     }
     body:has(.hub-main) .theme-switch .im-moon .im-ring { fill: none; stroke: #15100f; }
 }
-
-/* ---------------------------------------------------------------------
-   ARRANGING THE SEALS (modules.js, modules.css)
-   The six seals can be put in another order or put away; the grid closes up behind one that is.
-   A seal keeps its square: its controls sit over its top corner instead of making room.
-   --------------------------------------------------------------------- */
-body:has(.hub-main) {
-    --mod-surface: var(--hub-paper);
-    --mod-surface-alt: var(--hub-sunk);
-    --mod-border: var(--hub-rule);
-    --mod-border-strong: var(--hub-soft);
-    --mod-ink-primary: var(--hub-ink);
-    --mod-ink-secondary: var(--hub-ink);
-    --mod-ink-muted: var(--hub-soft);
-    --mod-accent: var(--hub-ink);
-    --mod-accent-dark: var(--hub-ink);
-    --mod-accent-tint: var(--hub-sunk);
-    --mod-page: var(--hub-paper);
-}
-.hub-sheet.is-mod-editing > .hub-seal { outline-offset: 4px; }
-/* While it is arranged a seal does not open its picture on hover. */
-.hub-sheet.is-mod-editing > .hub-seal .hub-seal-shot { opacity: 0 !important; }
-/* A seal made smaller sits in the middle of its cell; it can never grow past it (max-width 100%). */
-.hub-sheet > .hub-seal.has-mod-size { justify-self: center; align-self: center; }

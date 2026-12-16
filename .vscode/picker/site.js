@@ -38,9 +38,9 @@ const SITE = [
     { n: 'Mongolian / English text', f: 'i18n.js, *-i18n-strings.js' },
   ] },
 
-  { n: 'Home page', f: 'index.html, hub.css, hub-i18n-strings.js', c: [
+  { n: 'Home page', f: 'index.html, hub.css, desk.js, desk.css, hub-i18n-strings.js', c: [
     { n: 'Desktop', c: [
-      { n: 'Six tool seals', c: ['Icon', 'Stat line', 'Hover: screenshot + description', 'Colours', 'Order / layout'] },
+      { n: 'Desk (customisable blocks)', c: ['Tool blocks', 'Progress block', 'Study Path block', 'Recent / Skipped / Grammar-missed blocks', 'Block header (move, fold, remove)', 'Resize corner', 'Customize button & menu', 'Default layout'] },
       { n: 'Big wordmark & tagline' },
       { n: 'K watermark' },
       { n: 'Background scene (day / night, moon)' },

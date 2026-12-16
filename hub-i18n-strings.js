@@ -68,4 +68,28 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Монгол, ханз, кана, англи, хирагана'
     },
 
+    // The desk (desk.js, 2026-12-17). The Mongolian of every desk.* key is a DRAFT BY CLAUDE,
+    // open to the owner's rewrite, except where it repeats a string the site already has:
+    // desk.levels / desk.texts / desk.times / desk.weak are the dashboard's own wording,
+    // desk.recent the dictionary's and desk.skipped the reader's.
+    'desk.customize': { en: 'Customize', mn: 'Тохируулах' },
+    'desk.add': { en: 'Add a block', mn: 'Хэсэг нэмэх' },
+    'desk.none': { en: 'Every block is already on your desk.', mn: 'Бүх хэсэг аль хэдийн байрлалдаа байна.' },
+    'desk.help': {
+        en: 'Drag a block by its dotted handle, or use the arrow keys on it. Pull the bottom-right corner to resize, or use the arrow keys on it.',
+        mn: 'Хэсгийг цэгтэй бариулаас нь чирж, эсвэл сум товчоор зөөнө. Баруун доод булангаас нь татаж, эсвэл сум товчоор хэмжээг нь өөрчилнө.'
+    },
+    'desk.size': { en: '{c} wide, {r} tall', mn: 'өргөн {c}, өндөр {r}' },
+    'desk.progress': { en: 'Your progress', mn: 'Таны явц' },
+    'desk.levels': { en: '{done} / {total} levels', mn: '{done} / {total} шат' },
+    'desk.texts': { en: '{done} / {total} texts', mn: '{done} / {total} текст' },
+    'desk.unavailable': { en: 'Progress could not be loaded just now.', mn: 'Явцыг одоогоор ачаалж чадсангүй.' },
+    'desk.recent': { en: 'Recent searches', mn: 'Сүүлд хайсан' },
+    'desk.recentEmpty': { en: 'Words you search for in the dictionary appear here.', mn: 'Толь бичгээс хайсан үгс тань энд гарна.' },
+    'desk.skipped': { en: 'Skipped Words', mn: 'Алгассан үгс' },
+    'desk.skippedEmpty': { en: 'Words you skip while reading aloud appear here.', mn: 'Чанга уншихдаа алгассан үгс тань энд гарна.' },
+    'desk.weak': { en: 'Grammar you keep missing', mn: 'Байнга алддаг дүрмүүд' },
+    'desk.weakEmpty': { en: 'Appears after your first rounds of Grammar Connect.', mn: '«Дүрэм холбох»-ын эхний тойргуудын дараа энд гарна.' },
+    'desk.needLogin': { en: 'Log in to keep this list across visits.', mn: 'Энэ жагсаалтыг хадгалахын тулд нэвтэрнэ үү.' },
+    'desk.times': { en: 'missed {n}×', mn: '{n} удаа алдсан' },
 });
