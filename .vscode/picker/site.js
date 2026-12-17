@@ -7,12 +7,8 @@
 const LEVELS = ['Section', 'Sub-section', 'Sub-page', 'Interface', 'Part'];
 const pageParts = ['Layout', 'Colours', 'Text / wording', 'Animation'];
 const stage = name => ({ n: name, c: ['Stage text', 'Minimap (where it sits on the curve)', 'Hours note', 'Previous / next links'] });
-const originsPage = (figure) => ['Question title & one-line lead', 'Specimen (the big character)', 'Character set grid', ...figure, 'Three numbered points', 'Translations under the examples'];
-const originsLens = (n, figure) => ({ n, c: [
-  { n: 'Hiragana page', c: originsPage(figure) },
-  { n: 'Katakana page', c: originsPage(figure) },
-  { n: 'Kanji page', c: originsPage(figure) },
-] });
+const originsLetter = n => ({ n, c: ['Big letter & reading', 'Previous / next letter', 'Kanji of origin buttons', 'Sound (listen buttons)', 'Writing pad & score', 'Stroke-order model', 'Look-alikes'] });
+const originsOrigin = n => ({ n, c: ['Title & one-line lead', 'Path to the letter', 'Era timeline', 'Era text & photo (prev / next)', 'Back to the letter'] });
 
 const SITE = [
   { n: 'Whole site (shared parts)', f: '_chrome.html, style.css (then node build-chrome.js)', c: [
@@ -62,15 +58,11 @@ const SITE = [
   ] },
 
   { n: 'Kana Origins', f: 'origins.html, origins.css, origins.js, origins-i18n-strings.js', c: [
-    { n: 'Opening dial', c: ['Closed block (click to open)', 'Three lens blocks', 'Burst / fold animation'] },
-    { n: 'Lens screen', c: ['Lens centre (back button)', 'Three script blocks'] },
-    { n: 'Script pages', c: [
-      originsLens('Theory (Онол)', ['Figure: sentence with the script lit', 'Share of writing']),
-      originsLens('History (Түүх)', ['Figure: character path', 'Era timeline', 'Era window (photos, prev / next)']),
-      originsLens('Practice (Дадлага)', ['Drawing pad & score', 'Look-alikes', 'Stroke-order drawing']),
-    ] },
-    { n: 'Bar under the top bar', c: ['Lens button', 'Script tabs', 'Question'] },
-    { n: 'Screen-edge lens switch' },
+    { n: 'Three scripts (first screen)', c: ['Title & lead', 'Hiragana block', 'Katakana block', 'Kanji block'] },
+    { n: 'Character grids', c: ['Hiragana grid', 'Katakana grid', 'Kanji grid (by school grade)'] },
+    { n: 'Letter pages', c: [originsLetter('Hiragana letter page'), originsLetter('Katakana letter page'), originsLetter('Kanji page')] },
+    { n: 'Origin kanji pages', c: [originsOrigin('Origin of a kana'), originsOrigin('Origin of a kanji')] },
+    { n: 'Breadcrumb bar under the top bar' },
   ] },
 
   { n: 'Word Match', f: 'game.html, game.css, game-*.js, game.js, game-i18n-strings.js (rules: .claude/rules/word-match.md)', c: [

@@ -19,7 +19,7 @@ Supabase (Postgres + Auth). Hosted on GitHub Pages. Git repo on `main`.
 | `grammar.html` | Grammar Connect — sentence-swap grammar drill. `<main class="grammar-main">` / `grammar.css`. The data is still two tracks of twenty, but the **level select is four bands of ten** as of 2026-10-24 (see Grammar Connect below): a triangle gate and ten right-facing play-button tiles in a row. |
 | `reading.html` | Dokkai Reader — speech-recognition-driven reading practice. `<main class="reading-main">` / `reading.css` (plum on linen, light). **Rebuilt 2026-10-29** (see Dokkai Reader below): a persistent side info bar beside a stage that swaps between three views, and a level select of twelve regular pentagons. `#text-list-section` is gone — the texts open in a panel beside the pentagons. |
 | `dictionary.html` | Mongol-Japan Dictionary — two tabs: primary Монгол⇄日本語 (`mnjp-data.js`), secondary 漢語⇄和語 Kango/Wago (`dictionary-data.js`, lazy-loaded only when that tab opens). Reads a `?q=` URL param on load to pre-fill/filter the primary tab — the target of the home page's search bar. `<main class="dictionary-main">` / `dictionary.css`. **A picked word opens in a panel beside the list as of 2026-11-01** (see The kanji breakdown below), not in a strip under its own row, and the page has no display title or description. **Opens on a section dial as of 2026-12-13** (owner's request): three four-point stars with smoothly curved inward sides (`#dict-stars`; the star is `.dict-star-face`'s MASK, an SVG of four arcs, so focus outlines on the button are not clipped; labels are two lines and `scratchpad`'s `dict-curve.js` checked every label corner against the arcs at four sizes) that a middle star bursts into on arrival, as Phonetics' JLPT disc does; a pick swells and bursts into its tab, and `#dict-back` ("Бүх хэсэг") runs it backwards. `?q=` and `#mnjp` / `#wakan` / `#grammar` skip the dial, and a tab switch writes the hash. `dict.pickSection` / `dict.allSections` are Claude drafts. |
-| `origins.html` | Kana Origins — the three Japanese scripts, for a beginner who knows no kanji. `<main class="origins-main">` / `origins.css`. **Rebuilt 2026-12-11** (see Kana Origins below): a dial of three lenses (theory, history, practice), each opening the same three scripts, nine pages drawn by one template. |
+| `origins.html` | Kana Origins — the three Japanese scripts, for a beginner who knows no kanji. `<main class="origins-main">` / `origins.css`. **Rebuilt 2026-12-17** (see Kana Origins below): the three scripts, each opening a clean character grid, a page per letter (the letter, its kanji of origin, sound, writing pad) and a page per origin kanji (its path and the timeline). |
 | `dashboard.html` | Signed-in-only progress page — profile (avatar, editable display name), score vs. site average, per-tool level/text completion, and a link into the Settings modal for account management. `<main class="dash-main">` / `dashboard.css` (**"seal and wine" as of 2026-11-01** — the brand mark's own gold and wine on warm parchment, replacing a cool slate/blue scheme; see The dashboard wears the mark below). This is now the **only** page showing those bars — `index.html` carried a condensed copy until the 2026-10-11 hub rebuild removed it, along with `hub-home.js`, and `tests/progress-totals.spec.js` lost its three index.html placeholder rows at the same time. |
 | `settings.html` | **Settings, the account's own page (2026-11-19)**, three tabs cut like the masthead's: Language and display, Audio and speech, Account and contact. `<main class="settings-main">` / `settings.css` (the dashboard's seal-and-wine tokens) / `settings.js` (module) / `settings-i18n-strings.js`. `noindex`. Replaced the Settings and Account details pop-ups -- see Settings is a page below. |
 | `privacy.html`, `terms.html` | Legal pages, plain styling via `legal.css`. |
@@ -764,38 +764,40 @@ stays 502, the minimum window width) -- use a real `isMobile`/`hasTouch` context
 **The language key is `site-lang`**, not `khanjp-lang` -- the other prefs use the `khanjp-` prefix
 and i18n.js does not, which cost one false failure.
 
-**KANA ORIGINS IS THREE LENSES x THE SAME THREE SCRIPTS** (rebuilt 2026-12-11 at the owner's
-direction, after a run of Artifact previews; it replaces the 2026-12-08 three-views page). The owner's
-brief: explain the letters through three separate interpretations whose parts PARALLEL each other in
-look and content, without clutter, each part on one screen. The page opens on a dial: a teal block,
-«Япон хэлний цагаан толгой», bursts into three solid lens blocks and vanishes -- Онол `#2f4aa0`
-«Юунд хэрэглэгддэг вэ?», Түүх `#9b2d5c` «Хаанаас үүссэн бэ?», Дадлага `#1f6b52` «Хэрхэн бичих вэ?».
-A lens opens into the SAME three blocks in every lens (あ Хирагана, ア Катакана, 漢 Ханз), the lens
-itself the dark centre (click it to go back). A script opens its page; the hash is `#history-a`
-(old `#theory`/`#history`/`#practice` still land, on hiragana), no hash is the dial. **The dial rests as ONE CLOSED BLOCK and bursts only when clicked** (2026-12-13, owner's request;
-`S.open`, `data-act="open"`, hint `origins.v.open` is a Claude draft). **The opening (eyebrow, title, standfirst)
-was removed from the page the same day at the owner's direction**; its strings stay in the strings file
-unshown, and the dial carries an `.sr-only` h1 (`origins.v.core`) so the page still has one heading.
-**Every page is one template**: the question as h1, a one-line lead, a specimen of the picked
-character read through the lens, the script's character set with each tile labelled by the lens
-(reading or meaning / source kanji or on-reading / stroke count), one figure, three numbered points.
-Figures: Онол a sentence with the script's words lit and its share of writing (BCCWJ, from `REG`);
-Түүх one character's path (kanji -> man'yōgana -> kana, or kanji -> 音 -> 訓) and the nine-era rail,
-whose stations grow on hover and open the era window OVER the left column (the owner's own era
-strings and photos, prev/next, closed by ×, Escape or the station again); Дадлага the KanjiVG pad
-(the old judge and scoring, unchanged) beside look-alikes, with the specimen drawing the stroke order.
-A sticky bar under the masthead holds the lens (back), the three script tabs and the question; the
-two screen edges switch lens keeping the script, listening only on a 20px strip so they never cover
-the page; the picked character is kept per script across lenses. Phone: the dial is a column, no edges.
-**Every entrance has its exit** (the owner's rule for the whole site, 2026-12-11): blocks that burst
-out fold back into the centre, the lens centre slides home to its slot, pages and the era window fade
-or slide out before the next state is drawn (`leave()` / `move()` in `origins.js`).
+**KANA ORIGINS IS ONE PAGE PER LETTER** (rebuilt 2026-12-17 at the owner's direction, previewed in a
+Design artifact first; it replaces the 2026-12-11 three-lens page). The owner's brief: a more modular
+look, theory and history merged, a script opening a CLEAN grid alone, each letter its own page with
+both kanji of origin, audio and practice, and **the statistics removed** (the BCCWJ share figure and
+`REG` are gone). Then two corrections: audio and practice are sections of the letter page, NOT opened
+from the origin kanji; and an origin kanji opens a SEPARATE page with the history and timeline.
+Four screens, all drawn by `origins.js` into `#op`: the three scripts (solid teal / violet / ink
+blocks); a script's grid (kana: the printed table on its side, 46 tiles; kanji: **all 1,550 of
+`kanji-index.js`**, which the page now loads again, grouped by school grade -- 1-6, secondary, name
+kanji, others -- commonest first by KANJIDIC2 frequency); a letter's page, four blocks in one
+`data-mod-host` snap grid (the letter with prev/next, its kanji of origin -- for a kana its hiragana
+AND katakana sources, for a kanji itself -- the sound, and the KanjiVG pad with look-alikes); and an
+origin page, the path to the letter and the nine-era rail with the owner's era text and photos inline.
+**Grouped by grade, not JLPT, on purpose**: this repo's JLPT filing misses the commonest kanji (一 人
+日 大 学 file as no level, the same gap the kanji breakdown note describes), so an N5 group would have
+lacked them. `gr` and `fq` were added to `kanji-index.js` by `tools/build-kanji-index.js` (KANJIDIC2,
+same licence); the build now writes `"k":{...}` with no space, the shape `tests/owner-copy.spec.js`'s
+regex reads. Only the 31 kanji of the earlier page have formation notes (`FORM`: picture, sign, or
+parts); every other kanji's origin page shows Chinese character -> on -> kun, which is all the data says.
+Hashes: `#h` grid, `#h-12` letter (kana: row * 11 + column; kanji: index into `KFLAT`), `#h-12-a` its
+katakana-source page, `#k-3-k` a kanji's; old `#practice-x` lands on the script's first letter and
+`#theory-x`/`#history-x` on its grid. A breadcrumb bar under the masthead is the way back everywhere.
+Arrow keys step letters on a letter page. Every screen fades out before the next is drawn (`move()`),
+an era switch crosses with `ghostSwap`, a language switch redraws with `stay` (no entrance).
+The read-aloud is the device's `speechSynthesis` (ja-JP); a kanji gets one button per reading, since a
+bare kanji is read by whichever reading the voice guesses, and a note shows when there is no Japanese voice.
+**The theory lens's three points per page are not shown anywhere now** (the owner did not answer whether
+to keep them); their strings stay in the strings file unshown, as the typing drill's do.
 **The typing drill is gone from the page but not from the data**: `khanjp-origins-typing` is still
-merged with the account by the sync below, so nobody's points are lost. The kanji set is 31 characters
-in four formation rows, with the drawing progress counted over them; earlier kanji drawings stay in
-the store. The page no longer loads `kanji-index.js`; its kanji glosses are its own short ones.
-EVERY NEW MONGOLIAN STRING (`origins.v.*`) IS A DRAFT BY CLAUDE, open to the owner's rewrite; owner
-keys are reused unchanged and the unshown ones stay in the strings file.
+merged with the account by the sync below, so nobody's points are lost.
+EVERY NEW MONGOLIAN STRING (`origins.n.*`, `mod.or.hero/origin/sound/practice`, and the earlier
+`origins.v.*`) IS A DRAFT BY CLAUDE, open to the owner's rewrite; owner keys are reused unchanged.
+Probes: the scratchpad's `kd2/walk.js` (every screen, two themes, both languages, a phone),
+`kd2/axe.js`, `kd2/mod.js` (resizes a block with a real mouse and reloads).
 **Progress follows the account** (2026-12-08, the owner's yes; migration 015, `origins_progress`, one
 row of two jsonb documents). localStorage (`khanjp-origins-typing`, `khanjp-origins-draw`) still holds
 it signed out; signed in, `syncNow()` in `origins.js` merges both ways and never subtracts. Typing
@@ -811,22 +813,12 @@ The reset also clears `khanjp-phonetics-seen` on the device now: Phonetics merge
 load, so a reset there used to undo itself (on other devices it still can; Origins' stamp is the fix).
 `privacy.html` names both tools' progress; the new Mongolian clauses there are Claude's drafts.
 **`KANA_ROWS` is the printed table** (tests/stroke-order.spec.js reads it by regex, so keep its name
-and shape); the set draws it on its side, five vowel rows of eleven, with the nine gaps kept as
+and shape); the grid draws it on its side, five vowel rows of eleven, with the nine gaps kept as
 invisible slots so the rows stay aligned.
 **The script code is teal / violet / ink** (`--hira` the seal teal, `--kata` `#6a3fa0`, kanji in ink)
-and nothing on the page is orange, at the owner's direction; the lens colours are fills, never script colours.
+and nothing on the page is orange, at the owner's direction; the open script colours the page (`--sc`).
 **The page wears its own button**: `--seal` `#0e6c83`, as on the home page, and the masthead and
-footer carry it too (see the per-tool masthead note under Shared `style.css`). `--seal` lightens in
-dark mode, so the eyebrow and the dial's centre hold the deep teal in both themes.
-**Every Japanese example stands over its own translation** (2026-12-12, the owner's report: «Ямада» sat in the
-line under 山田, not under it). An example is `glossed()` in `origins.js`: each word a `.u` with the Japanese
-over a `.tr` centred on the same axis, in the lens colour -- a meaning in «quotes», a single letter's sound
-bare -- and the line under it no longer repeats the translation after a colon. The specimen uses the same
-unit (the partner kana, the kun and on readings, the source kanji). No `·` separators: a wrapped row left
-one dangling at a line end. The timeline's labels are staggered on stems so none wraps; its grid is
-`minmax(0, 1fr)`, because `nowrap` labels otherwise widen the tracks past the panel.
-`scratchpad/ko/gloss-check.js` measures every glossed word on the nine pages, both languages, three widths
-(centring, gloss below, overlap, dangling separator, column overflow, timeline collisions).
+footer carry it too (see the per-tool masthead note under Shared `style.css`).
 Two things a rebuild here has to keep: `<main>`'s own blocks carry the phone gutter (`.container`
 has no inline padding at 390px), and `window.siteLang` is a **function**, not a string.
 **Count a grid's children before its columns.** This page shipped the same bug twice: a

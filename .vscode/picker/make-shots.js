@@ -58,12 +58,15 @@ const VIEWS = {
     'path-essay': { url: 'path.html', tall: true, go: async p => { await p.click('.path-essay summary'); await W(500); } },
     ...Object.fromEntries(['kana', 'n5', 'n4', 'n3', 'n2', 'n1'].map(s => ['path-' + s, { url: 'path-' + s + '.html', tall: true }])),
 
-    'or-closed': { url: 'origins.html' },
-    'or-open': { url: 'origins.html', go: async p => { await p.click('.ov2-core.is-closed'); await W(1400); } },
-    'or-lens': { url: 'origins.html', go: async p => { await p.click('.ov2-core.is-closed'); await W(1300); await p.click('.ov2-vb[data-i="1"]'); await W(1000); } },
-    ...Object.fromEntries(['theory', 'history', 'practice'].flatMap(l => ['h', 'a', 'k'].map(s =>
-        ['or-' + l + '-' + s, { url: 'origins.html#' + l + '-' + s, tall: true, go: async () => W(1200) }]))),
-    'or-era': { url: 'origins.html#history-h', go: async p => { await W(900); await p.click('.ov2-rail button'); await W(800); } },
+    'or-home': { url: 'origins.html' },
+    'or-grid-h': { url: 'origins.html#h', tall: true, go: async () => W(800) },
+    'or-grid-a': { url: 'origins.html#a', tall: true, go: async () => W(800) },
+    'or-grid-k': { url: 'origins.html#k', go: async () => W(1000) },
+    'or-letter-h': { url: 'origins.html#h-0', tall: true, go: async () => W(1200) },
+    'or-letter-a': { url: 'origins.html#a-0', tall: true, go: async () => W(1200) },
+    'or-letter-k': { url: 'origins.html#k-0', tall: true, go: async () => W(1200) },
+    'or-origin-h': { url: 'origins.html#h-0-h', tall: true, go: async () => W(900) },
+    'or-origin-k': { url: 'origins.html#k-0-k', tall: true, go: async () => W(900) },
 
     'wm-tier': { url: 'game.html' },
     'wm-levels': { url: 'game.html', go: tierThenLevel },
@@ -164,26 +167,22 @@ for (const [name, v] of [['Kana (path-kana)', 'path-kana'], ['N5', 'path-n5'], [
 }
 
 const KO = 'Kana Origins';
-put(KO, 'or-closed', { '': 'ALL', 'Opening dial': '.ov2-gate', 'Opening dial › Closed block (click to open)': '.ov2-core.is-closed' });
-put(KO, 'or-open', { 'Opening dial › Three lens blocks': '.ov2-vb', 'Opening dial › Burst / fold animation': '.ov2-gate' });
-put(KO, 'or-lens', { 'Lens screen': '.ov2-gate', 'Lens screen › Lens centre (back button)': '.ov2-core', 'Lens screen › Three script blocks': '.ov2-pb' });
-put(KO, 'or-history-h', { 'Script pages': 'ALL', 'Bar under the top bar': '.ov2-bar', 'Bar under the top bar › Lens button': '.ov2-back',
-    'Bar under the top bar › Script tabs': '.ov2-tabs', 'Bar under the top bar › Question': '.ov2-q', 'Screen-edge lens switch': '.ov2-edge' });
-const LENS = { 'Theory (Онол)': 'theory', 'History (Түүх)': 'history', 'Practice (Дадлага)': 'practice' };
-const PAGE = { 'Hiragana page': 'h', 'Katakana page': 'a', 'Kanji page': 'k' };
-const FIGURE = {
-    theory: { 'Figure: sentence with the script lit': '.ov2-sent', 'Share of writing': '.ov2-share' },
-    history: { 'Figure: character path': '.ov2-chain', 'Era timeline': '.ov2-rail' },
-    practice: { 'Drawing pad & score': '#pr-canvas-wrap, .ov2-padbar, #pr-results, #pr-progress', 'Look-alikes': '.ov2-look', 'Stroke-order drawing': '.ov2-spec .glyph' },
-};
-for (const [ln, l] of Object.entries(LENS)) {
-    put(KO + ' › Script pages › ' + ln, 'or-' + l + '-h', { '': 'ALL' });
-    for (const [pn, s] of Object.entries(PAGE)) {
-        put(KO + ' › Script pages › ' + ln + ' › ' + pn, 'or-' + l + '-' + s, Object.assign({ '': '#ov2-page',
-            'Question title & one-line lead': '.ov2-head', 'Specimen (the big character)': '.ov2-spec', 'Character set grid': '.ov2-set',
-            'Three numbered points': '.ov2-pts', 'Translations under the examples': '.ov2-gl' }, FIGURE[l]));
-        if (l === 'history') put(KO + ' › Script pages › ' + ln + ' › ' + pn, 'or-era', { 'Era window (photos, prev / next)': '#ov2-erapop' });
-    }
+put(KO, 'or-home', { '': 'ALL', 'Three scripts (first screen)': '.ko-home', 'Three scripts (first screen) › Title & lead': '.ko-home > h1, .ko-home > .ko-lead',
+    'Three scripts (first screen) › Hiragana block': '.ko-script.s-h', 'Three scripts (first screen) › Katakana block': '.ko-script.s-a', 'Three scripts (first screen) › Kanji block': '.ko-script.s-k' });
+put(KO, 'or-grid-h', { 'Character grids': '.ko-grid', 'Character grids › Hiragana grid': '.ko-kana', 'Breadcrumb bar under the top bar': '.ko-bar' });
+put(KO, 'or-grid-a', { 'Character grids › Katakana grid': '.ko-kana' });
+put(KO, 'or-grid-k', { 'Character grids › Kanji grid (by school grade)': '.ko-grid' });
+const LETTER = { 'Hiragana letter page': 'h', 'Katakana letter page': 'a', 'Kanji page': 'k' };
+for (const [pn, s] of Object.entries(LETTER)) {
+    put(KO + ' › Letter pages', 'or-letter-h', { '': '.ko-letter' });
+    put(KO + ' › Letter pages › ' + pn, 'or-letter-' + s, { '': '.ko-letter', 'Big letter & reading': '.b-hero', 'Previous / next letter': '.ko-step',
+        'Kanji of origin buttons': '.b-origin', 'Sound (listen buttons)': '.b-sound', 'Writing pad & score': '#pr-canvas-wrap, .ko-padbar, #pr-results, #pr-progress',
+        'Stroke-order model': '.ko-model', 'Look-alikes': '.ko-look' });
+}
+for (const [pn, s] of Object.entries({ 'Origin of a kana': 'h', 'Origin of a kanji': 'k' })) {
+    put(KO + ' › Origin kanji pages', 'or-origin-h', { '': '.ko-origin' });
+    put(KO + ' › Origin kanji pages › ' + pn, 'or-origin-' + s, { '': '.ko-origin', 'Title & one-line lead': '.ko-origin > h1, .ko-origin > .ko-lead',
+        'Path to the letter': '.b-path', 'Era timeline': '.ko-rail', 'Era text & photo (prev / next)': '#ko-era', 'Back to the letter': '.ko-back' });
 }
 
 const WM = 'Word Match';

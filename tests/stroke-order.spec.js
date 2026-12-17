@@ -67,18 +67,22 @@ module.exports = async function run(page, assert, baseUrl) {
     assert.strictEqual(await page.locator('#mnjp-detail .kj-draw').count(), 0, 'pressing it again closes the drawer');
 
     // --- Kana Origins ---
-    // Practice, hiragana: the specimen draws the picked kana stroke by stroke, the pad models every stroke
+    // A letter's page: the model draws the letter stroke by stroke, the pad models every stroke.
+    // The earlier page's #practice-h still lands on あ, where the pad now is.
     await page.goto(baseUrl + '/origins.html#practice-h', { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#pr-ghost .sd-stroke').length > 0, null, { timeout: 15000 });
-    assert.strictEqual(await page.textContent('.ov2-t.on .g'), 'あ', 'the pad opens on あ');
+    assert.strictEqual((await page.textContent('.ko-glyph')).trim(), 'あ', 'the pad opens on あ');
     assert.strictEqual(await page.locator('#pr-ghost .sd-stroke').count(), KANA_STROKES['あ'].s.length, 'the pad models every stroke of あ');
-    await page.locator('.ov2-set .ov2-t[data-i="2"]').click();   // さ
+    // the next letter in reading order is い, and both the model and the pad follow it
+    await page.locator('.ko-step .ko-btn').last().click();
     await page.waitForFunction(n => document.querySelectorAll('#op-model .sd-stroke').length === n && document.querySelectorAll('#pr-ghost .sd-stroke').length === n,
-        KANA_STROKES['さ'].s.length, { timeout: 15000 });
-    // the same column in katakana keeps its place: サ
-    await page.locator('#ov2-tab-a').click();
-    await page.waitForFunction(n => document.querySelectorAll('#pr-ghost .sd-stroke').length === n, KANA_STROKES['ア'].s.length, { timeout: 15000 });
-    assert.strictEqual(await page.textContent('.ov2-t.on .g'), 'ア', 'each script keeps its own pick');
+        KANA_STROKES['い'].s.length, { timeout: 15000 });
+    assert.strictEqual((await page.textContent('.ko-glyph')).trim(), 'い', 'next goes to い');
+    // a katakana letter from the grid: サ is row 0, column 2
+    await page.goto(baseUrl + '/origins.html#a', { waitUntil: 'networkidle' });
+    await page.locator('.ko-kana .ko-t[data-i="2"]').click();
+    await page.waitForFunction(n => document.querySelectorAll('#pr-ghost .sd-stroke').length === n, KANA_STROKES['サ'].s.length, { timeout: 15000 });
+    assert.strictEqual((await page.textContent('.ko-glyph')).trim(), 'サ', 'the grid opens サ');
 
     assert.deepStrictEqual(errors, [], 'no page errors');
 };
