@@ -59,7 +59,7 @@ const SITE = [
 
   { n: 'Kana Origins', f: 'origins.html, origins.css, origins.js, origins-i18n-strings.js', c: [
     { n: 'Three scripts (first screen)', c: ['Title & lead', 'Hiragana block', 'Katakana block', 'Kanji block'] },
-    { n: 'Character grids', c: ['Hiragana grid', 'Katakana grid', 'Kanji grid (by school grade)'] },
+    { n: 'Character grids', c: ['Hiragana grid', 'Katakana grid', { n: 'Kanji grid', c: ['Search field', 'Sort buttons (relevance / category / efficiency / phonetics)', 'Kanji tiles'] }] },
     { n: 'Letter pages', c: [originsLetter('Hiragana letter page'), originsLetter('Katakana letter page'), originsLetter('Kanji page')] },
     { n: 'Origin kanji pages', c: [originsOrigin('Origin of a kana'), originsOrigin('Origin of a kanji')] },
     { n: 'Breadcrumb bar under the top bar' },

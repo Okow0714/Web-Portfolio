@@ -104,9 +104,29 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
 .on-h .ko-t .g { color: var(--hira); } .on-a .ko-t .g { color: var(--kata); }
 .ko-t small { font-size: var(--fs-12); line-height: 1.2; color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .ko-t.gap { visibility: hidden; }
+/* the kanji grid's search field and its four orders */
+.ko-find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.ko-q { position: relative; flex: 1 1 320px; max-width: 480px; }
+.ko-q svg { position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.ko-q input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px 0 40px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: var(--fs-16); }
+.ko-q input::placeholder { color: var(--muted); opacity: 1; }
+.ko-q input:focus { outline: 2px solid var(--sc, var(--accent)); outline-offset: -1px; border-color: transparent; }
+.ko-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ko-sort > span { font-size: var(--fs-14); color: var(--muted); margin-right: 4px; }
+.ko-sb { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-14); cursor: pointer;
+    transition: border-color var(--dur-1), background-color var(--dur-1); }
+.ko-sb:hover { border-color: var(--ink); }
+.ko-sb[aria-pressed="true"] { background: var(--sc, var(--ink)); border-color: var(--sc, var(--ink)); color: #fff; font-weight: 600; }
+.ko-kmeta { margin: 0 0 18px; font-size: var(--fs-14); color: var(--muted); }
+.ko-count { font-weight: 600; color: var(--ink); margin-right: 6px; }
+.ko-empty { margin: 24px 0; font-size: var(--fs-16); color: var(--muted); }
+#ko-kbody { position: relative; }
+#ko-kbody > .ko-kgrid { margin-bottom: 28px; }
+.ko-kgroup h2 [lang="ja"] { font-family: var(--font-jp); font-weight: 500; }
 .ko-kgroup { margin-bottom: 28px; }
 .ko-kgroup h2 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-21); }
-.ko-kgroup h2 span { font-family: var(--font-body, inherit); font-size: var(--fs-14); font-weight: 400; color: var(--muted); margin-left: 6px; }
+.ko-kgroup h2 .c { font-family: var(--font-body, inherit); font-size: var(--fs-14); font-weight: 400; color: var(--muted); margin-left: 6px; }
 .ko-kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
 .ko-kgrid .ko-t .g { font-size: 28px; }
 /* what has been drawn on the pad: a green dot once learned, a hollow one while still trying */
@@ -261,6 +281,10 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
     .ko-t .g { font-size: 21px; }
     .ko-kgrid { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; }
     .ko-kgrid .ko-t .g { font-size: 24px; }
+    .ko-q { flex-basis: 100%; max-width: none; }
+    .ko-sort { flex-basis: 100%; }
+    .ko-sort > span { flex-basis: 100%; margin: 0 0 2px; }
+    .ko-sb { min-height: 44px; flex: 1 1 0; padding: 0 6px; }
     .ko-blocks { grid-template-columns: minmax(0, 1fr); }
     .ko-blocks > .ko-blk { grid-column: 1 / -1 !important; }
     /* one column: the blocks in the page's own order, the origin straight under the letter */

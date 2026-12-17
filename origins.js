@@ -98,6 +98,89 @@ function kanji(i) {
 }
 
 // ---------------------------------------------------------------------------
+// Finding a kanji: one search field and four orders
+// ---------------------------------------------------------------------------
+// The orders only rearrange the tiles: a tile's number (data-i, the #k-12 hash) is always its place
+// in KFLAT, so a link stays the same whatever order the visitor picked.
+//   rel  relevance: the best match first while searching, otherwise the commonest first
+//   cat  category: grouped by school grade (KFLAT's own order)
+//   eff  efficiency: the most use for the fewest strokes (frequency rank x strokes, lowest first)
+//   pho  phonetics: grouped by the part that carries the sound (phonetics-kanji-index.js, loaded on
+//        first use; a family of one is no group, so its kanji go to the last group)
+const SORTS = ['rel', 'cat', 'eff', 'pho'];
+const SORT_KEY = 'khanjp-origins-ksort';
+let kSort = (() => { try { const v = localStorage.getItem(SORT_KEY); return SORTS.includes(v) ? v : 'rel'; } catch (e) { return 'rel'; } })();
+let kQuery = '';
+const toKata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+const kRec = i => KI[KFLAT[i]];
+const fqOf = i => kRec(i).fq || 9999;
+const byFq = (a, b) => fqOf(a) - fqOf(b) || (kRec(a).st || 0) - (kRec(b).st || 0) || a - b;
+const effOf = i => (kRec(i).fq || 9999) * Math.max(1, kRec(i).st || 1);
+const words = s => s.toLowerCase().split(/[\s,;/()'-]+/).filter(Boolean);
+// how well kanji i answers the query: 0 is no match
+function kScore(i, q) {
+    const g = KFLAT[i], r = KI[g];
+    if (/[㐀-鿿豈-﫿]/.test(q)) return q.includes(g) ? 100 : 0;      // kanji typed: those kanji
+    if (/[぀-ヿ]/.test(q)) {                                                // kana: a reading
+        const k = toKata(q.replace(/[^぀-ヿ]/g, '')), rs = [...(r.on || []), ...(r.kun || []).map(cleanKun)].map(toKata);
+        return rs.includes(k) ? 80 : rs.some(x => x.startsWith(k)) ? 60 : 0;
+    }
+    if (/^\d+$/.test(q)) return (r.st || 0) === +q ? 40 : 0;                        // a number: the stroke count
+    const ql = q.toLowerCase(), ms = [...(r.me || []), r.mn || ''].filter(Boolean).map(s => s.toLowerCase());
+    if (ms.includes(ql)) return 70;                                                 // a meaning, English or Mongolian
+    if (ms.some(m => words(m).includes(ql))) return 55;
+    if (ms.some(m => m.startsWith(ql) || words(m).some(w => w.startsWith(ql)))) return 45;
+    return ql.length >= 3 && ms.some(m => m.includes(ql)) ? 25 : 0;
+}
+const PK = () => typeof PHONETICS_KANJI_INDEX !== 'undefined' ? PHONETICS_KANJI_INDEX : null;
+let pkState = PK() ? 'ok' : 'none';                     // none / loading / ok / failed
+function loadPhonetics() {
+    if (pkState !== 'none') return;
+    pkState = 'loading';
+    const s = document.createElement('script');
+    s.src = 'phonetics-kanji-index.js';
+    s.onload = () => { pkState = PK() ? 'ok' : 'failed'; famCache = null; renderKBody(true); };
+    s.onerror = () => { pkState = 'failed'; renderKBody(true); };
+    document.head.appendChild(s);
+}
+// the families among these 1,550: phonetic -> member count, counted once
+let famCache = null;
+function families() {
+    if (famCache) return famCache;
+    const pk = PK() || {}, n = {};
+    KFLAT.forEach(g => { const p = pk[g]; if (p) n[p.phonetic] = (n[p.phonetic] || 0) + 1; });
+    return (famCache = n);
+}
+// The tiles to show, in groups: [{ head, n, list }]; a flat order has one group with no head.
+function kGroups() {
+    const q = kQuery.trim();
+    const score = q ? new Map() : null;
+    let all = KFLAT.map((_, i) => i);
+    if (q) { all.forEach(i => { const s = kScore(i, q); if (s) score.set(i, s); }); all = all.filter(i => score.has(i)); }
+    if (kSort === 'rel') return [{ list: all.sort(q ? (a, b) => score.get(b) - score.get(a) || byFq(a, b) : byFq) }];
+    if (kSort === 'eff') return [{ list: all.sort((a, b) => effOf(a) - effOf(b) || byFq(a, b)) }];
+    if (kSort === 'pho' && pkState === 'ok') {
+        const pk = PK(), fam = families(), by = new Map(), rest = [];
+        all.forEach(i => {
+            const p = pk[KFLAT[i]];
+            if (p && fam[p.phonetic] > 1) { if (!by.has(p.phonetic)) by.set(p.phonetic, { p: p.phonetic, r: p.reading, list: [] }); by.get(p.phonetic).list.push(i); }
+            else rest.push(i);
+        });
+        const out = [...by.values()].map(f => ({ list: f.list.sort(byFq), head: '<span lang="ja">' + f.p + '</span> · <span lang="ja">' + f.r + '</span>', fq: fqOf(f.list[0]) }))
+            .sort((a, b) => b.list.length - a.list.length || a.fq - b.fq);
+        if (rest.length) out.push({ list: rest.sort(byFq), head: O('n.phoNone') });
+        return out;
+    }
+    // category (also the phonetics order while its data loads): KFLAT is already grouped by grade
+    return KGROUP.map(gp => ({ head: gradeName(gp.g), list: all.filter(i => i >= gp.from && i < gp.from + gp.n) })).filter(g => g.list.length);
+}
+// the open kanji's neighbours follow what the grid showed, as long as the open kanji is in it
+function kList() {
+    const l = kGroups().flatMap(g => g.list);
+    return l.includes(S.i) || S.i < 0 ? l : KFLAT.map((_, i) => i);
+}
+
+// ---------------------------------------------------------------------------
 // Scripts and the page's state
 // ---------------------------------------------------------------------------
 const SCR = [{ id: 'h', g: 'あ', seg: 'hira', cls: 'c-h' }, { id: 'a', g: 'ア', seg: 'kata', cls: 'c-a' }, { id: 'k', g: '漢', seg: 'kanji', cls: 'c-k' }];
@@ -108,7 +191,7 @@ const sName = id => O('seg.' + scr(id).seg);
 const S = { scr: null, i: -1, from: null, era: 0 };
 const letter = () => S.scr === 'k' ? kanji(S.i) : kana(S.scr, S.i);
 // the letters of the open script, in order, for prev / next
-const order = () => S.scr === 'k' ? KFLAT.map((_, i) => i) : KANA_ORDER;
+const order = () => S.scr === 'k' ? kList() : KANA_ORDER;
 
 // The timeline: [year, the script the era belongs to (b = both kana, o = none), image or sign]
 // The era's own words are the owner's origins.era<n>.*; its short label is origins.v.era.<n>.
@@ -171,13 +254,48 @@ function tile(i, g, label, extra) {
     return '<button type="button" class="ko-t' + (extra || '') + '" data-act="letter" data-i="' + i + '"><span class="g" lang="ja">' + g + '</span>' +
         '<small><span class="sr-only"> </span>' + esc(label) + '</small></button>';
 }
+const drMark = d => ch => !d[ch] ? '' : d[ch][0] >= 70 ? ' m-good' : ' m-try';
+const nfmt = n => n.toLocaleString(isMn() ? 'mn-MN' : 'en-US');
+// the kanji tiles under the search field, in the chosen order
+function kBody() {
+    const mark = drMark(drLoad()), groups = kGroups(), total = groups.reduce((s, g) => s + g.list.length, 0);
+    const tiles = list => '<div class="ko-kgrid">' + list.map(i => { const x = kanji(i); return tile(i, x.g, x.mean, mark(x.g)); }).join('') + '</div>';
+    if (!total) return '<p class="ko-empty">' + OF('n.noMatch', { q: esc(kQuery.trim()) }) + '</p>';
+    return groups.map(g => g.head
+        ? '<section class="ko-kgroup"><h2>' + g.head + ' <span class="c">' + OF('n.kanjiN', { n: nfmt(g.list.length) }) + '</span></h2>' + tiles(g.list) + '</section>'
+        : tiles(g.list)).join('');
+}
+function kNote() {
+    if (kSort === 'pho' && pkState === 'loading') return O('n.loading');
+    if (kSort === 'pho' && pkState === 'failed') return O('n.phoFail');
+    return O('n.sort.' + kSort + (kSort === 'rel' && kQuery.trim() ? 'Q' : '') + '.note');
+}
+function kCount() { return OF('n.kanjiN', { n: nfmt(kGroups().reduce((s, g) => s + g.list.length, 0)) }); }
+function kFind() {
+    return '<div class="ko-find"><div class="ko-q" role="search"><label for="ko-q" class="sr-only">' + O('n.search') + '</label>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>' +
+        '<input type="search" id="ko-q" data-act="kq" value="' + esc(kQuery) + '" placeholder="' + esc(O('n.searchPh')) + '" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>' +
+        '<div class="ko-sort" role="group" aria-labelledby="ko-sort-l"><span id="ko-sort-l">' + O('n.sortBy') + '</span>' +
+        SORTS.map((s, j) => '<button type="button" class="ko-sb" data-act="ksort" data-i="' + j + '" aria-pressed="' + (kSort === s) + '">' + O('n.sort.' + s) + '</button>').join('') + '</div></div>' +
+        '<p class="ko-kmeta"><span class="ko-count" role="status">' + kCount() + '</span> <span class="ko-snote">' + kNote() + '</span></p>';
+}
+// Redraws the tiles and the line above them, never the field, so typing keeps its place.
+// A new order crosses (the old tiles fade over the new); a keystroke simply replaces them.
+function renderKBody(cross) {
+    const host = root.querySelector('#ko-kbody'); if (!host) return;
+    const put = () => { host.innerHTML = kBody(); };
+    if (cross && window.ghostSwap && !calm()) window.ghostSwap(host, put); else put();
+    const c = root.querySelector('.ko-count'), n = root.querySelector('.ko-snote');
+    if (c) c.textContent = kCount();
+    if (n) n.textContent = kNote();
+    root.querySelectorAll('.ko-sb').forEach((b, j) => b.setAttribute('aria-pressed', String(kSort === SORTS[j])));
+}
 function grid() {
-    const d = drLoad(), sid = S.scr;
-    const mark = ch => !d[ch] ? '' : d[ch][0] >= 70 ? ' m-good' : ' m-try';
+    const sid = S.scr, mark = drMark(drLoad());
     let body;
     if (sid === 'k') {
-        body = KGROUP.map(gp => '<section class="ko-kgroup"><h2>' + gradeName(gp.g) + ' <span>' + OF('n.kanjiN', { n: gp.n }) + '</span></h2><div class="ko-kgrid">' +
-            KFLAT.slice(gp.from, gp.from + gp.n).map((_, j) => { const x = kanji(gp.from + j); return tile(gp.from + j, x.g, x.mean, mark(x.g)); }).join('') + '</div></section>').join('');
+        if (kSort === 'pho') loadPhonetics();
+        body = kFind() + '<div id="ko-kbody">' + kBody() + '</div>';
     } else {
         const head = HEAD[isMn() ? 'mn' : 'en'];
         body = '<div class="ko-kana"><div class="row hd" aria-hidden="true">' + head.map(h => '<span>' + h + '</span>').join('') + '</div>';
@@ -476,7 +594,13 @@ function onClick(e) {
         const was = S.i;
         move(() => { S.i = -1; S.from = null; }, { focus: '.ko-t[data-i="' + was + '"]' });
     } else if (a === 'letter') move(() => { S.i = i; S.from = null; }, { focus: '.ko-crumb.is-here' });
-    else if (a === 'origin') {
+    else if (a === 'ksort') {
+        const s = SORTS[i]; if (!s || s === kSort) return;
+        kSort = s;
+        try { localStorage.setItem(SORT_KEY, s); } catch (err) { /* private mode: the order lasts this visit */ }
+        if (s === 'pho') loadPhonetics();
+        renderKBody(true);
+    } else if (a === 'origin') {
         const w = b.dataset.w;
         move(() => { S.from = w; S.era = ERA_OF[w]; }, { focus: '.ko-rail .open' });
     } else if (a === 'era') {
@@ -635,6 +759,13 @@ function fromHash() {
 }
 const mast = () => { const h = document.querySelector('.site-header-wrap'); if (h) document.documentElement.style.setProperty('--mast', Math.round(h.getBoundingClientRect().height) + 'px'); };
 root.addEventListener('click', onClick);
+// the kanji search: every keystroke re-filters; Enter opens the best match
+root.addEventListener('input', e => { if (e.target.id === 'ko-q') { kQuery = e.target.value; renderKBody(false); } });
+root.addEventListener('keydown', e => {
+    if (e.target.id !== 'ko-q' || e.key !== 'Enter' || e.isComposing || !kQuery.trim()) return;
+    const first = root.querySelector('#ko-kbody .ko-t');
+    if (first) { e.preventDefault(); first.click(); }
+});
 document.addEventListener('keydown', onKey);
 wireCanvas();
 ['themechange', 'displayprefchange'].forEach(ev => window.addEventListener(ev, () => paintCanvas()));   // canvas colours are resolved, so they must be re-read

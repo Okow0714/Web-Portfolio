@@ -171,7 +171,8 @@ put(KO, 'or-home', { '': 'ALL', 'Three scripts (first screen)': '.ko-home', 'Thr
     'Three scripts (first screen) › Hiragana block': '.ko-script.s-h', 'Three scripts (first screen) › Katakana block': '.ko-script.s-a', 'Three scripts (first screen) › Kanji block': '.ko-script.s-k' });
 put(KO, 'or-grid-h', { 'Character grids': '.ko-grid', 'Character grids › Hiragana grid': '.ko-kana', 'Breadcrumb bar under the top bar': '.ko-bar' });
 put(KO, 'or-grid-a', { 'Character grids › Katakana grid': '.ko-kana' });
-put(KO, 'or-grid-k', { 'Character grids › Kanji grid (by school grade)': '.ko-grid' });
+put(KO, 'or-grid-k', { 'Character grids › Kanji grid': '.ko-grid', 'Character grids › Kanji grid › Search field': '.ko-q',
+    'Character grids › Kanji grid › Sort buttons (relevance / category / efficiency / phonetics)': '.ko-sort', 'Character grids › Kanji grid › Kanji tiles': '#ko-kbody' });
 const LETTER = { 'Hiragana letter page': 'h', 'Katakana letter page': 'a', 'Kanji page': 'k' };
 for (const [pn, s] of Object.entries(LETTER)) {
     put(KO + ' › Letter pages', 'or-letter-h', { '': '.ko-letter' });
