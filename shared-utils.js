@@ -50,6 +50,68 @@ function stripFurigana(str) {
         .trim();
 }
 
+// A READING TYPED IN LATIN OR CYRILLIC LETTERS, AS KANA (2026-12-19). A learner searching for 水
+// types mizu, or the Cyrillic this site prints beside kana (мизү). Greedy, longest syllable first;
+// anything left over means the text was not a reading, and the answer is null. Long marks (kō) and
+// the Russian-style е beside the Mongolian э are accepted. Used by Kana Origins and the dictionary.
+const KANA_SYLLABLES = (() => {
+    const m = {};
+    const add = (kana, ...keys) => keys.forEach(k => { if (!(k in m)) m[k] = kana; });
+    const V = 'aiueo', CV = 'аиуэо';
+    [['', 'あいうえお', ''], ['k', 'かきくけこ', 'к'], ['g', 'がぎぐげご', 'г'], ['s', 'さしすせそ', 'с'],
+        ['z', 'ざじずぜぞ', 'з'], ['t', 'たちつてと', 'т'], ['d', 'だぢづでど', 'д'], ['n', 'なにぬねの', 'н'],
+        ['h', 'はひふへほ', 'х'], ['b', 'ばびぶべぼ', 'б'], ['p', 'ぱぴぷぺぽ', 'п'], ['m', 'まみむめも', 'м'],
+        ['r', 'らりるれろ', 'р']]
+        .forEach(([c, ks, cc]) => [...ks].forEach((k, j) => {
+            if (!(c === 's' && j === 1) && !(c === 't' && (j === 1 || j === 2)) && !(c === 'h' && j === 2) && !(c === 'z' && j === 1)) add(k, c + V[j]);
+            add(k, cc + CV[j]);
+            if (j === 3) add(k, cc + 'е');                                  // тэ, or the Russian-style те
+        }));
+    add('し', 'shi', 'si', 'ши'); add('ち', 'chi', 'ti', 'чи'); add('つ', 'tsu', 'tu', 'цу'); add('ふ', 'fu', 'hu', 'фу');
+    add('じ', 'ji', 'zi', 'жи'); add('ぢ', 'di'); add('づ', 'du'); add('を', 'wo');
+    add('や', 'ya', 'я'); add('ゆ', 'yu', 'ю'); add('よ', 'yo', 'ё'); add('わ', 'wa', 'ва');
+    [['k', 'き', 'к'], ['g', 'ぎ', 'г'], ['n', 'に', 'н'], ['h', 'ひ', 'х'], ['b', 'び', 'б'], ['p', 'ぴ', 'п'], ['m', 'み', 'м'], ['r', 'り', 'р']]
+        .forEach(([c, i, cc]) => [['ゃ', 'a', 'я'], ['ゅ', 'u', 'ю'], ['ょ', 'o', 'ё']].forEach(([s, v, cv]) => add(i + s, c + 'y' + v, cc + cv)));
+    [['し', ['sh', 'sy'], 'ш'], ['ち', ['ch', 'cy', 'ty'], 'ч'], ['じ', ['j', 'jy', 'zy'], 'ж']].forEach(([i, cs, cc]) =>
+        [['ゃ', 'a', 'а'], ['ゅ', 'u', 'у'], ['ょ', 'o', 'о']].forEach(([s, v, cv]) => { cs.forEach(c => add(i + s, c + v)); add(i + s, cc + cv); }));
+    add('しゅ', 'шү'); add('ちゅ', 'чү'); add('じゅ', 'жү'); add('う', 'ү'); add('ず', 'зү'); add('す', 'сү'); add('つ', 'цү');
+    return m;
+})();
+function kanaOfTyped(q) {
+    const s = q.toLowerCase().replace(/[āâ]/g, 'aa').replace(/[īî]/g, 'ii').replace(/[ūû]/g, 'uu')
+        .replace(/[ēê]/g, 'ee').replace(/[ōô]/g, 'ou').replace(/[\s'-]/g, '');
+    if (!s || !/^[a-zа-яөүё]+$/.test(s)) return null;
+    let out = '';
+    for (let i = 0; i < s.length;) {
+        let n = 3;
+        while (n > 0 && !KANA_SYLLABLES[s.slice(i, i + n)]) n--;
+        if (n) { out += KANA_SYLLABLES[s.slice(i, i + n)]; i += n; continue; }
+        const c = s[i], nx = s[i + 1];
+        if ((c === 'n' || c === 'н') && (!nx || !/[aiueoyаиуэоүяюё]/.test(nx))) { out += 'ん'; i += nx === c && !/[aiueoyаиуэоүяюё]/.test(s[i + 2] || '') ? 2 : 1; continue; }
+        if (nx === c && /[bcdfghjkmprstvwzбвгджзклмпрстфхцчш]/.test(c)) { out += 'っ'; i++; continue; }   // kitte, китте
+        if (c === 'й' && i > 0) { out += 'い'; i++; continue; }                     // сэнсэй: the い of えい
+        return null;
+    }
+    return out;
+}
+// One spelling of a reading for comparing: hiragana, a long mark ー written as its vowel, and an
+// o-column kana + う as + お, so こう, こお, コー, kou, koo and kō are all one key.
+const KANA_VOWEL = (() => {
+    const m = {};
+    ['あかさたなはまやらわがざだばぱぁゃ', 'いきしちにひみりぎじぢびぴぃ', 'うくすつぬふむゆるぐずづぶぷぅゅ', 'えけせてねへめれげぜでべぺぇ', 'おこそとのほもよろをごぞどぼぽぉょ']
+        .forEach((s, j) => [...s].forEach(k => { m[k] = 'あいうえお'[j]; }));
+    return m;
+})();
+function kanaKey(s) {
+    let out = '';
+    for (const ch of String(s).replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))) {
+        const prev = out[out.length - 1];
+        if (ch === 'ー') { out += KANA_VOWEL[prev] || ''; continue; }
+        out += ch === 'う' && KANA_VOWEL[prev] === 'お' ? 'お' : ch;
+    }
+    return out;
+}
+
 // EVERY ENTRANCE HAS ITS EXIT, for content a script REPLACES rather than hides (2026-12-12). A
 // panel rebuilt with innerHTML used to fade its new contents in while the old ones vanished in a
 // single frame. This keeps a copy of `host` as it stood -- inert, hidden from assistive tech, its

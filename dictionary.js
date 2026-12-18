@@ -213,11 +213,33 @@ document.getElementById('dict-back').addEventListener('click', backToDial);
 let mnjpQuery = '';
 const SOURCE_LABEL_KEY = { gamewords: 'dict.sourceGamewords', bridge: 'dict.sourceBridge', kangowago: 'dict.sourceKangowago', core: 'dict.sourceCore', everyday: 'dict.sourceEveryday' };
 
+// A READING, HOWEVER IT IS TYPED (2026-12-19): kana in either script, a long mark, or the reading
+// spelled out in romaji or in the Cyrillic the site prints (mizu, мизү, apaato for アパート) is
+// compared as one key (kanaKey / kanaOfTyped, shared-utils.js). Cyrillic is also Mongolian, so a
+// Cyrillic spelling counts only as a WHOLE reading -- otherwise сан, a Mongolian word, would list
+// every reading containing さん. A Latin one of three kana or more also finds readings it begins.
+const readingKeys = new Map();
+const readingKeyOf = s => { let k = readingKeys.get(s); if (k === undefined) readingKeys.set(s, k = kanaKey(s || '')); return k; };
+let lastTyped = null, lastTypedKey = null;
+function typedReadingKey(q) {
+    if (q === lastTyped) return lastTypedKey;
+    lastTyped = q;
+    if (/[\u3040-\u30ff]/.test(q)) return (lastTypedKey = /[\u3400-\u9fff]/.test(q) ? null : kanaKey(q));
+    const k = kanaOfTyped(q);
+    return (lastTypedKey = k && k.length >= 2 ? { key: kanaKey(k), whole: /[а-яөүё]/.test(q) || k.length < 3 } : null);
+}
+function matchesReading(reading, q) {
+    const t = typedReadingKey(q);
+    if (!t) return false;
+    const ek = readingKeyOf(reading);
+    if (typeof t === 'string') return ek.includes(t);
+    return t.whole ? ek === t.key : ek.startsWith(t.key);
+}
 function matchesMnjpSearch(entry, q) {
     if (!q) return true;
     q = q.toLowerCase();
     return entry.mn.toLowerCase().includes(q) || entry.jp.includes(q) || entry.reading.includes(q) ||
-        (entry.glosses && entry.glosses.toLowerCase().includes(q));
+        (entry.glosses && entry.glosses.toLowerCase().includes(q)) || matchesReading(entry.reading, q);
 }
 
 // ---------------------------------------------------------------------------
@@ -715,7 +737,8 @@ function renderMnjpList() {
     // an exact jp/mn match to the top first, matching the render cap's "top 150" being the
     // ones actually worth showing, not just whichever sorted first.
     const q = mnjpQuery.toLowerCase();
-    const rank = e => (e.jp === mnjpQuery || e.mn.toLowerCase() === q) ? 0 : 1;
+    const t = typedReadingKey(q), tk = t && (typeof t === 'string' ? t : t.key);
+    const rank = e => (e.jp === mnjpQuery || e.mn.toLowerCase() === q) ? 0 : tk && readingKeyOf(e.reading) === tk ? 1 : 2;
     const ranked = mnjpQuery ? filtered.slice().sort((a, b) => rank(a) - rank(b)) : filtered;
     const shown = ranked.slice(0, MNJP_RENDER_CAP);
     countEl.textContent = filtered.length > shown.length
@@ -904,6 +927,7 @@ function matchesSearch(entry, q) {
     q = q.toLowerCase();
     return entry.kango.text.includes(q) || entry.kango.reading.includes(q) ||
         entry.wago.text.includes(q) || entry.wago.reading.includes(q) ||
+        matchesReading(entry.kango.reading, q) || matchesReading(entry.wago.reading, q) ||
         entry.meaning.toLowerCase().includes(q) ||
         (entry.meaningMn && entry.meaningMn.toLowerCase().includes(q));
 }

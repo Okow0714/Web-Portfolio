@@ -110,58 +110,14 @@ const SORTS = ['rel', 'cat', 'eff', 'pho'];
 const SORT_KEY = 'khanjp-origins-ksort';
 let kSort = (() => { try { const v = localStorage.getItem(SORT_KEY); return SORTS.includes(v) ? v : 'rel'; } catch (e) { return 'rel'; } })();
 let kQuery = '';
-const toKata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
 const kRec = i => KI[KFLAT[i]];
 const fqOf = i => kRec(i).fq || 9999;
 const byFq = (a, b) => fqOf(a) - fqOf(b) || (kRec(a).st || 0) - (kRec(b).st || 0) || a - b;
 const effOf = i => (kRec(i).fq || 9999) * Math.max(1, kRec(i).st || 1);
 const words = s => s.toLowerCase().split(/[\s,;/()'-]+/).filter(Boolean);
-// A reading typed in romaji (mizu, kou, shō) or in the Cyrillic this page prints (мизү, сан) is
-// read as kana. Greedy, longest syllable first; anything left over means it was not a reading.
-const SYL = (() => {
-    const m = {};
-    const add = (kana, ...keys) => keys.forEach(k => { if (!(k in m)) m[k] = kana; });
-    const V = 'aiueo', CV = 'аиуэо';
-    [['', 'あいうえお', ''], ['k', 'かきくけこ', 'к'], ['g', 'がぎぐげご', 'г'], ['s', 'さしすせそ', 'с'],
-        ['z', 'ざじずぜぞ', 'з'], ['t', 'たちつてと', 'т'], ['d', 'だぢづでど', 'д'], ['n', 'なにぬねの', 'н'],
-        ['h', 'はひふへほ', 'х'], ['b', 'ばびぶべぼ', 'б'], ['p', 'ぱぴぷぺぽ', 'п'], ['m', 'まみむめも', 'м'],
-        ['r', 'らりるれろ', 'р']]
-        .forEach(([c, ks, cc]) => [...ks].forEach((k, j) => {
-            if (!(c === 's' && j === 1) && !(c === 't' && (j === 1 || j === 2)) && !(c === 'h' && j === 2) && !(c === 'z' && j === 1)) add(k, c + V[j]);
-            add(k, cc + CV[j]);
-            if (j === 3) add(k, cc + 'е');                                  // тэ, or the Russian-style те
-        }));
-    add('し', 'shi', 'si', 'ши'); add('ち', 'chi', 'ti', 'чи'); add('つ', 'tsu', 'tu', 'цу'); add('ふ', 'fu', 'hu', 'фу');
-    add('じ', 'ji', 'zi', 'жи'); add('ぢ', 'di'); add('づ', 'du'); add('を', 'wo');
-    add('や', 'ya', 'я'); add('ゆ', 'yu', 'ю'); add('よ', 'yo', 'ё'); add('わ', 'wa', 'ва');
-    [['k', 'き', 'к'], ['g', 'ぎ', 'г'], ['n', 'に', 'н'], ['h', 'ひ', 'х'], ['b', 'び', 'б'], ['p', 'ぴ', 'п'], ['m', 'み', 'м'], ['r', 'り', 'р']]
-        .forEach(([c, i, cc]) => [['ゃ', 'a', 'я'], ['ゅ', 'u', 'ю'], ['ょ', 'o', 'ё']].forEach(([s, v, cv]) => add(i + s, c + 'y' + v, cc + cv)));
-    [['し', ['sh', 'sy'], 'ш'], ['ち', ['ch', 'cy', 'ty'], 'ч'], ['じ', ['j', 'jy', 'zy'], 'ж']].forEach(([i, cs, cc]) =>
-        [['ゃ', 'a', 'а'], ['ゅ', 'u', 'у'], ['ょ', 'o', 'о']].forEach(([s, v, cv]) => { cs.forEach(c => add(i + s, c + v)); add(i + s, cc + cv); }));
-    add('しゅ', 'шү'); add('ちゅ', 'чү'); add('じゅ', 'жү'); add('う', 'ү'); add('ず', 'зү'); add('す', 'сү'); add('つ', 'цү');
-    return m;
-})();
-function readingOf(q) {
-    const s = q.toLowerCase().replace(/[āâ]/g, 'aa').replace(/[īî]/g, 'ii').replace(/[ūû]/g, 'uu')
-        .replace(/[ēê]/g, 'ee').replace(/[ōô]/g, 'ou').replace(/[\s'-]/g, '');
-    if (!s || !/^[a-zа-яөүё]+$/.test(s)) return null;
-    let out = '';
-    for (let i = 0; i < s.length;) {
-        let n = 3;
-        while (n > 0 && !SYL[s.slice(i, i + n)]) n--;
-        if (n) { out += SYL[s.slice(i, i + n)]; i += n; continue; }
-        const c = s[i], nx = s[i + 1];
-        if ((c === 'n' || c === 'н') && (!nx || !/[aiueoyаиуэоүяюё]/.test(nx))) { out += 'ん'; i += nx === c && !/[aiueoyаиуэоүяюё]/.test(s[i + 2] || '') ? 2 : 1; continue; }
-        if (nx === c && /[bcdfghjkmprstvwzбвгджзклмпрстфхцчш]/.test(c)) { out += 'っ'; i++; continue; }   // kitte, китте
-        return null;
-    }
-    return out;
-}
-// long vowels compare as typed either way: こう, こお, kou, koo and kō are one reading
-const longNorm = k => k.replace(/([オコゴソゾトドノホボポモヨロョ])ウ/g, '$1オ');
 function readingScore(r, k, minPrefix) {
-    k = longNorm(toKata(k));
-    const rs = [...(r.on || []), ...(r.kun || []).map(cleanKun)].map(x => longNorm(toKata(x)));
+    k = kanaKey(k);
+    const rs = [...(r.on || []), ...(r.kun || []).map(cleanKun)].map(kanaKey);
     return rs.includes(k) ? 80 : k.length >= minPrefix && rs.some(x => x.startsWith(k)) ? 60 : 0;
 }
 // how well kanji i answers the query: 0 is no match
@@ -172,7 +128,7 @@ function kScore(i, q) {
     if (/^\d+$/.test(q)) return (r.st || 0) === +q ? 40 : 0;                        // a number: the stroke count
     const ql = q.toLowerCase(), ms = [...(r.me || []), r.mn || ''].filter(Boolean).map(s => s.toLowerCase());
     if (ms.includes(ql)) return 70;                                                 // a meaning, English or Mongolian
-    const rd = readingOf(q), viaReading = rd ? readingScore(r, rd, 2) - 15 : 0;     // a reading spelled out: 65 / 45, under an exact meaning
+    const rd = kanaOfTyped(q), viaReading = rd ? readingScore(r, rd, 2) - 15 : 0;     // a reading spelled out: 65 / 45, under an exact meaning
     if (ms.some(m => words(m).includes(ql))) return Math.max(55, viaReading);
     if (ms.some(m => m.startsWith(ql) || words(m).some(w => w.startsWith(ql)))) return Math.max(45, viaReading);
     return Math.max(ql.length >= 3 && ms.some(m => m.includes(ql)) ? 25 : 0, viaReading);

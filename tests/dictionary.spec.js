@@ -82,6 +82,22 @@ module.exports = async function run(page, assert, baseUrl) {
     await page.waitForTimeout(300);
     assert.ok(await page.evaluate(() => document.getElementById('mnjp-detail').hidden),
         'the detail panel should be hidden when the search matches nothing');
+    // A reading however it is typed (2026-12-19): romaji, the site's Cyrillic, katakana or a
+    // long mark all find the word; a Cyrillic spelling only as a WHOLE reading, since it is also
+    // Mongolian (сан must not list every reading that contains さん).
+    const firstFor = async (q) => {
+        await page.fill('#mnjp-search', q);
+        await page.waitForTimeout(200);
+        return page.$$eval('#mnjp-list .term', es => es.map(e => e.textContent.replace(/\([^)]*\)/g, '').replace(/\s+/g, '')));
+    };
+    for (const [q, want] of [['mizu', '水'], ['мизү', '水'], ['ミズ', '水'], ['gakkou', '学校'], ['gakkō', '学校'],
+        ['apaato', 'アパート'], ['あぱあと', 'アパート'], ['сэнсэй', '先生']]) {
+        const got = await firstFor(q);
+        assert.ok(got.includes(want), `searching ${q} should find ${want}, got ${got.slice(0, 5).join(' ')}`);
+    }
+    const san = await firstFor('сан');
+    assert.ok(!san.some(t => t === '散歩' || t === '三月'), `сан should not list readings that merely contain さん: ${san.slice(0, 8).join(' ')}`);
+
     await page.fill('#mnjp-search', '人');
     await page.waitForTimeout(300);
 
