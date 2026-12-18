@@ -54,7 +54,7 @@ module.exports = async function run(page, assert) {
         let t;
         while ((t = tags.exec(src)) && t.index < z) {
             if (t[0].startsWith('<script')) continue;
-            for (const [da, at] of [['data-i18n-aria', 'aria-label'], ['data-i18n-title', 'title']]) {
+            for (const [da, at] of [['data-i18n-aria', 'aria-label'], ['data-i18n-title', 'title'], ['data-i18n-placeholder', 'placeholder']]) {
                 const k = (t[0].match(new RegExp('\\s' + da + '="([^"]+)"')) || [])[1];
                 if (!k) continue;
                 const v = (t[0].match(new RegExp('\\s' + at + '="([^"]*)"')) || [])[1];

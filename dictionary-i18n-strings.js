@@ -25,9 +25,9 @@ Object.assign(window.I18N_STRINGS, {
     'xlink.trackFoundation': { en: 'Foundation', mn: 'Суурь' },
     'xlink.trackAdvanced': { en: 'Advanced', mn: 'Ахисан' },
 
-    'dict.mnjpSearchPlaceholder': { en: 'Search by Mongolian, kanji, kana, or English…', mn: 'Монгол, ханз, кана, эсвэл англи үгээр хайх…' },
+    'dict.mnjpSearchPlaceholder': { en: 'Search by Mongolian, kanji, kana, romaji or English…', mn: 'Монгол, ханз, кана, латин үсэг эсвэл англи үгээр хайх…' },
     'dict.mnjpTruncated': { en: '{shown} of {total} shown — refine your search', mn: '{total}-с {shown} харуулж байна — хайлтаа тодруулна уу' },
-    'dict.searchPlaceholder': { en: 'Search by kanji, kana, or English…', mn: 'Ханз, кана, эсвэл англи үгээр хайх…' },
+    'dict.searchPlaceholder': { en: 'Search by kanji, kana, romaji or English…', mn: 'Ханз, кана, латин үсэг эсвэл англи үгээр хайх…' },
     'dict.idle': { en: 'Type a word to search — Mongolian, Japanese, kana or kanji.', mn: 'Хайх үгээ бичнэ үү — монгол, япон, кана, эсвэл ханзаар.' },
     'dict.idleKango': { en: 'Type a word, or pick a group below.', mn: 'Хайх үгээ бичих эсвэл доорх бүлгээс сонгоно уу.' },
     'dict.wordCount': { en: '{n} words', mn: '{n} үг' },
