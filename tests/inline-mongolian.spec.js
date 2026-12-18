@@ -4,8 +4,9 @@
 // dashboard, privacy and terms pages were found still carrying the English inline (117
 // elements), and four strings had been reworded in the strings file but not in the page.
 //
-// This reads the raw HTML of every page and fails on any data-i18n / data-i18n-html element in
-// <main> whose inline text is not that key's Mongolian. Text is compared with tags, entities
+// This reads the raw HTML of every page and fails on any data-i18n / data-i18n-html element
+// whose inline text, or data-i18n-aria / data-i18n-title attribute, is not that key's Mongolian
+// -- the whole body, since the generated chrome (_chrome.html) was English inline too. Text is compared with tags, entities
 // and whitespace normalised, so markup differences do not count; wording does.
 // about.html is English by design and has no strings file.
 const fs = require('fs');
@@ -46,12 +47,24 @@ module.exports = async function run(page, assert) {
     let checked = 0;
     for (const pg of pages) {
         const src = read(pg);
-        const a = src.indexOf('<main'), z = src.indexOf('</main>');
+        const a = src.indexOf('<body'), z = src.lastIndexOf('</body>');
         if (a < 0 || z < 0) continue;
-        const re = /<[a-zA-Z][a-zA-Z0-9]*\b[^>]*?\sdata-i18n(?:-html)?="([^"]+)"[^>]*>/g;
-        re.lastIndex = a;
-        let m;
-        while ((m = re.exec(src)) && m.index < z) {
+        const tags = /<script\b[\s\S]*?<\/script>|<[a-zA-Z][a-zA-Z0-9]*\b[^>]*>/g;
+        tags.lastIndex = a;
+        let t;
+        while ((t = tags.exec(src)) && t.index < z) {
+            if (t[0].startsWith('<script')) continue;
+            for (const [da, at] of [['data-i18n-aria', 'aria-label'], ['data-i18n-title', 'title']]) {
+                const k = (t[0].match(new RegExp('\\s' + da + '="([^"]+)"')) || [])[1];
+                if (!k) continue;
+                const v = (t[0].match(new RegExp('\\s' + at + '="([^"]*)"')) || [])[1];
+                checked++;
+                if (!S[k]) wrong.push(`${pg}: ${k} has no string`);
+                else if (norm(v ?? '') !== norm(S[k].mn)) wrong.push(`${pg}: ${at} of ${k} reads "${(v ?? '').slice(0, 50)}"`);
+            }
+            const m = t[0].match(/\sdata-i18n(?:-html)?="([^"]+)"/);
+            if (!m) continue;
+            m.index = t.index; m[0] = t[0];
             const key = m[1], s = S[key];
             if (!s) { wrong.push(`${pg}: ${key} has no string`); continue; }
             const end = closeOf(src, m.index + m[0].length);
