@@ -416,7 +416,7 @@ previews. **Search results are built from the RAW HTML.** Google wrote its snipp
 page body, not the description, so on 2026-09-16 the `<main>` of **every i18n page** had its inline text
 flipped to **Mongolian** -- the reverse of the convention below that the inline fallback is the English.
 The English now lives only in each page's `*-i18n-strings.js`, and `i18n.js` swaps it in when a visitor
-picks English (verified on all eight pages: no Cyrillic survives in English mode). Only `<main>` was
+picks English (verified on all eight pages: no Cyrillic survives in English mode). **That flip had missed four pages** (credits, dashboard, privacy, terms: 117 elements still English inline until 2026-12-19), and a reworded string drifts from its inline copy in silence, so `tests/inline-mongolian.spec.js` now reads every page's raw HTML and fails on any `data-i18n` element in `<main>` whose inline text is not its key's Mongolian. Change a string, change the page. Only `<main>` was
 flipped -- the chrome is generated from `_chrome.html`. Two things make a re-run of that edit fiddly:
 an element can repeat (path.html names Word Match once per stage, so all occurrences are replaced), and
 a `data-i18n-html` block can *contain* other translatable elements, whose own edits then find nothing

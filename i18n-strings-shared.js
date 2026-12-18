@@ -180,7 +180,7 @@ window.I18N_STRINGS = {
     // says "panel", since its button sits on its side panel).
     'mod.customize': { en: 'Customize this page', mn: 'Хуудсаа тохируулах' },
     'mod.done': { en: 'Done customizing', mn: 'Тохируулж дууслаа' },
-    'mod.hint': { en: 'Drag a block to move it. Fold, remove or resize it with its buttons.', mn: 'Хэсгийг чирж байрыг нь солино. Товчоор нь хумих, хасах, хэмжээг нь өөрчилж болно.' },
+    'mod.hint': { en: 'Drag a block to move it. Fold, remove or resize it with its buttons.', mn: 'Хэсгийг чирж байрыг нь сольж болно. Товчоор нь хумих, хасах, хэмжээг нь өөрчлөх боломжтой.' },
     'mod.reset': { en: 'Reset', mn: 'Анхны байдалд' },
     'mod.move': { en: 'Move', mn: 'Зөөх' },
     'mod.fold': { en: 'Fold', mn: 'Хумих' },

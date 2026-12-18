@@ -89,7 +89,7 @@ Object.assign(window.I18N_STRINGS, {
     'desk.skipped': { en: 'Skipped Words', mn: 'Алгассан үгс' },
     'desk.skippedEmpty': { en: 'Words you skip while reading aloud appear here.', mn: 'Чанга уншихдаа алгассан үгс тань энд гарна.' },
     'desk.weak': { en: 'Grammar you keep missing', mn: 'Байнга алддаг дүрмүүд' },
-    'desk.weakEmpty': { en: 'Appears after your first rounds of Grammar Connect.', mn: '«Дүрэм холбох»-ын эхний тойргуудын дараа энд гарна.' },
+    'desk.weakEmpty': { en: 'Appears after your first rounds of Grammar Connect.', mn: 'Дүрэм холбох дасгалын эхний тойргуудын дараа энд гарна.' },
     'desk.needLogin': { en: 'Log in to keep this list across visits.', mn: 'Энэ жагсаалтыг хадгалахын тулд нэвтэрнэ үү.' },
     'desk.times': { en: 'missed {n}×', mn: '{n} удаа алдсан' },
 });

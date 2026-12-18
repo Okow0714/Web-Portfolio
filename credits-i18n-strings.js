@@ -17,7 +17,7 @@ Object.assign(window.I18N_STRINGS, {
     // KanjiVG (2026-11-29): Claude's draft, open to the owner's rewrite. Its stroke files keep its licence.
     'credits.kanjivgMeta': { en: 'stroke order for kanji and kana, by Ulrich Apel. The stroke files built from it are CC BY-SA 3.0 too', mn: 'ханз болон канагийн зураасны дараалал, Ulrich Apel. Үүнээс гаргасан зураасны файлууд мөн CC BY-SA 3.0 лицензтэй' },
     // JMdict (2026-12-15): Claude's draft, open to the owner's rewrite.
-    'credits.jmdictMeta': { en: 'other spellings of each Dokkai Reader word, so the voice matcher accepts how a phone writes it, from the Electronic Dictionary Research and Development Group', mn: 'Dokkai Reader-ийн үг бүрийн өөр бичлэгүүд — утас үгийг хэрхэн бичсэнийг дуу таних хэсэг хүлээн авахын тулд, Electronic Dictionary Research and Development Group-аас' },
+    'credits.jmdictMeta': { en: 'other spellings of each Dokkai Reader word, so the voice matcher accepts how a phone writes it, from the Electronic Dictionary Research and Development Group', mn: 'Уншлагын дадлагын үг бүрийг өөрөөр бичих хэлбэрүүд. Утас үгийг өөрөөр бичсэн ч дуу таних хэсэг танихын тулд ашигладаг. Electronic Dictionary Research and Development Group-аас' },
     'credits.kanjidicMeta': { en: 'kanji readings, meanings and stroke counts, from the Electronic Dictionary Research and Development Group', mn: 'ханзны дуудлага, утга, зураасны тоо — Electronic Dictionary Research and Development Group-аас' },
     'credits.tatoebaMeta': { en: 'example sentences', mn: 'жишээ өгүүлбэрүүд' },
     'credits.kanjiFreqMeta': { en: 'usage ranking', mn: 'хэрэглээний зэрэглэл' },

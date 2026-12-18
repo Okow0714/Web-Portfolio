@@ -335,9 +335,9 @@
 <main tabindex="-1" id="main" class="dash-main">
             <div class="dash-wrap">
                 <section id="dash-guest" class="dash-guest">
-                    <h1 data-i18n="dash.guestTitle">Log in to see your dashboard</h1>
-                    <p data-i18n="dash.guestBody">Your progress, score, and account settings all live here once you have an account.</p>
-                    <button class="auth-btn" type="button" onclick="document.getElementById('auth-login-btn').click()" data-i18n="auth.logIn">Log In</button>
+                    <h1 data-i18n="dash.guestTitle">Хянах самбараа үзэхийн тулд нэвтэрнэ үү</h1>
+                    <p data-i18n="dash.guestBody">Бүртгэлтэй болмогц таны явц, оноо, бүртгэлийн тохиргоо бүгд энд харагдана.</p>
+                    <button class="auth-btn" type="button" onclick="document.getElementById('auth-login-btn').click()" data-i18n="auth.logIn">Нэвтрэх</button>
                 </section>
 
                 <div id="dash-content" class="hidden" data-mod-host="dash" data-mod-grid="48" data-mod-screen style="display:flex; flex-direction:column; gap:36px;">
@@ -352,8 +352,8 @@
                             </div>
                             <form id="dash-name-form" class="dash-name-form hidden">
                                 <input type="text" id="dash-name-input" maxlength="40" required>
-                                <button type="submit" class="dash-name-save-btn" data-i18n="dash.save">Save</button>
-                                <button type="button" id="dash-name-cancel-btn" class="dash-name-cancel-btn" data-i18n="dash.cancel">Cancel</button>
+                                <button type="submit" class="dash-name-save-btn" data-i18n="dash.save">Хадгалах</button>
+                                <button type="button" id="dash-name-cancel-btn" class="dash-name-cancel-btn" data-i18n="dash.cancel">Цуцлах</button>
                                 <span id="dash-name-status" class="dash-name-status hidden"></span>
                             </form>
                             <p class="dash-profile-email" id="dash-profile-email"></p>
@@ -362,17 +362,17 @@
 
                     <section class="dash-score-card" data-mod="score" data-mod-name="dash.yourScore" data-mod-resize="wh" data-mod-w="320 1080">
                         <div class="dash-score-top">
-                            <span class="dash-score-label" data-i18n="dash.yourScore">Your Score</span>
+                            <span class="dash-score-label" data-i18n="dash.yourScore">Таны оноо</span>
                             <span class="dash-score-value"><span id="dash-score-total">0</span> <span>/ 3000</span></span>
                         </div>
                         <div class="dash-score-bars">
                             <div class="dash-score-bar-row">
-                                <span class="dash-score-bar-label" data-i18n="dash.you">You</span>
+                                <span class="dash-score-bar-label" data-i18n="dash.you">Та</span>
                                 <div class="dash-score-bar-track"><div class="dash-score-bar-fill mine" id="dash-score-mine-fill" style="width:0%"></div></div>
                                 <span class="dash-score-bar-num" id="dash-score-mine-num">0</span>
                             </div>
                             <div class="dash-score-bar-row">
-                                <span class="dash-score-bar-label" data-i18n="dash.average">Average</span>
+                                <span class="dash-score-bar-label" data-i18n="dash.average">Дундаж</span>
                                 <div class="dash-score-bar-track"><div class="dash-score-bar-fill avg" id="dash-score-avg-fill" style="width:0%"></div></div>
                                 <span class="dash-score-bar-num" id="dash-score-avg-num">0</span>
                             </div>
@@ -384,7 +384,7 @@
                     <section class="dash-streak hidden" id="dash-streak" data-mod="streak" data-mod-name="dash.streak.title" data-mod-resize="wh" data-mod-w="320 1080">
                         <div class="dash-streak-head">
                             <div>
-                                <h2 class="dash-streak-title" data-i18n="dash.streak.title">Study streak</h2>
+                                <h2 class="dash-streak-title" data-i18n="dash.streak.title">Суралцсан өдрийн цуваа</h2>
                                 <p class="dash-streak-body" id="dash-streak-body"></p>
                             </div>
                             <div class="dash-streak-num"><span id="dash-streak-count">0</span></div>
@@ -395,65 +395,65 @@
                     <section class="dash-due hidden" id="dash-due" aria-live="polite" data-mod="due" data-mod-name="dash.due.title" data-mod-resize="wh" data-mod-w="320 1080">
                         <div class="dash-due-num" id="dash-due-count">0</div>
                         <div class="dash-due-text">
-                            <h2 class="dash-due-title" data-i18n="dash.due.title">Due for review</h2>
+                            <h2 class="dash-due-title" data-i18n="dash.due.title">Давтах цаг нь болсон үгс</h2>
                             <p class="dash-due-body" id="dash-due-body"></p>
-                            <p class="dash-due-sub" data-i18n="dash.due.sub">A word you miss comes back straight away, then after 1, 3, 7, 16, 35 and 90 days each time you get it right. Miss it again and it starts over.</p>
+                            <p class="dash-due-sub" data-i18n="dash.due.sub">Алдсан үг тань тэр даруй дахин гарч ирэх бөгөөд зөв хариулах бүрд 1, 3, 7, 16, 35, 90 хоногийн дараа давтагдана. Дахин алдвал эхнээсээ эхэлнэ.</p>
                         </div>
-                        <a class="dash-due-btn hidden" id="dash-due-btn" href="game.html?review=1" data-i18n="dash.due.cta">Review now →</a>
+                        <a class="dash-due-btn hidden" id="dash-due-btn" href="game.html?review=1" data-i18n="dash.due.cta">Одоо давтах →</a>
                     </section>
 
                     <section class="dash-tools" data-mod="tools" data-mod-name="mod.dash.tools" data-mod-host="dash-tools" data-mod-chip="above" data-mod-grid="12" data-mod-resize="w" data-mod-w="320 1080">
                         <a class="dash-tool-card" href="game.html" data-mod="game" data-mod-name="dash.tools.game" data-mod-can="move hide">
                             <div class="dash-tool-head">
                                 <span class="dash-tool-glyph" aria-hidden="true"><svg class="dash-tool-ico" aria-hidden="true"><use href="#t-wordmatch"/></svg></span>
-                                <h2 class="dash-tool-name" data-i18n="dash.tools.game">Word Match</h2>
+                                <h2 class="dash-tool-name" data-i18n="dash.tools.game">Үг холбох дасгал</h2>
                             </div>
                             <span class="dash-tool-fraction" id="dash-game-fraction">0 / 60 levels</span>
                             <div class="dash-tool-track"><div class="dash-tool-fill" id="dash-game-fill" style="width:0%"></div></div>
-                            <span class="dash-tool-cta" data-i18n="dash.continue">Continue →</span>
+                            <span class="dash-tool-cta" data-i18n="dash.continue">Үргэлжлүүлэх →</span>
                         </a>
                         <a class="dash-tool-card" href="grammar.html" data-mod="grammar" data-mod-name="dash.tools.grammar" data-mod-can="move hide">
                             <div class="dash-tool-head">
                                 <span class="dash-tool-glyph" aria-hidden="true"><svg class="dash-tool-ico" aria-hidden="true"><use href="#t-grammar"/></svg></span>
-                                <h2 class="dash-tool-name" data-i18n="dash.tools.grammar">Grammar Connect</h2>
+                                <h2 class="dash-tool-name" data-i18n="dash.tools.grammar">Дүрэм холбох</h2>
                             </div>
                             <span class="dash-tool-fraction" id="dash-grammar-fraction">0 / 40 levels</span>
                             <div class="dash-tool-track"><div class="dash-tool-fill" id="dash-grammar-fill" style="width:0%"></div></div>
-                            <span class="dash-tool-cta" data-i18n="dash.continue">Continue →</span>
+                            <span class="dash-tool-cta" data-i18n="dash.continue">Үргэлжлүүлэх →</span>
                         </a>
                         <a class="dash-tool-card" href="reading.html" data-mod="reading" data-mod-name="dash.tools.reading" data-mod-can="move hide">
                             <div class="dash-tool-head">
                                 <span class="dash-tool-glyph" aria-hidden="true"><svg class="dash-tool-ico" aria-hidden="true"><use href="#t-reader"/></svg></span>
-                                <h2 class="dash-tool-name" data-i18n="dash.tools.reading">Dokkai Reader</h2>
+                                <h2 class="dash-tool-name" data-i18n="dash.tools.reading">Уншлагын дадлага</h2>
                             </div>
                             <span class="dash-tool-fraction" id="dash-reading-fraction">0 / 72 texts</span>
                             <div class="dash-tool-track"><div class="dash-tool-fill" id="dash-reading-fill" style="width:0%"></div></div>
-                            <span class="dash-tool-cta" data-i18n="dash.continue">Continue →</span>
+                            <span class="dash-tool-cta" data-i18n="dash.continue">Үргэлжлүүлэх →</span>
                         </a>
                     </section>
 
                     <section class="dash-missed" id="dash-missed" data-mod="missed" data-mod-name="dash.missed.h" data-mod-resize="wh" data-mod-w="320 1080" data-mod-scroll>
-                        <h2 data-i18n="dash.missed.h">Words you keep missing</h2>
-                        <p class="dash-missed-sub" data-i18n="dash.missed.sub">Counted from every wrong pair in Word Match and every word skipped in Dokkai Reader. Grammar has its own list below.</p>
-                        <p class="dash-missed-empty" id="dash-missed-empty" data-i18n="dash.missed.empty">Nothing here yet. Play a level and anything you trip over will show up.</p>
+                        <h2 data-i18n="dash.missed.h">Байнга алддаг үгс</h2>
+                        <p class="dash-missed-sub" data-i18n="dash.missed.sub">«Үг холбох» дээр буруу холбосон хос, «Уншлагын дадлага» дээр алгасасан үг бүрээс тоолсон. Дүрмийн жагсаалт доор тусдаа байна.</p>
+                        <p class="dash-missed-empty" id="dash-missed-empty" data-i18n="dash.missed.empty">Одоохондоо юу ч алга. Нэг шат тоглоод үзвэл бүдэрсэн бүхэн чинь энд гарч ирнэ.</p>
                         <ul class="dash-missed-list" id="dash-missed-list"></ul>
-                        <a class="dash-missed-practise hidden" id="dash-missed-practise" href="game.html?review=1" data-i18n="dash.missed.practise">Practise these in Word Match &rarr;</a>
+                        <a class="dash-missed-practise hidden" id="dash-missed-practise" href="game.html?review=1" data-i18n="dash.missed.practise">Эдгээрийг «Үг холбох дасгал» дээр давтах →</a>
                     </section>
 
                     <section class="dash-missed" id="dash-grammar-missed" data-mod="gmissed" data-mod-name="dash.gmissed.h" data-mod-resize="wh" data-mod-w="320 1080" data-mod-scroll>
-                        <h2 data-i18n="dash.gmissed.h">Grammar you keep missing</h2>
-                        <p class="dash-missed-sub" data-i18n="dash.gmissed.sub">Counted per grammar point, not per sentence — every sentence teaching 〜ざるをえない counts toward the same one.</p>
-                        <p class="dash-missed-empty" id="dash-gmissed-empty" data-i18n="dash.gmissed.empty">Nothing here yet. Play a Grammar Connect level and anything you trip over will show up.</p>
+                        <h2 data-i18n="dash.gmissed.h">Байнга алддаг дүрмүүд</h2>
+                        <p class="dash-missed-sub" data-i18n="dash.gmissed.sub">Өгүүлбэр тус бүрээр биш, дүрэм тус бүрээр тоолсон — 〜ざるをえない-г заасан бүх өгүүлбэр нэг дүрэм дээр нэмэгдэнэ.</p>
+                        <p class="dash-missed-empty" id="dash-gmissed-empty" data-i18n="dash.gmissed.empty">Одоохондоо юу ч алга. «Дүрэм холбох» шат тоглоод үзвэл бүдэрсэн бүхэн чинь энд гарч ирнэ.</p>
                         <ul class="dash-missed-list" id="dash-gmissed-list"></ul>
-                        <a class="dash-missed-practise hidden" id="dash-gmissed-practise" href="grammar.html?review=1" data-i18n="dash.gmissed.practise">Drill these in Grammar Connect →</a>
+                        <a class="dash-missed-practise hidden" id="dash-gmissed-practise" href="grammar.html?review=1" data-i18n="dash.gmissed.practise">Эдгээрийг «Дүрэм холбох» дээр давтах →</a>
                     </section>
 
                     <section class="dash-account-card" data-mod="account" data-mod-name="dash.accountTitle" data-mod-resize="w" data-mod-w="320 1080">
                         <div>
-                            <h2 data-i18n="dash.accountTitle">Account settings</h2>
-                            <p data-i18n="dash.accountBody">Your email, language, and account deletion are managed from the account menu. Password resets go through "Forgot password?" on the log-in screen.</p>
+                            <h2 data-i18n="dash.accountTitle">Бүртгэлийн тохиргоо</h2>
+                            <p data-i18n="dash.accountBody">И-мэйл, хэл, бүртгэл устгах зэргийг бүртгэлийн цэснээс удирдана. Нууц үгээ сэргээхийг нэвтрэх цонхны "Нууц үгээ мартсан уу?" холбоосоор хийнэ.</p>
                         </div>
-                        <button class="auth-btn auth-btn-outline" id="dash-open-account-btn" type="button" data-i18n="dash.openAccountMenu">Open Settings</button>
+                        <button class="auth-btn auth-btn-outline" id="dash-open-account-btn" type="button" data-i18n="dash.openAccountMenu">Тохиргоо нээх</button>
                     </section>
                 </div>
             </div>

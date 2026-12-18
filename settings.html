@@ -423,7 +423,7 @@
                 <div class="set-row">
                     <div class="set-text"><h3 class="set-label"><label for="set-mic" data-i18n="set.mic">Микрофон</label></h3><p data-i18n="set.micNote">Чанга уншихад тань Уншлагын дадлага сонсох микрофон. Хөтөч микрофон ашиглахыг зөвшөөрсний дараа төхөөрөмжүүдийн нэр гарч ирнэ.</p>
                         <div class="set-meter" aria-hidden="true"><i id="set-meter"></i></div>
-                        <p class="set-status" id="set-mic-msg" aria-live="polite" data-i18n="set.micIdle">Шалгах товчийг дараад ярина уу: зурвас сонгосон микрофоны сонссоныг харуулна.</p></div>
+                        <p class="set-status" id="set-mic-msg" aria-live="polite" data-i18n="set.micIdle">Шалгах товчийг дараад ярина уу. Заагч нь сонгосон микрофонд орж буй дууг харуулна.</p></div>
                     <div class="set-dev">
                         <select class="set-sel" id="set-mic"><option value="" data-i18n="set.deviceDefault">Төхөөрөмжийн үндсэн</option></select>
                         <span class="set-line"><button type="button" class="set-btn set-quiet" id="set-mic-allow" data-i18n="set.showDevices">Төхөөрөмжүүдээ харуулах</button><button type="button" class="set-btn" id="set-mic-test" data-i18n="set.test">Шалгах</button></span>
@@ -431,7 +431,7 @@
                 </div>
                 <h2 class="set-h" data-i18n="set.spkH">Чанга яригч (гаралт)</h2>
                 <div class="set-row">
-                    <div class="set-text"><h3 class="set-label"><label for="set-spk" data-i18n="set.spk">Чанга яригч эсвэл чихэвч</label></h3><p data-i18n="set.spkNote">Хөгжим болон Үг холбох дасгал, Дүрэм холбох, Дуудлагын бүлгийн дуу хаанаас гарах вэ.</p>
+                    <div class="set-text"><h3 class="set-label"><label for="set-spk" data-i18n="set.spk">Чанга яригч эсвэл чихэвч</label></h3><p data-i18n="set.spkNote">Хөгжим болон Үг холбох дасгал, Дүрэм холбох, Дуудлагын бүлгийн дуу аль төхөөрөмжөөс гарахыг энд сонгоно.</p>
                         <p class="set-status" id="set-spk-msg" aria-live="polite"></p></div>
                     <div class="set-dev">
                         <select class="set-sel" id="set-spk"><option value="" data-i18n="set.deviceDefault">Төхөөрөмжийн үндсэн</option></select>
@@ -440,7 +440,7 @@
                 </div>
                 <p class="set-limit" data-i18n="set.limit">Сайт биш, хөтөч шийддэг хоёр зүйл бий: Уншлагын дадлагын чанга унших дуу үргэлж компьютерийн үндсэн чанга яригчаас гарна; микрофон сонгоход компьютер дээрх Chrome эсвэл Edge-ийн шинэ хувилбар хэрэгтэй, бусад хөтөч дээр үндсэн микрофоныг ашиглана.</p>
                 <div class="set-row">
-                    <div class="set-text"><h3 class="set-label" data-i18n="set.tts">Чанга унших хурд</h3><p data-i18n="set.ttsNote">Өгүүлбэрийг сонсохыг хүсэхэд Уншлагын дадлага хэр хурдан ярих вэ.</p></div>
+                    <div class="set-text"><h3 class="set-label" data-i18n="set.tts">Чанга унших хурд</h3><p data-i18n="set.ttsNote">Өгүүлбэрийг сонсох үед Уншлагын дадлага ямар хурдтай уншихыг энд тохируулна.</p></div>
                     <div class="set-seg" role="group" aria-label="Чанга унших хурд" data-aria="set.tts" id="set-tts">
                         <button type="button" data-v="slow" data-i18n="set.ttsSlow">Удаан</button><button type="button" data-v="normal" data-i18n="set.ttsNormal">Хэвийн</button><button type="button" data-v="fast" data-i18n="set.ttsFast">Хурдан</button>
                     </div>
@@ -482,7 +482,7 @@
                             <p class="set-status" id="set-pass-msg" aria-live="polite"></p></div>
                         <span class="set-line set-pass">
                             <input class="set-in" id="set-pass1" type="password" autocomplete="new-password" minlength="6" aria-label="Шинэ нууц үг" data-aria="set.passNew" placeholder="Шинэ нууц үг" data-i18n-placeholder="set.passNew">
-                            <input class="set-in" id="set-pass2" type="password" autocomplete="new-password" minlength="6" aria-label="Дахин" data-aria="set.passAgain" placeholder="Дахин" data-i18n-placeholder="set.passAgain">
+                            <input class="set-in" id="set-pass2" type="password" autocomplete="new-password" minlength="6" aria-label="Дахин бичих" data-aria="set.passAgain" placeholder="Дахин бичих" data-i18n-placeholder="set.passAgain">
                             <button type="button" class="set-btn" id="set-pass-save" data-i18n="set.passChange">Нууц үг солих</button>
                         </span>
                     </div>
