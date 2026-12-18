@@ -217,7 +217,8 @@ const SOURCE_LABEL_KEY = { gamewords: 'dict.sourceGamewords', bridge: 'dict.sour
 // spelled out in romaji or in the Cyrillic the site prints (mizu, мизү, apaato for アパート) is
 // compared as one key (kanaKey / kanaOfTyped, shared-utils.js). Cyrillic is also Mongolian, so a
 // Cyrillic spelling counts only as a WHOLE reading -- otherwise сан, a Mongolian word, would list
-// every reading containing さん. A Latin one of three kana or more also finds readings it begins.
+// every reading containing さん. A Latin one (two kana or more) also finds readings it begins,
+// and one still being typed (miz) finds those it may begin (みざ..みぞ).
 const readingKeys = new Map();
 const readingKeyOf = s => { let k = readingKeys.get(s); if (k === undefined) readingKeys.set(s, k = kanaKey(s || '')); return k; };
 let lastTyped = null, lastTypedKey = null;
@@ -226,13 +227,16 @@ function typedReadingKey(q) {
     lastTyped = q;
     if (/[\u3040-\u30ff]/.test(q)) return (lastTypedKey = /[\u3400-\u9fff]/.test(q) ? null : kanaKey(q));
     const k = kanaOfTyped(q);
-    return (lastTypedKey = k && k.length >= 2 ? { key: kanaKey(k), whole: /[а-яөүё]/.test(q) || k.length < 3 } : null);
+    if (k) return (lastTypedKey = k.length >= 2 ? { key: kanaKey(k), whole: /[а-яөүё]/.test(q) } : null);
+    const open = kanaPrefixesOfTyped(q);                       // still being typed: miz is みざ..みぞ
+    return (lastTypedKey = open ? { open: open.map(kanaKey) } : null);
 }
 function matchesReading(reading, q) {
     const t = typedReadingKey(q);
     if (!t) return false;
     const ek = readingKeyOf(reading);
     if (typeof t === 'string') return ek.includes(t);
+    if (t.open) return t.open.some(p => ek.startsWith(p));
     return t.whole ? ek === t.key : ek.startsWith(t.key);
 }
 function matchesMnjpSearch(entry, q) {

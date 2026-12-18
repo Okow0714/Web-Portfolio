@@ -128,7 +128,12 @@ function kScore(i, q) {
     if (/^\d+$/.test(q)) return (r.st || 0) === +q ? 40 : 0;                        // a number: the stroke count
     const ql = q.toLowerCase(), ms = [...(r.me || []), r.mn || ''].filter(Boolean).map(s => s.toLowerCase());
     if (ms.includes(ql)) return 70;                                                 // a meaning, English or Mongolian
-    const rd = kanaOfTyped(q), viaReading = rd ? readingScore(r, rd, 2) - 15 : 0;     // a reading spelled out: 65 / 45, under an exact meaning
+    const rd = kanaOfTyped(q), open = rd ? null : kanaPrefixesOfTyped(q);
+    let viaReading = rd ? readingScore(r, rd, 2) - 15 : 0;                          // a reading spelled out: 65 / 45, under an exact meaning
+    if (open) {                                                                     // one still being typed: miz is みざ..みぞ
+        const rs = [...(r.on || []), ...(r.kun || []).map(cleanKun)].map(kanaKey);
+        if (open.some(p => rs.some(x => x.startsWith(kanaKey(p))))) viaReading = 45;
+    }
     if (ms.some(m => words(m).includes(ql))) return Math.max(55, viaReading);
     if (ms.some(m => m.startsWith(ql) || words(m).some(w => w.startsWith(ql)))) return Math.max(45, viaReading);
     return Math.max(ql.length >= 3 && ms.some(m => m.includes(ql)) ? 25 : 0, viaReading);

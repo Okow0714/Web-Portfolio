@@ -94,6 +94,23 @@ function kanaOfTyped(q) {
     }
     return out;
 }
+// A reading still being TYPED: "miz" is み plus a z that has not become a syllable yet. Without
+// this, typing mizu letter by letter found 43 kanji, then none, then 3. Returns the kana it may
+// begin with (みざ みじ みず みぜ みぞ), or null when the text is complete or not heading for a
+// reading at all ("mix": no syllable starts with x). Latin only: a half-typed Cyrillic word is far
+// more likely to be Mongolian.
+function kanaPrefixesOfTyped(q) {
+    const s = String(q).toLowerCase().replace(/[\s'-]/g, '');
+    if (!/^[a-z]+$/.test(s) || kanaOfTyped(s) !== null) return null;
+    for (let cut = 1; cut <= 2 && cut < s.length; cut++) {
+        let head = kanaOfTyped(s.slice(0, -cut)), tail = s.slice(-cut);
+        if (!head) continue;
+        if (cut === 2 && tail[0] === tail[1] && /[bcdfghjkmprstwz]/.test(tail[0])) { head += 'っ'; tail = tail[1]; }   // gakk: がっ + k
+        const next = Object.keys(KANA_SYLLABLES).filter(k => k.length > tail.length && k.startsWith(tail)).map(k => KANA_SYLLABLES[k]);
+        if (next.length) return [...new Set(next)].map(k => head + k);
+    }
+    return null;
+}
 // One spelling of a reading for comparing: hiragana, a long mark ー written as its vowel, and an
 // o-column kana + う as + お, so こう, こお, コー, kou, koo and kō are all one key.
 const KANA_VOWEL = (() => {

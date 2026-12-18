@@ -115,7 +115,7 @@ Object.assign(window.I18N_STRINGS, {
     'dict.grammarMeaning': { en: 'What it does', mn: 'Юу хийдэг вэ?' },
     'dict.grammarConfused': { en: 'Easily confused with', mn: 'Андуурч таардаг' },
     'dict.grammarExamples': { en: 'Examples', mn: 'Жишээ өгүүлбэр' },
-    'dict.grammarPractise': { en: 'Practise in Grammar Connect', mn: 'Grammar Connect-т дасгал хийх' },
+    'dict.grammarPractise': { en: 'Practise in Grammar Connect', mn: 'Дүрэм холбох дасгалаар давтах' },
     // The levels a point can be filed at. A point this repo does not file shows no chip at all,
     // so there is no "unfiled" bucket to name.
     'dict.grammarLevelAll': { en: 'All', mn: 'Бүгд' },

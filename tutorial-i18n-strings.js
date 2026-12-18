@@ -155,7 +155,7 @@ Object.assign(window.I18N_STRINGS, {
 
     'tour.dict.grammar': {
         en: 'And a third: every grammar point from Grammar Connect, with what it does, the points it is easily confused with, and examples.',
-        mn: 'Гурав дахь нь Grammar Connect-ын дүрмүүд — яахад хэрэглэдэг, ямар дүрэмтэй андуурдаг, жишээ өгүүлбэртэйгээ.'
+        mn: 'Гурав дахь хэсэгт Дүрэм холбох дасгалын дүрмүүд бий. Дүрэм бүр юунд хэрэглэгддэг, юутай андуурагддаг нь жишээ өгүүлбэртэйгээ хамт байна.'
     },
 
     // --- Dashboard ------------------------------------------------------------
