@@ -2,7 +2,7 @@
 // which i18n-strings-shared.js must have already created (loaded first in privacy.html).
 Object.assign(window.I18N_STRINGS, {
     'privacy.title': { en: 'Privacy Policy', mn: 'Нууцлалын бодлого' },
-    'privacy.lastUpdated': { en: 'Last updated: December 8, 2026', mn: 'Сүүлд шинэчилсэн: 2026 оны 12-р сарын 8' },
+    'privacy.lastUpdated': { en: 'Last updated: December 19, 2026', mn: 'Сүүлд шинэчилсэн: 2026 оны 12-р сарын 19' },
 
     'privacy.whoThisIs.h': { en: 'Who this is', mn: 'Энэ хэн бэ?' },
     'privacy.whoThisIs.p': {
