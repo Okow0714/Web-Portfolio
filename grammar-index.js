@@ -1791,6 +1791,11 @@ const GRAMMAR_INDEX = [
     "j": "<ruby>被災地<rp>(</rp><rt>ひさいち</rt><rp>)</rp></ruby>の<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>は<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るにたえないものだった。",
     "e": "The devastation in the disaster area was too much to bear looking at.",
     "m": "Гамшгийн бүсийн сүйрлийг харах нь үнэхээр тэвчихийн аргагүй байлаа."
+   },
+   {
+    "j": "その<ruby>惨事<rp>(</rp><rt>さんじ</rt><rp>)</rp></ruby>の<ruby>光景<rp>(</rp><rt>こうけい</rt><rp>)</rp></ruby>は<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るにたえないものだった。",
+    "e": "The scene of that disaster was too awful to look at directly.",
+    "m": "Тэр гамшгийн дүр зургийг шууд харах нь үнэхээр аймшигтай байлаа."
    }
   ],
   "a": []
@@ -2198,24 +2203,6 @@ const GRAMMAR_INDEX = [
   ],
   "a": [
    "に基づいて"
-  ]
- },
- {
-  "g": "まえに",
-  "t": "advanced",
-  "l": 5,
-  "j": "N5",
-  "e": "にさきだち and の前に both mean \"before X,\" but にさきだち is a formal, written phrase typically used for official events and ceremonies.",
-  "m": "にさきだち болон の前に хоёулаа \"X-ийн өмнө\" гэсэн утгатай ч にさきだち нь ихэвчлэн албан ёсны арга хэмжээ, ёслолд ашиглагддаг албан ёсны, бичгийн хэллэг юм.",
-  "v": [
-   {
-    "j": "<ruby>開会式<rp>(</rp><rt>かいかいしき</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に、<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>たちが<ruby>入場<rp>(</rp><rt>にゅうじょう</rt><rp>)</rp></ruby>した。",
-    "e": "Prior to the opening ceremony, the athletes entered.",
-    "m": "Нээлтийн ёслолын өмнө тамирчид орж ирсэн."
-   }
-  ],
-  "a": [
-   "にさきだち"
   ]
  },
  {
@@ -3233,6 +3220,32 @@ const GRAMMAR_INDEX = [
   "a": []
  },
  {
+  "g": "にかたくない",
+  "t": "advanced",
+  "l": 10,
+  "j": "N1",
+  "e": "にかたくない and 容易に想像できる both say that something is easy to infer or picture, but にかたくない is a fixed, formal literary phrase used almost exclusively with verbs like 察する and 想像する.",
+  "m": "にかたくない болон 容易に想像できる хоёулаа ямар нэг зүйлийг таамаглах буюу төсөөлөхөд амархан гэдгийг хэлдэг ч にかたくない нь бараг зөвхөн 察する, 想像する гэх мэт үйл үгтэй ашиглагддаг тогтмол, албан ёсны утга зохиолын хэллэг юм.",
+  "v": [
+   {
+    "j": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>がどれほど<ruby>努力<rp>(</rp><rt>どりょく</rt><rp>)</rp></ruby>したか、<ruby>察<rp>(</rp><rt>さっ</rt><rp>)</rp></ruby>するに<ruby>難<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>くない。",
+    "e": "It's not hard to imagine how much effort she put in.",
+    "m": "Тэр хэчнээн их хүчин чармайлт гаргасныг төсөөлөхөд хэцүү биш."
+   },
+   {
+    "j": "この<ruby>製品<rp>(</rp><rt>せいひん</rt><rp>)</rp></ruby>の<ruby>品質<rp>(</rp><rt>ひんしつ</rt><rp>)</rp></ruby>の<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>さは<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>にかたくない。",
+    "e": "This product's high quality is easy enough to imagine.",
+    "m": "Энэ бүтээгдэхүүний өндөр чанарыг төсөөлөхөд амархан."
+   },
+   {
+    "j": "<ruby>被害者<rp>(</rp><rt>ひがいしゃ</rt><rp>)</rp></ruby>の<ruby>苦痛<rp>(</rp><rt>くつう</rt><rp>)</rp></ruby>は、<ruby>想像する<rp>(</rp><rt>そうぞうする</rt><rp>)</rp></ruby>にかたくない。",
+    "e": "The victim's suffering is more than one can imagine.",
+    "m": "Хохирогчийн зовлон төсөөлж баршгүй их байна."
+   }
+  ],
+  "a": []
+ },
+ {
   "g": "とみえて",
   "t": "advanced",
   "l": 10,
@@ -3594,22 +3607,6 @@ const GRAMMAR_INDEX = [
     "j": "この<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>の<ruby>製品<rp>(</rp><rt>せいひん</rt><rp>)</rp></ruby>は<ruby>安全性<rp>(</rp><rt>あんぜんせい</rt><rp>)</rp></ruby>のみならず、デザインの<ruby>美<rp>(</rp><rt>うつく</rt><rp>)</rp></ruby>しさにしても<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>く<ruby>評価<rp>(</rp><rt>ひょうか</rt><rp>)</rp></ruby>されている。",
     "e": "This company's products are highly rated not only for safety but also for design beauty.",
     "m": "Энэ компанийн бүтээгдэхүүн аюулгүй байдлаараа төдийгүй загварын гоо үзэсгэлэнгээрээ ч өндөр үнэлэгддэг."
-   }
-  ],
-  "a": []
- },
- {
-  "g": "にかたくない",
-  "t": "advanced",
-  "l": 15,
-  "j": "N1",
-  "e": "想像するに余りある and 想像するにかたくない both mean the pain is easy or overwhelming to imagine — 余りある leans toward 'beyond imagining,' while かたくない leans toward 'not hard to imagine,' but both land on 'clearly immense' in this kind of sentence.",
-  "m": "想像するに余りある болон 想像するにかたくない хоёулаа өвдөлт төсөөлөхөд амархан буюу дийлдэшгүй гэдгийг илэрхийлдэг — 余りある нь \"төсөөлөхөөс давсан\"-д дөхдөг бол かたくない нь \"төсөөлөхөд хэцүү биш\"-д дөхдөг, гэхдээ ийм өгүүлбэрт хоёул \"мэдээж асар их\" гэдэгт хүрдэг.",
-  "v": [
-   {
-    "j": "<ruby>被害者<rp>(</rp><rt>ひがいしゃ</rt><rp>)</rp></ruby>の<ruby>苦痛<rp>(</rp><rt>くつう</rt><rp>)</rp></ruby>は、<ruby>想像する<rp>(</rp><rt>そうぞうする</rt><rp>)</rp></ruby>にかたくない。",
-    "e": "The victim's suffering is more than one can imagine.",
-    "m": "Хохирогчийн зовлон төсөөлж баршгүй их байна."
    }
   ],
   "a": []
@@ -4663,6 +4660,34 @@ const GRAMMAR_INDEX = [
   "a": [
    "みたい",
    "らしい"
+  ]
+ },
+ {
+  "g": "まえに",
+  "t": "foundation",
+  "l": 4,
+  "j": "N5",
+  "e": "This keeps the same まえに ('before doing X') pattern, just spelling 前 out in kanji with its reading instead of plain kana — same grammar, same meaning.",
+  "m": "Энэ нь ижил まえに (\"X хийхийн өмнө\") загварыг хадгалж, зөвхөн 前-ийг кана биш канжигаар уншлагатай нь бичсэн — ижил дүрэм, ижил утга.",
+  "v": [
+   {
+    "j": "<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>を<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>るまえに<ruby>必<rp>(</rp><rt>かなら</rt><rp>)</rp></ruby>ず<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>を<ruby>消<rp>(</rp><rt>け</rt><rp>)</rp></ruby>してください。",
+    "e": "Before leaving the room, please always turn off the lights.",
+    "m": "Өрөөнөөс гарахын өмнө гэрлийг үргэлж унтраагаарай."
+   },
+   {
+    "j": "<ruby>友達<rp>(</rp><rt>ともだち</rt><rp>)</rp></ruby>が<ruby>来<rp>(</rp><rt>く</rt><rp>)</rp></ruby>るまえに<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>を<ruby>片付<rp>(</rp><rt>かたづ</rt><rp>)</rp></ruby>けておきます。",
+    "e": "Before my friend comes, I'll tidy up the room.",
+    "m": "Найз маань ирэхээс өмнө би өрөөгөө цэгцлэнэ."
+   },
+   {
+    "j": "<ruby>開会式<rp>(</rp><rt>かいかいしき</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に、<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>たちが<ruby>入場<rp>(</rp><rt>にゅうじょう</rt><rp>)</rp></ruby>した。",
+    "e": "Prior to the opening ceremony, the athletes entered.",
+    "m": "Нээлтийн ёслолын өмнө тамирчид орж ирсэн."
+   }
+  ],
+  "a": [
+   "にさきだち"
   ]
  },
  {

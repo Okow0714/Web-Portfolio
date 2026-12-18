@@ -30,8 +30,8 @@
 // in silence, which is how this went unnoticed in the first place.
 //
 // A conjugated form carrying <ruby> and no *Core field is skipped before that, because it has no
-// citation form to file it under. The build prints how many; they are the visible face of the 37
-// sentences that want oldCore/newCore adding to grammar-data.js.
+// citation form to file it under. The build prints how many; they are the visible face of the 28
+// sentences with no core, which are vocabulary swaps with no grammar point to file under.
 //
 // THE KEY IS `newCore || oldCore`, NEVER `new`. 41 of the 400 sentences have no `newCore`,
 // because in those the answer IS the plain form and the grammar point under test is the one on

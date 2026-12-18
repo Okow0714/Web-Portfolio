@@ -1482,8 +1482,8 @@ attempt and to build the index, so the two can never disagree; `recordWordAttemp
 furigana at the single choke point in `word-stats.js`, because the column means the same thing
 for every tool and a second tool passing markup would reintroduce it silently; and the dashboard
 strips on the way out too, since rows written before the fix still carry it and there is no
-migration. 32 sentences still have neither core and fall through to plain sentence text — legible
-now, but they want cores adding to `grammar-data.js`.
+migration. 28 sentences still have neither core and fall through to plain sentence text: they are
+vocabulary swaps (上回る/超える) with no grammar point to file under; the nine that tested one got an `oldCore` on 2026-12-19.
 **A spy on `recordWordAttempt` cannot test this.** `scratchpad/grammar-key.js` first installed
 one before `word-stats.js` could, which captured the CALL SITE's raw arguments and reported
 furigana in `confused_with` that would never have shipped. Signed out, the real path buffers to

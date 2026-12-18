@@ -778,8 +778,9 @@ const GRAMMAR_REVIEW_MIN = 4;
 // Falling straight through to `s.new` there filed a row under a conjugated, furigana-laden
 // sentence fragment, which sentencesByCore() could never match (it indexes citation forms), so
 // those rows were unreachable by review AND unreadable on the dashboard.
-// 32 sentences still have neither core and fall through to the sentence text; they are listed
-// in plain Japanese rather than markup, and want cores adding to grammar-data.js.
+// 28 sentences still have neither core and fall through to the sentence text (listed in plain
+// Japanese, not markup). They are vocabulary swaps -- 上回る/超える, 一蹴/却下 -- with no grammar
+// point on either side to file under; the nine that did test one got their oldCore 2026-12-19.
 function grammarKey(s) {
     return s.newCore || s.oldCore || s.new;
 }

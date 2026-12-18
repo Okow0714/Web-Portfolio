@@ -563,7 +563,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "ください。",
                     "translation": "Before leaving the room, please always turn off the lights.",
                     "explanation": "This keeps the same まえに ('before doing X') pattern, just spelling 前 out in kanji with its reading instead of plain kana — same grammar, same meaning.",
-                    "oldCore": null,
+                    "oldCore": "まえに",
                     "translationMn": "Өрөөнөөс гарахын өмнө гэрлийг үргэлж унтраагаарай.",
                     "explanationMn": "Энэ нь ижил まえに (\"X хийхийн өмнө\") загварыг хадгалж, зөвхөн 前-ийг кана биш канжигаар уншлагатай нь бичсэн — ижил дүрэм, ижил утга."
                 },
@@ -1113,7 +1113,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "おきます。",
                     "translation": "Before my friend comes, I'll tidy up the room.",
                     "explanation": "This keeps the same まえに ('before doing X') pattern, just spelling 前 in kanji with its reading — same grammar, same meaning either way.",
-                    "oldCore": null,
+                    "oldCore": "まえに",
                     "translationMn": "Найз маань ирэхээс өмнө би өрөөгөө цэгцлэнэ.",
                     "explanationMn": "Энэ нь ижил まえに (\"X хийхийн өмнө\") загварыг хадгалж, зөвхөн 前-ийг канжигаар уншлагатай нь бичсэн — ижил дүрэм, ямар ч тохиолдолд ижил утга."
                 },
@@ -3131,6 +3131,7 @@ const GRAMMAR_LEVELS = {
                 {
                     "prefix": "これまでの<ruby>調査<rp>(</rp><rt>ちょうさ</rt><rp>)</rp></ruby><ruby>結果<rp>(</rp><rt>けっか</rt><rp>)</rp></ruby>",
                     "old": "をふまえて",
+                    "oldCore": "をふまえて",
                     "new": "を<ruby>考慮<rp>(</rp><rt>こうりょ</rt><rp>)</rp></ruby>して",
                     "suffix": "、<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby>しい<ruby>方針<rp>(</rp><rt>ほうしん</rt><rp>)</rp></ruby>を<ruby>決定<rp>(</rp><rt>けってい</rt><rp>)</rp></ruby>した。",
                     "translation": "Taking the survey results so far into account, we decided on a new policy.",
@@ -3180,6 +3181,7 @@ const GRAMMAR_LEVELS = {
                 {
                     "prefix": "<ruby>好調<rp>(</rp><rt>こうちょう</rt><rp>)</rp></ruby>な<ruby>天候<rp>(</rp><rt>てんこう</rt><rp>)</rp></ruby>が<ruby>観光客<rp>(</rp><rt>かんこうきゃく</rt><rp>)</rp></ruby>の<ruby>増加<rp>(</rp><rt>ぞうか</rt><rp>)</rp></ruby>",
                     "old": "とあいまって",
+                    "oldCore": "とあいまって",
                     "new": "と<ruby>重<rp>(</rp><rt>かさ</rt><rp>)</rp></ruby>なって",
                     "suffix": "、<ruby>町<rp>(</rp><rt>まち</rt><rp>)</rp></ruby>は<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>いに<ruby>賑<rp>(</rp><rt>にぎ</rt><rp>)</rp></ruby>わった。",
                     "translation": "The good weather, combined with the rise in tourists, made the town bustle greatly.",
@@ -3797,6 +3799,7 @@ const GRAMMAR_LEVELS = {
                 {
                     "prefix": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>がどれほど<ruby>努力<rp>(</rp><rt>どりょく</rt><rp>)</rp></ruby>したか、",
                     "old": "<ruby>察<rp>(</rp><rt>さっ</rt><rp>)</rp></ruby>するに<ruby>難<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>くない",
+                    "oldCore": "にかたくない",
                     "new": "<ruby>容易<rp>(</rp><rt>ようい</rt><rp>)</rp></ruby>に<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>できる",
                     "suffix": "。",
                     "translation": "It's not hard to imagine how much effort she put in.",
@@ -4121,7 +4124,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "。",
                     "translation": "This product's high quality is easy enough to imagine.",
                     "explanation": "想像にかたくない and 容易に想像できる both mean 'easy to imagine' — にかたくない is simply the more literary, formal way of saying the same thing.",
-                    "oldCore": null,
+                    "oldCore": "にかたくない",
                     "translationMn": "Энэ бүтээгдэхүүний өндөр чанарыг төсөөлөхөд амархан.",
                     "explanationMn": "想像にかたくない болон 容易に想像できる хоёулаа \"төсөөлөхөд амархан\" гэсэн утгатай — にかたくない нь зөвхөн ижил зүйлийг илэрхийлэх илүү утга зохиолын, албан ёсны арга юм."
                 },
@@ -4132,7 +4135,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "。",
                     "translation": "The scene of that disaster was too awful to look at directly.",
                     "explanation": "見るにたえない and 直視できない both express that a sight is too awful to bear looking at — they're close, commonly paired ways of describing an unbearable scene.",
-                    "oldCore": null,
+                    "oldCore": "にたえない",
                     "translationMn": "Тэр гамшгийн дүр зургийг шууд харах нь үнэхээр аймшигтай байлаа.",
                     "explanationMn": "見るにたえない болон 直視できない хоёулаа үзэгдэл харахад хэтэрхий аймшигтай гэдгийг илэрхийлдэг — эдгээр нь тэвчихийн аргагүй сцен тодорхойлох ойролцоо, түгээмэл хосолдог арга юм."
                 },
@@ -4392,7 +4395,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "。",
                     "translation": "His words and conduct are shameful for someone in a leadership position.",
                     "explanation": "恥ずべきものだ and ふさわしくないものだ both criticize behavior as unbecoming of a role — 恥ずべき carries a stronger sense of disgrace, but both land on the same disapproval here.",
-                    "oldCore": null,
+                    "oldCore": "べき",
                     "translationMn": "Түүний үг үйлдэл удирдах албан тушаалтай хүнд зохисгүй, ичгүүртэй байна.",
                     "explanationMn": "恥ずべきものだ болон ふさわしくないものだ хоёулаа зан төлвийг ролид тохирохгүй гэж шүүмжилдэг — 恥ずべき нь ичгүүрийн илүү хүчтэй мэдрэмжийг агуулдаг ч энд хоёул ижил үл зөвшөөрөлд хүрдэг."
                 },
@@ -4874,7 +4877,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "だろう。",
                     "translation": "Anyone who witnessed this disaster firsthand could easily imagine the terror of it.",
                     "explanation": "想像に難くない and 容易に想像できる both mean 'easy to imagine' — にかたくない is simply the more literary, formal way of saying the same thing.",
-                    "oldCore": null,
+                    "oldCore": "にかたくない",
                     "translationMn": "Энэ гамшгийг өөрийн нүдээр харсан хэн боловч түүний аймшгийг амархан төсөөлж чадна.",
                     "explanationMn": "想像に難くない болон 容易に想像できる хоёулаа \"төсөөлөхөд амархан\" гэсэн утгатай — にかたくない нь зөвхөн ижил зүйлийг илэрхийлэх илүү утга зохиолын, албан ёсны арга юм."
                 },
