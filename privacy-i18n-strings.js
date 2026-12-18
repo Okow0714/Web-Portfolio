@@ -44,7 +44,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'privacy.whatICollect.picture': {
         en: "<strong>A profile picture, if you add one</strong> — shrunk on your own device to a small square before it is sent, kept with your account, and shown only to you: in the account menu, the bookmark and the dashboard. Remove it in Settings at any time.",
-        mn: "<strong>Профайл зураг, хэрэв нэмбэл</strong> — илгээхээс өмнө таны төхөөрөмж дээр жижиг дөрвөлжин болгон багасгаж, бүртгэлтэй тань хамт хадгална. Зөвхөн танд харагдана: бүртгэлийн цэс, хавчуурга, хяналтын самбар дээр. Тохиргооноос хүссэн үедээ устгаж болно.",
+        mn: "<strong>Профайл зураг, хэрэв нэмбэл</strong> — илгээхээс өмнө таны төхөөрөмж дээр жижиг дөрвөлжин болгон багасгаж, бүртгэлтэй тань хамт хадгална. Зөвхөн танд харагдана: бүртгэлийн цэс, хавчуурга, хянах самбар дээр. Тохиргооноос хүссэн үедээ устгаж болно.",
     },
     'privacy.whatICollect.phone': {
         en: "<strong>A phone number, if you add one</strong> — optional, kept with your account only so I can reach you about it. Never shown to anyone else, never used for marketing and never shared. Remove it in Settings at any time.",

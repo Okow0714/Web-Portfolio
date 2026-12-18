@@ -139,8 +139,8 @@ window.I18N_STRINGS = {
     // that it is survivable.
     'account.resetProgress': { en: 'Reset study progress', mn: 'Сурсан явцаа тэглэх' },
     'account.resetWarning': {
-        en: 'Resetting your study progress clears your Word Match times, Grammar Connect results, the texts you have read, and every word attempt behind the dashboard and the Phonetics map. Your account, name and bookmarks stay. This can\'t be undone.',
-        mn: 'Явцаа тэглэвэл Үг холбохын хугацаа, Дүрэм холбохын дүн, уншиж дуусгасан бичвэрүүд, мөн хяналтын самбар болон Авианы зураглалыг тэжээж буй үгийн оролдлого бүр арилна. Бүртгэл, нэр, тэмдэглэгээ чинь хэвээр үлдэнэ. Үүнийг буцаах боломжгүй.',
+        en: 'Resetting your study progress clears your Word Match times, Grammar Connect results, the texts you have read, the families you opened in Phonetics Family, your Kana Origins points, your study days and every word attempt behind the dashboard. Your account, name and bookmarks stay. This can\'t be undone.',
+        mn: 'Явцаа тэглэвэл Үг холбох дасгалын хугацаа, Дүрэм холбохын дүн, уншиж дуусгасан бичвэрүүд, Дуудлагын бүлэгт нээсэн бүлгүүд, Канагийн үүслийн оноо, суралцсан өдрүүд, мөн хянах самбарт харагдах үгийн оролдлого бүр арилна. Бүртгэл, нэр, хавчуурга тань хэвээр үлдэнэ. Үүнийг буцаах боломжгүй.',
     },
     'account.resetConfirmAsk': {
         en: 'Clear all study progress? There is no way back.',

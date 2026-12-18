@@ -225,7 +225,7 @@ Object.assign(window.I18N_STRINGS, {
     'path.s4.w4': { en: 'Most-missed words', mn: 'Хамгийн их алдсан үгс' },
     'path.s4.d4': {
         en: 'At this level your weak spots are specific rather than general. Let the dashboard tell you which words you keep getting wrong instead of guessing.',
-        mn: 'Энэ түвшинд таны сул тал ерөнхий биш, тодорхой болдог. Аль үгэнд байнга алддагаа таамаглахын оронд хяналтын самбараас хараарай.',
+        mn: 'Энэ түвшинд таны сул тал ерөнхий биш, тодорхой болдог. Аль үгэнд байнга алддагаа таамаглахын оронд хянах самбараас хараарай.',
     },
     'path.s4.ready': {
         en: '<b>Ready when:</b> all twelve N2 Word Match levels are cleared and Advanced 10 goes through with two mistakes or fewer.',
