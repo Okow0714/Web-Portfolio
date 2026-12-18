@@ -62,23 +62,22 @@ const KANA_ORDER = [];
 for (let c = 0; c < 11; c++) for (let r = 0; r < 5; r++) if (kana('h', r * 11 + c)) KANA_ORDER.push(r * 11 + c);
 
 // ---------------------------------------------------------------------------
-// The kanji: every kanji the site has data for, grouped by the school grade that teaches it
+// The kanji: every kanji the site has data for, in one FIXED order
 // ---------------------------------------------------------------------------
-// KANJI_INDEX is the dictionary's own per-kanji data (KANJIDIC2 + this repo's Mongolian). Grades
-// 1-6 are elementary school, 8 the rest of the jōyō list, 9 and 10 the name kanji; a kanji on no
-// list is "other". Within a group the commonest comes first (newspaper frequency, then strokes).
+// KANJI_INDEX is the dictionary's own per-kanji data (KANJIDIC2 + this repo's Mongolian). KFLAT numbers
+// every tile and its #k-12 link, so it never changes: school grade (1-6, 8 the rest of the jōyō list,
+// 9 and 10 the name kanji, then kanji on no list), commonest first within a grade. The orders the
+// grid offers only rearrange it (see Finding a kanji below).
 const KI = typeof KANJI_INDEX !== 'undefined' ? KANJI_INDEX : {};
-const GRADES = [1, 2, 3, 4, 5, 6, 8, 9, 0];
 const gradeOf = r => r.gr === 10 ? 9 : (r.gr || 0);
 const KFLAT = [];
-const KGROUP = GRADES.map(g => {
-    const list = Object.keys(KI).filter(k => gradeOf(KI[k]) === g)
-        .sort((a, b) => (KI[a].fq || 9999) - (KI[b].fq || 9999) || (KI[a].st || 0) - (KI[b].st || 0) || (a < b ? -1 : 1));
-    const from = KFLAT.length;
-    list.forEach(k => KFLAT.push(k));
-    return { g, from, n: list.length };
-}).filter(x => x.n);
-const gradeName = g => g >= 1 && g <= 6 ? OF('n.grade', { n: g }) : O('n.gr' + g);
+[1, 2, 3, 4, 5, 6, 8, 9, 0].forEach(g => Object.keys(KI).filter(k => gradeOf(KI[k]) === g)
+    .sort((a, b) => (KI[a].fq || 9999) - (KI[b].fq || 9999) || (KI[a].st || 0) - (KI[b].st || 0) || (a < b ? -1 : 1))
+    .forEach(k => KFLAT.push(k)));
+// The Category order: each kanji's theme (kanji-themes.js, filed by hand), in the file's order
+const KT = typeof KANJI_THEMES !== 'undefined' ? KANJI_THEMES : {};
+const THEME_OF = {};
+Object.keys(KT).forEach(th => { for (const ch of KT[th]) THEME_OF[ch] = th; });
 // How a few kanji were made, which the data cannot say for the rest. These are the 31 of the
 // earlier page: a picture, a sign, or the parts a compound or a sound-and-meaning kanji joins.
 const FORM = {
@@ -103,7 +102,7 @@ function kanji(i) {
 // The orders only rearrange the tiles: a tile's number (data-i, the #k-12 hash) is always its place
 // in KFLAT, so a link stays the same whatever order the visitor picked.
 //   rel  relevance: the best match first while searching, otherwise the commonest first
-//   cat  category: grouped by school grade (KFLAT's own order)
+//   cat  category: grouped by theme (numbers, time, politics, daily life ...; kanji-themes.js)
 //   eff  efficiency: the most use for the fewest strokes (frequency rank x strokes, lowest first)
 //   pho  phonetics: grouped by the part that carries the sound (phonetics-kanji-index.js, loaded on
 //        first use; a family of one is no group, so its kanji go to the last group)
@@ -171,8 +170,13 @@ function kGroups() {
         if (rest.length) out.push({ list: rest.sort(byFq), head: O('n.phoNone') });
         return out;
     }
-    // category (also the phonetics order while its data loads): KFLAT is already grouped by grade
-    return KGROUP.map(gp => ({ head: gradeName(gp.g), list: all.filter(i => i >= gp.from && i < gp.from + gp.n) })).filter(g => g.list.length);
+    // category (also the phonetics order while its data loads): the themes, commonest first in each
+    const by = {}; Object.keys(KT).forEach(th => { by[th] = []; });
+    const rest = [];
+    all.forEach(i => { const th = THEME_OF[KFLAT[i]]; (th ? by[th] : rest).push(i); });
+    const out = Object.keys(KT).map(th => ({ head: O('n.th.' + th), list: by[th].sort(byFq) }));
+    if (rest.length) out.push({ head: O('n.th.general'), list: rest.sort(byFq) });
+    return out.filter(g => g.list.length);
 }
 // the open kanji's neighbours follow what the grid showed, as long as the open kanji is in it
 function kList() {

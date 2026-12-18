@@ -35,6 +35,13 @@ module.exports = async function run(page, assert, baseUrl) {
     const missing = Object.keys(KANJI_INDEX).filter(ch => !all[ch]);
     assert.deepStrictEqual(missing, KANJIVG_LACKS, 'every dictionary kanji except ' + KANJIVG_LACKS.join('') + ' needs stroke data; rerun tools/build-strokes.js');
 
+    // Kana Origins' Category order: every kanji filed under exactly one theme
+    const THEMES = loadConst('kanji-themes.js', 'KANJI_THEMES');
+    const filed = {};
+    for (const [th, s] of Object.entries(THEMES)) for (const ch of s) { assert.ok(!filed[ch], ch + ' is filed under both ' + filed[ch] + ' and ' + th); filed[ch] = th; }
+    assert.deepStrictEqual(Object.keys(KANJI_INDEX).filter(ch => !filed[ch]), [], 'every kanji of kanji-index.js needs a theme in kanji-themes.js');
+    assert.deepStrictEqual(Object.keys(filed).filter(ch => !KANJI_INDEX[ch]), [], 'kanji-themes.js lists a kanji kanji-index.js does not have');
+
     const KANA_STROKES = loadConst('kana-strokes.js', 'KANA_STROKES');
     const originsSrc = fs.readFileSync(path.join(ROOT, 'origins.js'), 'utf8');
     const KANA_ROWS = new Function(originsSrc.match(/const KANA_ROWS = \[[\s\S]*?\n\];/)[0] + ';return KANA_ROWS')();
