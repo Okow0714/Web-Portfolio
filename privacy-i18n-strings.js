@@ -20,8 +20,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: '<strong>И-мэйл болон нууц үг</strong> — энэ сайтын ашигладаг нэвтрэлтийн үйлчилгээ Supabase бүрэн зохицуулдаг. Таны нууц үг надад уншигдах хэлбэрээр хэзээ ч хадгалагдахгүй, харагдахгүй; Supabase үүнийг хэш (шифрлэсэн) хэлбэрээр хадгалдаг.'
     },
     'privacy.whatICollect.li2': {
-        en: '<strong>Display name</strong> — a neutral one like "Reader 4821" is assigned when you sign up, and you can change it from your dashboard. It is public, so avoid putting your email address in it.',
-        mn: '<strong>Харагдах нэр</strong> — бүртгүүлэхэд «Reader 4821» гэх мэт энгийн нэр өгөгдөх бөгөөд хянах самбараасаа өөрчилж болно. Энэ нэр нийтэд ил байдаг тул и-мэйл хаягаа бүү оруулаарай.'
+        en: '<strong>Display name</strong> — a neutral one like "Reader 4821" is assigned when you sign up, and you can change it from your dashboard or Settings. Only you can see it.',
+        mn: '<strong>Харагдах нэр</strong> — бүртгүүлэхэд «Reader 4821» гэх мэт энгийн нэр өгөгдөх бөгөөд хянах самбар эсвэл тохиргооноосоо өөрчилж болно. Үүнийг зөвхөн та өөрөө харна.'
     },
     'privacy.whatICollect.li3': {
         en: '<strong>Bookmarks</strong> you save on portfolio project entries.',

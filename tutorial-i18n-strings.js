@@ -32,7 +32,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'tour.game.stats': {
         en: 'Clicks are your score, and fewer is better — so is misses. Bonus counts the extra pairs you catch in the five-second rounds.',
-        mn: 'Дарсан тоо бол таны оноо, цөөн нь дээр — алдаа ч мөн адил. Урамшуулал гэдэг нь таван секундын тойрогт барьж авсан нэмэлт хосууд.'
+        mn: 'Дарсан тоогоор оноо тань тоологдоно: цөөн байх тусам сайн. Алдаа ч мөн адил. Урамшуулал нь таван секундын тойрогт олсон нэмэлт хосуудыг тоолно.'
     },
     'tour.game.start': {
         en: 'The twelve cards stay face up until you press this. Nothing is counted while you are reading them.',
@@ -83,12 +83,12 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Голын хэлбэр нь оролдох ганц дуудлага өгнө. Дуудлагын бүлэг гэдэг яг үүнийг л хэлж байгаа юм.'
     },
     'tour.phonetics.node': {
-        en: 'Each kanji around it is hidden until you tap it. Say the reading to yourself first, then check: the spoke turns green if the shape was right about it and copper if it was not. The exceptions are worth meeting too.',
-        mn: 'Эргэн тойрны ханз бүр дарах хүртэл нуугдмал. Эхлээд дуудлагыг нь дотроо хэлээд дараа нь шалгаарай: хэлбэр нь таарсан бол холбоос ногоон, таараагүй бол зэс өнгөтэй болно. Таарахгүй тохиолдлуудыг ч мэдэх хэрэгтэй.'
+        en: 'Each kanji around it is hidden until you tap it. Say the reading to yourself first, then check: the spoke turns solid green if the shape was right about it, and stops short if it was not. The exceptions are worth meeting too.',
+        mn: 'Эргэн тойрны ханз бүр дарах хүртэл нуугдмал. Эхлээд дуудлагыг нь дотроо хэлээд дараа нь шалгаарай: хэлбэр нь таарсан бол холбоос бүтэн ногоон болно, таараагүй бол дундуураа тасарна. Таарахгүй тохиолдлуудыг ч мэдэх хэрэгтэй.'
     },
     'tour.phonetics.drill': {
         en: 'When you want testing rather than reading, pick a deck here and start. The round opens on its own screen so the board is not sitting there with the answers.',
-        mn: 'Уншихаас илүү өөрийгөө шалгамаар байвал эндээс багцаа сонгоод эхлээрэй. Дасгал тусдаа дэлгэц дээр нээгдэх тул самбар хариултаа барин зогсохгүй.'
+        mn: 'Уншихаас илүү өөрийгөө шалгахыг хүсвэл эндээс багцаа сонгоод эхлээрэй. Шалгалт тусдаа дэлгэц дээр нээгддэг тул хариултууд нүдэнд харагдахгүй.'
     },
     'tour.phonetics.info': {
         en: 'Not sure what a phonetic component is? This explains it in a paragraph.',
@@ -127,8 +127,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Дуусгасан өгүүлбэрүүд орчуулгынхаа хамт энд хуримтлагдах тул шат нь дараа нь эргэж уншиж болох жагсаалт болно.'
     },
     'tour.grammar.timer': {
-        en: 'Three minutes on the clock. Each sentence you solve adds thirty seconds, and a wrong tile costs you ten.',
-        mn: 'Цаг гурван минутаас эхэлнэ. Өгүүлбэр бүрийг зөв бөглөх бүрд 30 секунд нэмэгдэж, буруу хавтан дарвал 10 секунд хасагдана.'
+        en: 'Two minutes on the clock. Each sentence you solve adds ten seconds, and a wrong tile costs you ten.',
+        mn: 'Цаг хоёр минутаас эхэлнэ. Өгүүлбэр бүрийг зөв бөглөх бүрд 10 секунд нэмэгдэж, буруу хавтан дарвал 10 секунд хасагдана.'
     },
     'tour.grammar.stats': {
         en: 'Beside the clock: how many of the ten you have solved, and how many wrong tiles you have tapped.',
@@ -160,8 +160,8 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- Dashboard ------------------------------------------------------------
     'tour.dash.profile': {
-        en: 'Your display name is public — it shows up wherever your progress does. Change it here; it does not have to be your real name.',
-        mn: 'Таны харагдах нэр нийтэд ил байдаг — явц чинь харагдах газар бүрт энэ нэр гарна. Эндээс өөрчилж болно; жинхэнэ нэр байх шаардлагагүй.'
+        en: 'This is what the dashboard calls you. Nobody else sees it, and it does not have to be your real name. Change it here.',
+        mn: 'Хянах самбар таныг энэ нэрээр дуудна. Өөр хэн ч үүнийг харахгүй, жинхэнэ нэр байх шаардлагагүй. Эндээс өөрчилж болно.'
     },
     'tour.dash.score': {
         en: 'One score across all the tools, next to the site average. It moves when you clear a level or finish a text.',
@@ -169,7 +169,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'tour.dash.missed': {
         en: 'Every wrong pair, wrong tile and skipped word is counted here, worst first — along with what you picked instead, which is usually the more useful half.',
-        mn: 'Буруу холбосон хос, буруу дарсан хавтан, алгасасан үг бүрийг энд тоолж, хамгийн их алдсанаас нь эхлүүлж харуулна — мөн оронд нь юу сонгосныг чинь бас. Ихэвчлэн сүүлийнх нь илүү хэрэгтэй байдаг.'
+        mn: 'Буруу холбосон хос, буруу дарсан хавтан, алгассан үг бүрийг энд тоолж, хамгийн их алдсанаас нь эхлэн харуулна. Оронд нь юу сонгосныг тань ч бас харуулдаг бөгөөд энэ нь ихэвчлэн илүү хэрэгтэй.'
     },
 
     'tour.dash.tools': {
