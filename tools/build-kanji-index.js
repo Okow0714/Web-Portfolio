@@ -140,6 +140,10 @@ console.log('KANJIDIC2 entries: ' + (chars.length - 1));
 const pick = (blob, re) => { const out = []; let m; const r = new RegExp(re, 'g'); while ((m = r.exec(blob))) out.push(m[1]); return out; };
 const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 
+// KANJIDIC2 gives a few kanji no English meaning at all; an English page would then fall back to the
+// Mongolian gloss. These are this project's own words, not EDRDG's.
+const ME_MANUAL = { 鱰: ['dolphinfish (mahi-mahi)'] };
+
 const out = {};
 let seen = 0;
 for (let i = 1; i < chars.length; i++) {
@@ -162,6 +166,7 @@ for (let i = 1; i < chars.length; i++) {
     if (on.length) rec.on = on.slice(0, 4);
     if (kun.length) rec.kun = kun.slice(0, 4);
     if (me.length) rec.me = me.slice(0, 4);
+    else if (ME_MANUAL[lit]) rec.me = ME_MANUAL[lit];
     if (st) rec.st = Number(st);
     if (gr) rec.gr = Number(gr);
     if (fq) rec.fq = Number(fq);

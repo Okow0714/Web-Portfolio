@@ -646,4 +646,4 @@ in, so the top of the list is what gets read most.
 | [齧](https://jisho.org/search/%E9%BD%A7%23kanji) | 1 | **мэрэх** | gnaw, nibble, munch, have a smattering of | ゲツ ケツ | かじ.る か.む |
 | [皮](https://jisho.org/search/%E7%9A%AE%23kanji) | 1 | **арьс** | pelt, skin, hide, leather | ヒ | かわ |
 | [爪](https://jisho.org/search/%E7%88%AA%23kanji) | 1 | **хумс** | claw, nail, talon | ソウ | つめ つま- |
-| [鱰](https://jisho.org/search/%E9%B1%B0%23kanji) | 1 | **шиира загас** | - | - | しいら |
+| [鱰](https://jisho.org/search/%E9%B1%B0%23kanji) | 1 | **шиира загас** | dolphinfish (mahi-mahi) | - | しいら |

@@ -350,7 +350,7 @@ function letterPage() {
     const x = letter(), s = scr(S.scr), k = S.scr === 'k';
     const ord = order(), at = ord.indexOf(S.i), prev = ord[at - 1], next = ord[at + 1];
     const sub = k ? '<span class="m">«' + esc(x.mean) + '»</span>' + (x.on.concat(x.kun).length ? '<span class="r" lang="ja">' + x.on.concat(x.kun).join(' · ') + '</span>' : '')
-        : '<span class="m">' + x.cy + '</span><span class="r">' + x.ro + '</span>';
+        : (isMn() ? '<span class="m">' + x.cy + '</span>' : '') + '<span class="r">' + x.ro + '</span>';   // the Cyrillic spelling is for a Mongolian reader
     const hero = '<div class="ko-glyph ' + s.cls + '" lang="ja">' + x.g + '</div><div class="ko-sub">' + sub + '</div>' +
         (k ? '' : '<p class="ko-pair">' + O('legend.' + (S.scr === 'h' ? 'katakana' : 'hiragana')) + ' <span class="' + (S.scr === 'h' ? 'c-a' : 'c-h') + '" lang="ja">' + x.pair + '</span></p>') +
         '<div class="ko-step">' + (prev !== undefined ? '<button type="button" class="ko-btn" data-act="letter" data-i="' + prev + '">‹ <span lang="ja">' + (k ? kanji(prev).g : kana(S.scr, prev).g) + '</span></button>' : '<span></span>') +

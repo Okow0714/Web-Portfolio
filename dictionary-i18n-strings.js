@@ -112,7 +112,7 @@ Object.assign(window.I18N_STRINGS, {
     'dict.loadingGrammar': { en: 'Loading…', mn: 'Ачааллаж байна…' },
     // The explanation's own heading. Not "Утга" alone -- the text says what the point DOES and
     // how it differs from its neighbour, which is more than a meaning.
-    'dict.grammarMeaning': { en: 'What it does', mn: 'Юу хийдэг вэ' },
+    'dict.grammarMeaning': { en: 'What it does', mn: 'Юу хийдэг вэ?' },
     'dict.grammarConfused': { en: 'Easily confused with', mn: 'Андуурч таардаг' },
     'dict.grammarExamples': { en: 'Examples', mn: 'Жишээ өгүүлбэр' },
     'dict.grammarPractise': { en: 'Practise in Grammar Connect', mn: 'Grammar Connect-т дасгал хийх' },

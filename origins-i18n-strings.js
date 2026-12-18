@@ -864,7 +864,7 @@ Object.assign(window.I18N_STRINGS, {
     'origins.n.noMatch': { en: 'No kanji matches “{q}”.', mn: '“{q}”-д тохирох ханз олдсонгүй.' },
     'origins.n.letterH': { en: '{g}, {s}', mn: '{g}, {s}' },
     'origins.n.origin': { en: 'Kanji of origin', mn: 'Гарал үүслийн ханз' },
-    'origins.n.originK': { en: 'How it was made', mn: 'Хэрхэн үүссэн бэ' },
+    'origins.n.originK': { en: 'How it was made', mn: 'Хэрхэн үүссэн бэ?' },
     'origins.n.originHint': { en: 'Open a kanji for its history', mn: 'Ханзыг дарж түүхийг нь нээнэ' },
     'origins.n.openStory': { en: 'Its history', mn: 'Түүхийг нь үзэх' },
     'origins.n.fromH': { en: 'Hiragana: {k} written fast with a brush', mn: 'Хирагана: {k} ханзыг бийрээр гүйлгэж бичсэн' },
