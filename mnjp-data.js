@@ -1662,7 +1662,7 @@ const MNJP_ENTRIES = [
     },
     {
         "jp": "行く",
-        "reading": "いく; ゆく",
+        "reading": "いく",
         "mn": "явах",
         "sources": [
             "gamewords"
@@ -10578,7 +10578,7 @@ const MNJP_ENTRIES = [
     },
     {
         "jp": "結婚",
-        "reading": "けっこん (する)",
+        "reading": "けっこん",
         "mn": "гэрлэх",
         "sources": [
             "gamewords"
@@ -13257,7 +13257,7 @@ const MNJP_ENTRIES = [
     },
     {
         "jp": "故障",
-        "reading": "こしょうする",
+        "reading": "こしょう",
         "mn": "эвдрэл",
         "sources": [
             "gamewords"
@@ -16698,7 +16698,7 @@ const MNJP_ENTRIES = [
     },
     {
         "jp": "散歩",
-        "reading": "さんぽ (する)",
+        "reading": "さんぽ",
         "mn": "зугаалах",
         "sources": [
             "gamewords"
@@ -20624,7 +20624,7 @@ const MNJP_ENTRIES = [
     },
     {
         "jp": "準備",
-        "reading": "じゅんびする",
+        "reading": "じゅんび",
         "mn": "бэлтгэх",
         "sources": [
             "gamewords"
@@ -23259,7 +23259,7 @@ const MNJP_ENTRIES = [
     },
     {
         "jp": "心配",
-        "reading": "しんぱいする",
+        "reading": "しんぱい",
         "mn": "санаа зовох",
         "sources": [
             "gamewords"
@@ -41293,7 +41293,7 @@ const MNJP_ENTRIES = [
     },
     {
         "jp": "いただく",
-        "reading": "頂く",
+        "reading": "いただく",
         "mn": "хүртэх",
         "sources": [
             "gamewords"

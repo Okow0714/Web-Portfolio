@@ -243,7 +243,82 @@ function matchesMnjpSearch(entry, q) {
     if (!q) return true;
     q = q.toLowerCase();
     return entry.mn.toLowerCase().includes(q) || entry.jp.includes(q) || entry.reading.includes(q) ||
-        (entry.glosses && entry.glosses.toLowerCase().includes(q)) || matchesReading(entry.reading, q);
+        (entry.glosses && entry.glosses.toLowerCase().includes(q)) || matchesReading(entry.reading, q) ||
+        formMatch(entry, q) > 0;
+}
+
+// ---------------------------------------------------------------------------
+// Verb forms (verb-forms.js holds the rules, verb-index.js the class of each verb)
+//
+// A conjugated word finds its verb: 食べました, たべた and tabete all list 食べる, and the form that
+// matched is marked in the table. A verb's forms are worked out the first time they are needed,
+// and only for verbs that start like the query, so a keystroke costs a handful of verbs, not 1,700.
+// ---------------------------------------------------------------------------
+const verbClass = new Map();
+const verbBare = new Set(VERB_INDEX.bare.split(' '));
+for (const c in VERB_INDEX) if (c !== 'bare') VERB_INDEX[c].split(' ').forEach(jp => verbClass.set(jp, c));
+const VERB_KIND = { 1: '五段', 2: '一段', 3: '不規則' };
+// The textbook's own name for a form, beside what it does. The first four rows are the plain grid.
+const VERB_TERM = { te: 'て形', tai: 'たい形', potential: '可能形', passive: '受身形', causative: '使役形', causativePassive: '使役受身形', volitional: '意向形', politeVolitional: 'ましょう', imperative: '命令形・禁止形', ba: 'ば形', tara: 'たら形' };
+const VERB_FIRST = 5;                                       // rows shown before "more forms"
+
+const formCache = new Map();
+function formsOf(entry) {
+    if (!verbClass.has(entry.jp)) return null;
+    let rec = formCache.get(entry.jp);
+    if (!rec) {
+        const rows = verbForms(entry.jp, entry.reading, verbClass.get(entry.jp), verbBare.has(entry.jp));
+        rec = { rows, search: verbSearchForms(rows).map(f => ({ t: f.t, key: kanaKey(f.r) })) };
+        formCache.set(entry.jp, rec);
+    }
+    return rec;
+}
+// 2 when the query IS one of the verb's forms, 1 when it is the first three characters or more of
+// one (食べま, still being typed), 0 otherwise.
+function formMatch(entry, q) {
+    const cls = verbClass.get(entry.jp);
+    if (!cls || q.length < 2) return 0;
+    const typed = typedReadingKey(q), jpText = /[\u3040-\u30ff\u3400-\u9fff]/.test(q);
+    if (!typed && !jpText) return 0;
+    const keys = !typed ? [] : typeof typed === 'string' ? [typed] : typed.open || [typed.key];
+    // 来る and する change their first sound (こない, しました), so those are never skipped
+    const changes = cls === 'vk' || (cls === 'vs-i' && entry.reading === 'する');
+    if (!changes && entry.jp[0] !== q[0] && !keys.some(k => k[0] === readingKeyOf(entry.reading)[0])) return 0;
+    let best = 0;
+    for (const f of formsOf(entry).search) {
+        if (f.t === q || (!(typed && typed.open) && keys.includes(f.key))) return 2;
+        if ((jpText && q.length > 2 && f.t.startsWith(q)) || (!(typed && typed.whole) && keys.some(k => k.length > 2 && f.key.startsWith(k)))) best = 1;
+    }
+    return best;
+}
+
+// Where a long form may wrap: before its ending, so a line never holds a lone い or た.
+const VERB_TAIL = /(でした|なかったら|なかった|なければ|なくて|ないで|たくない|ない|ましょう|られる)$/;
+let verbMoreOpen = false;                                   // stays as the reader left it, word to word
+function verbFormsHtml(entry) {
+    const rec = formsOf(entry);
+    if (!rec) return '';
+    const q = mnjpQuery.toLowerCase(), typed = typedReadingKey(q);
+    const key = !typed || typed.open ? null : typeof typed === 'string' ? typed : typed.key;
+    const isHit = f => f.t !== entry.jp && (f.t === q || (key && kanaKey(f.r) === key && key !== readingKeyOf(entry.reading)));
+    let hitBelow = false;
+    const cell = (forms, below) => forms.length ? forms.map(f => {
+        const hit = isHit(f);
+        if (hit && below) hitBelow = true;
+        return `<span class="vf-form${hit ? ' is-hit' : ''}">${furigana(f.t, f.r).replace(VERB_TAIL, '<wbr>$1')}</span>`;
+    }).join('') : '<span class="vf-none" aria-hidden="true">–</span>';
+    const rowHtml = (row, below) => `<tr><th scope="row">${escapeHtml(window.t('dict.v.' + row.k)).replace(/\(.*\)/, '<span class="vf-sfx">$&</span>')}${VERB_TERM[row.k] ? `<span class="vf-term" lang="ja">${VERB_TERM[row.k]}</span>` : ''}</th>
+        <td lang="ja">${cell(row.yes, below)}</td><td lang="ja">${cell(row.no, below)}</td></tr>`;
+    const head = cls => `<thead${cls}><tr><th scope="col"><span class="sr-only">${escapeHtml(window.t('dict.vForm'))}</span></th><th scope="col">${escapeHtml(window.t('dict.vYes'))}</th><th scope="col">${escapeHtml(window.t('dict.vNo'))}</th></tr></thead>`;
+    const first = rec.rows.slice(0, VERB_FIRST).map(r => rowHtml(r, false)).join('');
+    const rest = rec.rows.slice(VERB_FIRST).map(r => rowHtml(r, true)).join('');
+    const cls = verbClass.get(entry.jp), group = VERB_GROUP[cls] || 1;
+    const title = cls === 'vs' ? window.tf('dict.formsOf', { w: entry.jp + 'する' }) : window.t('dict.forms');
+    return `<section class="vf"><p class="dict-detail-lab">${escapeHtml(title)}</p>
+        <p class="vf-group">${escapeHtml(window.t('dict.vGroup' + group))} <span lang="ja">${VERB_KIND[group]}</span></p>
+        <table class="vf-table"><colgroup><col class="vf-c1"><col><col></colgroup>${head('')}<tbody>${first}</tbody></table>
+        <details class="vf-more"${verbMoreOpen || hitBelow ? ' open' : ''}><summary>${escapeHtml(window.t('dict.vMore'))}</summary>
+        <table class="vf-table"><colgroup><col class="vf-c1"><col><col></colgroup>${head(' class="sr-only"')}<tbody>${rest}</tbody></table></details></section>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -377,6 +452,7 @@ function buildMnjpDetail(entry) {
         </div>
         ${glossesHtml}
         ${kanjiCardsHtml(entry.jp)}
+        ${verbFormsHtml(entry)}
         ${exampleHtml}
         <p class="dict-detail-lab">${escapeHtml(window.t('dict.source'))}</p>
         <div class="mnjp-source-tags">${sourceTags}</div>
@@ -520,6 +596,8 @@ function showDetail(entry) {
     el.hidden = false;
     el.innerHTML = buildMnjpDetail(entry);
     wireStrokeOrder(el);
+    const more = el.querySelector('.vf-more > summary');
+    if (more) more.addEventListener('click', () => { verbMoreOpen = !more.parentElement.open; });
     markPicked(entry.jp);
     // On a phone the panel sits BELOW the list, so picking a row would otherwise change
     // something off-screen and look like nothing happened.
@@ -742,8 +820,9 @@ function renderMnjpList() {
     // ones actually worth showing, not just whichever sorted first.
     const q = mnjpQuery.toLowerCase();
     const t = typedReadingKey(q), tk = t && (typeof t === 'string' ? t : t.key);
-    const rank = e => (e.jp === mnjpQuery || e.mn.toLowerCase() === q) ? 0 : tk && readingKeyOf(e.reading) === tk ? 1 : 2;
-    const ranked = mnjpQuery ? filtered.slice().sort((a, b) => rank(a) - rank(b)) : filtered;
+    const rank = e => (e.jp === mnjpQuery || e.mn.toLowerCase() === q) ? 0 : tk && readingKeyOf(e.reading) === tk ? 1 : formMatch(e, q) === 2 ? 1 : 2;
+    const ranks = new Map(filtered.map(e => [e, rank(e)]));
+    const ranked = filtered.slice().sort((a, b) => ranks.get(a) - ranks.get(b));
     const shown = ranked.slice(0, MNJP_RENDER_CAP);
     countEl.textContent = filtered.length > shown.length
         ? window.tf('dict.mnjpTruncated', { shown: shown.length, total: filtered.length })

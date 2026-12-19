@@ -42,17 +42,19 @@ SOFTWARE.
 2. Derived data — CC BY-SA 4.0
 -------------------------------------------------------------------------------
 
-Applies to exactly these five files:
+Applies to exactly these six files:
 
     game-words.js
     phonetics-data.js
     phonetics-kanji-index.js
     kanji-index.js
     reading-alts.js
+    verb-index.js
 
 The first three carry kanji phonetic-component data derived from Kanjium;
 kanji-index.js carries readings, meanings and stroke counts derived from
-KANJIDIC2; reading-alts.js carries alternative spellings derived from JMdict.
+KANJIDIC2; reading-alts.js carries alternative spellings derived from JMdict;
+verb-index.js carries verb classes derived from JMdict.
 All three sources are licensed CC BY-SA 4.0. ShareAlike is inherited by
 adaptations, so these files are offered under the same licence and not under
 the MIT terms above. Anyone redistributing them, modified or not, must do so

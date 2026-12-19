@@ -135,6 +135,8 @@ const APP_SHELL = [
     './phonetics-quiz-data.js',
     './reading.js',
     './reading-alts.js',
+    './verb-index.js',
+    './verb-forms.js',
     './desk-sfx.js',
     './grammar.js',
     './dictionary.js',
