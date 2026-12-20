@@ -24,7 +24,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "建て",
         "reading": "～だて",
-        "mn": "давхар байшин",
+        "mn": "давхар, -аар барьсан",
         "sources": [
             "gamewords"
         ],
@@ -46,7 +46,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ああ",
         "reading": "ああ",
-        "mn": "аа",
+        "mn": "тэгж, тийм",
         "sources": [
             "gamewords"
         ],
@@ -245,7 +245,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "明る",
         "reading": "あかる",
-        "mn": "гийгэх",
+        "mn": "гэгээрэх, гийх",
         "sources": [
             "bridge"
         ],
@@ -266,7 +266,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "明るい",
         "reading": "あかるい",
-        "mn": "цовоо",
+        "mn": "гэрэлтэй, цовоо",
         "sources": [
             "gamewords"
         ],
@@ -321,7 +321,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "空く",
         "reading": "あく",
-        "mn": "хоослох, чөлөөлөгдөх",
+        "mn": "онгойх, чөлөөлөгдөх",
         "sources": [
             "core"
         ]
@@ -358,7 +358,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "明けの明星",
         "reading": "あけのみょうじょう",
-        "mn": "сүүмэг",
+        "mn": "үүрийн цолмон",
         "sources": [
             "bridge"
         ],
@@ -495,7 +495,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "朝早く",
         "reading": "あさはやく",
-        "mn": "өглөөний эрт",
+        "mn": "өглөө эрт",
         "sources": [
             "kangowago"
         ],
@@ -703,7 +703,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "当たる",
         "reading": "あたる",
-        "mn": "сонгогдох",
+        "mn": "оногдох, таарах",
         "sources": [
             "kangowago"
         ],
@@ -919,7 +919,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "アパート",
         "reading": "アパート",
-        "mn": "байр",
+        "mn": "орон сууцны байр",
         "sources": [
             "gamewords"
         ],
@@ -1006,7 +1006,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "甘さ",
         "reading": "あまさ",
-        "mn": "амттан, чихэрлэг",
+        "mn": "чихэрлэг чанар",
         "sources": [
             "kangowago"
         ],
@@ -1156,7 +1156,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "改める",
         "reading": "あらためる",
-        "mn": "засрах, өөрчлөгдөх",
+        "mn": "өөрчлөх, засах",
         "sources": [
             "kangowago"
         ],
@@ -1332,7 +1332,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "合わす",
         "reading": "あわす",
-        "mn": "тулалдах",
+        "mn": "тааруулах, нийлүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -1344,7 +1344,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "合わせる",
         "reading": "あわせる",
-        "mn": "тулалдах",
+        "mn": "тааруулах, нийлүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -1422,7 +1422,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "案内",
         "reading": "あんない",
-        "mn": "заавар",
+        "mn": "хөтлөх, танилцуулах",
         "sources": [
             "everyday"
         ],
@@ -1521,7 +1521,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "言う",
         "reading": "いう",
-        "mn": "хэмээх",
+        "mn": "хэлэх, хэмээх",
         "sources": [
             "gamewords",
             "kangowago"
@@ -1855,7 +1855,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "弄る",
         "reading": "いじる",
-        "mn": "тоглох (хэн нэгнийг)",
+        "mn": "оролдох, шоглох",
         "sources": [
             "kangowago"
         ],
@@ -1939,7 +1939,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "痛い",
         "reading": "いたい",
-        "mn": "өвдөх",
+        "mn": "өвдөж байгаа, өвчтэй",
         "sources": [
             "gamewords",
             "kangowago"
@@ -2028,7 +2028,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "位置する",
         "reading": "いちする",
-        "mn": "байрлуулах",
+        "mn": "байрлах",
         "sources": [
             "kangowago"
         ],
@@ -2625,7 +2625,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "植える",
         "reading": "うえる",
-        "mn": "шилжүүлэн суулгах",
+        "mn": "тарих, шилжүүлэн суулгах",
         "sources": [
             "kangowago"
         ],
@@ -2637,7 +2637,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "うかがう",
         "reading": "うかがう",
-        "mn": "сурах",
+        "mn": "асуух, зочлох (даруу хэлбэр)",
         "sources": [
             "gamewords"
         ],
@@ -2659,7 +2659,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "浮く",
         "reading": "うく",
-        "mn": "усан дээр гарч ирэх",
+        "mn": "хөвөх, усан дээр гарч ирэх",
         "sources": [
             "kangowago"
         ],
@@ -2732,7 +2732,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "牛",
         "reading": "うし",
-        "mn": "үнээ",
+        "mn": "үхэр, үнээ",
         "sources": [
             "bridge"
         ],
@@ -2970,7 +2970,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "映す",
         "reading": "うつす",
-        "mn": "ойлгох",
+        "mn": "тусгах",
         "sources": [
             "bridge"
         ],
@@ -3046,7 +3046,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "生まれつき",
         "reading": "うまれつき",
-        "mn": "байгалиас заяасан авьяас",
+        "mn": "төрөлхийн",
         "sources": [
             "kangowago"
         ],
@@ -3058,7 +3058,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "生まれる",
         "reading": "うまれる",
-        "mn": "гарах",
+        "mn": "төрөх",
         "sources": [
             "gamewords",
             "kangowago"
@@ -3228,7 +3228,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "上唇",
         "reading": "うわくちびる",
-        "mn": "хөмүүн",
+        "mn": "дээд уруул",
         "sources": [
             "bridge"
         ],
@@ -3401,7 +3401,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "駅",
         "reading": "えき",
-        "mn": "буудал",
+        "mn": "галт тэрэгний буудал",
         "sources": [
             "gamewords"
         ],
@@ -3473,7 +3473,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "えっ",
         "reading": "えっ",
-        "mn": "юу байна",
+        "mn": "юу, юу гэнэ ээ",
         "sources": [
             "bridge"
         ],
@@ -3630,7 +3630,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "遠慮する",
         "reading": "えんりょする",
-        "mn": "буулт хийх, эргэлзэх",
+        "mn": "биеэ барих, татгалзах",
         "sources": [
             "core"
         ]
@@ -3788,7 +3788,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "多い",
         "reading": "おおい",
-        "mn": "элбэг",
+        "mn": "олон, элбэг",
         "sources": [
             "kangowago"
         ],
@@ -3916,7 +3916,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "オーバー",
         "reading": "オーバー",
-        "mn": "хэт их",
+        "mn": "хэтрэх, давах",
         "sources": [
             "gamewords"
         ],
@@ -3995,7 +3995,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "おかしな",
         "reading": "おかしな",
-        "mn": "хэвийн бус",
+        "mn": "хачирхалтай, сонин",
         "sources": [
             "kangowago"
         ],
@@ -4221,7 +4221,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "臆病な",
         "reading": "おくびょうな",
-        "mn": "цайрдаг, зоригүй",
+        "mn": "хулчгар, зориггүй",
         "sources": [
             "kangowago"
         ],
@@ -4412,7 +4412,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "叔父",
         "reading": "おじ",
-        "mn": "нагац ах",
+        "mn": "авга ах, нагац ах",
         "sources": [
             "gamewords"
         ],
@@ -4426,7 +4426,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "伯父",
         "reading": "おじ",
-        "mn": "авга ах",
+        "mn": "авга ах, нагац ах",
         "sources": [
             "gamewords"
         ],
@@ -4651,7 +4651,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "仰る",
         "reading": "おっしゃる",
-        "mn": "ярих",
+        "mn": "хэлэх, айлдах (хүндэтгэлийн)",
         "sources": [
             "bridge"
         ],
@@ -4725,7 +4725,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "お父さん",
         "reading": "おとうさん",
-        "mn": "эцэг",
+        "mn": "аав, эцэг",
         "sources": [
             "gamewords",
             "bridge",
@@ -4745,7 +4745,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "弟",
         "reading": "おとうと",
-        "mn": "хүү дүү",
+        "mn": "эрэгтэй дүү",
         "sources": [
             "gamewords"
         ],
@@ -4877,7 +4877,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "衰える",
         "reading": "おとろえる",
-        "mn": "суларах",
+        "mn": "сулрах, доройтох",
         "sources": [
             "kangowago"
         ],
@@ -4948,7 +4948,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "おなら",
         "reading": "おなら",
-        "mn": "салхи",
+        "mn": "унгас, хий",
         "sources": [
             "bridge"
         ],
@@ -5692,7 +5692,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "改善する",
         "reading": "かいぜんする",
-        "mn": "сайжрах",
+        "mn": "сайжруулах",
         "sources": [
             "kangowago"
         ],
@@ -5704,7 +5704,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "会則",
         "reading": "かいそく",
-        "mn": "үндсэн хууль",
+        "mn": "байгууллагын дүрэм",
         "sources": [
             "bridge"
         ],
@@ -5845,7 +5845,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "飼う",
         "reading": "かう",
-        "mn": "хооллох",
+        "mn": "тэжээх",
         "sources": [
             "bridge"
         ],
@@ -5959,7 +5959,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "顔立ち",
         "reading": "かおだち",
-        "mn": "төрх байдал",
+        "mn": "царайны төрх",
         "sources": [
             "kangowago"
         ],
@@ -5971,7 +5971,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "香り",
         "reading": "かおり",
-        "mn": "үнэрлэх чадвар",
+        "mn": "анхилам үнэр",
         "sources": [
             "bridge",
             "kangowago"
@@ -6158,7 +6158,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "各駅",
         "reading": "かくえき",
-        "mn": "бүх буудалд зогсох",
+        "mn": "буудал бүр",
         "sources": [
             "everyday"
         ],
@@ -6176,7 +6176,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "学士号",
         "reading": "がくしごう",
-        "mn": "бакалавр",
+        "mn": "бакалаврын зэрэг",
         "sources": [
             "bridge"
         ],
@@ -6235,7 +6235,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "覚醒する",
         "reading": "かくせいする",
-        "mn": "сэрээх",
+        "mn": "сэрэх",
         "sources": [
             "kangowago"
         ],
@@ -6271,7 +6271,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "確定",
         "reading": "かくてい",
-        "mn": "шийдвэр",
+        "mn": "баталгаажих, тогтоох",
         "sources": [
             "bridge"
         ],
@@ -6362,7 +6362,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "囲い",
         "reading": "かこい",
-        "mn": "хана",
+        "mn": "хашаа, хашлага",
         "sources": [
             "bridge"
         ],
@@ -6553,7 +6553,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "画像",
         "reading": "がぞう",
-        "mn": "хөрөг",
+        "mn": "зураг, дүрс",
         "sources": [
             "bridge"
         ],
@@ -6705,7 +6705,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "固める",
         "reading": "かためる",
-        "mn": "хөлдөх",
+        "mn": "хатууруулах, бататгах",
         "sources": [
             "bridge"
         ],
@@ -6761,7 +6761,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "学究",
         "reading": "がっきゅう",
-        "mn": "оюутан",
+        "mn": "эрдэмтэн, судлаач",
         "sources": [
             "bridge"
         ],
@@ -6792,7 +6792,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "合衆国",
         "reading": "がっしゅうこく",
-        "mn": "муж улс",
+        "mn": "холбооны улс",
         "sources": [
             "bridge"
         ],
@@ -6825,7 +6825,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "河童",
         "reading": "かっぱ",
-        "mn": "огурцы",
+        "mn": "каппа (усны савдаг)",
         "sources": [
             "bridge"
         ],
@@ -6848,7 +6848,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "渇望",
         "reading": "かつぼう",
-        "mn": "цангалт",
+        "mn": "хүсэл тэмүүлэл",
         "sources": [
             "kangowago"
         ],
@@ -7079,7 +7079,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "構える",
         "reading": "かまえる",
-        "mn": "төлөвлөх",
+        "mn": "бэлэн байх, байгуулах",
         "sources": [
             "kangowago"
         ],
@@ -7580,7 +7580,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "換算する",
         "reading": "かんさんする",
-        "mn": "сольж тавих, хөрвүүлэх",
+        "mn": "хөрвүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -7655,7 +7655,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "感心",
         "reading": "かんしん",
-        "mn": "гайхал",
+        "mn": "гайхан бишрэх",
         "sources": [
             "bridge"
         ],
@@ -7762,7 +7762,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "頑張る",
         "reading": "がんばる",
-        "mn": "чармайх",
+        "mn": "хичээх, чармайх",
         "sources": [
             "gamewords"
         ],
@@ -7825,7 +7825,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "観覧車",
         "reading": "かんらんしゃ",
-        "mn": "алсыг харагч",
+        "mn": "алсыг харагч дугуй",
         "sources": [
             "bridge"
         ],
@@ -7979,7 +7979,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "気が小さい",
         "reading": "きがちいさい",
-        "mn": "цайрдаг, зоригүй",
+        "mn": "аймхай, зориггүй",
         "sources": [
             "kangowago"
         ],
@@ -8139,7 +8139,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "傷つける",
         "reading": "きずつける",
-        "mn": "хохироох",
+        "mn": "шархлуулах, гэмтээх",
         "sources": [
             "kangowago"
         ],
@@ -8246,7 +8246,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "期待する",
         "reading": "きたいする",
-        "mn": "тэсэн ядан хүлээх",
+        "mn": "найдах, тэсэн ядан хүлээх",
         "sources": [
             "kangowago"
         ],
@@ -8348,7 +8348,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "企図する",
         "reading": "きとする",
-        "mn": "заваардах, санаархах",
+        "mn": "төлөвлөх, санаархах",
         "sources": [
             "kangowago"
         ],
@@ -8409,7 +8409,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "気迫",
         "reading": "きはく",
-        "mn": "сүнс",
+        "mn": "эрч хүч, зориг",
         "sources": [
             "bridge"
         ],
@@ -8557,7 +8557,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "着物",
         "reading": "きもの",
-        "mn": "хувцас",
+        "mn": "кимоно, хувцас",
         "sources": [
             "kangowago"
         ],
@@ -8609,7 +8609,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "救急車",
         "reading": "きゅうきゅうしゃ",
-        "mn": "түргэн тусламж",
+        "mn": "түргэн тусламжийн машин",
         "sources": [
             "everyday"
         ],
@@ -8635,7 +8635,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "急行する",
         "reading": "きゅうこうする",
-        "mn": "яарах",
+        "mn": "яаран очих",
         "sources": [
             "kangowago"
         ],
@@ -8699,7 +8699,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "旧来",
         "reading": "きゅうらい",
-        "mn": "уламжлалт",
+        "mn": "уламжлалт, эртнээс",
         "sources": [
             "bridge"
         ],
@@ -8749,7 +8749,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "教育する",
         "reading": "きょういくする",
-        "mn": "заах",
+        "mn": "сургах, хүмүүжүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -8770,7 +8770,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "共演する",
         "reading": "きょうえんする",
-        "mn": "тоглох",
+        "mn": "хамтран тоглох",
         "sources": [
             "kangowago"
         ],
@@ -9118,7 +9118,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "起立する",
         "reading": "きりつする",
-        "mn": "зогсох",
+        "mn": "босож зогсох",
         "sources": [
             "kangowago"
         ],
@@ -9180,7 +9180,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "きれいな",
         "reading": "きれいな",
-        "mn": "цэвэр",
+        "mn": "гоё, цэвэр",
         "sources": [
             "kangowago"
         ],
@@ -9192,7 +9192,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "切れる",
         "reading": "きれる",
-        "mn": "хагарах",
+        "mn": "тасрах",
         "sources": [
             "bridge"
         ],
@@ -9284,7 +9284,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "銀だら",
         "reading": "ぎんだら",
-        "mn": "булга",
+        "mn": "хар сагамхай (загас)",
         "sources": [
             "bridge"
         ],
@@ -9416,7 +9416,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "苦渋する",
         "reading": "くじゅうする",
-        "mn": "зовоох",
+        "mn": "зовох, шаналах",
         "sources": [
             "kangowago"
         ],
@@ -10071,7 +10071,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "傾斜する",
         "reading": "けいしゃする",
-        "mn": "хазайлгах",
+        "mn": "хазайх, налуу байх",
         "sources": [
             "kangowago"
         ],
@@ -10128,7 +10128,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "軽蔑",
         "reading": "けいべつ",
-        "mn": "жигших",
+        "mn": "жигшил, басамжлал",
         "sources": [
             "gamewords"
         ],
@@ -10244,7 +10244,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "怪我",
         "reading": "けが",
-        "mn": "шалбархай",
+        "mn": "гэмтэл, бэртэл",
         "sources": [
             "bridge"
         ],
@@ -10284,7 +10284,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "激怒",
         "reading": "げきど",
-        "mn": "омог",
+        "mn": "хилэн, уур",
         "sources": [
             "bridge"
         ],
@@ -10653,7 +10653,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "決勝",
         "reading": "けっしょう",
-        "mn": "шийдвэрлэх тоглолт",
+        "mn": "финал, шийдвэрлэх тоглолт",
         "sources": [
             "gamewords"
         ],
@@ -10704,7 +10704,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "欠席する",
         "reading": "けっせきする",
-        "mn": "тасалах",
+        "mn": "ирэхгүй байх, таслах",
         "sources": [
             "kangowago"
         ],
@@ -11438,7 +11438,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "現有する",
         "reading": "げんゆうする",
-        "mn": "байх",
+        "mn": "одоо эзэмшиж байх",
         "sources": [
             "kangowago"
         ],
@@ -11479,7 +11479,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "言論",
         "reading": "げんろん",
-        "mn": "хэлэлцүүлэг",
+        "mn": "санал бодлоо илэрхийлэх",
         "sources": [
             "gamewords"
         ],
@@ -11553,7 +11553,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "甲",
         "reading": "こう",
-        "mn": "хясаа",
+        "mn": "хуяг, хясаа",
         "sources": [
             "gamewords"
         ],
@@ -11753,7 +11753,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "号泣する",
         "reading": "ごうきゅうする",
-        "mn": "уйлах",
+        "mn": "орь дуу тавин уйлах",
         "sources": [
             "kangowago"
         ],
@@ -11779,7 +11779,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "好況",
         "reading": "こうきょう",
-        "mn": "хөгжил цэцэглэлт",
+        "mn": "эдийн засгийн цэцэглэлт",
         "sources": [
             "gamewords"
         ],
@@ -11883,7 +11883,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "交際",
         "reading": "こうさい",
-        "mn": "найрамдал",
+        "mn": "харилцаа, нөхөрлөл",
         "sources": [
             "bridge"
         ],
@@ -11970,7 +11970,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "公示",
         "reading": "こうじ",
-        "mn": "тогтоомж",
+        "mn": "албан ёсны зарлал",
         "sources": [
             "bridge"
         ],
@@ -12008,7 +12008,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "控除",
         "reading": "こうじょ",
-        "mn": "хөнгөлөлт",
+        "mn": "хасалт, хөнгөлөлт",
         "sources": [
             "gamewords"
         ],
@@ -12051,7 +12051,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "向上",
         "reading": "こうじょう",
-        "mn": "сайжруулалт",
+        "mn": "дээшлэлт, ахиц",
         "sources": [
             "gamewords"
         ],
@@ -12200,7 +12200,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "交戦",
         "reading": "こうせん",
-        "mn": "дайн",
+        "mn": "байлдаан",
         "sources": [
             "bridge"
         ],
@@ -12224,7 +12224,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "抗争",
         "reading": "こうそう",
-        "mn": "тэмцэлдээн",
+        "mn": "тэмцэл, зөрчилдөөн",
         "sources": [
             "gamewords"
         ],
@@ -12517,7 +12517,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "好評",
         "reading": "こうひょう",
-        "mn": "алдар нэр",
+        "mn": "сайн үнэлгээ, сайшаал",
         "sources": [
             "gamewords"
         ],
@@ -12614,7 +12614,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "公立",
         "reading": "こうりつ",
-        "mn": "төрийн байгууллага",
+        "mn": "улсын, төрийн",
         "sources": [
             "gamewords"
         ],
@@ -12642,7 +12642,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "交流する",
         "reading": "こうりゅうする",
-        "mn": "холих, солилцох",
+        "mn": "солилцох, харилцах",
         "sources": [
             "kangowago"
         ],
@@ -12686,7 +12686,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "護衛",
         "reading": "ごえい",
-        "mn": "эскорт",
+        "mn": "хамгаалалт, бие хамгаалагч",
         "sources": [
             "gamewords"
         ],
@@ -12846,7 +12846,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "国定",
         "reading": "こくてい",
-        "mn": "төрөөс дэмжсэн",
+        "mn": "улсын, төрөөс тогтоосон",
         "sources": [
             "gamewords"
         ],
@@ -12896,7 +12896,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "国民",
         "reading": "こくみん",
-        "mn": "үндэсний",
+        "mn": "ард түмэн, иргэд",
         "sources": [
             "bridge"
         ],
@@ -12958,7 +12958,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "苔瑪瑙",
         "reading": "こけめのう",
-        "mn": "чүнчигноров",
+        "mn": "хөвдөн мана",
         "sources": [
             "bridge"
         ],
@@ -12967,7 +12967,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "語源",
         "reading": "ごげん",
-        "mn": "үг гарлын судлал",
+        "mn": "үгийн гарал",
         "sources": [
             "gamewords"
         ],
@@ -13053,7 +13053,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "心",
         "reading": "こころ",
-        "mn": "зүрх",
+        "mn": "сэтгэл, зүрх",
         "sources": [
             "gamewords",
             "bridge"
@@ -13083,7 +13083,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "心掛け",
         "reading": "こころがけ",
-        "mn": "бэлэн байдал",
+        "mn": "хандлага, анхаарал",
         "sources": [
             "gamewords"
         ],
@@ -13154,7 +13154,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "心細い",
         "reading": "こころぼそい",
-        "mn": "эрх мэдэлгүй",
+        "mn": "ганцаардсан, найдваргүй",
         "sources": [
             "gamewords"
         ],
@@ -13284,7 +13284,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "擦る",
         "reading": "こする",
-        "mn": "саах",
+        "mn": "үрэх, нухах",
         "sources": [
             "bridge",
             "kangowago"
@@ -13328,7 +13328,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "午前",
         "reading": "ごぜん",
-        "mn": "өглөө",
+        "mn": "үдээс өмнө",
         "sources": [
             "gamewords"
         ],
@@ -13475,7 +13475,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "国家",
         "reading": "こっか",
-        "mn": "үндэстэн",
+        "mn": "улс, төр",
         "sources": [
             "bridge"
         ],
@@ -13579,7 +13579,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "御殿",
         "reading": "ごてん",
-        "mn": "шүүх",
+        "mn": "ордон",
         "sources": [
             "bridge"
         ],
@@ -13830,7 +13830,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "この頃",
         "reading": "このごろ",
-        "mn": "одоо",
+        "mn": "сүүлийн үед",
         "sources": [
             "bridge"
         ],
@@ -13923,7 +13923,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "個別",
         "reading": "こべつ",
-        "mn": "тухайн тохиолдол",
+        "mn": "тусдаа, тус тусын",
         "sources": [
             "gamewords"
         ],
@@ -14049,7 +14049,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "込む",
         "reading": "こむ",
-        "mn": "шигүүрэх",
+        "mn": "шигүүрэх, хүн ихтэй байх",
         "sources": [
             "core"
         ]
@@ -14149,7 +14149,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "こよなく",
         "reading": "こよなく",
-        "mn": "үнэтэй",
+        "mn": "туйлын, юунаас ч илүү",
         "sources": [
             "bridge"
         ],
@@ -14367,7 +14367,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "混血",
         "reading": "こんけつ",
-        "mn": "холимог үндэстэн",
+        "mn": "эрлийз",
         "sources": [
             "gamewords"
         ],
@@ -14806,7 +14806,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "再現",
         "reading": "さいげん",
-        "mn": "сэргэлт",
+        "mn": "сэргээн дүрслэх",
         "sources": [
             "gamewords"
         ],
@@ -14900,7 +14900,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "サイズ",
         "reading": "サイズ",
-        "mn": "хэмжээс",
+        "mn": "хэмжээ, размер",
         "sources": [
             "gamewords"
         ],
@@ -14984,7 +14984,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "栽培する",
         "reading": "さいばいする",
-        "mn": "тарималжуулах",
+        "mn": "тариалах, ургуулах",
         "sources": [
             "kangowago"
         ],
@@ -14996,7 +14996,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "再配置",
         "reading": "さいはいち",
-        "mn": "өөрчлөн байгуулалт",
+        "mn": "дахин байрлуулах",
         "sources": [
             "bridge"
         ],
@@ -15047,7 +15047,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "細胞生物学",
         "reading": "さいぼうせいぶつがく",
-        "mn": "эс",
+        "mn": "эсийн биологи",
         "sources": [
             "bridge"
         ],
@@ -15279,7 +15279,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "先",
         "reading": "さき",
-        "mn": "ирээдүй",
+        "mn": "түрүүнд, ирээдүй, үзүүр",
         "sources": [
             "gamewords",
             "kangowago"
@@ -15328,7 +15328,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "削岩機",
         "reading": "さくがんき",
-        "mn": "нураах алх",
+        "mn": "чулууны өрөм, хийн алх",
         "sources": [
             "bridge"
         ],
@@ -15479,7 +15479,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "支える",
         "reading": "ささえる",
-        "mn": "хамгаалах",
+        "mn": "түших, дэмжих",
         "sources": [
             "bridge",
             "kangowago"
@@ -15561,7 +15561,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "差す",
         "reading": "さす",
-        "mn": "сунгах",
+        "mn": "тусах, гийх",
         "sources": [
             "gamewords"
         ],
@@ -15854,7 +15854,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "作法",
         "reading": "さほう",
-        "mn": "зан төлөв",
+        "mn": "ёс, ёс жаяг",
         "sources": [
             "gamewords"
         ],
@@ -15897,7 +15897,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "様",
         "reading": "さま",
-        "mn": "маяг",
+        "mn": "гуай, байдал",
         "sources": [
             "gamewords"
         ],
@@ -16122,7 +16122,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "さ来年",
         "reading": "さらいねん",
-        "mn": "ирэх ирэх жил",
+        "mn": "дараагийн дараа жил",
         "sources": [
             "core"
         ]
@@ -16186,7 +16186,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "沢",
         "reading": "さわ",
-        "mn": "намаг",
+        "mn": "намаг, уулын горхи",
         "sources": [
             "bridge"
         ],
@@ -16337,7 +16337,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "参議院",
         "reading": "さんぎいん",
-        "mn": "зөвлөлийн танхим",
+        "mn": "зөвлөхүүдийн танхим",
         "sources": [
             "gamewords"
         ],
@@ -16426,7 +16426,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "残酷",
         "reading": "ざんこく",
-        "mn": "харгислал",
+        "mn": "харгис, хэрцгий",
         "sources": [
             "gamewords"
         ],
@@ -16449,7 +16449,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "三重",
         "reading": "さんじゅう",
-        "mn": "гурамсан",
+        "mn": "гурван давхар",
         "sources": [
             "bridge"
         ],
@@ -16500,7 +16500,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "賛成",
         "reading": "さんせい",
-        "mn": "зөвшөөрөл",
+        "mn": "санал нийлэх, дэмжих",
         "sources": [
             "gamewords"
         ],
@@ -16614,7 +16614,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "残念",
         "reading": "ざんねん",
-        "mn": "харамсал",
+        "mn": "харамсалтай",
         "sources": [
             "gamewords"
         ],
@@ -16740,7 +16740,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "参列",
         "reading": "さんれつ",
-        "mn": "ирц",
+        "mn": "оролцох (ёслолд)",
         "sources": [
             "bridge"
         ],
@@ -16780,7 +16780,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "氏",
         "reading": "し",
-        "mn": "овог",
+        "mn": "гуай, овог",
         "sources": [
             "gamewords",
             "bridge"
@@ -16858,7 +16858,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "仕上げる",
         "reading": "しあげる",
-        "mn": "гүйцэтгэх",
+        "mn": "гүйцээх, дуусгах",
         "sources": [
             "gamewords"
         ],
@@ -16901,7 +16901,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "シート",
         "reading": "シート",
-        "mn": "төв",
+        "mn": "суудал, хуудас",
         "sources": [
             "gamewords"
         ],
@@ -16989,7 +16989,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "塩",
         "reading": "しお",
-        "mn": "натрийн хлорид",
+        "mn": "давс",
         "sources": [
             "bridge"
         ],
@@ -17319,7 +17319,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "始業",
         "reading": "しぎょう",
-        "mn": "ажил/бизнес эхлэх",
+        "mn": "ажил эхлэх, хичээл эхлэх",
         "sources": [
             "kangowago"
         ],
@@ -17371,7 +17371,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "頻りに",
         "reading": "しきりに",
-        "mn": "үргэлж",
+        "mn": "дахин дахин, байнга",
         "sources": [
             "bridge"
         ],
@@ -17512,7 +17512,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "仕事",
         "reading": "しごと",
-        "mn": "хөдөлмөр",
+        "mn": "ажил, хөдөлмөр",
         "sources": [
             "gamewords",
             "kangowago"
@@ -17531,7 +17531,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "仕事始め",
         "reading": "しごとはじめ",
-        "mn": "ажил/бизнес эхлэх",
+        "mn": "шинэ оны анхны ажлын өдөр",
         "sources": [
             "kangowago"
         ],
@@ -17700,7 +17700,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "自炊する",
         "reading": "じすいする",
-        "mn": "хоол хийх",
+        "mn": "өөрөө хоолоо хийх",
         "sources": [
             "kangowago"
         ],
@@ -18013,7 +18013,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "湿気",
         "reading": "しっけ",
-        "mn": "нойтон",
+        "mn": "чийг",
         "sources": [
             "gamewords",
             "bridge"
@@ -18123,7 +18123,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "実質",
         "reading": "じっしつ",
-        "mn": "бодис",
+        "mn": "мөн чанар",
         "sources": [
             "bridge"
         ],
@@ -18132,7 +18132,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "湿潤する",
         "reading": "しつじゅんする",
-        "mn": "норох, чийглэх",
+        "mn": "чийгтэй байх",
         "sources": [
             "kangowago"
         ],
@@ -18278,7 +18278,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "質問",
         "reading": "しつもん",
-        "mn": "асуудал",
+        "mn": "асуулт",
         "sources": [
             "gamewords"
         ],
@@ -18380,7 +18380,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "辞典",
         "reading": "じてん",
-        "mn": "нэвтэрхий толь",
+        "mn": "толь бичиг",
         "sources": [
             "gamewords"
         ],
@@ -18633,7 +18633,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "支払い",
         "reading": "しはらい",
-        "mn": "төлбөр төлөх",
+        "mn": "төлбөр",
         "sources": [
             "everyday"
         ],
@@ -18733,7 +18733,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "姉妹",
         "reading": "しまい",
-        "mn": "эгч дүү",
+        "mn": "эгч дүүс",
         "sources": [
             "gamewords"
         ],
@@ -18747,7 +18747,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "しまう",
         "reading": "しまう",
-        "mn": "хадгалах",
+        "mn": "хураах, хадгалах",
         "sources": [
             "kangowago"
         ],
@@ -18797,7 +18797,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "染みる",
         "reading": "しみる",
-        "mn": "халдвар авах",
+        "mn": "нэвчих, шингэх",
         "sources": [
             "kangowago"
         ],
@@ -19237,7 +19237,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "臭気",
         "reading": "しゅうき",
-        "mn": "үнэр",
+        "mn": "муухай үнэр",
         "sources": [
             "kangowago"
         ],
@@ -19323,7 +19323,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "重視",
         "reading": "じゅうし",
-        "mn": "ач холбогдол",
+        "mn": "чухалчлах",
         "sources": [
             "gamewords"
         ],
@@ -19364,7 +19364,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "就職",
         "reading": "しゅうしょく",
-        "mn": "ажил эрхлэлт",
+        "mn": "ажилд орох",
         "sources": [
             "gamewords"
         ],
@@ -19930,7 +19930,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "宿泊",
         "reading": "しゅくはく",
-        "mn": "байрлал",
+        "mn": "хонох, байрлах",
         "sources": [
             "gamewords"
         ],
@@ -19958,7 +19958,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "受検する",
         "reading": "じゅけんする",
-        "mn": "шалгуулах",
+        "mn": "шинжилгээнд орох",
         "sources": [
             "kangowago"
         ],
@@ -20067,7 +20067,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "主張",
         "reading": "しゅちょう",
-        "mn": "шаардлага",
+        "mn": "байр суурь, шаардлага",
         "sources": [
             "gamewords"
         ],
@@ -20241,7 +20241,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "出版する",
         "reading": "しゅっぱんする",
-        "mn": "хэвлүүлэх",
+        "mn": "хэвлэн нийтлэх",
         "sources": [
             "kangowago"
         ],
@@ -20437,7 +20437,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "瞬間",
         "reading": "しゅんかん",
-        "mn": "агшин зуур",
+        "mn": "агшин, хором",
         "sources": [
             "gamewords"
         ],
@@ -20653,7 +20653,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "章",
         "reading": "しょう",
-        "mn": "хэсэг",
+        "mn": "бүлэг (номын)",
         "sources": [
             "gamewords"
         ],
@@ -20710,7 +20710,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "昇温する",
         "reading": "しょうおんする",
-        "mn": "дулаацуулах",
+        "mn": "дулаарах",
         "sources": [
             "kangowago"
         ],
@@ -21020,7 +21020,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "正午",
         "reading": "しょうご",
-        "mn": "үдийн цаг",
+        "mn": "үд, үд дунд",
         "sources": [
             "gamewords"
         ],
@@ -21078,7 +21078,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "正直",
         "reading": "しょうじき",
-        "mn": "шударга байдал",
+        "mn": "шударга, үнэнч",
         "sources": [
             "gamewords"
         ],
@@ -21093,7 +21093,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "常識",
         "reading": "じょうしき",
-        "mn": "эгэл ойлголт",
+        "mn": "эрүүл ухаан, нийтлэг мэдлэг",
         "sources": [
             "gamewords"
         ],
@@ -21232,7 +21232,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "乗じる",
         "reading": "じょうじる",
-        "mn": "үржүүлэх",
+        "mn": "далимдуулах, үржүүлэх",
         "sources": [
             "bridge"
         ],
@@ -21249,7 +21249,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "小数",
         "reading": "しょうすう",
-        "mn": "бутархай",
+        "mn": "аравтын бутархай",
         "sources": [
             "gamewords"
         ],
@@ -21285,7 +21285,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "生ずる",
         "reading": "しょうずる",
-        "mn": "учруулах",
+        "mn": "үүсгэх, үүсэх",
         "sources": [
             "gamewords"
         ],
@@ -21387,7 +21387,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "承知する",
         "reading": "しょうちする",
-        "mn": "зөвшөөрөх",
+        "mn": "зөвшөөрөх, мэдэх",
         "sources": [
             "core"
         ]
@@ -21430,7 +21430,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "上等",
         "reading": "じょうとう",
-        "mn": "дээд зэрэглэл",
+        "mn": "дээд зэрэглэлийн",
         "sources": [
             "gamewords"
         ],
@@ -21543,7 +21543,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "少年",
         "reading": "しょうねん",
-        "mn": "хөвгүүд",
+        "mn": "хөвгүүн",
         "sources": [
             "gamewords"
         ],
@@ -21653,7 +21653,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "賞品",
         "reading": "しょうひん",
-        "mn": "цом",
+        "mn": "шагнал, шагналын зүйл",
         "sources": [
             "gamewords"
         ],
@@ -21850,7 +21850,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "醤油",
         "reading": "しょうゆ",
-        "mn": "соёны соус",
+        "mn": "цуу, шар буурцагны соус",
         "sources": [
             "core"
         ]
@@ -22245,7 +22245,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "所属する",
         "reading": "しょぞくする",
-        "mn": "нэгдмэл байх",
+        "mn": "харьяалагдах",
         "sources": [
             "kangowago"
         ],
@@ -22327,7 +22327,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "処方",
         "reading": "しょほう",
-        "mn": "томьёо",
+        "mn": "жор",
         "sources": [
             "bridge"
         ],
@@ -22404,7 +22404,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "所有する",
         "reading": "しょゆうする",
-        "mn": "эзэмших, барих",
+        "mn": "эзэмших, өмчлөх",
         "sources": [
             "kangowago"
         ],
@@ -22536,7 +22536,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "退く",
         "reading": "しりぞく",
-        "mn": "гарах",
+        "mn": "ухрах, огцрох",
         "sources": [
             "kangowago"
         ],
@@ -22577,7 +22577,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "汁",
         "reading": "しる",
-        "mn": "шөл",
+        "mn": "шөл, шүүс",
         "sources": [
             "gamewords"
         ],
@@ -22726,7 +22726,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "進学",
         "reading": "しんがく",
-        "mn": "их сургуульд элсэх",
+        "mn": "дараагийн шатны сургуульд элсэх",
         "sources": [
             "gamewords"
         ],
@@ -22926,7 +22926,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "進出する",
         "reading": "しんしゅつする",
-        "mn": "урагшлуулах",
+        "mn": "нэвтрэх, шалгарах",
         "sources": [
             "kangowago"
         ],
@@ -23046,7 +23046,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "親切",
         "reading": "しんせつ",
-        "mn": "эелдэг зан",
+        "mn": "эелдэг, найрсаг",
         "sources": [
             "gamewords"
         ],
@@ -23221,7 +23221,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "振動する",
         "reading": "しんどうする",
-        "mn": "савлуулах",
+        "mn": "чичрэх, савлах",
         "sources": [
             "kangowago"
         ],
@@ -23684,7 +23684,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "衰退する",
         "reading": "すいたいする",
-        "mn": "суларах",
+        "mn": "уруудан доройтох",
         "sources": [
             "kangowago"
         ],
@@ -23711,7 +23711,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "スイッチ",
         "reading": "スイッチ",
-        "mn": "залгуур",
+        "mn": "унтраалга",
         "sources": [
             "gamewords"
         ],
@@ -23831,7 +23831,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "随分",
         "reading": "ずいぶん",
-        "mn": "их хэмжээгээр",
+        "mn": "нэлээн, маш",
         "sources": [
             "core"
         ]
@@ -23958,7 +23958,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "数字",
         "reading": "すうじ",
-        "mn": "тооны нэр",
+        "mn": "тоо, цифр",
         "sources": [
             "gamewords",
             "bridge"
@@ -24011,7 +24011,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "スープ",
         "reading": "スープ",
-        "mn": "шөлөн хоол",
+        "mn": "шөл",
         "sources": [
             "gamewords"
         ],
@@ -24089,7 +24089,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "図鑑",
         "reading": "ずかん",
-        "mn": "зурагт ном",
+        "mn": "зурагт толь",
         "sources": [
             "gamewords"
         ],
@@ -24511,7 +24511,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "スチュワーデス",
         "reading": "スチュワーデス",
-        "mn": "нисэхийн үйлчлэгч",
+        "mn": "онгоцны эмэгтэй үйлчлэгч",
         "sources": [
             "gamewords"
         ],
@@ -24939,7 +24939,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "角",
         "reading": "すみ",
-        "mn": "өнцөг",
+        "mn": "булан",
         "sources": [
             "gamewords"
         ],
@@ -25028,7 +25028,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "すり",
         "reading": "すり",
-        "mn": "халаасчин",
+        "mn": "халаасны хулгайч",
         "sources": [
             "core"
         ]
@@ -25088,7 +25088,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ずるい",
         "reading": "ずるい",
-        "mn": "хуурамч, зальтай",
+        "mn": "зальтай",
         "sources": [
             "kangowago"
         ],
@@ -25129,7 +25129,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "すれ違う",
         "reading": "すれちがう",
-        "mn": "хажуугаар өнгөрөх",
+        "mn": "зөрж өнгөрөх",
         "sources": [
             "gamewords"
         ],
@@ -25175,7 +25175,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "所為",
         "reading": "せい",
-        "mn": "шалтгаан",
+        "mn": "уршиг, -аас болж",
         "sources": [
             "gamewords"
         ],
@@ -25203,7 +25203,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "性",
         "reading": "せい",
-        "mn": "хүйс",
+        "mn": "хүйс, төрөлх чанар",
         "sources": [
             "gamewords"
         ],
@@ -25217,7 +25217,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "生",
         "reading": "せい",
-        "mn": "төрөлт",
+        "mn": "амьдрал",
         "sources": [
             "gamewords"
         ],
@@ -25480,7 +25480,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "清書",
         "reading": "せいしょ",
-        "mn": "цэвэр хувилбар",
+        "mn": "цэвэрлэж бичих",
         "sources": [
             "gamewords"
         ],
@@ -25520,7 +25520,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "成人する",
         "reading": "せいじんする",
-        "mn": "болох, өсөх",
+        "mn": "насанд хүрэх",
         "sources": [
             "kangowago"
         ],
@@ -25666,7 +25666,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "政府",
         "reading": "せいふ",
-        "mn": "яам",
+        "mn": "засгийн газар",
         "sources": [
             "bridge"
         ],
@@ -25687,7 +25687,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "生物",
         "reading": "せいぶつ",
-        "mn": "амьтан",
+        "mn": "амьд биет, биологи",
         "sources": [
             "bridge"
         ],
@@ -25764,7 +25764,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "西洋",
         "reading": "せいよう",
-        "mn": "Барын орнууд",
+        "mn": "Барууны орнууд",
         "sources": [
             "gamewords"
         ],
@@ -25791,7 +25791,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "成立",
         "reading": "せいりつ",
-        "mn": "байгуулалт",
+        "mn": "бий болох, байгуулагдах",
         "sources": [
             "gamewords"
         ],
@@ -25819,7 +25819,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "セーター",
         "reading": "セーター",
-        "mn": "свэдр",
+        "mn": "ноосон цамц, свитер",
         "sources": [
             "core"
         ]
@@ -25853,7 +25853,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "咳",
         "reading": "せき",
-        "mn": "ханиад",
+        "mn": "ханиалга",
         "sources": [
             "bridge"
         ],
@@ -25911,7 +25911,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "折角",
         "reading": "せっかく",
-        "mn": "тусгайлан",
+        "mn": "зориуд, тусгайлан",
         "sources": [
             "gamewords"
         ],
@@ -26224,7 +26224,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "千",
         "reading": "せん",
-        "mn": "мянган",
+        "mn": "мянга",
         "sources": [
             "bridge"
         ],
@@ -26338,7 +26338,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "扇子",
         "reading": "せんす",
-        "mn": "дэлгэдэг сэнс",
+        "mn": "дэвүүр, эвхдэг дэвүүр",
         "sources": [
             "gamewords"
         ],
@@ -26633,7 +26633,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "相",
         "reading": "そう",
-        "mn": "янз",
+        "mn": "төрх, байдал",
         "sources": [
             "bridge"
         ],
@@ -26733,7 +26733,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "操作",
         "reading": "そうさ",
-        "mn": "удирдах",
+        "mn": "ажиллуулах, удирдах",
         "sources": [
             "everyday"
         ],
@@ -26819,7 +26819,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "操縦する",
         "reading": "そうじゅうする",
-        "mn": "жолоодох, ажиллуулах",
+        "mn": "жолоодох, нисгэх",
         "sources": [
             "kangowago"
         ],
@@ -26939,7 +26939,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "贈呈する",
         "reading": "ぞうていする",
-        "mn": "надад өгөх",
+        "mn": "бэлэглэх, гардуулах",
         "sources": [
             "kangowago"
         ],
@@ -26977,7 +26977,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "贈与する",
         "reading": "ぞうよする",
-        "mn": "өгөх",
+        "mn": "бэлэглэх, шилжүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -27017,7 +27017,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "添える",
         "reading": "そえる",
-        "mn": "дагалдах",
+        "mn": "хавсаргах, дагалдуулах",
         "sources": [
             "kangowago"
         ],
@@ -27150,7 +27150,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "祖先",
         "reading": "そせん",
-        "mn": "удам угсаа",
+        "mn": "өвөг дээдэс",
         "sources": [
             "gamewords"
         ],
@@ -27190,7 +27190,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "育つ",
         "reading": "そだつ",
-        "mn": "өсч том болох",
+        "mn": "өсөх, өсөж том болох",
         "sources": [
             "kangowago"
         ],
@@ -27246,7 +27246,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "供える",
         "reading": "そなえる",
-        "mn": "тахих",
+        "mn": "өргөх, тахил өргөх",
         "sources": [
             "bridge"
         ],
@@ -27277,7 +27277,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "そば",
         "reading": "そば",
-        "mn": "хажууд; соба гурил",
+        "mn": "соба гоймон; хажууд",
         "sources": [
             "core"
         ]
@@ -27463,7 +27463,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "それほど",
         "reading": "それほど",
-        "mn": "тийм их биш",
+        "mn": "тэр хэрээр, тийм их",
         "sources": [
             "core"
         ]
@@ -27471,7 +27471,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "それ等",
         "reading": "それら",
-        "mn": "тэд нар",
+        "mn": "тэдгээр",
         "sources": [
             "bridge"
         ],
@@ -27551,7 +27551,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "損傷する",
         "reading": "そんしょうする",
-        "mn": "хохироох",
+        "mn": "гэмтэх, гэмтээх",
         "sources": [
             "kangowago"
         ],
@@ -27671,7 +27671,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "大学生",
         "reading": "だいがくせい",
-        "mn": "коллежийн оюутан",
+        "mn": "их сургуулийн оюутан",
         "sources": [
             "gamewords"
         ],
@@ -27820,7 +27820,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "貸借する",
         "reading": "たいしゃくする",
-        "mn": "зээлдүүлэх",
+        "mn": "зээлэх ба зээлдүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -28057,7 +28057,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "待望する",
         "reading": "たいぼうする",
-        "mn": "хүлээх",
+        "mn": "тэсэн ядан хүлээх",
         "sources": [
             "kangowago"
         ],
@@ -28258,7 +28258,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "高跳び",
         "reading": "たかとび",
-        "mn": "өндөрийн харайлт",
+        "mn": "өндрийн харайлт",
         "sources": [
             "bridge"
         ],
@@ -28328,7 +28328,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "炊く",
         "reading": "たく",
-        "mn": "хоол хийх",
+        "mn": "будаа агшаах, чанах",
         "sources": [
             "kangowago"
         ],
@@ -28356,7 +28356,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "匠",
         "reading": "たくみ",
-        "mn": "модоч",
+        "mn": "гар урлаач, дархан",
         "sources": [
             "bridge"
         ],
@@ -28365,7 +28365,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "企む",
         "reading": "たくらむ",
-        "mn": "заваардах, санаархах",
+        "mn": "санаархах, далдуур төлөвлөх",
         "sources": [
             "kangowago"
         ],
@@ -28377,7 +28377,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "たくわえる",
         "reading": "たくわえる",
-        "mn": "мөнгө хуримтлуулах",
+        "mn": "хуримтлуулах, нөөцлөх",
         "sources": [
             "kangowago"
         ],
@@ -28422,7 +28422,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "多元的",
         "reading": "たげんてき",
-        "mn": "олон тоо",
+        "mn": "олон талт, олон ургальч",
         "sources": [
             "bridge"
         ],
@@ -28440,7 +28440,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ダサい",
         "reading": "ダサい",
-        "mn": "доголон",
+        "mn": "загваргүй, хоцрогдсон",
         "sources": [
             "bridge"
         ],
@@ -28489,7 +28489,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "出す",
         "reading": "だす",
-        "mn": "хүргүүлэх",
+        "mn": "гаргах; илгээх",
         "sources": [
             "kangowago"
         ],
@@ -28501,7 +28501,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "尋ねる",
         "reading": "たずねる",
-        "mn": "асуулт асуух",
+        "mn": "асуух, лавлах",
         "sources": [
             "kangowago"
         ],
@@ -28605,7 +28605,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "たち",
         "reading": "たち",
-        "mn": "зан чанар",
+        "mn": "нар, -ууд (олон тоо)",
         "sources": [
             "kangowago"
         ],
@@ -28695,7 +28695,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "手綱",
         "reading": "たづな",
-        "mn": "хазаар",
+        "mn": "жолоо (морины)",
         "sources": [
             "bridge"
         ],
@@ -28704,7 +28704,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "たっぷりな",
         "reading": "たっぷりな",
-        "mn": "хангалттай",
+        "mn": "элбэг, хангалттай",
         "sources": [
             "kangowago"
         ],
@@ -28716,7 +28716,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "脱落する",
         "reading": "だつらくする",
-        "mn": "унагах",
+        "mn": "хоцрох, хасагдах",
         "sources": [
             "kangowago"
         ],
@@ -28800,7 +28800,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "打倒",
         "reading": "だとう",
-        "mn": "ялагдал",
+        "mn": "түлхэн унагах",
         "sources": [
             "bridge"
         ],
@@ -28809,7 +28809,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "打倒する",
         "reading": "だとうする",
-        "mn": "унагах",
+        "mn": "түлхэн унагах",
         "sources": [
             "kangowago"
         ],
@@ -28982,7 +28982,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "食べ放題",
         "reading": "たべほうだい",
-        "mn": "хязгааргүй хоол",
+        "mn": "хязгааргүй идэх",
         "sources": [
             "everyday"
         ],
@@ -29162,7 +29162,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "足りない",
         "reading": "たりない",
-        "mn": "төгс бус, дутуу",
+        "mn": "хүрэлцэхгүй, дутуу",
         "sources": [
             "kangowago"
         ],
@@ -29174,7 +29174,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "足りる",
         "reading": "たりる",
-        "mn": "хангалттай",
+        "mn": "хүрэлцэх, хангалттай байх",
         "sources": [
             "gamewords"
         ],
@@ -29283,7 +29283,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "淡青色",
         "reading": "たんせいしょく",
-        "mn": "цэнхэр",
+        "mn": "цайвар цэнхэр",
         "sources": [
             "bridge"
         ],
@@ -29338,7 +29338,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "地",
         "reading": "ち",
-        "mn": "шороо",
+        "mn": "газар, шороо",
         "sources": [
             "bridge"
         ],
@@ -29347,7 +29347,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "小さい",
         "reading": "ちいさい",
-        "mn": "жижигхэн",
+        "mn": "жижиг, бяцхан",
         "sources": [
             "kangowago"
         ],
@@ -29536,7 +29536,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "縮む",
         "reading": "ちぢむ",
-        "mn": "агших, буурах",
+        "mn": "агших, багасах",
         "sources": [
             "kangowago"
         ],
@@ -29574,7 +29574,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "乳房",
         "reading": "ちぶさ",
-        "mn": "дэлэн",
+        "mn": "хөх, дэлэн",
         "sources": [
             "bridge"
         ],
@@ -29732,7 +29732,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "注入する",
         "reading": "ちゅうにゅうする",
-        "mn": "цутгах",
+        "mn": "шахаж хийх, тарих",
         "sources": [
             "kangowago"
         ],
@@ -29874,7 +29874,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "貯蔵する",
         "reading": "ちょぞうする",
-        "mn": "хуримтлуулах",
+        "mn": "хадгалах, нөөцлөх",
         "sources": [
             "kangowago"
         ],
@@ -29952,7 +29952,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "陳腐な",
         "reading": "ちんぷな",
-        "mn": "хуучин, сонирхолгүй болсон",
+        "mn": "улиг болсон",
         "sources": [
             "kangowago"
         ],
@@ -30018,7 +30018,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "通じる",
         "reading": "つうじる",
-        "mn": "нэвтрэх",
+        "mn": "холбогдох; ойлгогдох",
         "sources": [
             "kangowago"
         ],
@@ -30048,7 +30048,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "通用する",
         "reading": "つうようする",
-        "mn": "нэвтрүүлэх",
+        "mn": "хэрэглэгдэх, хүчинтэй байх",
         "sources": [
             "kangowago"
         ],
@@ -30214,7 +30214,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "吐く",
         "reading": "つく",
-        "mn": "бөөлжих",
+        "mn": "амьсгал гаргах; худал хэлэх",
         "sources": [
             "kangowago"
         ],
@@ -30246,7 +30246,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "作る",
         "reading": "つくる",
-        "mn": "үйлдвэрлэх",
+        "mn": "хийх, үйлдвэрлэх",
         "sources": [
             "kangowago"
         ],
@@ -30258,7 +30258,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "繕う",
         "reading": "つくろう",
-        "mn": "засах",
+        "mn": "нөхөх, засах",
         "sources": [
             "kangowago"
         ],
@@ -30270,7 +30270,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "つける",
         "reading": "つける",
-        "mn": "асаах",
+        "mn": "хавсаргах, зүүх",
         "sources": [
             "core"
         ]
@@ -30430,7 +30430,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "摘む",
         "reading": "つむ",
-        "mn": "түүх, авах",
+        "mn": "түүх, таслах",
         "sources": [
             "kangowago"
         ],
@@ -30482,7 +30482,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "強い",
         "reading": "つよい",
-        "mn": "бат бөх, тэсвэртэй",
+        "mn": "хүчтэй; тэсвэртэй",
         "sources": [
             "kangowago"
         ],
@@ -30515,7 +30515,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "連ねる",
         "reading": "つらねる",
-        "mn": "холбох",
+        "mn": "эгнүүлэх, хэлхэх",
         "sources": [
             "kangowago"
         ],
@@ -30570,7 +30570,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "定員",
         "reading": "ていいん",
-        "mn": "тогтмол ажилтны тоо",
+        "mn": "тогтоосон тоо, багтаамж",
         "sources": [
             "gamewords"
         ],
@@ -30585,7 +30585,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "停止する",
         "reading": "ていしする",
-        "mn": "зогсох",
+        "mn": "зогсох, зогсоох",
         "sources": [
             "kangowago"
         ],
@@ -30609,7 +30609,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "提出",
         "reading": "ていしゅつ",
-        "mn": "хүлээлгэн өгөх",
+        "mn": "тушаах, хүргүүлэх",
         "sources": [
             "everyday"
         ],
@@ -30682,7 +30682,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "テープレコーダー",
         "reading": "テープレコーダー",
-        "mn": "соронзон хальсны бичигч",
+        "mn": "магнитофон",
         "sources": [
             "core"
         ]
@@ -30719,7 +30719,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "摘出する",
         "reading": "てきしゅつする",
-        "mn": "түүх, авах",
+        "mn": "авч хаях, тайрч авах",
         "sources": [
             "kangowago"
         ],
@@ -30905,7 +30905,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "出る",
         "reading": "でる",
-        "mn": "ирэх, хүрэлцэн ирэх",
+        "mn": "гарах",
         "sources": [
             "kangowago"
         ],
@@ -31005,7 +31005,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "転向する",
         "reading": "てんこうする",
-        "mn": "хандлагаа өөрчлөх",
+        "mn": "үзэл бодлоо өөрчлөх",
         "sources": [
             "kangowago"
         ],
@@ -31055,7 +31055,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "転じる",
         "reading": "てんじる",
-        "mn": "хандлагаа өөрчлөх",
+        "mn": "өөрчлөх, шилжих",
         "sources": [
             "kangowago"
         ],
@@ -31265,7 +31265,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "投棄する",
         "reading": "とうきする",
-        "mn": "шидэх",
+        "mn": "хаях, орхих",
         "sources": [
             "kangowago"
         ],
@@ -31331,7 +31331,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "どうぞ",
         "reading": "どうぞ",
-        "mn": "залуур байгаарай, авна уу",
+        "mn": "май, авна уу",
         "sources": [
             "core"
         ]
@@ -31475,7 +31475,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "どうも",
         "reading": "どうも",
-        "mn": "гялайлаа",
+        "mn": "баярлалаа",
         "sources": [
             "bridge"
         ],
@@ -31523,7 +31523,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "討論する",
         "reading": "とうろんする",
-        "mn": "маргах",
+        "mn": "мэтгэлцэх, хэлэлцэх",
         "sources": [
             "kangowago"
         ],
@@ -31662,7 +31662,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "解く",
         "reading": "とく",
-        "mn": "шийдвэрлэх",
+        "mn": "тайлах; бодох",
         "sources": [
             "kangowago"
         ],
@@ -31683,7 +31683,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "溶く",
         "reading": "とく",
-        "mn": "хайлуулах, уусгах",
+        "mn": "уусгах, найруулах",
         "sources": [
             "kangowago"
         ],
@@ -31707,7 +31707,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "独泳する",
         "reading": "どくえいする",
-        "mn": "сэлэх",
+        "mn": "ганцаараа сэлэх",
         "sources": [
             "kangowago"
         ],
@@ -31728,7 +31728,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "特殊な",
         "reading": "とくしゅな",
-        "mn": "ер бусын",
+        "mn": "онцгой, тусгай",
         "sources": [
             "kangowago"
         ],
@@ -31843,7 +31843,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "どちら",
         "reading": "どちら",
-        "mn": "аль тал",
+        "mn": "хаашаа, аль нь",
         "sources": [
             "core"
         ]
@@ -31880,7 +31880,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "どっち",
         "reading": "どっち",
-        "mn": "аль тал",
+        "mn": "хаашаа, аль нь",
         "sources": [
             "core"
         ]
@@ -31967,7 +31967,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "飛び出す",
         "reading": "とびだす",
-        "mn": "гарч ирэх",
+        "mn": "үсрэн гарах",
         "sources": [
             "kangowago"
         ],
@@ -32022,7 +32022,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "止める",
         "reading": "とめる",
-        "mn": "дуусгах",
+        "mn": "зогсоох",
         "sources": [
             "gamewords",
             "kangowago"
@@ -32111,7 +32111,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "取り上げる",
         "reading": "とりあげる",
-        "mn": "сурвалжлах",
+        "mn": "авч хэлэлцэх; хураах",
         "sources": [
             "kangowago"
         ],
@@ -32172,7 +32172,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "取り結ぶ",
         "reading": "とりむすぶ",
-        "mn": "ам өгөх",
+        "mn": "байгуулах (гэрээ); зуучлах",
         "sources": [
             "bridge"
         ],
@@ -32214,7 +32214,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "取る",
         "reading": "とる",
-        "mn": "худалдан авах",
+        "mn": "авах",
         "sources": [
             "kangowago"
         ],
@@ -32226,7 +32226,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "どれ",
         "reading": "どれ",
-        "mn": "алийг нь",
+        "mn": "аль, аль нь",
         "sources": [
             "core"
         ]
@@ -32282,7 +32282,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "亡い",
         "reading": "ない",
-        "mn": "үхсэн",
+        "mn": "нас барсан",
         "sources": [
             "bridge"
         ],
@@ -32320,7 +32320,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "直す",
         "reading": "なおす",
-        "mn": "засварлах",
+        "mn": "засах",
         "sources": [
             "kangowago"
         ],
@@ -32359,7 +32359,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "中",
         "reading": "なか",
-        "mn": "дунд",
+        "mn": "дотор, дунд",
         "sources": [
             "bridge"
         ],
@@ -32396,7 +32396,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "流れる",
         "reading": "ながれる",
-        "mn": "хөвөх, урсах",
+        "mn": "урсах, хөвөх",
         "sources": [
             "kangowago"
         ],
@@ -32497,7 +32497,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "なさる",
         "reading": "なさる",
-        "mn": "соёрхох",
+        "mn": "хийх (хүндэтгэлийн)",
         "sources": [
             "gamewords"
         ],
@@ -32511,7 +32511,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "成し遂げる",
         "reading": "なしとげる",
-        "mn": "амжилтад хүрэх",
+        "mn": "гүйцэлдүүлэх, биелүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -32619,7 +32619,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "並外れた",
         "reading": "なみはずれた",
-        "mn": "онцгой",
+        "mn": "ер бусын",
         "sources": [
             "kangowago"
         ],
@@ -32631,7 +32631,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "舐める",
         "reading": "なめる",
-        "mn": "сорох",
+        "mn": "долоох",
         "sources": [
             "bridge"
         ],
@@ -32657,7 +32657,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "並ぶ",
         "reading": "ならぶ",
-        "mn": "эгнэх",
+        "mn": "жагсах, эгнэх",
         "sources": [
             "core"
         ]
@@ -32673,7 +32673,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "成り行き",
         "reading": "なりゆき",
-        "mn": "үр дүн",
+        "mn": "явц, өрнөл",
         "sources": [
             "kangowago"
         ],
@@ -32693,7 +32693,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "成る",
         "reading": "なる",
-        "mn": "болох, өсөх",
+        "mn": "болох, бүрдэх",
         "sources": [
             "kangowago"
         ],
@@ -32719,7 +32719,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "なるべく",
         "reading": "なるべく",
-        "mn": "боломжтой бол",
+        "mn": "аль болох",
         "sources": [
             "gamewords"
         ],
@@ -32837,7 +32837,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "にぎやか",
         "reading": "にぎやか",
-        "mn": "чимээ шуугиантай",
+        "mn": "хөл хөдөлгөөнтэй, шуугиантай",
         "sources": [
             "core"
         ]
@@ -32845,7 +32845,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "握る",
         "reading": "にぎる",
-        "mn": "барих, ойлгох",
+        "mn": "атгах, барих",
         "sources": [
             "kangowago"
         ],
@@ -32865,7 +32865,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "肉屋",
         "reading": "にくや",
-        "mn": "яргачин",
+        "mn": "махны дэлгүүр",
         "sources": [
             "bridge"
         ],
@@ -33034,7 +33034,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "入門する",
         "reading": "にゅうもんする",
-        "mn": "орох",
+        "mn": "шавь орох",
         "sources": [
             "kangowago"
         ],
@@ -33055,7 +33055,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "に因って",
         "reading": "によって",
-        "mn": "үндсэн дээр",
+        "mn": "-аас болж, -ийн дагуу",
         "sources": [
             "bridge"
         ],
@@ -33104,7 +33104,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "認識する",
         "reading": "にんしきする",
-        "mn": "мэдэх",
+        "mn": "таних, ухаарах",
         "sources": [
             "kangowago"
         ],
@@ -33169,7 +33169,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "温い",
         "reading": "ぬるい",
-        "mn": "дулаахан",
+        "mn": "бүлээн",
         "sources": [
             "core"
         ]
@@ -33222,7 +33222,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ねた",
         "reading": "ねた",
-        "mn": "өгөгдөл",
+        "mn": "сэдэв, материал",
         "sources": [
             "bridge"
         ],
@@ -33255,7 +33255,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "熱",
         "reading": "ねつ",
-        "mn": "халуурал",
+        "mn": "халуун; халуурал",
         "sources": [
             "gamewords"
         ],
@@ -33269,7 +33269,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "熱心",
         "reading": "ねっしん",
-        "mn": "урам зориг",
+        "mn": "идэвх зүтгэлтэй, урам зоригтой",
         "sources": [
             "gamewords"
         ],
@@ -33315,7 +33315,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "眠い",
         "reading": "ねむい",
-        "mn": "нойрмоглох",
+        "mn": "нойр хүрэх, нойрмог",
         "sources": [
             "core"
         ]
@@ -33356,7 +33356,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "練る",
         "reading": "ねる",
-        "mn": "дасгал хийх",
+        "mn": "зуурах; боловсруулах",
         "sources": [
             "kangowago"
         ],
@@ -33368,7 +33368,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "捻挫する",
         "reading": "ねんざする",
-        "mn": "мушгих",
+        "mn": "булгалах, мушгих",
         "sources": [
             "kangowago"
         ],
@@ -33451,7 +33451,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "乗せる",
         "reading": "のせる",
-        "mn": "дээр нь тавих",
+        "mn": "дээр нь тавих; суулгах",
         "sources": [
             "gamewords"
         ],
@@ -33490,7 +33490,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "乗っ取る",
         "reading": "のっとる",
-        "mn": "эзлэх",
+        "mn": "булаан авах, барьцаалах",
         "sources": [
             "bridge"
         ],
@@ -33519,7 +33519,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "伸ばす",
         "reading": "のばす",
-        "mn": "уртасгах",
+        "mn": "сунгах, уртасгах",
         "sources": [
             "kangowago"
         ],
@@ -33551,7 +33551,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "飲み放題",
         "reading": "のみほうだい",
-        "mn": "хязгааргүй ундаа",
+        "mn": "хязгааргүй уух",
         "sources": [
             "everyday"
         ],
@@ -33593,7 +33593,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "乗り換える",
         "reading": "のりかえる",
-        "mn": "шилжих, хөрвүүлэх",
+        "mn": "дамжин суух; шилжих",
         "sources": [
             "kangowago"
         ],
@@ -33676,7 +33676,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "把握する",
         "reading": "はあくする",
-        "mn": "барих, ойлгох",
+        "mn": "ойлгох, хянах",
         "sources": [
             "kangowago"
         ],
@@ -33764,7 +33764,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "灰皿",
         "reading": "はいざら",
-        "mn": "тамхины сав",
+        "mn": "үнсний сав",
         "sources": [
             "core"
         ]
@@ -33786,7 +33786,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "拝借する",
         "reading": "はいしゃくする",
-        "mn": "зээлэх",
+        "mn": "зээлэх (даруу хэлбэр)",
         "sources": [
             "kangowago"
         ],
@@ -33816,7 +33816,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "拝読する",
         "reading": "はいどくする",
-        "mn": "унших",
+        "mn": "унших (даруу хэлбэр)",
         "sources": [
             "kangowago"
         ],
@@ -33840,7 +33840,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "敗北する",
         "reading": "はいぼくする",
-        "mn": "хожигдох",
+        "mn": "ялагдах, хожигдох",
         "sources": [
             "kangowago"
         ],
@@ -33873,7 +33873,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "葉書",
         "reading": "はがき",
-        "mn": "шуудангийн карт",
+        "mn": "ил захидал",
         "sources": [
             "core"
         ]
@@ -33881,7 +33881,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "計る",
         "reading": "はかる",
-        "mn": "дэнслэх",
+        "mn": "хэмжих, жинлэх",
         "sources": [
             "bridge"
         ],
@@ -33914,7 +33914,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "吐き出す",
         "reading": "はきだす",
-        "mn": "бөөлжих",
+        "mn": "нулимж гаргах, бөөлжих",
         "sources": [
             "bridge"
         ],
@@ -33931,7 +33931,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "掃く",
         "reading": "はく",
-        "mn": "цэвэрлэх",
+        "mn": "шүүрдэх",
         "sources": [
             "kangowago"
         ],
@@ -33943,7 +33943,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "剥ぐ",
         "reading": "はぐ",
-        "mn": "хуцах",
+        "mn": "хуулах, ховхлох",
         "sources": [
             "bridge"
         ],
@@ -34122,7 +34122,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "始める",
         "reading": "はじめる",
-        "mn": "эхлэх",
+        "mn": "эхлүүлэх, эхлэх",
         "sources": [
             "gamewords",
             "kangowago"
@@ -34167,7 +34167,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "はず",
         "reading": "はず",
-        "mn": "байх ёстой",
+        "mn": "ёстой",
         "sources": [
             "core"
         ]
@@ -34183,7 +34183,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "恥ずかしい",
         "reading": "はずかしい",
-        "mn": "ичиж буй",
+        "mn": "ичмээр, ичгүүртэй",
         "sources": [
             "gamewords"
         ],
@@ -34234,7 +34234,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "働き手",
         "reading": "はたらきて",
-        "mn": "ажилтан",
+        "mn": "ажилчин, тэжээгч",
         "sources": [
             "kangowago"
         ],
@@ -34267,7 +34267,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "破綻する",
         "reading": "はたんする",
-        "mn": "урагдах",
+        "mn": "нурах, бүтэлгүйтэх",
         "sources": [
             "kangowago"
         ],
@@ -34287,7 +34287,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "蜂",
         "reading": "はち",
-        "mn": "морин зөгий",
+        "mn": "зөгий",
         "sources": [
             "bridge"
         ],
@@ -34314,7 +34314,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "発",
         "reading": "はつ",
-        "mn": "хөдлөх цаг",
+        "mn": "хөдлөх",
         "sources": [
             "gamewords"
         ],
@@ -34370,7 +34370,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "発掘する",
         "reading": "はっくつする",
-        "mn": "ухах",
+        "mn": "малтах, малтлага хийх",
         "sources": [
             "kangowago"
         ],
@@ -34406,7 +34406,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "抜粋する",
         "reading": "ばっすいする",
-        "mn": "сугалж авах",
+        "mn": "түүж авах, ишлэх",
         "sources": [
             "kangowago"
         ],
@@ -34427,7 +34427,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "発生する",
         "reading": "はっせいする",
-        "mn": "тохиолдох",
+        "mn": "үүсэх, гарах",
         "sources": [
             "kangowago"
         ],
@@ -34512,7 +34512,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "話し合う",
         "reading": "はなしあう",
-        "mn": "зөвлөлдөх",
+        "mn": "ярилцах, хэлэлцэх",
         "sources": [
             "kangowago"
         ],
@@ -34560,7 +34560,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "放つ",
         "reading": "はなつ",
-        "mn": "суллах",
+        "mn": "харвах; суллах",
         "sources": [
             "kangowago"
         ],
@@ -34690,7 +34690,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "林",
         "reading": "はやし",
-        "mn": "ой мод",
+        "mn": "төгөл, ой",
         "sources": [
             "core"
         ]
@@ -34698,7 +34698,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "早め",
         "reading": "はやめ",
-        "mn": "эрт",
+        "mn": "эртхэн",
         "sources": [
             "bridge"
         ],
@@ -34719,7 +34719,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "腹減り",
         "reading": "はらへり",
-        "mn": "өлсгөлөн",
+        "mn": "өлсөх",
         "sources": [
             "kangowago"
         ],
@@ -34760,7 +34760,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "貼る",
         "reading": "はる",
-        "mn": "наах",
+        "mn": "наах; татах",
         "sources": [
             "core"
         ]
@@ -34792,7 +34792,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "晩",
         "reading": "ばん",
-        "mn": "шөнө",
+        "mn": "орой, шөнө",
         "sources": [
             "bridge"
         ],
@@ -34910,7 +34910,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "パン屋",
         "reading": "パンや",
-        "mn": "бэйкери",
+        "mn": "талхны дэлгүүр",
         "sources": [
             "bridge"
         ],
@@ -34939,7 +34939,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "日",
         "reading": "ひ",
-        "mn": "хоног",
+        "mn": "өдөр; нар",
         "sources": [
             "gamewords",
             "bridge",
@@ -35018,7 +35018,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "引き受ける",
         "reading": "ひきうける",
-        "mn": "зөвшөөрч хүлээх",
+        "mn": "хүлээж авах, хариуцах",
         "sources": [
             "kangowago"
         ],
@@ -35042,7 +35042,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "引き返す",
         "reading": "ひきかえす",
-        "mn": "эгэх",
+        "mn": "буцах",
         "sources": [
             "bridge"
         ],
@@ -35085,7 +35085,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "引き離す",
         "reading": "ひきはなす",
-        "mn": "салах",
+        "mn": "салгах",
         "sources": [
             "bridge"
         ],
@@ -35094,7 +35094,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "引く",
         "reading": "ひく",
-        "mn": "хасах",
+        "mn": "татах",
         "sources": [
             "bridge"
         ],
@@ -35120,7 +35120,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "低い",
         "reading": "ひくい",
-        "mn": "намхан",
+        "mn": "намхан, нам",
         "sources": [
             "core"
         ]
@@ -35166,7 +35166,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "膝を折る",
         "reading": "ひざをおる",
-        "mn": "сөгдөх",
+        "mn": "өвдөг сөхрөх",
         "sources": [
             "bridge"
         ],
@@ -35189,7 +35189,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "微小な",
         "reading": "びしょうな",
-        "mn": "жижигхэн",
+        "mn": "өчүүхэн жижиг",
         "sources": [
             "kangowago"
         ],
@@ -35329,7 +35329,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ひどい",
         "reading": "ひどい",
-        "mn": "муу чанартай",
+        "mn": "аймшигтай, хэрцгий",
         "sources": [
             "kangowago"
         ],
@@ -35365,7 +35365,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "一つ",
         "reading": "ひとつ",
-        "mn": "нэг зүйл",
+        "mn": "нэг, нэг зүйл",
         "sources": [
             "core"
         ]
@@ -35381,7 +35381,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "一人",
         "reading": "ひとり",
-        "mn": "ганц хүн",
+        "mn": "нэг хүн, ганцаараа",
         "sources": [
             "core"
         ]
@@ -35401,7 +35401,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "腓腹",
         "reading": "ひふく",
-        "mn": "хөлийн булчин",
+        "mn": "шилбэний булчин",
         "sources": [
             "bridge"
         ],
@@ -35474,7 +35474,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "飛躍する",
         "reading": "ひやくする",
-        "mn": "үсрэх",
+        "mn": "үсрэнгүй хөгжих",
         "sources": [
             "kangowago"
         ],
@@ -35530,7 +35530,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "表示",
         "reading": "ひょうじ",
-        "mn": "харуулах",
+        "mn": "заалт, харуулах",
         "sources": [
             "everyday"
         ],
@@ -35551,7 +35551,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "漂流する",
         "reading": "ひょうりゅうする",
-        "mn": "хөвөх",
+        "mn": "урсгалаар хөвөх",
         "sources": [
             "kangowago"
         ],
@@ -35618,7 +35618,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ビル",
         "reading": "ビル",
-        "mn": "барилга",
+        "mn": "өндөр барилга",
         "sources": [
             "gamewords"
         ],
@@ -35680,7 +35680,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "卑劣漢",
         "reading": "ひれつかん",
-        "mn": "өсгий",
+        "mn": "жудаггүй амьтан",
         "sources": [
             "bridge"
         ],
@@ -35764,7 +35764,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "火を通す",
         "reading": "ひをとおす",
-        "mn": "хоол хийх",
+        "mn": "болгох, чанах",
         "sources": [
             "bridge"
         ],
@@ -35807,7 +35807,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "封鎖する",
         "reading": "ふうさする",
-        "mn": "хаах, бөглөх",
+        "mn": "хаах, бүслэх",
         "sources": [
             "kangowago"
         ],
@@ -35819,7 +35819,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "封じる",
         "reading": "ふうじる",
-        "mn": "хаах, бөглөх",
+        "mn": "битүүмжлэх",
         "sources": [
             "kangowago"
         ],
@@ -35859,7 +35859,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "笛",
         "reading": "ふえ",
-        "mn": "цуур",
+        "mn": "лимбэ",
         "sources": [
             "bridge"
         ],
@@ -35919,7 +35919,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "負荷する",
         "reading": "ふかする",
-        "mn": "үүрэх",
+        "mn": "үүрэх; ачаалал",
         "sources": [
             "kangowago"
         ],
@@ -36018,7 +36018,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "服従する",
         "reading": "ふくじゅうする",
-        "mn": "дуулгавартай байх",
+        "mn": "захирагдах",
         "sources": [
             "kangowago"
         ],
@@ -36125,7 +36125,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "腐食する",
         "reading": "ふしょくする",
-        "mn": "ялзрах",
+        "mn": "ялзрах, зэврэх",
         "sources": [
             "kangowago"
         ],
@@ -36137,7 +36137,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "不正確な",
         "reading": "ふせいかくな",
-        "mn": "буруу, нарийвчлалгүй",
+        "mn": "нарийн бус, буруу",
         "sources": [
             "kangowago"
         ],
@@ -36149,7 +36149,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "不誠実な",
         "reading": "ふせいじつな",
-        "mn": "хуурамч, зальтай",
+        "mn": "шударга бус, чин сэтгэлгүй",
         "sources": [
             "kangowago"
         ],
@@ -36161,7 +36161,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "防ぐ",
         "reading": "ふせぐ",
-        "mn": "хамгаалж тэмцэх",
+        "mn": "хамгаалах, урьдчилан сэргийлэх",
         "sources": [
             "kangowago"
         ],
@@ -36173,7 +36173,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "札",
         "reading": "ふだ",
-        "mn": "хөзөр",
+        "mn": "шошго, тэмдэгт",
         "sources": [
             "bridge"
         ],
@@ -36206,7 +36206,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "負担する",
         "reading": "ふたんする",
-        "mn": "үүрэх",
+        "mn": "үүрэх, даах",
         "sources": [
             "kangowago"
         ],
@@ -36296,7 +36296,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "沸騰する",
         "reading": "ふっとうする",
-        "mn": "буцалгах",
+        "mn": "буцлах",
         "sources": [
             "kangowago"
         ],
@@ -36361,7 +36361,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "葡萄",
         "reading": "ぶどう",
-        "mn": "үзэм",
+        "mn": "усан үзэм",
         "sources": [
             "bridge"
         ],
@@ -36378,7 +36378,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "布団",
         "reading": "ふとん",
-        "mn": "ор (футон)",
+        "mn": "футон, гудас хөнжил",
         "sources": [
             "gamewords"
         ],
@@ -36442,7 +36442,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "振り",
         "reading": "ふり",
-        "mn": "долгион",
+        "mn": "савалт, далайлт",
         "sources": [
             "bridge"
         ],
@@ -36451,7 +36451,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "振り返る",
         "reading": "ふりかえる",
-        "mn": "эргэцүүлэх",
+        "mn": "эргэж харах, эргэн дурсах",
         "sources": [
             "kangowago"
         ],
@@ -36483,7 +36483,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "振る",
         "reading": "ふる",
-        "mn": "савлах",
+        "mn": "даллах, савлах",
         "sources": [
             "kangowago"
         ],
@@ -36503,7 +36503,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "古臭い",
         "reading": "ふるくさい",
-        "mn": "хуучин, сонирхолгүй болсон",
+        "mn": "хоцрогдсон, хуучинсаг",
         "sources": [
             "kangowago"
         ],
@@ -36515,7 +36515,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "触れ合う",
         "reading": "ふれあう",
-        "mn": "хүрэлцэх",
+        "mn": "шүргэлцэх, харилцах",
         "sources": [
             "kangowago"
         ],
@@ -36535,7 +36535,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "触れる",
         "reading": "ふれる",
-        "mn": "хүрэх, холбоо барих",
+        "mn": "хүрэх, хөндөх",
         "sources": [
             "kangowago"
         ],
@@ -36563,7 +36563,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "分割する",
         "reading": "ぶんかつする",
-        "mn": "хуваагдах",
+        "mn": "хуваах",
         "sources": [
             "kangowago"
         ],
@@ -36599,7 +36599,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "文章",
         "reading": "ぶんしょう",
-        "mn": "өгүүлбэр, бичвэр",
+        "mn": "бичвэр",
         "sources": [
             "core"
         ]
@@ -36607,7 +36607,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "憤然",
         "reading": "ふんぜん",
-        "mn": "ууртай",
+        "mn": "уурласан, хилэгнэсэн",
         "sources": [
             "bridge"
         ],
@@ -36628,7 +36628,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "分別",
         "reading": "ぶんべつ",
-        "mn": "хогоо ялгах",
+        "mn": "ангилах, ялгах",
         "sources": [
             "everyday"
         ],
@@ -36704,7 +36704,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "下手",
         "reading": "へた",
-        "mn": "муу чадвартай",
+        "mn": "муу, чадваргүй",
         "sources": [
             "core"
         ]
@@ -36712,7 +36712,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "隔てる",
         "reading": "へだてる",
-        "mn": "хуваах",
+        "mn": "тусгаарлах",
         "sources": [
             "bridge"
         ],
@@ -36721,7 +36721,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "別",
         "reading": "べつ",
-        "mn": "ялгаа",
+        "mn": "өөр, тусдаа",
         "sources": [
             "gamewords"
         ],
@@ -36769,7 +36769,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "経る",
         "reading": "へる",
-        "mn": "дамжих",
+        "mn": "өнгөрөх, дамжих",
         "sources": [
             "kangowago"
         ],
@@ -36869,7 +36869,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "弁護士",
         "reading": "べんごし",
-        "mn": "хуульч",
+        "mn": "өмгөөлөгч",
         "sources": [
             "bridge"
         ],
@@ -36886,7 +36886,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "弁じる",
         "reading": "べんじる",
-        "mn": "маргах",
+        "mn": "ярих, мэтгэх",
         "sources": [
             "bridge"
         ],
@@ -36939,7 +36939,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "貿易",
         "reading": "ぼうえき",
-        "mn": "худалдаа",
+        "mn": "гадаад худалдаа",
         "sources": [
             "core"
         ]
@@ -36971,7 +36971,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "防御する",
         "reading": "ぼうぎょする",
-        "mn": "хамгаалж тэмцэх",
+        "mn": "хамгаалах",
         "sources": [
             "kangowago"
         ],
@@ -36983,7 +36983,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "冒険する",
         "reading": "ぼうけんする",
-        "mn": "эрсдэлд орох",
+        "mn": "адал явдалд орох",
         "sources": [
             "kangowago"
         ],
@@ -37032,7 +37032,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "放置する",
         "reading": "ほうちする",
-        "mn": "орхигдуулах, тоохгүй орхих",
+        "mn": "орхигдуулах",
         "sources": [
             "kangowago"
         ],
@@ -37080,7 +37080,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "葬る",
         "reading": "ほうむる",
-        "mn": "булшлах",
+        "mn": "оршуулах",
         "sources": [
             "bridge",
             "kangowago"
@@ -37106,7 +37106,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "坊や",
         "reading": "ぼうや",
-        "mn": "хөвгүүн",
+        "mn": "бяцхан хүү",
         "sources": [
             "bridge"
         ],
@@ -37135,7 +37135,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "放る",
         "reading": "ほうる",
-        "mn": "орхигдуулах, тоохгүй орхих",
+        "mn": "шидэх, хаях",
         "sources": [
             "kangowago"
         ],
@@ -37155,7 +37155,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "捕獲する",
         "reading": "ほかくする",
-        "mn": "барих, эзлэх",
+        "mn": "барих, олзлох",
         "sources": [
             "kangowago"
         ],
@@ -37181,7 +37181,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "牧人",
         "reading": "ぼくじん",
-        "mn": "хоньчин",
+        "mn": "малчин",
         "sources": [
             "bridge"
         ],
@@ -37248,7 +37248,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "菩薩",
         "reading": "ぼさつ",
-        "mn": "бодисадва",
+        "mn": "бодьсадва",
         "sources": [
             "bridge"
         ],
@@ -37353,7 +37353,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "程",
         "reading": "ほど",
-        "mn": "хэмжээ, орчим",
+        "mn": "хэмжээ, хэр",
         "sources": [
             "core"
         ]
@@ -37532,7 +37532,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "埋蔵する",
         "reading": "まいぞうする",
-        "mn": "оршуулах, булах",
+        "mn": "булах (газарт)",
         "sources": [
             "kangowago"
         ],
@@ -37608,7 +37608,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "曲る",
         "reading": "まがる",
-        "mn": "эргэх",
+        "mn": "эргэх, муруйх",
         "sources": [
             "core"
         ]
@@ -37634,7 +37634,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "負ける",
         "reading": "まける",
-        "mn": "хожигдох",
+        "mn": "ялагдах, хожигдох",
         "sources": [
             "kangowago"
         ],
@@ -37670,7 +37670,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "孫息子",
         "reading": "まごむすこ",
-        "mn": "ач",
+        "mn": "ач, зээ хүү",
         "sources": [
             "bridge"
         ],
@@ -37711,7 +37711,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "まじめな",
         "reading": "まじめな",
-        "mn": "чин сэтгэлтэй",
+        "mn": "хичээнгүй, нухацтай",
         "sources": [
             "kangowago"
         ],
@@ -37771,7 +37771,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "股",
         "reading": "また",
-        "mn": "гуя",
+        "mn": "гуяны салаа, ац",
         "sources": [
             "bridge"
         ],
@@ -37824,7 +37824,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "間違った",
         "reading": "まちがった",
-        "mn": "буруу, нарийвчлалгүй",
+        "mn": "буруу",
         "sources": [
             "kangowago"
         ],
@@ -37922,7 +37922,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "間に合う",
         "reading": "まにあう",
-        "mn": "хугацаанд багтах",
+        "mn": "амжих",
         "sources": [
             "core"
         ]
@@ -37997,7 +37997,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "回す",
         "reading": "まわす",
-        "mn": "эрчлэх",
+        "mn": "эргүүлэх",
         "sources": [
             "bridge",
             "kangowago"
@@ -38031,7 +38031,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "万",
         "reading": "まん",
-        "mn": "түм",
+        "mn": "түм, арван мянга",
         "sources": [
             "bridge"
         ],
@@ -38049,7 +38049,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "漫画",
         "reading": "まんが",
-        "mn": "комик, зурагт үлгэр",
+        "mn": "манга, зурагт үлгэр",
         "sources": [
             "core"
         ]
@@ -38086,7 +38086,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "万年筆",
         "reading": "まんねんひつ",
-        "mn": "мөнгөн үзэг",
+        "mn": "бэхэн үзэг",
         "sources": [
             "core"
         ]
@@ -38175,7 +38175,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "巫女",
         "reading": "みこ",
-        "mn": "удган",
+        "mn": "мико; удган",
         "sources": [
             "bridge"
         ],
@@ -38208,7 +38208,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "水たまり",
         "reading": "みずたまり",
-        "mn": "шавхай",
+        "mn": "шалбааг",
         "sources": [
             "bridge"
         ],
@@ -38298,7 +38298,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "見つける",
         "reading": "みつける",
-        "mn": "нээх, олж мэдэх",
+        "mn": "олох, олж харах",
         "sources": [
             "kangowago"
         ],
@@ -38508,7 +38508,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "麦",
         "reading": "むぎ",
-        "mn": "арвай",
+        "mn": "буудай, арвай",
         "sources": [
             "bridge"
         ],
@@ -38525,7 +38525,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "虫",
         "reading": "むし",
-        "mn": "шавьж",
+        "mn": "шавж",
         "sources": [
             "core"
         ]
@@ -38551,7 +38551,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "難しい",
         "reading": "むずかしい",
-        "mn": "хэцүү",
+        "mn": "хэцүү, хүнд",
         "sources": [
             "kangowago"
         ],
@@ -38786,7 +38786,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "巡る",
         "reading": "めぐる",
-        "mn": "эргэлдэх",
+        "mn": "тойрох, эргэх",
         "sources": [
             "kangowago"
         ],
@@ -38798,7 +38798,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "召し上がる",
         "reading": "めしあがる",
-        "mn": "идэх, уух (хүндэтгэлийн)",
+        "mn": "зооглох (хүндэтгэлийн)",
         "sources": [
             "core"
         ]
@@ -38853,7 +38853,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "麺棒",
         "reading": "めんぼう",
-        "mn": "ганжин",
+        "mn": "гурилын мод",
         "sources": [
             "bridge"
         ],
@@ -38862,7 +38862,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "も",
         "reading": "も",
-        "mn": "ч",
+        "mn": "ч, бас",
         "sources": [
             "bridge"
         ],
@@ -39005,7 +39005,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "もし",
         "reading": "もし",
-        "mn": "бол",
+        "mn": "хэрэв",
         "sources": [
             "gamewords"
         ],
@@ -39019,7 +39019,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "もしもし",
         "reading": "もしもし",
-        "mn": "алло",
+        "mn": "байна уу (утсаар)",
         "sources": [
             "core"
         ]
@@ -39050,7 +39050,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "持つ",
         "reading": "もつ",
-        "mn": "эзэмших, барих",
+        "mn": "барих; эзэмших",
         "sources": [
             "kangowago"
         ],
@@ -39199,7 +39199,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "問題",
         "reading": "もんだい",
-        "mn": "асуудал",
+        "mn": "асуудал; асуулт",
         "sources": [
             "core"
         ]
@@ -39224,7 +39224,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "焼く",
         "reading": "やく",
-        "mn": "жигнэх",
+        "mn": "шарах, шатаах",
         "sources": [
             "gamewords",
             "kangowago"
@@ -39287,7 +39287,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "焼ける",
         "reading": "やける",
-        "mn": "шатах",
+        "mn": "шатах; шарагдах",
         "sources": [
             "core"
         ]
@@ -39323,7 +39323,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "養う",
         "reading": "やしなう",
-        "mn": "тэжээн өсгөх",
+        "mn": "тэжээх, өсгөх",
         "sources": [
             "kangowago"
         ],
@@ -39335,7 +39335,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "安い",
         "reading": "やすい",
-        "mn": "хямд төсөр",
+        "mn": "хямд",
         "sources": [
             "bridge",
             "kangowago"
@@ -39357,7 +39357,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "休む",
         "reading": "やすむ",
-        "mn": "тасалах",
+        "mn": "амрах; чөлөө авах",
         "sources": [
             "kangowago"
         ],
@@ -39460,7 +39460,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "やはり",
         "reading": "やはり",
-        "mn": "гэсэн ч, бодсоноороо",
+        "mn": "бодсоноор, эцсийн эцэст",
         "sources": [
             "core"
         ]
@@ -39468,7 +39468,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "破る",
         "reading": "やぶる",
-        "mn": "цуцлах, устгах",
+        "mn": "урах; зөрчих",
         "sources": [
             "kangowago"
         ],
@@ -39506,7 +39506,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "闇雲",
         "reading": "やみくも",
-        "mn": "сохор",
+        "mn": "бодлогогүй, хамаагүй",
         "sources": [
             "bridge"
         ],
@@ -39549,7 +39549,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "遣る",
         "reading": "やる",
-        "mn": "томилон явуулах",
+        "mn": "явуулах; өгөх",
         "sources": [
             "kangowago"
         ],
@@ -39605,7 +39605,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "有塩",
         "reading": "ゆうえん",
-        "mn": "дарсан",
+        "mn": "давстай",
         "sources": [
             "bridge"
         ],
@@ -39741,7 +39741,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "愉快な",
         "reading": "ゆかいな",
-        "mn": "тааламжтай",
+        "mn": "хөгжилтэй, таатай",
         "sources": [
             "kangowago"
         ],
@@ -39794,7 +39794,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "譲る",
         "reading": "ゆずる",
-        "mn": "буулт хийх",
+        "mn": "тавьж өгөх, шилжүүлэх",
         "sources": [
             "kangowago"
         ],
@@ -39868,7 +39868,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "許す",
         "reading": "ゆるす",
-        "mn": "зөвшөөрөх",
+        "mn": "зөвшөөрөх; уучлах",
         "sources": [
             "kangowago"
         ],
@@ -39880,7 +39880,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "揺れる",
         "reading": "ゆれる",
-        "mn": "чичрэх",
+        "mn": "савлах, найгах",
         "sources": [
             "gamewords"
         ],
@@ -39964,7 +39964,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "溶解する",
         "reading": "ようかいする",
-        "mn": "хайлуулах",
+        "mn": "хайлах, уусах",
         "sources": [
             "kangowago"
         ],
@@ -39999,7 +39999,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "様子",
         "reading": "ようす",
-        "mn": "нөхцөл байдал",
+        "mn": "байдал, төрх",
         "sources": [
             "kangowago"
         ],
@@ -40043,7 +40043,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "与格",
         "reading": "よかく",
-        "mn": "өгөхийн тийн ялгал",
+        "mn": "өгөх оршихын тийн ялгал",
         "sources": [
             "bridge"
         ],
@@ -40060,7 +40060,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "翌日",
         "reading": "よくじつ",
-        "mn": "дараа өдөр",
+        "mn": "дараагийн өдөр",
         "sources": [
             "kangowago"
         ],
@@ -40072,7 +40072,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "良くする",
         "reading": "よくする",
-        "mn": "сайжрах",
+        "mn": "сайжруулах",
         "sources": [
             "kangowago"
         ],
@@ -40096,7 +40096,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "横",
         "reading": "よこ",
-        "mn": "хажуу тал",
+        "mn": "хажуу; хөндлөн",
         "sources": [
             "core"
         ]
@@ -40253,7 +40253,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "寄る",
         "reading": "よる",
-        "mn": "дайрч орох",
+        "mn": "ойртох; дайрч орох",
         "sources": [
             "gamewords"
         ],
@@ -40307,7 +40307,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "よろしい",
         "reading": "よろしい",
-        "mn": "болно (хүндэтгэлийн)",
+        "mn": "болно, зүгээр",
         "sources": [
             "core"
         ]
@@ -40352,7 +40352,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "来訪する",
         "reading": "らいほうする",
-        "mn": "ирэх",
+        "mn": "зочлон ирэх",
         "sources": [
             "kangowago"
         ],
@@ -40384,7 +40384,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ラジオカセ",
         "reading": "ラジオカセ",
-        "mn": "радио кассет",
+        "mn": "радио магнитофон",
         "sources": [
             "core"
         ]
@@ -40477,7 +40477,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "流出する",
         "reading": "りゅうしゅつする",
-        "mn": "урсгах",
+        "mn": "урсан гарах, алдагдах",
         "sources": [
             "kangowago"
         ],
@@ -40627,7 +40627,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "累積分布関数",
         "reading": "るいせきぶんぷかんすう",
-        "mn": "тархалтын функц",
+        "mn": "хуримтлагдсан тархалтын функц",
         "sources": [
             "bridge"
         ],
@@ -40636,7 +40636,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "瘰癧",
         "reading": "るいれき",
-        "mn": "булаг өвчин",
+        "mn": "булчирхайн сүрьеэ",
         "sources": [
             "bridge"
         ],
@@ -40722,7 +40722,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "冷房",
         "reading": "れいぼう",
-        "mn": "агааржуулагч",
+        "mn": "агааржуулалт, хөргөлт",
         "sources": [
             "core"
         ]
@@ -40750,7 +40750,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "レコード",
         "reading": "レコード",
-        "mn": "дуу бичлэг",
+        "mn": "пянз; дээд амжилт",
         "sources": [
             "core"
         ]
@@ -40758,7 +40758,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "レジ",
         "reading": "レジ",
-        "mn": "кассын машин",
+        "mn": "касс",
         "sources": [
             "core"
         ]
@@ -40815,7 +40815,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "連係する",
         "reading": "れんけいする",
-        "mn": "холбох",
+        "mn": "уялдах, холбогдох",
         "sources": [
             "kangowago"
         ],
@@ -40882,7 +40882,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "廊下",
         "reading": "ろうか",
-        "mn": "дамжлага",
+        "mn": "коридор, хонгил",
         "sources": [
             "core"
         ]
@@ -40935,7 +40935,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "ローマ字",
         "reading": "ローマじ",
-        "mn": "латин цагаан толгой",
+        "mn": "латин үсэг",
         "sources": [
             "bridge"
         ],
@@ -40968,7 +40968,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "我が",
         "reading": "わが",
-        "mn": "адал",
+        "mn": "миний, манай",
         "sources": [
             "bridge"
         ],
@@ -40993,7 +40993,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "分からん",
         "reading": "わからん",
-        "mn": "би ойлгохгүй байна",
+        "mn": "мэдэхгүй, ойлгохгүй байна",
         "sources": [
             "bridge"
         ],
@@ -41022,7 +41022,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "脇",
         "reading": "わき",
-        "mn": "суга",
+        "mn": "суга; хажууд",
         "sources": [
             "bridge"
         ],
@@ -41079,7 +41079,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "分ける",
         "reading": "わける",
-        "mn": "хуваарилах",
+        "mn": "хуваах",
         "sources": [
             "kangowago"
         ],
@@ -41156,7 +41156,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "渡る",
         "reading": "わたる",
-        "mn": "гаталах",
+        "mn": "гатлах",
         "sources": [
             "kangowago"
         ],
@@ -41213,7 +41213,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "割合",
         "reading": "わりあい",
-        "mn": "харьцаа",
+        "mn": "харьцаа, хувь",
         "sources": [
             "core"
         ]
@@ -41247,7 +41247,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "割れる",
         "reading": "われる",
-        "mn": "хуваагдах",
+        "mn": "хагарах; хуваагдах",
         "sources": [
             "kangowago"
         ],
@@ -41259,7 +41259,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "湾曲する",
         "reading": "わんきょくする",
-        "mn": "нугалах",
+        "mn": "муруйх",
         "sources": [
             "kangowago"
         ],

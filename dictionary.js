@@ -242,9 +242,75 @@ function matchesReading(reading, q) {
 function matchesMnjpSearch(entry, q) {
     if (!q) return true;
     q = q.toLowerCase();
-    return entry.mn.toLowerCase().includes(q) || entry.jp.includes(q) || entry.reading.includes(q) ||
-        (entry.glosses && entry.glosses.toLowerCase().includes(q)) || matchesReading(entry.reading, q) ||
-        formMatch(entry, q) > 0;
+    return entry.jp.includes(q) || entry.reading.includes(q) || meaningsOf(entry).blob.includes(q) ||
+        matchesReading(entry.reading, q) || formMatch(entry, q) > 0;
+}
+
+// ---------------------------------------------------------------------------
+// Meanings (mnjp-senses.js: [part of speech, Mongolian, English, usage tags] per meaning)
+//
+// A word is found by any of its meanings in either language, and the row says which other
+// meanings it has -- starting with the one that was searched for, so a result never looks
+// unrelated to the query that found it.
+// ---------------------------------------------------------------------------
+const bareTerm = s => s.toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/^to /, '').trim();
+const meaningCache = new Map();
+function meaningsOf(entry) {
+    let rec = meaningCache.get(entry);
+    if (rec) return rec;
+    const senses = (MNJP_SENSES[entry.jp] || []).map(([pos, mn, en, tags]) =>
+        ({ pos, mn: mn.split('; '), en: en.split('; '), tags: tags ? tags.split(' ') : [] }));
+    const head = entry.mn.split(/[;,] ?/).map(bareTerm).filter(Boolean);
+    const first = senses.length ? senses[0].mn.map(bareTerm) : [];
+    const mnAll = senses.flatMap(s => s.mn.map(bareTerm));
+    rec = {
+        senses, head,
+        first: new Set(first),
+        all: new Set([...mnAll, ...senses.flatMap(s => s.en.map(bareTerm))]),
+        // a leading bar on every term, so "|${q}" asks whether one STARTS with the query
+        blob: '|' + [entry.mn, ...senses.flatMap(s => [...s.mn, ...s.en]), entry.glosses || ''].join('|').toLowerCase(),
+        headCovered: head.every(h => mnAll.includes(h)),
+    };
+    meaningCache.set(entry, rec);
+    return rec;
+}
+
+// The row's second line: up to four meanings its headline does not already say, one per sense
+// before a second from any, with the searched one first.
+function otherMeanings(entry, q) {
+    const { senses, head } = meaningsOf(entry);
+    const seen = new Set(head), picked = [];
+    const take = t => { const k = bareTerm(t); if (k && !seen.has(k)) { seen.add(k); picked.push(t); } };
+    const ql = (q || '').toLowerCase();
+    if (ql) {
+        const terms = senses.flatMap(s => s.mn);
+        const hit = terms.find(t => bareTerm(t) === ql) || terms.find(t => t.toLowerCase().startsWith(ql)) || terms.find(t => t.toLowerCase().includes(ql));
+        if (hit) take(hit);
+        else {                                              // found by its English
+            const s = senses.find(x => x.en.some(t => bareTerm(t) === ql)) || senses.find(x => x.en.some(t => t.toLowerCase().includes(ql)));
+            if (s) take(s.mn[0]);
+        }
+    }
+    const deepest = Math.max(0, ...senses.map(s => s.mn.length));
+    for (let depth = 0; depth < deepest; depth++) senses.forEach(s => { if (s.mn[depth]) take(s.mn[depth]); });
+    return picked.slice(0, 4).map(t => t.replace(/\s*\([^)]*\)/g, '').trim());    // the notes in brackets are for the panel
+}
+
+// The numbered list in the panel. The part of speech is printed where it changes, not on every
+// line, and a word with one meaning has no number.
+function meaningsHtml(entry) {
+    const { senses } = meaningsOf(entry);
+    if (!senses.length) return entry.glosses ? `<p class="ms-en" lang="en">${escapeHtml(entry.glosses)}</p>` : '';
+    let pos = '';
+    const items = senses.map(s => {
+        const newPos = s.pos && s.pos !== pos;
+        if (newPos) pos = s.pos;
+        const note = [newPos ? window.t('dict.pos.' + s.pos) : '', ...s.tags.map(k => window.t('dict.use.' + k))].filter(Boolean);
+        return `<li>${note.length ? `<span class="ms-note">${escapeHtml(note.join(' · '))}</span>` : ''}
+            <span class="ms-mn" lang="mn">${escapeHtml(s.mn.join(', '))}</span>
+            <span class="ms-en" lang="en">${escapeHtml(s.en.join('; '))}</span></li>`;
+    });
+    return `<ol class="ms-list${senses.length === 1 ? ' is-single' : ''}" aria-label="${escapeHtml(window.t('dict.meanings'))}">${items.join('')}</ol>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -433,7 +499,6 @@ function buildMnjpDetail(entry) {
     const sourceTags = entry.sources
         .map(s => `<span class="mnjp-source-tag${entry.sources.length > 1 ? ' confirmed' : ''}">${escapeHtml(window.t(SOURCE_LABEL_KEY[s]))}</span>`)
         .join('');
-    const glossesHtml = entry.glosses ? `<p class="mnjp-glosses">${escapeHtml(entry.glosses)}</p>` : '';
     let exampleHtml = '';
     if (entry.example) {
         const mnText = (window.siteLang() === 'mn') ? entry.example.enMn : entry.example.en;
@@ -447,10 +512,10 @@ function buildMnjpDetail(entry) {
     }
     return `<div class="dict-detail-head">
             <span class="dd-jp">${furigana(entry.jp, entry.reading)}</span>
-            <span class="dd-mn">${escapeHtml(entry.mn)}</span>
+            ${meaningsOf(entry).senses.length && meaningsOf(entry).headCovered ? '' : `<span class="dd-mn">${escapeHtml(entry.mn)}</span>`}
             ${jlptChipHtml(entry)}
         </div>
-        ${glossesHtml}
+        ${meaningsHtml(entry)}
         ${kanjiCardsHtml(entry.jp)}
         ${verbFormsHtml(entry)}
         ${exampleHtml}
@@ -748,6 +813,7 @@ function renderMnjpEntry(entry) {
     const card = document.createElement('div');
     card.className = 'mnjp-entry';
     card.dataset.jp = entry.jp;
+    const others = otherMeanings(entry, mnjpQuery);
     // The badges are a sibling of the row button, never inside it: a link cannot live in a
     // button. The chevron is gone with the inline expansion -- the row no longer opens
     // anything underneath itself, it PICKS, and `aria-current` is what says which one is live.
@@ -757,6 +823,7 @@ function renderMnjpEntry(entry) {
                 <span class="mnjp-side mn">
                     <span class="label">Монгол</span>
                     <span class="term">${escapeHtml(entry.mn)}</span>
+                    ${others.length ? `<span class="mnjp-more">${escapeHtml(others.join(', '))}</span>` : ''}
                 </span>
                 <span class="mnjp-bridge" aria-hidden="true">=</span>
                 <span class="mnjp-side jp">
@@ -820,7 +887,14 @@ function renderMnjpList() {
     // ones actually worth showing, not just whichever sorted first.
     const q = mnjpQuery.toLowerCase();
     const t = typedReadingKey(q), tk = t && (typeof t === 'string' ? t : t.key);
-    const rank = e => (e.jp === mnjpQuery || e.mn.toLowerCase() === q) ? 0 : tk && readingKeyOf(e.reading) === tk ? 1 : formMatch(e, q) === 2 ? 1 : 2;
+    // Then the query as a whole meaning (the first sense before a later one or the English), then
+    // as the start of one, and last as letters inside some other word.
+    const rank = e => {
+        const m = meaningsOf(e);
+        if (e.jp === mnjpQuery || e.mn.toLowerCase() === q || m.head.includes(q)) return 0;
+        if ((tk && readingKeyOf(e.reading) === tk) || formMatch(e, q) === 2 || m.first.has(q)) return 1;
+        return m.all.has(q) ? 2 : m.blob.includes('|' + q) ? 3 : 4;
+    };
     const ranks = new Map(filtered.map(e => [e, rank(e)]));
     const ranked = filtered.slice().sort((a, b) => ranks.get(a) - ranks.get(b));
     const shown = ranked.slice(0, MNJP_RENDER_CAP);

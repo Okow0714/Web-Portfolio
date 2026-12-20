@@ -496,6 +496,27 @@ body:has(.dictionary-main) {
     margin: 16px 0 8px;
 }
 
+/* ---- meanings (mnjp-senses.js) ------------------------------------------------------------ */
+.ms-list { list-style: none; counter-reset: ms; margin: 12px 0 0; padding: 0; }
+.ms-list li { counter-increment: ms; position: relative; padding-left: 26px; }
+.ms-list li + li { margin-top: 10px; }
+.ms-list li::before {
+    content: counter(ms);
+    position: absolute;
+    left: 0;
+    font-size: var(--fs-14);
+    line-height: 1.5rem;
+    font-weight: 650;
+    color: var(--ink-faint);
+}
+/* the number belongs to the translation, so it sits beside it and not beside the note above */
+.ms-list li:has(.ms-note)::before { top: 18px; }
+.ms-list.is-single li { padding-left: 0; }
+.ms-list.is-single li::before { content: none; }
+.ms-note { display: block; font-size: var(--fs-12); line-height: 18px; color: var(--ink-faint); }
+.ms-mn { display: block; font-size: var(--fs-16); line-height: 1.5rem; font-weight: 600; color: var(--khukh); overflow-wrap: anywhere; }
+.ms-en { display: block; font-size: var(--fs-14); line-height: 1.45; color: var(--ink-soft); overflow-wrap: anywhere; }
+
 /* ---- verb forms (verb-forms.js) ---------------------------------------------------------- */
 .vf-group { margin: -4px 0 6px; font-size: var(--fs-14); color: var(--ink-soft); }
 
@@ -910,6 +931,16 @@ body:has(.dictionary-main) {
 .mnjp-side.jp .term { color: var(--ink); font-family: var(--font-jp); }
 .mnjp-side .term rt { font-size: 0.5rem; color: var(--ink-soft); font-family: 'IBM Plex Sans', sans-serif; }
 
+/* The word's other meanings, one line. The whole list is in the panel. */
+.mnjp-more {
+    font-size: var(--fs-14);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .mnjp-bridge { color: var(--ink-faint); font-size: var(--fs-18); }
 
 /* The picked row. It is marked with its own edge and a left bar rather than a fill: a filled
@@ -931,8 +962,6 @@ body:has(.dictionary-main) {
 }
 
 .mnjp-source-tag.confirmed { background: var(--good-tint); color: var(--good); }
-
-.mnjp-glosses { font-size: var(--fs-14); color: var(--ink-soft); margin: 0 0 10px; line-height: 1.5; }
 
 .mnjp-example {
     background: var(--sumi-tint);

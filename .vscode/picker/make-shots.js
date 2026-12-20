@@ -234,7 +234,7 @@ put(DC, 'dc-dial', { '': 'ALL', 'Section dial (first screen)': '#dict-dial', 'Se
 put(DC, 'dc-mn', { 'Tab buttons': '#dict-tabbar', 'Tab buttons › "All sections" button': '#dict-back', 'Tab buttons › The three tabs': '.dict-tabs', 'Монгол ⇄ 日本語 tab': '#dict-panel-mnjp', 'Монгол ⇄ 日本語 tab › Search field': '#dict-panel-mnjp .dict-search-field',
     'Монгол ⇄ 日本語 tab › Results list': '#mnjp-list', 'Монгол ⇄ 日本語 tab › Recently searched': '#dict-panel-mnjp .dict-recent',
     'Монгол ⇄ 日本語 tab › Detail panel': '#mnjp-detail', 'Монгол ⇄ 日本語 tab › Kanji breakdown cards': '#mnjp-detail .kj-grid',
-    'Монгол ⇄ 日本語 tab › Stroke-order drawing': '#mnjp-detail .kj-glyph' });
+    'Монгол ⇄ 日本語 tab › Stroke-order drawing': '#mnjp-detail .kj-glyph', 'Монгол ⇄ 日本語 tab › Meanings list': '#mnjp-detail .ms-list' });
 put(DC, 'dc-wakan', { '漢語 ⇄ 和語 tab': '#dict-panel-wakan', '漢語 ⇄ 和語 tab › Search field': '#dict-panel-wakan .dict-search-field',
     '漢語 ⇄ 和語 tab › Part-of-speech filter': '#dict-filters', '漢語 ⇄ 和語 tab › Results list': '#dict-panel-wakan #dict-list, #dict-panel-wakan [id$="-list"]',
     '漢語 ⇄ 和語 tab › Detail panel': '#dict-panel-wakan [id$="-detail"], #dict-panel-wakan .dict-detail' });
