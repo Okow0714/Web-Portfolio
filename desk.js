@@ -15,7 +15,7 @@
 
     const KEY = 'khanjp-desk';
     const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
-    const UNIT_ROWS = 4, ROW = 44, GAP = 14, MAXC = 4, MAXR = 3;
+    const UNIT_ROWS = 3, GAP = 14, MAXC = 4, MAXR = 3;
     const RM = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const t = (k, fb) => (window.t ? window.t(k) : fb) || fb || k;
     const tf = (k, o) => (window.tf ? window.tf(k, o) : t(k));
@@ -284,13 +284,13 @@
         e.stopPropagation();
         const h = e.currentTarget, b = blocks.find(x => x.id === id);
         const colW = (root.clientWidth - GAP * (MAXC - 1)) / MAXC;
-        rs = { id, x0: e.clientX, y0: e.clientY, c0: b.c, r0: b.min ? 1 : b.r, stepX: colW + GAP, stepY: UNIT_ROWS * (ROW + GAP) };
+        rs = { id, x0: e.clientX, y0: e.clientY, c0: b.c, r0: b.min ? 1 : b.r, step: colW + GAP }; // a unit is square, so one step both ways
         h.setPointerCapture(e.pointerId);
         els.get(id).classList.add('is-sizing');
         document.documentElement.classList.add('desk-sizing');
         const move = ev => {
             if (!rs) return;
-            setSize(id, clamp(Math.round(rs.c0 + (ev.clientX - rs.x0) / rs.stepX), 1, MAXC), clamp(Math.round(rs.r0 + (ev.clientY - rs.y0) / rs.stepY), 1, MAXR));
+            setSize(id, clamp(Math.round(rs.c0 + (ev.clientX - rs.x0) / rs.step), 1, MAXC), clamp(Math.round(rs.r0 + (ev.clientY - rs.y0) / rs.step), 1, MAXR));
         };
         const up = () => {
             rs = null;
