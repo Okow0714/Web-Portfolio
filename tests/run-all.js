@@ -60,6 +60,9 @@ async function main() {
             Storage.prototype.getItem = function (k) {
                 return typeof k === 'string' && k.indexOf('khanjp-tour-') === 0 ? '1' : get.call(this, k);
             };
+            // Likewise a visitor who is past the first-visit chooser, which a new visitor to the home
+            // page is sent to. tests/welcome.spec.js opens its own contexts for that.
+            try { localStorage.setItem('khanjp-welcome', 'done'); } catch (e) { /* about:blank */ }
         });
         const page = await context.newPage();
         const t0 = Date.now();

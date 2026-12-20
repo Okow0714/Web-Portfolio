@@ -72,6 +72,7 @@ module.exports = async function run(page, assert) {
     await context.addInitScript(() => {
         const get = Storage.prototype.getItem;
         Storage.prototype.getItem = function (k) { return String(k).indexOf('khanjp-tour-') === 0 ? '1' : get.call(this, k); };
+        localStorage.setItem('khanjp-welcome', 'done');   // not a first visit: the home page stays put
     });
 
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

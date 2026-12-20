@@ -1,0 +1,246 @@
+/* The first-visit chooser, the tool pages' small card and the phone's full-screen descriptions
+   (welcome.js, 2026-12-20). The chooser sits inside .path-main and wears Study Path's own paper
+   tokens; the card and the description are children of <body>, where no page's tokens reach on
+   every page, so they carry their own. */
+
+/* ---- the chooser replaces the map while path.html?start is open ---- */
+html[data-welcome] .path-inner > :not(.wl) { display: none; }
+.path-setup { margin: 0 0 4px; }
+.path-setup a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--saffron);
+    font-size: var(--fs-16);
+    font-weight: 600;
+}
+
+.wl-view { animation: khanjpFadeIn var(--dur-3) var(--ease-out); }
+.wl h1:focus { outline: none; }
+.wl-step {
+    margin: 0 0 8px;
+    font-size: var(--fs-12);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+.wl-go, .wl-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 8px 22px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font: inherit;
+    font-size: var(--fs-16);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+/* The brand's wine by day, its gold by night, the same pair the home page's buttons use. */
+.wl-go { background: light-dark(#4a2c3a, #e8bd6d); color: light-dark(#fdf6ec, #2a1a23); }
+.wl-go:hover { background: light-dark(#6b4557, #c99a45); }
+.wl-quiet { background: transparent; border-color: light-dark(#8f8571, #7d745f); color: inherit; font-weight: 500; }
+.wl-quiet:hover { background: light-dark(rgba(31, 28, 22, 0.06), rgba(255, 255, 255, 0.08)); }
+.wl-go:focus-visible, .wl-quiet:focus-visible, .wl-card:focus-visible, .wl-ask-x:focus-visible {
+    outline: 3px solid light-dark(#94600f, #f0c069);
+    outline-offset: 2px;
+}
+html[data-look="glass"] :is(.wl-go, .wl-quiet) { border-radius: 999px; }
+.wl-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+/* step 1: two cards, each a small desk in its own material */
+.wl-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; max-width: 820px; }
+.wl-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px;
+    text-align: left;
+    background: var(--paper-raised);
+    border: 2px solid var(--edge-strong);
+    border-radius: 5px;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color var(--dur-2) ease;
+}
+.wl-card:hover { border-color: var(--ink-faint); }
+.wl-card[aria-pressed="true"] { border-color: var(--saffron); box-shadow: inset 0 0 0 1px var(--saffron); }
+.wl-card strong { font-size: var(--fs-18); font-weight: 600; }
+.wl-card[aria-pressed="true"] strong::after { content: ' ✓' / ''; color: var(--saffron); }
+.wl-hint { font-size: var(--fs-14); color: var(--ink-soft); }
+.wl-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 8px;
+    width: 100%;
+    height: 170px;
+    box-sizing: border-box;
+    padding: 16px;
+    margin-bottom: 8px;
+    background: url("images/hub/bg-day.jpg") center bottom / cover;
+}
+.wl-mini > span { background: var(--seal); border-radius: 2px; }
+.wl-card-glass, .wl-card-glass .wl-mini { border-radius: 18px; }
+.wl-card-glass .wl-mini > span {
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--seal) 62%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 6px 14px -6px rgba(30, 18, 26, 0.5), inset 0 8px 12px -8px rgba(255, 255, 255, 0.9);
+}
+
+/* step 2: Study Path's road, its points as choices */
+button.path-stop { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.wl .path-chart { margin-top: 34px; }
+.path-stop[aria-pressed="true"] .path-stop-disc { transform: scale(1.12); background: var(--stop-hue); color: var(--paper-raised); }
+.wl-say { display: block; font-size: var(--fs-14); color: var(--ink-soft); }
+.wl-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    min-height: 148px;
+    box-sizing: border-box;
+    margin-top: 26px;
+    padding: 18px 24px;
+    background: var(--paper-raised);
+    border: 1px solid var(--edge);
+    scroll-margin-bottom: 20px;
+}
+.wl-panel h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: var(--fs-21); color: var(--ink); }
+.wl-panel p { margin: 0; font-size: var(--fs-16); color: var(--ink-soft); }
+.wl-panel .wl-go { flex: none; }
+.wl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.wl-chips li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+    border-radius: 4px;
+    background: var(--seal);
+    color: #fff;
+    font-size: var(--fs-14);
+}
+.wl-chips svg { flex: none; width: 22px; height: 22px; fill: currentColor; }
+html[data-look="glass"] .wl-chips li { border-radius: 14px; }
+
+/* ---- the small card on a tool page: never over the page's controls for long, never modal ---- */
+.wl-ask, .wl-sheet {
+    --wl-bg: light-dark(#fdfbf7, #1d1720);
+    --wl-ink: light-dark(#1d151b, #f1e7ed);
+    --wl-soft: light-dark(#5f505a, #bdaeb8);
+    --wl-rule: light-dark(#ddd2d9, #463b45);
+    --wl-sunk: light-dark(#f3edf0, #2a222d);
+    color: var(--wl-ink);
+    background: var(--wl-bg);
+    font-size: var(--fs-16);
+    line-height: 1.55;
+}
+.wl-ask {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 700;
+    width: 340px;
+    box-sizing: border-box;
+    padding: 18px 20px 20px;
+    border: 1px solid var(--wl-rule);
+    border-radius: 5px;
+    box-shadow: 0 18px 40px light-dark(rgba(30, 18, 26, 0.28), rgba(0, 0, 0, 0.65));
+    animation: wlUp var(--dur-3) var(--ease-out);
+}
+.wl-ask h2 { margin: 0 30px 6px 0; font-family: var(--font-display); font-size: var(--fs-18); line-height: 1.3; color: inherit; }
+.wl-ask p { margin: 0 0 14px; font-size: var(--fs-14); color: var(--wl-soft); }
+.wl-ask > div { display: flex; gap: 10px; }
+.wl-ask > div > * { flex: 1; min-height: 44px; }
+.wl-ask-x {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--fs-21);
+    line-height: 1;
+    cursor: pointer;
+}
+html[data-look="glass"] .wl-ask { border-radius: 18px; }
+
+/* ---- a tool or a level, described on the whole screen of a phone ---- */
+html.wl-sheet-open { overflow: hidden; }
+.wl-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 850;             /* over the phone's tab bar (800): the description is the whole screen */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: wlUp var(--dur-3) var(--ease-out);
+}
+.wl-sheet-top { flex: none; padding: 8px 20px 22px; background: var(--seal, #4a2c3a); color: #fff; }
+.wl-sheet-back {
+    min-height: 48px;
+    margin-left: -10px;
+    padding: 0 14px 0 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.wl-sheet-back:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.wl-sheet-id { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+.wl-face { flex: none; display: grid; place-items: center; min-width: 64px; height: 64px; font-family: var(--font-display); font-size: var(--fs-32); line-height: 1; }
+.wl-face svg { width: 64px; height: 64px; fill: currentColor; }
+.wl-face [lang="ja"] { font-size: var(--fs-26); }
+.wl-sheet h2 { margin: 0; font-family: var(--font-display); font-size: var(--fs-26); line-height: 1.2; color: inherit; }
+.wl-sheet h2:focus { outline: none; }
+.wl-sheet-id p { margin: 4px 0 0; font-size: var(--fs-14); }
+.wl-sheet-body { flex: 1 0 auto; padding: 20px 20px 8px; }
+.wl-sheet-body p { margin: 0 0 14px; color: var(--wl-soft); }
+.wl-sheet-body .wl-lead { font-size: var(--fs-18); font-weight: 500; line-height: 1.45; color: var(--wl-ink); }
+.wl-sheet-body h3 { margin: 4px 0 8px; font-size: var(--fs-14); font-weight: 600; color: var(--wl-ink); }
+.wl-where { margin: 4px 0 18px; padding: 14px 16px 2px; background: var(--wl-sunk); border-left: 4px solid var(--seal); }
+.wl-shot { display: block; width: 100%; height: auto; border: 1px solid var(--wl-rule); box-sizing: border-box; border-radius: 5px; }
+.wl-list { margin: 0; padding: 0; list-style: none; }
+.wl-list li { display: flex; gap: 14px; padding: 14px 0 0; border-top: 1px solid var(--wl-rule); }
+.wl-list strong, .wl-at { display: block; }
+.wl-at { margin-bottom: 4px; font-size: var(--fs-14); color: var(--wl-soft); }
+.wl-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--seal); color: #fff; }
+.wl-ico svg { width: 28px; height: 28px; fill: currentColor; }
+.wl-sheet-act {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: var(--wl-bg);
+    border-top: 1px solid var(--wl-rule);
+}
+.wl-sheet-act .wl-go { width: 100%; min-height: 52px; }
+
+.wl-ask.is-leaving, .wl-sheet.is-leaving { opacity: 0; transform: translateY(18px); transition: opacity 0.2s ease-in, transform 0.2s ease-in; pointer-events: none; }
+@keyframes wlUp { from { opacity: 0; transform: translateY(18px); } }
+
+@media (max-width: 860px) {
+    .wl-ask { left: 12px; right: 12px; bottom: calc(var(--tabbar-h, 0px) + 12px); width: auto; }
+    .wl .path-chart { margin-top: 20px; }
+    .wl-panel { display: none; }          /* a point opens its full description instead */
+}
+/* An open text has its own fixed bar along the bottom, so the card hangs under the masthead there. */
+body:has(#reader-section:not(.hidden)) .wl-ask { top: 84px; bottom: auto; }
+@media (max-width: 600px) {
+    .wl-looks { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .wl-mini { height: 112px; padding: 12px; }
+    .wl-acts > * { width: 100%; }
+}

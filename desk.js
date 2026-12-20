@@ -38,9 +38,20 @@
         skipped: { title: 'desk.skipped', def: [2, 1], small: 'i-reader', seal: '#6b1f52' },
         weak: { title: 'desk.weak', def: [2, 1], small: 'i-grammar', seal: '#b0432f' },
     };
+    // The stage chosen on Study Path (welcome.js): its tools and where to start in each.
+    const Stage = window.KhanStage;
+    CATALOG.stage = { title: 'wl.yourStage', def: [2, 2], small: 'i-path', seal: '#94600f' };
     TOOLS.forEach(x => { CATALOG['t-' + x.id] = { title: 'hub.' + x.id + '.name', def: [1, 1], tool: x, small: x.small, seal: x.seal }; });
     // Six tools and the progress on the first screen; Study Path under them.
-    const DEFAULT = TOOLS.map(x => ({ id: 't-' + x.id, c: 1, r: 1 })).concat([{ id: 'progress', c: 2, r: 1 }, { id: 'path', c: 2, r: 1 }]);
+    // With a stage chosen, that stage leads: its block, the road, one block that helps there, then
+    // the tools in the order the stage uses them.
+    function standard() {
+        const stage = Stage.get(), B = (id, c, r) => ({ id, c, r, min: false });
+        const tools = Stage.order(stage).map(id => B('t-' + id, 1, 1));
+        if (stage === null) return tools.concat([B('progress', 2, 1), B('path', 2, 1)]);
+        const extra = Stage.STAGES[stage].extra;
+        return [B('stage', 2, 2), B('path', 2, 1), B(extra, 2, 1)].concat(tools, extra === 'progress' ? [] : [B('progress', 2, 1)]);
+    }
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     function load() {
@@ -53,7 +64,7 @@
                 return list;
             }
         } catch (e) { /* private mode */ }
-        return DEFAULT.map(b => ({ ...b, min: false }));
+        return standard();
     }
     let blocks = load();
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(blocks)); } catch (e) { /* private mode */ } };
@@ -137,7 +148,8 @@
                 '<button type="button" class="desk-login"></button>' +
                 '<a class="desk-cta" href="dashboard.html"></a></div>';
         }
-        if (id === 'path') return '<p class="desk-txt desk-path-desc"></p><a class="desk-cta" href="path.html"></a>';
+        if (id === 'path') return '<p class="desk-txt desk-path-desc"></p><span class="desk-rail" aria-hidden="true" hidden>' + '<i></i>'.repeat(6) + '</span><a class="desk-cta" href="path.html"></a>';
+        if (id === 'stage') return '<p class="desk-stage-name"></p><ul class="desk-rows"></ul><p class="desk-txt desk-empty"></p><a class="desk-cta" href="path.html?start=level"></a>';
         return '<ul class="desk-list"></ul><p class="desk-txt desk-empty"></p><button type="button" class="desk-login"></button>';
     }
     // Every word on a block, written (and rewritten on a language switch) in place.
@@ -179,8 +191,28 @@
             return;
         }
         if (id === 'path') {
-            q('.desk-path-desc').textContent = t('hub.path.desc');
+            const at = Stage.get(), next = at === null ? null : Stage.STAGES[at + 1];
+            q('.desk-path-desc').textContent = at === null ? t('hub.path.desc') : next ? tf('wl.nextStage', { stage: t('path.s' + (at + 1) + '.title') }) : t('wl.lastStage');
+            q('.desk-path-desc').classList.toggle('is-next', at !== null);
             q('.desk-cta').textContent = t('hub.path.cta');
+            q('.desk-rail').hidden = at === null;
+            el.querySelectorAll('.desk-rail i').forEach((s, i) => { s.className = i < at ? 'is-past' : i === at ? 'is-now' : ''; });
+            return;
+        }
+        if (id === 'stage') {
+            const at = Stage.get(), rows = at === null ? [] : Stage.STAGES[at].tools;
+            q('.desk-stage-name').textContent = at === null ? '' : t('path.s' + at + '.title');
+            q('.desk-stage-name').hidden = at === null;
+            q('.desk-rows').innerHTML = rows.map(r => {
+                const x = TOOLS.find(o => o.id === r[0]);
+                return '<li><a href="' + Stage.href(r) + '"><span class="desk-row-ico" style="--seal:' + x.seal + '">' + svgUse(x.small, '') + '</span><span class="desk-row-txt"><strong>' +
+                    esc(t('hub.' + x.id + '.name')) + '</strong> <span>' + esc(t('path.s' + at + '.w' + r[1])) + '</span></span></a></li>';
+            }).join('');
+            q('.desk-rows').hidden = at === null;
+            q('.desk-empty').textContent = t('wl.noStage');
+            q('.desk-empty').hidden = at !== null;
+            q('.desk-cta').textContent = t('wl.pick');
+            q('.desk-cta').hidden = at !== null;
             return;
         }
         const list = q('.desk-list'), empty = q('.desk-empty');
@@ -405,7 +437,9 @@
             if (a) { openMenu(false); addBlock(a.dataset.add); return; }
             if (e.target.closest('#desk-reset')) {
                 openMenu(false);
-                relayout(() => { blocks = DEFAULT.map(b => ({ ...b, min: false })); });
+                relayout(() => { blocks = standard(); });
+                // Back to following the stage, rather than a saved copy of today's layout.
+                try { localStorage.removeItem(KEY); } catch (err) { /* private mode */ }
                 custBtn.focus();
             }
         });

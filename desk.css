@@ -93,6 +93,7 @@
     font-size: var(--fs-14);
     cursor: pointer;
 }
+.desk-menu-reset { text-decoration: none; box-sizing: border-box; }
 .desk-tray button:hover, .desk-menu-reset:hover { background: var(--hub-sunk); }
 .desk-tray .desk-tray-ico {
     flex: none;
@@ -346,6 +347,40 @@ html.desk-sizing, html.desk-sizing * { cursor: nwse-resize !important; user-sele
     cursor: pointer;
 }
 @container (max-height: 120px) { .desk-cta, .desk-login { display: none; } }
+
+/* Your stage: its tools as rows, each with where to start. A short block shows the first ones. */
+.desk-stage-name { font-family: var(--font-display); font-size: var(--fs-18); font-weight: 600; line-height: 1.25; }
+.desk-rows { flex: 1; min-height: 0; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.desk-rows li { flex: 0 1 64px; min-height: 48px; display: flex; }
+.desk-rows a {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 0 8px;
+    border: 1px solid var(--hub-rule);
+    border-radius: 4px;
+    background: var(--hub-sunk);
+    color: var(--hub-ink);
+    text-decoration: none;
+}
+.desk-rows a:hover { border-color: var(--hub-soft); }
+.desk-row-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--seal); color: #fff; }
+.desk-row-ico svg { width: 22px; height: 22px; fill: currentColor; }
+.desk-row-txt { min-width: 0; line-height: 1.25; }
+.desk-row-txt strong { display: block; font-size: var(--fs-14); font-weight: 600; }
+.desk-row-txt > span { display: block; font-size: var(--fs-12); color: var(--hub-soft); }
+@container (max-height: 250px) { .desk-rows li:nth-child(n+4) { display: none; } }
+@container (max-height: 195px) { .desk-rows li:nth-child(n+3) { display: none; } }
+@container (max-height: 140px) { .desk-rows li:nth-child(n+2) { display: none; } }
+@container (max-height: 84px) { .desk-rows { display: none; } }
+/* The road in six steps on the Study Path block: behind you, here, ahead. */
+.desk-path-desc.is-next { font-family: var(--font-display); font-size: var(--fs-18); color: var(--hub-ink); }
+.desk-rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.desk-rail i { height: 8px; box-sizing: border-box; border: 1px solid var(--hub-soft); }
+.desk-rail .is-past { background: var(--hub-soft); }
+.desk-rail .is-now { background: var(--hub-gold); border-color: var(--hub-gold); }
 
 /* Lists: recent searches, skipped words, grammar missed. */
 .desk-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; overflow: hidden; }

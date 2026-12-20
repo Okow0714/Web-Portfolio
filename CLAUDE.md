@@ -26,6 +26,35 @@ Supabase (Postgres + Auth). Hosted on GitHub Pages. Git repo on `main`.
 | `credits.html` | Full data/photo/music credits for every tool, one page, `legal.css` styling like the pages above — the destination for every page's footer "Data & licensing" link. Sectioned with anchor ids (`#word-game-photos`, `#word-game-music`, `#grammar-connect-photos`, `#grammar-connect-music`) in case a page ever wants to deep-link to one part instead of the whole page. |
 | `reset-password.html` | Standalone, no shared header/footer. |
 
+## The first visit (2026-12-20, the owner's request)
+
+`welcome.js` + `welcome.css` + `welcome-i18n-strings.js`, loaded on the home page, `path.html` and the
+six tools. A NEW visitor to the home page is sent to `path.html?start`: pick a look (Bento-box /
+Glass-sphere), then a point on Study Path's own road (the chart is cloned, its links turned into
+buttons), and the home page opens set up for that level. `?start=level` is the second step alone, reached
+from the desk's Customize menu and a link on `path.html`.
+- **Who is new** is decided once in `display-prefs.js` (`khanjp-welcome`, `new` / `done`): a device
+  already holding any `khanjp-*` / `sb-*` / `site-lang` key is a returning visitor, and one that cannot
+  store anything is never new, or it would be redirected for ever. The redirect in `index.html`'s head
+  skips search engines and link previews (they must read the home page) and one-time sign-in codes. **A
+  test or screenshot script with a fresh context that opens index.html must set `khanjp-welcome` to
+  `done`** (or any `khanjp-` / `site-lang` key).
+- **The level is `khanjp-stage`** (0-5, this device only). `KhanStage.STAGES` in `welcome.js` holds each
+  stage's tools, and the words are the stage pages' own `path.sN.wK` / `dK`: renumber those rows and this
+  list moves with them. `desk.js`'s `standard()` computes the desk from it (Your stage, Study Path, one
+  extra block, the stage's tools first) and saves nothing, so a new level gives a new desk; a desk the
+  visitor arranged is kept and only gains the stage block. Reset clears the saved copy.
+- **On a tool page** nothing redirects: after four quiet seconds (no tour, pop-up or running game) a small
+  card asks whether they want the other tools too. Yes opens the chooser; No or the cross sets `done`.
+- **On a phone** a level, and a tool's icon on the launcher, opens a full-screen description (a
+  `body`-level dialog over the tab bar, everything else `inert`). It is a HISTORY ENTRY: `sync()` draws
+  whatever `history.state` says, so the phone's Back closes it and a reload keeps it. `finish()` walks
+  back over the chooser's entries before replacing the page.
+- The descriptions print `images/hub/<tool>.jpg`, phone screenshots retaken by `node tools/hub-shots.js`;
+  rerun it when a tool's phone layout or palette changes.
+- All `wl.*` Mongolian is a Claude draft except `wl.full.*`, the pages' own meta descriptions.
+Test: `tests/welcome.spec.js`.
+
 ## Architecture
 
 **Per-tool findings live in `.claude/rules/`**, which load only when a matching file is opened,

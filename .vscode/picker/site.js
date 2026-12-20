@@ -37,7 +37,7 @@ const SITE = [
 
   { n: 'Home page', f: 'index.html, hub.css, desk.js, desk.css, hub-i18n-strings.js', c: [
     { n: 'Desktop', c: [
-      { n: 'Desk (customisable blocks)', c: ['Tool blocks', 'Progress block', 'Study Path block', 'Recent / Skipped / Grammar-missed blocks', 'Block header (move, fold, remove)', 'Resize corner', 'Customize button & menu', 'Default layout'] },
+      { n: 'Desk (customisable blocks)', c: ['Tool blocks', 'Your stage block', 'Progress block', 'Study Path block', 'Recent / Skipped / Grammar-missed blocks', 'Block header (move, fold, remove)', 'Resize corner', 'Customize button & menu', 'Default layout'] },
       { n: 'Big wordmark & tagline' },
       { n: 'K watermark' },
       { n: 'Background scene (day / night, moon)' },
@@ -45,6 +45,14 @@ const SITE = [
       { n: 'Top-right controls (stamp, seal, bookmark)' },
     ] },
     { n: 'Phone launcher', c: ['Six icon tiles', 'Study Path card', 'Top-left logo'] },
+    { n: 'Phone: full-screen tool description', f: 'welcome.js, welcome.css, welcome-i18n-strings.js, images/hub/ (tools/hub-shots.js)' },
+  ] },
+
+  { n: 'First visit', f: 'welcome.js, welcome.css, welcome-i18n-strings.js (the redirect is in index.html <head>)', c: [
+    { n: 'Choose a look' },
+    { n: 'Choose a level (Study Path road)', c: ['Level points', 'What the home page opens with', 'Buttons'] },
+    { n: 'Phone: full-screen level description' },
+    { n: 'Small pop-up on a tool page' },
   ] },
 
   { n: 'Study Path', f: 'path.html, path-*.html, path.css, path-i18n-strings.js (generated -- ask before hand-editing)', c: [

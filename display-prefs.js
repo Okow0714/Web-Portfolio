@@ -96,6 +96,26 @@
         document.dispatchEvent(new CustomEvent('displayprefchange', { detail: { look: window.getLook() } }));
     });
 
+    // ---- first visit ---------------------------------------------------------------------
+    // 'new' until the visitor has seen the first-visit chooser (path.html?start, welcome.js) or
+    // turned it down, then 'done'. Decided here because this is the first script on every page:
+    // a device that already holds anything of ours belongs to a returning visitor, and one that
+    // keeps nothing (storage blocked) is never 'new', or it would be sent to the chooser for ever.
+    const WELCOME_KEY = 'khanjp-welcome';
+    function welcomeState() {
+        const v = read(WELCOME_KEY);
+        if (v) return v;
+        try {
+            let known = false;
+            for (let i = 0; i < localStorage.length; i++) if (/^(khanjp-|sb-|site-lang$)/.test(localStorage.key(i))) known = true;
+            localStorage.setItem(WELCOME_KEY, known ? 'done' : 'new');
+            return localStorage.getItem(WELCOME_KEY) === 'new' ? 'new' : 'done';
+        } catch (e) { return 'done'; }
+    }
+    const firstState = welcomeState();
+    window.isNewVisitor = () => (read(WELCOME_KEY) || firstState) === 'new';
+    window.setWelcomeDone = () => write(WELCOME_KEY, 'done');
+
     window.getDarkerTheme = () => read(DARKER_KEY) === '1';
     window.setDarkerTheme = function (on) {
         write(DARKER_KEY, on ? '1' : null);

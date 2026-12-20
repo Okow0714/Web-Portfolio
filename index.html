@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="desk.css">
     <link rel="stylesheet" href="hub.css">
+    <link rel="stylesheet" href="welcome.css">
     <link rel="stylesheet" href="glass.css">
     <link rel="stylesheet" href="fonts/fonts.css">
     <script type="application/ld+json">
@@ -50,6 +51,16 @@
     </script>
     <!-- In <head> on purpose: it sets the ground colour before the first paint. -->
     <script src="display-prefs.js"></script>
+    <script>
+        // A first-time visitor starts on Study Path, where they pick a look and their level and this
+        // page is set up for it (welcome.js). Not for search engines and link previews, which read
+        // this page itself, and not when the address carries a one-time sign-in code.
+        if (window.isNewVisitor && window.isNewVisitor()
+            && !/bot\b|bot\/|crawl|spider|slurp|facebookexternalhit|facebot|inspectiontool|lighthouse|preview/i.test(navigator.userAgent)
+            && !/[?#&](code|error|access_token|token_hash)=/.test(location.search + location.hash)) {
+            location.replace('path.html?start');
+        }
+    </script>
     <!-- Also in <head>, and before every other script: an error in a page script is
          what it exists to catch. See its own header. -->
     <script src="error-report.js"></script>
@@ -469,6 +480,7 @@
                             <div class="desk-tray" id="desk-tray"></div>
                             <p class="desk-menu-none" id="desk-none" data-i18n="desk.none" hidden>Бүх хэсэг аль хэдийн байрлалдаа байна.</p>
                             <div class="desk-menu-rule" aria-hidden="true"></div>
+                            <a class="desk-menu-reset" href="path.html?start=level" data-i18n="wl.again">Түвшнээ дахин сонгох</a>
                             <button type="button" class="desk-menu-reset" id="desk-reset" data-i18n="mod.reset">Анхны байдалд</button>
                             <p class="desk-menu-help" data-i18n="desk.help">Хэсгийг цэгтэй бариулаас нь чирж, эсвэл сум товчоор зөөнө. Баруун доод булангаас нь татаж, эсвэл сум товчоор хэмжээг нь өөрчилнө.</p>
                         </div>
@@ -592,6 +604,8 @@
 
     <script src="i18n-strings-shared.js"></script>
     <script src="hub-i18n-strings.js"></script>
+    <script src="path-i18n-strings.js"></script>
+    <script src="welcome-i18n-strings.js"></script>
     <script src="i18n.js"></script>
     <script src="reading-style.js"></script>
     <script src="vendor/supabase.min.js"></script>
@@ -612,6 +626,7 @@
         })();
     </script>
     <script src="progress-shared.js"></script>
+    <script src="welcome.js"></script>
     <script src="desk.js"></script>
     <script src="pwa-register.js"></script>
 </body>

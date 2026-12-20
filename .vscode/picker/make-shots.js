@@ -54,6 +54,13 @@ const VIEWS = {
     'home-below': { url: 'index.html', go: async p => { await p.evaluate(() => document.getElementById('study-path').scrollIntoView({ block: 'center' })); await W(400); } },
     'home-phone': { url: 'index.html', phone: true },
 
+    'home-stage': { url: 'path.html?start=level', go: async p => { await p.click('.wl [data-stop="1"]'); await p.click('[data-wl="finish"]'); await p.waitForSelector('.desk-blk'); await W(900); } },
+    'home-tool-phone': { url: 'index.html', phone: true, go: async p => { await p.tap('.hub-seal'); await W(700); } },
+    'first-look': { url: 'path.html?start' },
+    'first-level': { url: 'path.html?start=level', go: async p => { await p.click('.wl [data-stop="1"]'); await W(700); } },
+    'first-level-phone': { url: 'path.html?start=level', phone: true, go: async p => { await p.tap('.wl [data-stop="1"]'); await W(700); } },
+    'first-ask': { url: 'dictionary.html?q=ус', go: async p => { await p.evaluate(() => localStorage.setItem('khanjp-welcome', 'new')); await p.reload(); await p.waitForSelector('.wl-ask'); await W(600); } },
+
     'path': { url: 'path.html', tall: true },
     'path-essay': { url: 'path.html', tall: true, go: async p => { await p.click('.path-essay summary'); await W(500); } },
     ...Object.fromEntries(['kana', 'n5', 'n4', 'n3', 'n2', 'n1'].map(s => ['path-' + s, { url: 'path-' + s + '.html', tall: true }])),
@@ -154,6 +161,13 @@ put('Home page', 'home-hover', { 'Desktop › Desk (customisable blocks) › Res
 put('Home page', 'home-menu', { 'Desktop › Desk (customisable blocks) › Customize button & menu': '.desk-bar' });
 put('Home page', 'home-below', { 'Desktop › Study Path band (below the fold)': '#study-path' });
 put('Home page › Phone launcher', 'home-phone', { '': 'ALL', 'Six icon tiles': '.hub-seal', 'Study Path card': '#study-path', 'Top-left logo': '.site-brand' });
+
+put('Home page', 'home-stage', { 'Desktop › Desk (customisable blocks) › Your stage block': '[data-bid="stage"]' });
+put('Home page', 'home-tool-phone', { 'Phone: full-screen tool description': 'ALL' });
+put('First visit', 'first-look', { '': 'ALL', 'Choose a look': '.wl-look' });
+put('First visit › Choose a level (Study Path road)', 'first-level', { '': '.wl-level', 'Level points': '.wl .path-stop', 'What the home page opens with': '.wl-panel', 'Buttons': '.wl-acts, .wl-go' });
+put('First visit', 'first-level-phone', { 'Phone: full-screen level description': 'ALL' });
+put('First visit', 'first-ask', { 'Small pop-up on a tool page': '.wl-ask' });
 
 put('Study Path', 'path', { '': 'ALL', 'Map page': 'ALL', 'Map page › Confidence curve': '.path-chart',
     'Map page › Confidence curve › The road line': '.path-road', 'Map page › Confidence curve › Stage points (discs)': '.path-stop-disc',

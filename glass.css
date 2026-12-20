@@ -122,7 +122,7 @@ html[data-look="glass"] body:not(:has(.hub-main)) main { background-color: trans
 }
 
 /* Study Path (--paper-raised) */
-:where(html[data-look="glass"]) :is(.path-card, .pstage-back, .pstage-pager a) {
+:where(html[data-look="glass"]) :is(.path-card, .wl-card, .wl-panel, .pstage-back, .pstage-pager a) {
     background-color: color-mix(in srgb, var(--paper-raised) var(--glass-fill), transparent);
 }
 
@@ -159,7 +159,7 @@ html[data-look="glass"] :is(
     .phonetics-main .node-detail, .phonetics-main .drill-card,
     .reading-main .reading-rail, .reading-main .track-card, .reading-main .text-panel, .reading-main .reader-passage-wrap, .reading-main .reader-controls, .reading-main .hint-popup,
     .origins-main .ov2-fig, .origins-main .ov2-padbox, .origins-main .ov2-erapop, .origins-main .ov2-bar,
-    .path-card,
+    .path-card, .wl-panel,
     .desk-blk, .desk-menu,
     .hobby-card, .writing-card, .download-card, .about-contact-form-card,
     .modal-card
