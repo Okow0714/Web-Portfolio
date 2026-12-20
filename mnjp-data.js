@@ -4753,7 +4753,7 @@ const MNJP_ENTRIES = [
             "jp": "私の弟はテレビを見ている。",
             "en": "My little brother is watching TV.",
             "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>弟<rp>(</rp><rt>おとうと</rt><rp>)</rp></ruby>はテレビを<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>ている。",
-            "enMn": "Хүү дүү маань зурагт үзэж байна."
+            "enMn": "Эрэгтэй дүү маань зурагт үзэж байна."
         }
     },
     {
@@ -12232,7 +12232,7 @@ const MNJP_ENTRIES = [
             "jp": "派閥内の抗争が審議に支障をきたしました。",
             "en": "Factional in-fighting threw a monkey wrench into the deliberations.",
             "furigana": "<ruby>派閥<rp>(</rp><rt>はばつ</rt><rp>)</rp></ruby><ruby>内<rp>(</rp><rt>ない</rt><rp>)</rp></ruby>の<ruby>抗争<rp>(</rp><rt>こうそう</rt><rp>)</rp></ruby>が<ruby>審議<rp>(</rp><rt>しんぎ</rt><rp>)</rp></ruby>に<ruby>支障<rp>(</rp><rt>ししょう</rt><rp>)</rp></ruby>をきたしました。",
-            "enMn": "Бүлэглэл доторх тэмцэлдээн хэлэлцүүлэгт саад учруулав."
+            "enMn": "Бүлэглэл доторх тэмцэл хэлэлцүүлэгт саад учруулав."
         }
     },
     {
@@ -14908,7 +14908,7 @@ const MNJP_ENTRIES = [
             "jp": "普通私はサイズ八番の靴をはいている。",
             "en": "I usually take size eight shoes.",
             "furigana": "<ruby>普通<rp>(</rp><rt>ふつう</rt><rp>)</rp></ruby><ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>はサイズ<ruby>八<rp>(</rp><rt>はち</rt><rp>)</rp></ruby><ruby>番<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>の<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>をはいている。",
-            "enMn": "Ер нь би найман дугаарын хэмжээс бүхий гутал өмсдөг."
+            "enMn": "Ер нь би найман дугаарын хэмжээтэй гутал өмсдөг."
         }
     },
     {
@@ -16345,7 +16345,7 @@ const MNJP_ENTRIES = [
             "jp": "今週は参議院選挙が開かれる。",
             "en": "The house of councillors election opens this week.",
             "furigana": "<ruby>今週<rp>(</rp><rt>こんしゅう</rt><rp>)</rp></ruby>は<ruby>参議院<rp>(</rp><rt>さんぎいん</rt><rp>)</rp></ruby><ruby>選挙<rp>(</rp><rt>せんきょ</rt><rp>)</rp></ruby>が<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>かれる。",
-            "enMn": "Энэ долоо хоногт зөвлөлийн танхимын сонгууль болно."
+            "enMn": "Энэ долоо хоногт Зөвлөхүүдийн танхимын сонгууль болно."
         }
     },
     {
@@ -16866,7 +16866,7 @@ const MNJP_ENTRIES = [
             "jp": "明日までに仕上げる必要はありません。",
             "en": "You needn't finish it by tomorrow.",
             "furigana": "<ruby>明日<rp>(</rp><rt>あした</rt><rp>)</rp></ruby>までに<ruby>仕上<rp>(</rp><rt>しあ</rt><rp>)</rp></ruby>げる<ruby>必要<rp>(</rp><rt>ひつよう</rt><rp>)</rp></ruby>はありません。",
-            "enMn": "Маргааш хүртэл гүйцэтгэх шаардлагагүй."
+            "enMn": "Маргааш хүртэл дуусгах шаардлагагүй."
         }
     },
     {
@@ -24097,7 +24097,7 @@ const MNJP_ENTRIES = [
             "jp": "昔は、平気で昆虫触れたのに、今は、図鑑を見るだけでもだめ。",
             "en": "When I was a kid, touching bugs didn't bother me a bit. Now I can hardly stand looking at pictures of them.",
             "furigana": "<ruby>昔<rp>(</rp><rt>むかし</rt><rp>)</rp></ruby>は、<ruby>平気<rp>(</rp><rt>へいき</rt><rp>)</rp></ruby>で<ruby>昆虫<rp>(</rp><rt>こんちゅう</rt><rp>)</rp></ruby><ruby>触<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>れたのに、<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>は、<ruby>図鑑<rp>(</rp><rt>ずかん</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るだけでもだめ。",
-            "enMn": "Эрт үед би шавьжийг тайван барьдаг байсан бол одоо зурагт номыг нь харахад ч тэвчихгүй."
+            "enMn": "Эрт үед би шавьжийг тайван барьдаг байсан бол одоо зурагт толийг нь харахад ч тэвчихгүй."
         }
     },
     {
@@ -24519,7 +24519,7 @@ const MNJP_ENTRIES = [
             "jp": "彼はスチュワーデスと結婚した。",
             "en": "He married a stewardess.",
             "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はスチュワーデスと<ruby>結婚<rp>(</rp><rt>けっこん</rt><rp>)</rp></ruby>した。",
-            "enMn": "Тэр нисэхийн үйлчлэгчтэй гэрлэсэн."
+            "enMn": "Тэр онгоцны үйлчлэгчтэй гэрлэсэн."
         }
     },
     {
@@ -25919,7 +25919,7 @@ const MNJP_ENTRIES = [
             "jp": "折角来てくれたのに留守をしていてごめんね。",
             "en": "I'm sorry that I wasn't home when you so kindly dropped by.",
             "furigana": "<ruby>折角<rp>(</rp><rt>せっかく</rt><rp>)</rp></ruby><ruby>来<rp>(</rp><rt>き</rt><rp>)</rp></ruby>てくれたのに<ruby>留守<rp>(</rp><rt>るす</rt><rp>)</rp></ruby>をしていてごめんね。",
-            "enMn": "Тусгайлан ирсэн байтал гэрт байгаагүйд уучлаарай."
+            "enMn": "Зориуд ирсэн байтал гэрт байгаагүйд уучлаарай."
         }
     },
     {
@@ -26346,7 +26346,7 @@ const MNJP_ENTRIES = [
             "jp": "犬が腕時計と扇子を食った。",
             "en": "The dog ate a watch and a Japanese fan.",
             "furigana": "<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>が<ruby>腕時計<rp>(</rp><rt>うでどけい</rt><rp>)</rp></ruby>と<ruby>扇子<rp>(</rp><rt>せんす</rt><rp>)</rp></ruby>を<ruby>食<rp>(</rp><rt>く</rt><rp>)</rp></ruby>った。",
-            "enMn": "Нохой бугуйн цаг, дэлгэдэг сэнс хоёрыг идчихэж."
+            "enMn": "Нохой бугуйн цаг, дэвүүр хоёрыг идчихэж."
         }
     },
     {
@@ -27158,7 +27158,7 @@ const MNJP_ENTRIES = [
             "jp": "私たちは祖先をうやまうべきだ。",
             "en": "We should worship our ancestors.",
             "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちは<ruby>祖先<rp>(</rp><rt>そせん</rt><rp>)</rp></ruby>をうやまうべきだ。",
-            "enMn": "Бид удам угсаагаа хүндлэх ёстой."
+            "enMn": "Бид өвөг дээдсээ хүндлэх ёстой."
         }
     },
     {

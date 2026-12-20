@@ -244,6 +244,14 @@ function sizeAllTiles() {
     tiles.forEach(t => sizeTile(t.el, t));
 }
 
+// How wide one unbroken word runs, in ems, at the weight .t-mn is set in.
+let measureCtx = null;
+function wordEms(word, el) {
+    measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+    measureCtx.font = '500 100px ' + getComputedStyle(el).fontFamily;
+    return measureCtx.measureText(word).width / 100;
+}
+
 function sizeTile(el, t) {
     const board = boardEl().getBoundingClientRect();
     if (!board.width) {
@@ -278,12 +286,13 @@ function sizeTile(el, t) {
     // to be small enough that the longest unbreakable token fits across the tile on one line --
     // otherwise it breaks mid-word, and "өчигдөр" is dealt as "өчигдө" over "р", which reads as
     // a broken tile rather than a small one. Spaces are the only place a label may wrap.
-    const longest = Math.max.apply(null, txt.split(/\s+/).map(w => w.length));
-    // 0.94 is slack, and it is needed: 0.55em is an average Cyrillic advance, so a word whose
-    // letters run wide lands just over a fit computed exactly. маргааш was the one that did.
-    size = Math.min(size, (cell * 0.82 * 0.94) / (longest * em));
+    // The word is MEASURED in the tile's own font: an average advance (0.55em) with a little slack
+    // still broke words made of wide letters, машин and хэмжээ among them.
+    const longest = Math.max.apply(null, txt.split(/\s+/).map(w => Math.max(w.length * em, t.side === 'jp' ? 0 : wordEms(w, el))));
+    size = Math.min(size, (cell * 0.82 * 0.94) / longest);
 
-    size = Math.max(size, cell * 0.115);
+    // The floor gives way only to a word that would break at it (хүндэтгэлийн, автоматжуулалт).
+    size = Math.max(size, Math.min(cell * 0.115, (cell * 0.82 * 0.98) / longest));
     el.style.fontSize = size.toFixed(2) + 'px';
     // The 0.82 above is the width left inside this inset, so the two have to be set together or
     // the type is solving for a box it does not actually get.

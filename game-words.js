@@ -715,9 +715,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "эцэг",
+                    "enMn": "аав",
                     "meaningsMn": [
-                        "эцэг"
+                        "аав"
                     ]
                 },
                 {
@@ -731,13 +731,13 @@ const WORD_LEVELS = [
                         "jp": "私の弟はテレビを見ている。",
                         "en": "My little brother is watching TV.",
                         "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>弟<rp>(</rp><rt>おとうと</rt><rp>)</rp></ruby>はテレビを<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>ている。",
-                        "enMn": "Хүү дүү маань зурагт үзэж байна."
+                        "enMn": "Эрэгтэй дүү маань зурагт үзэж байна."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хүү дүү",
+                    "enMn": "эрэгтэй дүү",
                     "meaningsMn": [
-                        "хүү дүү"
+                        "эрэгтэй дүү"
                     ]
                 },
                 {
@@ -1496,9 +1496,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "由",
                     "phoneticReading": "チュウ、ユ、テキ",
-                    "enMn": "соёны соус",
+                    "enMn": "цуу",
                     "meaningsMn": [
-                        "соёны соус"
+                        "цуу"
                     ]
                 },
                 {
@@ -1646,9 +1646,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "өвдөх",
+                    "enMn": "өвдөж байгаа",
                     "meaningsMn": [
-                        "өвдөх"
+                        "өвдөж байгаа"
                     ]
                 },
                 {
@@ -2130,9 +2130,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "байр",
+                    "enMn": "орон сууц",
                     "meaningsMn": [
-                        "байр"
+                        "орон сууц"
                     ]
                 },
                 {
@@ -2887,9 +2887,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хөдөлмөр",
+                    "enMn": "ажил",
                     "meaningsMn": [
-                        "хөдөлмөр"
+                        "ажил"
                     ]
                 },
                 {
@@ -2928,9 +2928,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "асуудал",
+                    "enMn": "асуулт",
                     "meaningsMn": [
-                        "асуудал"
+                        "асуулт"
                     ]
                 },
                 {
@@ -3183,9 +3183,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "буудал",
+                    "enMn": "галт тэрэгний буудал",
                     "meaningsMn": [
-                        "буудал"
+                        "галт тэрэгний буудал"
                     ]
                 },
                 {
@@ -3412,10 +3412,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "тээврийн хэрэгсэл",
+                    "enMn": "машин",
                     "meaningsMn": [
-                        "тээврийн хэрэгсэл",
-                        "тээврийн хэрэгсэл"
+                        "машин"
                     ]
                 },
                 {
@@ -3752,9 +3751,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "明",
                     "phoneticReading": "メイ",
-                    "enMn": "цовоо",
+                    "enMn": "гэрэлтэй",
                     "meaningsMn": [
-                        "цовоо",
+                        "гэрэлтэй",
                         "хөгжилтэй"
                     ]
                 },
@@ -3793,9 +3792,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "гарах",
+                    "enMn": "төрөх",
                     "meaningsMn": [
-                        "гарах"
+                        "төрөх"
                     ]
                 },
                 {
@@ -4702,9 +4701,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хэмээх",
+                    "enMn": "хэлэх",
                     "meaningsMn": [
-                        "хэмээх"
+                        "хэлэх"
                     ]
                 },
                 {
@@ -5300,9 +5299,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "先",
                     "phoneticReading": "セン",
-                    "enMn": "ирээдүй",
+                    "enMn": "түрүүнд",
                     "meaningsMn": [
-                        "ирээдүй",
+                        "түрүүнд",
                         "саяхны",
                         "өмнөх"
                     ]
@@ -6029,9 +6028,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "少",
                     "phoneticReading": "ショウ、サ",
-                    "enMn": "дутуу",
+                    "enMn": "цөөн",
                     "meaningsMn": [
-                        "дутуу"
+                        "цөөн"
                     ]
                 },
                 {
@@ -6149,10 +6148,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "䍃",
                     "phoneticReading": "ヨウ",
-                    "enMn": "чичрэх",
+                    "enMn": "савлах",
                     "meaningsMn": [
-                        "чичрэх",
-                        "чичрэх"
+                        "савлах"
                     ]
                 },
                 {
@@ -6269,9 +6267,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хоног",
+                    "enMn": "өдөр",
                     "meaningsMn": [
-                        "хоног"
+                        "өдөр"
                     ]
                 },
                 {
@@ -6717,9 +6715,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "коллежийн оюутан",
+                    "enMn": "их сургуулийн оюутан",
                     "meaningsMn": [
-                        "коллежийн оюутан",
                         "их сургуулийн оюутан"
                     ]
                 },
@@ -7250,9 +7247,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "жигнэх",
+                    "enMn": "шарах",
                     "meaningsMn": [
-                        "жигнэх",
                         "шарах"
                     ]
                 },
@@ -7356,9 +7352,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "足",
                     "phoneticReading": "ソク",
-                    "enMn": "хангалттай",
+                    "enMn": "хүрэлцэх",
                     "meaningsMn": [
-                        "хангалттай",
+                        "хүрэлцэх",
                         "хангалттай байх"
                     ]
                 },
@@ -7748,10 +7744,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "元",
                     "phoneticReading": "ガン",
-                    "enMn": "чармайх",
+                    "enMn": "хичээх",
                     "meaningsMn": [
-                        "чармайх",
-                        "чармайх",
+                        "хичээх",
                         "тэвчиж үргэлжлүүлэх"
                     ]
                 },
@@ -7856,9 +7851,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "урам зориг",
+                    "enMn": "идэвх зүтгэлтэй",
                     "meaningsMn": [
-                        "урам зориг"
+                        "идэвх зүтгэлтэй"
                     ]
                 },
                 {
@@ -7981,9 +7976,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "зүрх",
+                    "enMn": "зүрх сэтгэл",
                     "meaningsMn": [
-                        "зүрх"
+                        "зүрх сэтгэл"
                     ]
                 },
                 {
@@ -8002,9 +7997,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "харамсал",
+                    "enMn": "харамсалтай",
                     "meaningsMn": [
-                        "харамсал",
                         "харамсалтай"
                     ]
                 },
@@ -8024,9 +8018,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "ичиж буй",
+                    "enMn": "ичмээр",
                     "meaningsMn": [
-                        "ичиж буй",
+                        "ичмээр",
                         "ичиж зовсон"
                     ]
                 },
@@ -8824,9 +8818,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "давхар байшин",
+                    "enMn": "давхар (байшингийн)",
                     "meaningsMn": [
-                        "давхар байшин"
+                        "давхар (байшингийн)"
                     ]
                 },
                 {
@@ -9054,9 +9048,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "布",
                     "phoneticReading": "フ",
-                    "enMn": "ор (футон)",
+                    "enMn": "гудас хөнжил",
                     "meaningsMn": [
-                        "ор (футон)"
+                        "гудас хөнжил"
                     ]
                 },
                 {
@@ -9076,9 +9070,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хэт их",
+                    "enMn": "пальто",
                     "meaningsMn": [
-                        "хэт их"
+                        "пальто"
                     ]
                 },
                 {
@@ -9143,9 +9137,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "令",
                     "phoneticReading": "レイ",
-                    "enMn": "агааржуулагч",
+                    "enMn": "агааржуулалт",
                     "meaningsMn": [
-                        "агааржуулагч"
+                        "агааржуулалт"
                     ]
                 },
                 {
@@ -9544,9 +9538,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "нэвтэрхий толь",
+                    "enMn": "толь бичиг",
                     "meaningsMn": [
-                        "нэвтэрхий толь"
+                        "толь бичиг"
                     ]
                 },
                 {
@@ -9989,9 +9983,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "дуусгах",
+                    "enMn": "зогсоох",
                     "meaningsMn": [
-                        "дуусгах",
                         "зогсоох"
                     ]
                 },
@@ -10052,9 +10045,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "эхлэх",
+                    "enMn": "эхлүүлэх",
                     "meaningsMn": [
-                        "эхлэх"
+                        "эхлүүлэх"
                     ]
                 },
                 {
@@ -10169,9 +10162,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "卯",
                     "phoneticReading": "リュウ、ル、ボウ",
-                    "enMn": "худалдаа",
+                    "enMn": "гадаад худалдаа",
                     "meaningsMn": [
-                        "худалдаа"
+                        "гадаад худалдаа"
                     ]
                 },
                 {
@@ -10384,9 +10377,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "барилга",
+                    "enMn": "өндөр барилга",
                     "meaningsMn": [
-                        "барилга"
+                        "өндөр барилга"
                     ]
                 },
                 {
@@ -10485,9 +10478,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "Барын орнууд",
+                    "enMn": "Барууны орнууд",
                     "meaningsMn": [
-                        "Барын орнууд",
+                        "Барууны орнууд",
                         "барууны орнууд"
                     ]
                 },
@@ -11129,9 +11122,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "曼",
                     "phoneticReading": "マン",
-                    "enMn": "комик",
+                    "enMn": "манга",
                     "meaningsMn": [
-                        "комик",
+                        "манга",
                         "зурагт үлгэр"
                     ]
                 },
@@ -11146,9 +11139,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "林",
                     "phoneticReading": "リン",
-                    "enMn": "ой мод",
+                    "enMn": "төгөл",
                     "meaningsMn": [
-                        "ой мод"
+                        "төгөл"
                     ]
                 },
                 {
@@ -11230,9 +11223,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "сурах",
+                    "enMn": "асуух (даруу)",
                     "meaningsMn": [
-                        "сурах"
+                        "асуух (даруу)"
                     ]
                 },
                 {
@@ -11250,9 +11243,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "亲",
                     "phoneticReading": "シン",
-                    "enMn": "эелдэг зан",
+                    "enMn": "найрсаг",
                     "meaningsMn": [
-                        "эелдэг зан"
+                        "найрсаг"
                     ]
                 },
                 {
@@ -11444,9 +11437,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "соёрхох",
+                    "enMn": "хийх (хүндэтгэл)",
                     "meaningsMn": [
-                        "соёрхох"
+                        "хийх (хүндэтгэл)"
                     ]
                 },
                 {
@@ -11795,9 +11788,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "бол",
+                    "enMn": "хэрэв",
                     "meaningsMn": [
-                        "бол"
+                        "хэрэв"
                     ]
                 },
                 {
@@ -11986,9 +11979,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "ялгаа",
+                    "enMn": "өөр",
                     "meaningsMn": [
-                        "ялгаа",
                         "өөр"
                     ]
                 },
@@ -12179,9 +12171,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "боломжтой бол",
+                    "enMn": "аль болох",
                     "meaningsMn": [
-                        "боломжтой бол",
                         "аль болох"
                     ]
                 },
@@ -12424,10 +12415,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "尚",
                     "phoneticReading": "ショウ",
-                    "enMn": "цом",
+                    "enMn": "шагналын зүйл",
                     "meaningsMn": [
-                        "шагнал",
-                        "цом"
+                        "шагналын зүйл"
                     ]
                 },
                 {
@@ -13310,9 +13300,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
-                    "enMn": "үдийн цаг",
+                    "enMn": "үд дунд",
                     "meaningsMn": [
-                        "үдийн цаг",
                         "үд дунд"
                     ]
                 },
@@ -13546,9 +13535,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "агшин зуур",
+                    "enMn": "агшин",
                     "meaningsMn": [
-                        "агшин зуур",
+                        "агшин",
                         "мөч"
                     ]
                 },
@@ -13802,9 +13791,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хэсэг",
+                    "enMn": "бүлэг (номын)",
                     "meaningsMn": [
-                        "хэсэг"
+                        "бүлэг (номын)"
                     ]
                 }
             ]
@@ -14238,9 +14227,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "төрөлт",
+                    "enMn": "амь",
                     "meaningsMn": [
-                        "төрөлт"
+                        "амь"
                     ]
                 },
                 {
@@ -14287,9 +14276,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "皮",
                     "phoneticReading": "ハ、ヒ",
-                    "enMn": "үс",
+                    "enMn": "арьс",
                     "meaningsMn": [
-                        "үс"
+                        "арьс"
                     ]
                 },
                 {
@@ -14335,9 +14324,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
-                    "enMn": "шударга байдал",
+                    "enMn": "шударга",
                     "meaningsMn": [
-                        "шударга байдал",
+                        "шударга",
                         "шударга зан",
                         "нээлттэй зан"
                     ]
@@ -14679,9 +14668,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "эгэл ойлголт",
+                    "enMn": "эрүүл ухаан",
                     "meaningsMn": [
-                        "эгэл ойлголт"
+                        "эрүүл ухаан"
                     ]
                 },
                 {
@@ -14780,9 +14769,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "感",
                     "phoneticReading": "カン",
-                    "enMn": "гайхал",
+                    "enMn": "гайхан бишрэх",
                     "meaningsMn": [
-                        "гайхал"
+                        "гайхан бишрэх"
                     ]
                 },
                 {
@@ -14814,9 +14803,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "交",
                     "phoneticReading": "コウ",
-                    "enMn": "найрамдал",
+                    "enMn": "нөхөрлөл",
                     "meaningsMn": [
-                        "найрамдал"
+                        "нөхөрлөл"
                     ]
                 }
             ]
@@ -14928,9 +14917,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "нойтон",
+                    "enMn": "чийг",
                     "meaningsMn": [
-                        "нойтон"
+                        "чийг"
                     ]
                 },
                 {
@@ -15195,9 +15184,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
-                    "enMn": "амьтан",
+                    "enMn": "амьд биет",
                     "meaningsMn": [
-                        "амьтан"
+                        "амьд биет"
                     ]
                 },
                 {
@@ -15210,9 +15199,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "司",
                     "phoneticReading": "シ",
-                    "enMn": "хооллох",
+                    "enMn": "тэжээх",
                     "meaningsMn": [
-                        "хооллох"
+                        "тэжээх"
                     ]
                 },
                 {
@@ -15420,9 +15409,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "шаардлага",
+                    "enMn": "байр суурь",
                     "meaningsMn": [
-                        "шаардлага",
+                        "байр суурь",
                         "тууштай байдал",
                         "мэдэгдэл"
                     ]
@@ -15610,9 +15599,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "их сургуульд элсэх",
+                    "enMn": "дараагийн сургуульд элсэх",
                     "meaningsMn": [
-                        "их сургуульд элсэх"
+                        "дараагийн сургуульд элсэх"
                     ]
                 },
                 {
@@ -15743,9 +15732,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "央",
                     "phoneticReading": "エイ",
-                    "enMn": "ойлгох",
+                    "enMn": "тусгах",
                     "meaningsMn": [
-                        "ойлгох"
+                        "тусгах"
                     ]
                 },
                 {
@@ -15878,9 +15867,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "овог",
+                    "enMn": "гуай",
                     "meaningsMn": [
-                        "овог"
+                        "гуай"
                     ]
                 },
                 {
@@ -15898,9 +15887,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "市",
                     "phoneticReading": "シ",
-                    "enMn": "эгч дүү",
+                    "enMn": "эгч дүүс",
                     "meaningsMn": [
-                        "эгч дүү"
+                        "эгч дүүс"
                     ]
                 },
                 {
@@ -15920,9 +15909,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "乍",
                     "phoneticReading": "サク",
-                    "enMn": "зан төлөв",
+                    "enMn": "ёс жаяг",
                     "meaningsMn": [
-                        "зан төлөв",
+                        "ёс жаяг",
                         "ёс зүй",
                         "зохистой байдал"
                     ]
@@ -16049,9 +16038,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хөвгүүд",
+                    "enMn": "хөвгүүн",
                     "meaningsMn": [
-                        "хөвгүүд"
+                        "хөвгүүн"
                     ]
                 },
                 {
@@ -16278,9 +16267,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
-                    "enMn": "яам",
+                    "enMn": "засгийн газар",
                     "meaningsMn": [
-                        "яам"
+                        "засгийн газар"
                     ]
                 },
                 {
@@ -16329,9 +16318,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "民",
                     "phoneticReading": "ミン",
-                    "enMn": "үндэсний",
+                    "enMn": "ард түмэн",
                     "meaningsMn": [
-                        "үндэсний"
+                        "ард түмэн"
                     ]
                 },
                 {
@@ -16346,9 +16335,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "家",
                     "phoneticReading": "カ",
-                    "enMn": "үндэстэн",
+                    "enMn": "улс",
                     "meaningsMn": [
-                        "үндэстэн"
+                        "улс"
                     ]
                 },
                 {
@@ -16367,9 +16356,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "賛",
                     "phoneticReading": "サン",
-                    "enMn": "зөвшөөрөл",
+                    "enMn": "санал нийлэх",
                     "meaningsMn": [
-                        "зөвшөөрөл",
+                        "санал нийлэх",
                         "тохиролцоо"
                     ]
                 }
@@ -16688,9 +16677,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "шөлөн хоол",
+                    "enMn": "шөл",
                     "meaningsMn": [
-                        "шөлөн хоол"
+                        "шөл"
                     ]
                 },
                 {
@@ -16799,9 +16788,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "香",
                     "phoneticReading": "キョウ",
-                    "enMn": "үнэрлэх чадвар",
+                    "enMn": "анхилам үнэр",
                     "meaningsMn": [
-                        "үнэрлэх чадвар"
+                        "анхилам үнэр"
                     ]
                 },
                 {
@@ -16830,9 +16819,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "切",
                     "phoneticReading": "セツ",
-                    "enMn": "хагарах",
+                    "enMn": "тасрах",
                     "meaningsMn": [
-                        "хагарах"
+                        "тасрах"
                     ]
                 },
                 {
@@ -17218,9 +17207,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "шалтгаан",
+                    "enMn": "уршиг",
                     "meaningsMn": [
-                        "шалтгаан"
+                        "уршиг"
                     ]
                 },
                 {
@@ -17397,9 +17386,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "宿",
                     "phoneticReading": "シュク",
-                    "enMn": "байрлал",
+                    "enMn": "хонох",
                     "meaningsMn": [
-                        "байрлал"
+                        "хонох"
                     ]
                 },
                 {
@@ -17756,9 +17745,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "залгуур",
+                    "enMn": "унтраалга",
                     "meaningsMn": [
-                        "залгуур",
                         "унтраалга"
                     ]
                 },
@@ -17842,9 +17830,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "өнцөг",
+                    "enMn": "булан",
                     "meaningsMn": [
-                        "өнцөг"
+                        "булан"
                     ]
                 },
                 {
@@ -17862,9 +17850,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хажуугаар өнгөрөх",
+                    "enMn": "зөрж өнгөрөх",
                     "meaningsMn": [
-                        "хажуугаар өнгөрөх"
+                        "зөрж өнгөрөх"
                     ]
                 },
                 {
@@ -18079,9 +18067,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "дээд зэрэглэл",
+                    "enMn": "дээд зэрэглэлийн",
                     "meaningsMn": [
-                        "дээд зэрэглэл"
+                        "дээд зэрэглэлийн"
                     ]
                 },
                 {
@@ -18144,10 +18132,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "ач холбогдол",
+                    "enMn": "чухалчлах",
                     "meaningsMn": [
-                        "ач холбогдол",
-                        "стресс"
+                        "чухалчлах"
                     ]
                 },
                 {
@@ -18333,9 +18320,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "тооны нэр",
+                    "enMn": "цифр",
                     "meaningsMn": [
-                        "тооны нэр"
+                        "цифр"
                     ]
                 },
                 {
@@ -18637,9 +18624,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "бутархай",
+                    "enMn": "аравтын бутархай",
                     "meaningsMn": [
-                        "бутархай",
                         "аравтын бутархай"
                     ]
                 },
@@ -18951,9 +18937,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "жонш",
+                    "enMn": "дам нуруу",
                     "meaningsMn": [
-                        "жонш"
+                        "дам нуруу"
                     ]
                 }
             ]
@@ -19609,13 +19595,13 @@ const WORD_LEVELS = [
                         "jp": "昔は、平気で昆虫触れたのに、今は、図鑑を見るだけでもだめ。",
                         "en": "When I was a kid, touching bugs didn't bother me a bit. Now I can hardly stand looking at pictures of them.",
                         "furigana": "<ruby>昔<rp>(</rp><rt>むかし</rt><rp>)</rp></ruby>は、<ruby>平気<rp>(</rp><rt>へいき</rt><rp>)</rp></ruby>で<ruby>昆虫<rp>(</rp><rt>こんちゅう</rt><rp>)</rp></ruby><ruby>触<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>れたのに、<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>は、<ruby>図鑑<rp>(</rp><rt>ずかん</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るだけでもだめ。",
-                        "enMn": "Эрт үед би шавьжийг тайван барьдаг байсан бол одоо зурагт номыг нь харахад ч тэвчихгүй."
+                        "enMn": "Эрт үед би шавьжийг тайван барьдаг байсан бол одоо зурагт толийг нь харахад ч тэвчихгүй."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "зурагт ном",
+                    "enMn": "зурагт толь",
                     "meaningsMn": [
-                        "зурагт ном"
+                        "зурагт толь"
                     ]
                 },
                 {
@@ -20475,9 +20461,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "司",
                     "phoneticReading": "シ",
-                    "enMn": "эзэн",
+                    "enMn": "хөтлөгч",
                     "meaningsMn": [
-                        "эзэн"
+                        "хөтлөгч"
                     ]
                 },
                 {
@@ -20628,9 +20614,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "定",
                     "phoneticReading": "ジョウ、テイ",
-                    "enMn": "тогтмол ажилтны тоо",
+                    "enMn": "багтаамж",
                     "meaningsMn": [
-                        "тогтмол ажилтны тоо",
+                        "багтаамж",
                         "багтаамж (жишээ нь завины)"
                     ]
                 },
@@ -20739,9 +20725,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "байгуулалт",
+                    "enMn": "бий болох",
                     "meaningsMn": [
-                        "байгуулалт"
+                        "бий болох"
                     ]
                 },
                 {
@@ -21015,9 +21001,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "青",
                     "phoneticReading": "セイ、ショウ、ジョウ",
-                    "enMn": "цэвэр хувилбар",
+                    "enMn": "цэвэрлэж бичих",
                     "meaningsMn": [
-                        "цэвэр хувилбар"
+                        "цэвэрлэж бичих"
                     ]
                 },
                 {
@@ -21090,9 +21076,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "шөл",
+                    "enMn": "шүүс",
                     "meaningsMn": [
-                        "шөл"
+                        "шүүс"
                     ]
                 },
                 {
@@ -21291,13 +21277,13 @@ const WORD_LEVELS = [
                         "jp": "犬が腕時計と扇子を食った。",
                         "en": "The dog ate a watch and a Japanese fan.",
                         "furigana": "<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>が<ruby>腕時計<rp>(</rp><rt>うでどけい</rt><rp>)</rp></ruby>と<ruby>扇子<rp>(</rp><rt>せんす</rt><rp>)</rp></ruby>を<ruby>食<rp>(</rp><rt>く</rt><rp>)</rp></ruby>った。",
-                        "enMn": "Нохой бугуйн цаг, дэлгэдэг сэнс хоёрыг идчихэж."
+                        "enMn": "Нохой бугуйн цаг, дэвүүр хоёрыг идчихэж."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "дэлгэдэг сэнс",
+                    "enMn": "дэвүүр",
                     "meaningsMn": [
-                        "дэлгэдэг сэнс"
+                        "дэвүүр"
                     ]
                 },
                 {
@@ -22677,13 +22663,13 @@ const WORD_LEVELS = [
                         "jp": "彼はスチュワーデスと結婚した。",
                         "en": "He married a stewardess.",
                         "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はスチュワーデスと<ruby>結婚<rp>(</rp><rt>けっこん</rt><rp>)</rp></ruby>した。",
-                        "enMn": "Тэр нисэхийн үйлчлэгчтэй гэрлэсэн."
+                        "enMn": "Тэр онгоцны үйлчлэгчтэй гэрлэсэн."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "нисэхийн үйлчлэгч",
+                    "enMn": "онгоцны үйлчлэгч",
                     "meaningsMn": [
-                        "нисэхийн үйлчлэгч"
+                        "онгоцны үйлчлэгч"
                     ]
                 },
                 {
@@ -22953,9 +22939,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хөдлөх цаг",
+                    "enMn": "хөдлөх",
                     "meaningsMn": [
-                        "хөдлөх цаг"
+                        "хөдлөх"
                     ]
                 },
                 {
@@ -23199,13 +23185,13 @@ const WORD_LEVELS = [
                         "jp": "折角来てくれたのに留守をしていてごめんね。",
                         "en": "I'm sorry that I wasn't home when you so kindly dropped by.",
                         "furigana": "<ruby>折角<rp>(</rp><rt>せっかく</rt><rp>)</rp></ruby><ruby>来<rp>(</rp><rt>き</rt><rp>)</rp></ruby>てくれたのに<ruby>留守<rp>(</rp><rt>るす</rt><rp>)</rp></ruby>をしていてごめんね。",
-                        "enMn": "Тусгайлан ирсэн байтал гэрт байгаагүйд уучлаарай."
+                        "enMn": "Зориуд ирсэн байтал гэрт байгаагүйд уучлаарай."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "тусгайлан",
+                    "enMn": "зориуд",
                     "meaningsMn": [
-                        "тусгайлан"
+                        "зориуд"
                     ]
                 },
                 {
@@ -23855,13 +23841,13 @@ const WORD_LEVELS = [
                         "jp": "私たちは祖先をうやまうべきだ。",
                         "en": "We should worship our ancestors.",
                         "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちは<ruby>祖先<rp>(</rp><rt>そせん</rt><rp>)</rp></ruby>をうやまうべきだ。",
-                        "enMn": "Бид удам угсаагаа хүндлэх ёстой."
+                        "enMn": "Бид өвөг дээдсээ хүндлэх ёстой."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "удам угсаа",
+                    "enMn": "өвөг дээдэс",
                     "meaningsMn": [
-                        "удам угсаа"
+                        "өвөг дээдэс"
                     ]
                 },
                 {
@@ -23994,9 +23980,8 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
-                    "enMn": "учруулах",
+                    "enMn": "үүсэх",
                     "meaningsMn": [
-                        "учруулах",
                         "үүсэх",
                         "бий болох"
                     ]
@@ -24079,9 +24064,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "авга ах",
+                    "enMn": "авга, нагац ах",
                     "meaningsMn": [
-                        "авга ах"
+                        "авга, нагац ах"
                     ]
                 },
                 {
@@ -24099,9 +24084,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "нагац ах",
+                    "enMn": "авга, нагац ах",
                     "meaningsMn": [
-                        "нагац ах"
+                        "авга, нагац ах"
                     ]
                 },
                 {
@@ -24129,9 +24114,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "方",
                     "phoneticReading": "ホウ、ボウ",
-                    "enMn": "хөвгүүн",
+                    "enMn": "бяцхан хүү",
                     "meaningsMn": [
-                        "хөвгүүн"
+                        "бяцхан хүү"
                     ]
                 },
                 {
@@ -24354,9 +24339,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "察",
                     "phoneticReading": "サツ",
-                    "enMn": "саах",
+                    "enMn": "үрэх",
                     "meaningsMn": [
-                        "саах"
+                        "үрэх"
                     ]
                 },
                 {
@@ -24437,9 +24422,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "兆",
                     "phoneticReading": "チョウ、トウ",
-                    "enMn": "гаргах",
+                    "enMn": "суллах",
                     "meaningsMn": [
-                        "гаргах"
+                        "суллах"
                     ]
                 },
                 {
@@ -24468,9 +24453,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "方",
                     "phoneticReading": "ホウ、ボウ",
-                    "enMn": "орхигдуулах",
+                    "enMn": "шидэх",
                     "meaningsMn": [
-                        "орхигдуулах",
+                        "шидэх",
                         "тоохгүй орхих"
                     ]
                 },
@@ -24484,9 +24469,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "解",
                     "phoneticReading": "カイ",
-                    "enMn": "шийдвэрлэх",
+                    "enMn": "тайлах",
                     "meaningsMn": [
-                        "шийдвэрлэх"
+                        "тайлах"
                     ]
                 },
                 {
@@ -24651,9 +24636,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хөгжил цэцэглэлт",
+                    "enMn": "эдийн засгийн цэцэглэлт",
                     "meaningsMn": [
-                        "хөгжил цэцэглэлт"
+                        "эдийн засгийн цэцэглэлт"
                     ]
                 },
                 {
@@ -24672,9 +24657,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хөнгөлөлт",
+                    "enMn": "хасалт",
                     "meaningsMn": [
-                        "хөнгөлөлт"
+                        "хасалт"
                     ]
                 },
                 {
@@ -25232,13 +25217,13 @@ const WORD_LEVELS = [
                         "jp": "派閥内の抗争が審議に支障をきたしました。",
                         "en": "Factional in-fighting threw a monkey wrench into the deliberations.",
                         "furigana": "<ruby>派閥<rp>(</rp><rt>はばつ</rt><rp>)</rp></ruby><ruby>内<rp>(</rp><rt>ない</rt><rp>)</rp></ruby>の<ruby>抗争<rp>(</rp><rt>こうそう</rt><rp>)</rp></ruby>が<ruby>審議<rp>(</rp><rt>しんぎ</rt><rp>)</rp></ruby>に<ruby>支障<rp>(</rp><rt>ししょう</rt><rp>)</rp></ruby>をきたしました。",
-                        "enMn": "Бүлэглэл доторх тэмцэлдээн хэлэлцүүлэгт саад учруулав."
+                        "enMn": "Бүлэглэл доторх тэмцэл хэлэлцүүлэгт саад учруулав."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "тэмцэлдээн",
+                    "enMn": "тэмцэл",
                     "meaningsMn": [
-                        "тэмцэлдээн"
+                        "тэмцэл"
                     ]
                 },
                 {
@@ -25387,13 +25372,13 @@ const WORD_LEVELS = [
                         "jp": "今週は参議院選挙が開かれる。",
                         "en": "The house of councillors election opens this week.",
                         "furigana": "<ruby>今週<rp>(</rp><rt>こんしゅう</rt><rp>)</rp></ruby>は<ruby>参議院<rp>(</rp><rt>さんぎいん</rt><rp>)</rp></ruby><ruby>選挙<rp>(</rp><rt>せんきょ</rt><rp>)</rp></ruby>が<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>かれる。",
-                        "enMn": "Энэ долоо хоногт зөвлөлийн танхимын сонгууль болно."
+                        "enMn": "Энэ долоо хоногт Зөвлөхүүдийн танхимын сонгууль болно."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "зөвлөлийн танхим",
+                    "enMn": "зөвлөхүүдийн танхим",
                     "meaningsMn": [
-                        "зөвлөлийн танхим"
+                        "зөвлөхүүдийн танхим"
                     ]
                 },
                 {
@@ -25453,9 +25438,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "төрийн байгууллага",
+                    "enMn": "улсын",
                     "meaningsMn": [
-                        "төрийн байгууллага"
+                        "улсын"
                     ]
                 },
                 {
@@ -25469,9 +25454,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "төрөөс дэмжсэн",
+                    "enMn": "төрөөс тогтоосон",
                     "meaningsMn": [
-                        "төрөөс дэмжсэн",
+                        "төрөөс тогтоосон",
                         "үндэсний"
                     ]
                 },
@@ -25650,9 +25635,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
-                    "enMn": "засаг",
+                    "enMn": "төрийн захиргаа",
                     "meaningsMn": [
-                        "засаг"
+                        "төрийн захиргаа"
                     ]
                 }
             ]
@@ -26276,11 +26261,11 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "五",
                     "phoneticReading": "ゴ",
-                    "enMn": "үг гарлын судлал",
+                    "enMn": "үгийн гарал",
                     "meaningsMn": [
+                        "үгийн гарал",
                         "үгийн язгуур",
-                        "үгийн гарал үүсэл",
-                        "үг гарлын судлал"
+                        "үгийн гарал үүсэл"
                     ]
                 },
                 {
@@ -26426,9 +26411,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хэлэлцүүлэг",
+                    "enMn": "санал бодлоо илэрхийлэх",
                     "meaningsMn": [
-                        "хэлэлцүүлэг",
+                        "санал бодлоо илэрхийлэх",
                         "үг хэллэг"
                     ]
                 },
@@ -27433,9 +27418,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "алдар нэр",
+                    "enMn": "сайшаал",
                     "meaningsMn": [
-                        "алдар нэр",
+                        "сайшаал",
                         "эерэг нэр хүнд"
                     ]
                 },
@@ -27501,9 +27486,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "харгислал",
+                    "enMn": "харгис",
                     "meaningsMn": [
-                        "харгислал"
+                        "харгис"
                     ]
                 },
                 {
@@ -27523,9 +27508,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "эрх мэдэлгүй",
+                    "enMn": "ганцаардсан",
                     "meaningsMn": [
-                        "эрх мэдэлгүй",
+                        "ганцаардсан",
                         "найдваргүй",
                         "урам хугарам"
                     ]
@@ -27570,9 +27555,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "жигших",
+                    "enMn": "жигшил",
                     "meaningsMn": [
-                        "жигших"
+                        "жигшил"
                     ]
                 },
                 {
@@ -28010,11 +27995,11 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "эскорт",
+                    "enMn": "бие хамгаалагч",
                     "meaningsMn": [
+                        "бие хамгаалагч",
                         "хамгаалагч",
-                        "хамгаалалттай цуваа",
-                        "эскорт"
+                        "хамгаалалттай цуваа"
                     ]
                 },
                 {
@@ -28034,10 +28019,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "бэлэн байдал",
+                    "enMn": "хандлага",
                     "meaningsMn": [
-                        "бэлэн байдал",
-                        "зорилго",
+                        "хандлага",
                         "зорилго"
                     ]
                 },
@@ -28077,9 +28061,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "昆",
                     "phoneticReading": "コン",
-                    "enMn": "холимог үндэстэн",
+                    "enMn": "эрлийз",
                     "meaningsMn": [
-                        "холимог үндэстэн",
+                        "эрлийз",
                         "холимог гарал"
                     ]
                 },
@@ -28235,9 +28219,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
-                    "enMn": "байгалиас заяасан авьяас",
+                    "enMn": "төрөлхийн",
                     "meaningsMn": [
-                        "байгалиас заяасан авьяас"
+                        "төрөлхийн"
                     ]
                 },
                 {
@@ -28541,13 +28525,13 @@ const WORD_LEVELS = [
                         "jp": "明日までに仕上げる必要はありません。",
                         "en": "You needn't finish it by tomorrow.",
                         "furigana": "<ruby>明日<rp>(</rp><rt>あした</rt><rp>)</rp></ruby>までに<ruby>仕上<rp>(</rp><rt>しあ</rt><rp>)</rp></ruby>げる<ruby>必要<rp>(</rp><rt>ひつよう</rt><rp>)</rp></ruby>はありません。",
-                        "enMn": "Маргааш хүртэл гүйцэтгэх шаардлагагүй."
+                        "enMn": "Маргааш хүртэл дуусгах шаардлагагүй."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "гүйцэтгэх",
+                    "enMn": "дуусгах",
                     "meaningsMn": [
-                        "гүйцэтгэх"
+                        "дуусгах"
                     ]
                 },
                 {
@@ -28697,9 +28681,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "冓",
                     "phoneticReading": "コウ",
-                    "enMn": "төлөвлөх",
+                    "enMn": "бэлэн байх",
                     "meaningsMn": [
-                        "төлөвлөх"
+                        "бэлэн байх"
                     ]
                 },
                 {
@@ -29456,9 +29440,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хясаа",
+                    "enMn": "хуяг",
                     "meaningsMn": [
-                        "хясаа"
+                        "хуяг"
                     ]
                 },
                 {
@@ -29539,8 +29523,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": "古",
                     "phoneticReading": "コ",
-                    "enMn": "тухайн тохиолдол",
+                    "enMn": "тусдаа",
                     "meaningsMn": [
+                        "тусдаа",
                         "тодорхой тохиолдол"
                     ]
                 },
@@ -29707,9 +29692,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "маяг",
+                    "enMn": "гуай",
                     "meaningsMn": [
-                        "маяг"
+                        "гуай"
                     ]
                 },
                 {
@@ -29786,9 +29771,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "連",
                     "phoneticReading": "レン",
-                    "enMn": "гинж",
+                    "enMn": "цуврал",
                     "meaningsMn": [
-                        "гинж"
+                        "цуврал"
                     ]
                 },
                 {
@@ -29802,9 +29787,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "定",
                     "phoneticReading": "ジョウ、テイ",
-                    "enMn": "шийдвэр",
+                    "enMn": "баталгаажих",
                     "meaningsMn": [
-                        "шийдвэр"
+                        "баталгаажих"
                     ]
                 },
                 {
@@ -29889,10 +29874,10 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "сайжруулалт",
+                    "enMn": "дээшлэлт",
                     "meaningsMn": [
+                        "дээшлэлт",
                         "өсөлт",
-                        "сайжруулалт",
                         "ахиц дэвшил"
                     ]
                 },
@@ -30159,9 +30144,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "東",
                     "phoneticReading": "トウ、レン",
-                    "enMn": "дасгал хийх",
+                    "enMn": "зуурах",
                     "meaningsMn": [
-                        "дасгал хийх"
+                        "зуурах"
                     ]
                 },
                 {
@@ -30176,9 +30161,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "乗",
                     "phoneticReading": "ジョウ",
-                    "enMn": "эзлэх",
+                    "enMn": "булаан авах",
                     "meaningsMn": [
-                        "эзлэх"
+                        "булаан авах"
                     ]
                 },
                 {
@@ -30225,9 +30210,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "古",
                     "phoneticReading": "コ",
-                    "enMn": "хөлдөх",
+                    "enMn": "хатууруулах",
                     "meaningsMn": [
-                        "хөлдөх"
+                        "хатууруулах"
                     ]
                 },
                 {
@@ -30292,9 +30277,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "善",
                     "phoneticReading": "ゼン",
-                    "enMn": "засах",
+                    "enMn": "нөхөх",
                     "meaningsMn": [
-                        "засах"
+                        "нөхөх"
                     ]
                 },
                 {
@@ -30309,9 +30294,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "連",
                     "phoneticReading": "レン",
-                    "enMn": "холбох",
+                    "enMn": "эгнүүлэх",
                     "meaningsMn": [
-                        "холбох"
+                        "эгнүүлэх"
                     ]
                 },
                 {
@@ -30462,9 +30447,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "сэргэлт",
+                    "enMn": "сэргээн дүрслэх",
                     "meaningsMn": [
-                        "сэргэлт"
+                        "сэргээн дүрслэх"
                     ]
                 },
                 {
@@ -30478,13 +30463,13 @@ const WORD_LEVELS = [
                         "jp": "普通私はサイズ八番の靴をはいている。",
                         "en": "I usually take size eight shoes.",
                         "furigana": "<ruby>普通<rp>(</rp><rt>ふつう</rt><rp>)</rp></ruby><ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>はサイズ<ruby>八<rp>(</rp><rt>はち</rt><rp>)</rp></ruby><ruby>番<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>の<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>をはいている。",
-                        "enMn": "Ер нь би найман дугаарын хэмжээс бүхий гутал өмсдөг."
+                        "enMn": "Ер нь би найман дугаарын хэмжээтэй гутал өмсдөг."
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "хэмжээс",
+                    "enMn": "хэмжээ",
                     "meaningsMn": [
-                        "хэмжээс"
+                        "хэмжээ"
                     ]
                 },
                 {
@@ -30695,9 +30680,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "төв",
+                    "enMn": "суудал",
                     "meaningsMn": [
-                        "төв"
+                        "суудал"
                     ]
                 },
                 {
@@ -30777,9 +30762,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "шийдвэрлэх тоглолт",
+                    "enMn": "финал",
                     "meaningsMn": [
-                        "шийдвэрлэх тоглолт"
+                        "финал"
                     ]
                 },
                 {
@@ -30854,9 +30839,9 @@ const WORD_LEVELS = [
                     "example": null,
                     "phonetic": "几",
                     "phoneticReading": "キ",
-                    "enMn": "тойрог",
+                    "enMn": "тойрог зам",
                     "meaningsMn": [
-                        "тойрог"
+                        "тойрог зам"
                     ]
                 }
             ]

@@ -1282,7 +1282,8 @@ a Mongolian spelling dictionary and a news corpus: 4,125 of the 6,903 meanings c
 more word by word; every one a source knew but did not match, and all 725 no source covers, were read by
 hand, which is not the same as confirmed. **465 headlines in `mnjp-data.js` were wrong or off and were
 corrected** (会則 "үндсэн хууль", 映す "ойлгох", 河童 "огурцы"), 125 of them in pairs marked `good` in
-`mnjp-reviewed-data.js`; `game-words.js` still carries the old wording of 105. Twelve more sit in the owner's
+`mnjp-reviewed-data.js`; `game-words.js` followed the same day: 133 tiles
+reworded, ONE short answer each, matching its example, and `sizeTile()` measures a word so wide letters no longer break it. Twelve more sit in the owner's
 audited rows and were left alone (日記 журнал, 太い зузаан, 茶室 цайны газар...). JMdict-derived, so CC BY-SA 4.0
 (LICENSE section 2, seven files now). `tests/mnjp-senses.spec.js` pins it.
 
