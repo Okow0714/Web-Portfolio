@@ -36,9 +36,6 @@ Object.assign(window.I18N_STRINGS, {
     'wl.yourStage': { en: 'Your stage', mn: 'Таны шат' },
     'wl.noStage': { en: 'Pick your level and this block shows where to start in each tool.', mn: 'Түвшнээ сонговол хэрэгсэл бүрийг хаанаас эхлэхийг энд харуулна.' },
     'wl.pick': { en: 'Choose my level →', mn: 'Түвшнээ сонгох →' },
-    'wl.nextStage': { en: 'Next: {stage}', mn: 'Дараагийнх: {stage}' },
-    'wl.lastStage': { en: 'You are on the last stage of the road.', mn: 'Та замын сүүлийн шатанд явна.' },
-    'wl.seeStage': { en: 'See the stage →', mn: 'Шатыг үзэх →' },
 
     'wl.askTitle': { en: 'Would you like to use the other tools too?', mn: 'Бусад хэрэгслийг нь ч ашиглаж үзэх үү?' },
     'wl.askBody': { en: 'Pick your level on the Study Path and your home page is set up for it.', mn: 'Сурах зам дээр түвшнээ сонговол нүүр хуудас тань түүнд таарч бэлдэгдэнэ.' },

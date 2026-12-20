@@ -36,7 +36,7 @@ const PAGES = [
     'grammar.html', 'dictionary.html', 'dashboard.html', 'settings.html', 'credits.html',
     'privacy.html', 'terms.html',
     // The six Study Path stages. Each is a real page so its text stays crawlable and linkable;
-    // they share path.html's nav entry (see withCurrent).
+    // like path.html they have no nav entry: Study Path is for the first visit (2026-12-20).
     'path-kana.html', 'path-n5.html', 'path-n4.html', 'path-n3.html', 'path-n2.html', 'path-n1.html',
 ];
 
@@ -62,15 +62,11 @@ function section(text, name) {
 // all, so this is the only place the class is ever added. index.html and the legal pages have no
 // nav entry of their own and correctly come out with none.
 function withCurrent(header, page) {
-    // A stage page is a child of the Study Path map and has no nav entry of its own, so it
-    // lights path.html's instead -- otherwise the bar shows nothing on six of the pages.
-    if (/^path-[a-z0-9]+\.html$/.test(page)) page = 'path.html';
-
     // A tool page: its own tab in the bar is the open one.
     const tool = 'href="' + page + '" class="nav-trigger nav-tool"';
     if (header.includes(tool)) return header.replace(tool, 'href="' + page + '" class="nav-trigger nav-tool nav-current" aria-current="page"');
 
-    // A page with its own drawer entry (the home page, Study Path).
+    // A page with its own drawer entry (the home page).
     const needle = 'href="' + page + '" class="nav-trigger"';
     if (!header.includes(needle)) return header;
     return header.replace(needle, 'href="' + page + '" class="nav-trigger nav-current"');
@@ -80,7 +76,6 @@ function withCurrent(header, page) {
 // marks nothing, and the tab whose data-tab-pages lists this page gets tab-on. A page in no
 // tab (the legal pages, credits) correctly lights none.
 function withTab(footer, page) {
-    if (/^path-[a-z0-9]+\.html$/.test(page)) page = 'path.html';
     return footer.replace(
         /class="tab" data-tab-pages="([^"]+)"/g,
         (whole, pages) => pages.split(' ').includes(page)

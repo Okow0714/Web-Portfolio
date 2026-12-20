@@ -33,7 +33,6 @@
     ];
     const CATALOG = {
         progress: { title: 'desk.progress', def: [2, 1], small: 'i-dashboard', seal: '#4a2c3a' },
-        path: { title: 'nav.studyPath', def: [2, 1], small: 'i-path', seal: '#0e6c83' },
         recent: { title: 'desk.recent', def: [2, 1], small: 'i-vocabulary', seal: '#222939' },
         skipped: { title: 'desk.skipped', def: [2, 1], small: 'i-reader', seal: '#6b1f52' },
         weak: { title: 'desk.weak', def: [2, 1], small: 'i-grammar', seal: '#b0432f' },
@@ -42,15 +41,16 @@
     const Stage = window.KhanStage;
     CATALOG.stage = { title: 'wl.yourStage', def: [2, 2], small: 'i-path', seal: '#94600f' };
     TOOLS.forEach(x => { CATALOG['t-' + x.id] = { title: 'hub.' + x.id + '.name', def: [1, 1], tool: x, small: x.small, seal: x.seal }; });
-    // Six tools and the progress on the first screen; Study Path under them.
-    // With a stage chosen, that stage leads: its block, the road, one block that helps there, then
+    // Six tools and the progress on the first screen. Study Path is the first visit only, never a
+    // block (the owner, 2026-12-20); a saved desk that holds one drops it in load().
+    // With a stage chosen, that stage leads: its block, one block that helps there, then
     // the tools in the order the stage uses them.
     function standard() {
         const stage = Stage.get(), B = (id, c, r) => ({ id, c, r, min: false });
         const tools = Stage.order(stage).map(id => B('t-' + id, 1, 1));
-        if (stage === null) return tools.concat([B('progress', 2, 1), B('path', 2, 1)]);
+        if (stage === null) return tools.concat([B('progress', 2, 1)]);
         const extra = Stage.STAGES[stage].extra;
-        return [B('stage', 2, 2), B('path', 2, 1), B(extra, 2, 1)].concat(tools, extra === 'progress' ? [] : [B('progress', 2, 1)]);
+        return [B('stage', 2, 2), B(extra, 2, 1)].concat(tools, extra === 'progress' ? [] : [B('progress', 2, 1)]);
     }
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -148,7 +148,6 @@
                 '<button type="button" class="desk-login"></button>' +
                 '<a class="desk-cta" href="dashboard.html"></a></div>';
         }
-        if (id === 'path') return '<p class="desk-txt desk-path-desc"></p><span class="desk-rail" aria-hidden="true" hidden>' + '<i></i>'.repeat(6) + '</span><a class="desk-cta" href="path.html"></a>';
         if (id === 'stage') return '<p class="desk-stage-name"></p><ul class="desk-rows"></ul><p class="desk-txt desk-empty"></p><a class="desk-cta" href="path.html?start=level"></a>';
         return '<ul class="desk-list"></ul><p class="desk-txt desk-empty"></p><button type="button" class="desk-login"></button>';
     }
@@ -188,15 +187,6 @@
             q('.desk-note').hidden = !!(session && data.done);
             q('.desk-cta').textContent = t('dash.titleSub', 'Dashboard') + ' →';
             q('.desk-cta').hidden = !session;
-            return;
-        }
-        if (id === 'path') {
-            const at = Stage.get(), next = at === null ? null : Stage.STAGES[at + 1];
-            q('.desk-path-desc').textContent = at === null ? t('hub.path.desc') : next ? tf('wl.nextStage', { stage: t('path.s' + (at + 1) + '.title') }) : t('wl.lastStage');
-            q('.desk-path-desc').classList.toggle('is-next', at !== null);
-            q('.desk-cta').textContent = t('hub.path.cta');
-            q('.desk-rail').hidden = at === null;
-            el.querySelectorAll('.desk-rail i').forEach((s, i) => { s.className = i < at ? 'is-past' : i === at ? 'is-now' : ''; });
             return;
         }
         if (id === 'stage') {

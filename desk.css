@@ -375,12 +375,6 @@ html.desk-sizing, html.desk-sizing * { cursor: nwse-resize !important; user-sele
 @container (max-height: 195px) { .desk-rows li:nth-child(n+3) { display: none; } }
 @container (max-height: 140px) { .desk-rows li:nth-child(n+2) { display: none; } }
 @container (max-height: 84px) { .desk-rows { display: none; } }
-/* The road in six steps on the Study Path block: behind you, here, ahead. */
-.desk-path-desc.is-next { font-family: var(--font-display); font-size: var(--fs-18); color: var(--hub-ink); }
-.desk-rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.desk-rail i { height: 8px; box-sizing: border-box; border: 1px solid var(--hub-soft); }
-.desk-rail .is-past { background: var(--hub-soft); }
-.desk-rail .is-now { background: var(--hub-gold); border-color: var(--hub-gold); }
 
 /* Lists: recent searches, skipped words, grammar missed. */
 .desk-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; overflow: hidden; }

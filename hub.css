@@ -1,7 +1,7 @@
 /* Entrance hall — index.html.
    =============================================================================================
    The hub is one screen: a watermark of the brand mark, the wordmark, one opening line, and six
-   seals. Everything else (Study Path, then the footer) is below the fold.
+   seals. Everything else (the footer) is below the fold.
 
    Three things here are deliberate and easy to undo by accident:
 
@@ -64,7 +64,7 @@ body:has(.hub-main),
     --hub-gold: #b8862f;
     --hub-gold: light-dark(#b8862f, #e8bd6d);
 
-    /* The Study Path button. Two stops rather than one token because light-dark() is a <color>
+    /* The desk's buttons. Two stops rather than one token because light-dark() is a <color>
        function and cannot wrap a gradient. It inverts between themes: wine under cream type on
        paper, gold under dark type on the dark ground -- the masthead wine it used at first was
        nearly invisible against a dark page, with near-black text on top of it. */
@@ -468,87 +468,6 @@ body:has(.hub-main) .header-nav {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Below the fold: Study Path
-   --------------------------------------------------------------------------------------------- */
-.hub-path {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 34px clamp(20px, 3vw, 40px) 40px;
-    display: flex;
-    align-items: center;
-    gap: clamp(16px, 2.4vw, 30px);
-    flex-wrap: wrap;
-}
-
-.hub-path-glyph {
-    font-family: var(--font-jp, serif);
-    font-size: 52px;
-    line-height: 1;
-    color: var(--hub-mark-color);
-    opacity: 0.85;
-    flex: none;
-}
-
-.hub-path-text {
-    flex: 1 1 320px;
-    min-width: 0;
-}
-
-.hub-path-kicker {
-    display: block;
-    font-family: var(--hub-label-font);
-    font-size: var(--fs-12);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--hub-soft);
-    margin-bottom: 6px;
-}
-
-.hub-path-name {
-    font-family: var(--font-display);
-    font-size: var(--fs-26);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.014em;
-    margin: 0 0 8px;
-    color: var(--hub-ink);
-}
-@media (max-width: 600px) {
-    .hub-path-name { font-size: var(--fs-21); }
-}
-
-.hub-path-desc {
-    margin: 0;
-    color: var(--hub-soft);
-    font-size: var(--fs-14);
-    max-width: 68ch;
-}
-
-.hub-path-cta {
-    flex: none;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: var(--fs-14);
-    line-height: 1;
-    text-decoration: none;
-    color: var(--hub-cta-fg);
-    background: linear-gradient(150deg, var(--hub-cta-a), var(--hub-cta-b));
-    border-radius: 4px;
-    padding: 13px 20px;
-    box-shadow: 0 8px 18px -10px light-dark(rgba(74, 44, 58, 0.7), rgba(0, 0, 0, 0.6));
-    transition: transform 0.22s var(--ease-out), filter 0.22s ease;
-}
-
-.hub-path-cta:hover,
-.hub-path-cta:focus-visible {
-    transform: translateY(-1px);
-    filter: brightness(1.08);
-}
-
-/* ---------------------------------------------------------------------------------------------
    Width bands and reduced motion
    --------------------------------------------------------------------------------------------- */
 
@@ -649,8 +568,7 @@ body:has(.hub-main) .header-nav {
 @media (prefers-reduced-motion: reduce) {
     .hub-seal,
     .hub-seal *,
-    .hub-seal::before,
-    .hub-path-cta {
+    .hub-seal::before {
         transition-duration: 0.01ms !important;
     }
 
@@ -665,8 +583,7 @@ body:has(.hub-main) .header-nav {
    That block opened every seal permanently on touch -- 250px each, picture and description
    showing -- which made the home page 3,083px tall on a 390x844 phone: six screens of scrolling
    to see six tools. A phone's home screen is where you pick, not where you read, so each tool is
-   an icon tile in its own seal colour with its name under it, all six on the first screen, and
-   Study Path follows directly instead of waiting below a 100dvh fold. The descriptions are not
+   an icon tile in its own seal colour with its name under it, all six on the first screen. The descriptions are not
    lost: each tool's own page and tour still carry them.
    --------------------------------------------------------------------------------------------- */
 @media (max-width: 860px) {
@@ -769,44 +686,6 @@ body:has(.hub-main) .header-nav {
         text-wrap: balance;
         color: var(--hub-ink);
     }
-
-    /* Study Path, straight under the launcher as one card. */
-    .hub-path {
-        width: auto;
-        max-width: 440px;
-        margin: 26px max(20px, calc(50% - 220px)) 28px;
-        padding: 16px 18px;
-        flex-wrap: nowrap;
-        gap: 14px;
-        background: var(--hub-sunk);
-        border: 1px solid var(--hub-rule);
-        border-radius: 6px;
-    }
-
-    .hub-path-glyph,
-    .hub-path-desc {
-        display: none;
-    }
-
-    .hub-path-text {
-        flex: 1 1 auto;
-    }
-
-    .hub-path-kicker {
-        font-size: var(--fs-12);
-        letter-spacing: 0.14em;
-        margin-bottom: 4px;
-    }
-
-    .hub-path-name {
-        font-size: var(--fs-16);
-        margin: 0;
-    }
-
-    .hub-path-cta {
-        padding: 13px 14px;
-        white-space: nowrap;
-    }
 }
 
 /* Phone: the hub gets the brand mark back, top-left, because on a phone the mark is the
@@ -894,13 +773,6 @@ body:has(.hub-main)::before {
     color: #55464f;
     color: light-dark(#55464f, #b8a8b3);
 }
-
-/* seal marks (2026-11-16): the Study Path card's 道 is now a drawn road, sized as the glyph was */
-.hub-path-glyph { display: inline-flex; }
-.hub-path-glyph .seal-mark { width: 54px; height: 54px; }
-
-/* A tap target of at least 44px (a11y audit, 2026-11-18): the Study Path button measured 40. */
-.hub-path-cta { min-height: 44px; }
 
 /* THE MOON IS DRAWN BEHIND THE BUTTONS (2026-11-29, the owner's call, previewed first). It used to
    be painted into bg-night.jpg, so as a `cover` picture it sat behind the stamp and the seal at

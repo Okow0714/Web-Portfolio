@@ -143,7 +143,7 @@
 
                 <nav class="header-nav" id="site-nav" aria-label="Үндсэн цэс" data-i18n-aria="a11y.mainNav">
                     <!-- Drawer-only: on a phone the brand opens this list instead of going home,
-                         so Home lives here; Study Path was only ever left out of the bar for room. -->
+                         so Home lives here. -->
                     <div class="nav-item nav-drawer-only">
                         <a href="index.html" class="nav-trigger nav-current"><svg class="nav-ico nav-ico-top" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="nav.home">Нүүр</span></a>
                     </div>
@@ -159,9 +159,6 @@
                     <div class="nav-item nav-tool-item"><a href="grammar.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм холбох</span></a></div>
                     <div class="nav-item nav-tool-item"><a href="reading.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Уншлагын дадлага</span></a></div>
                     <div class="nav-item nav-tool-item"><a href="dictionary.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-vocabulary"/></svg><span data-i18n="nav.dictionary">Толь бичиг</span></a></div>
-                    <div class="nav-item nav-drawer-only">
-                        <a href="path.html" class="nav-trigger"><svg class="nav-ico nav-ico-top" aria-hidden="true"><use href="#i-path"/></svg><span data-i18n="nav.studyPath">Сурах зам</span></a>
-                    </div>
                     <!-- Drawer-only, last row: on a phone the footer is not shown (the tab bar owns
                          the bottom edge), so what it carried lives here. The study tools are the
                          drawer itself; this row holds the rest: About Me and the legal links. -->
@@ -377,7 +374,7 @@
     </svg>
 <main tabindex="-1" id="main" class="hub-main">
             <!-- The fold: the whole entrance hall is this one screen. .hub-stage is min-height:100dvh,
-                 so everything below it (Study Path, then the footer) is reached by scrolling.
+                 so everything below it (the footer) is reached by scrolling.
                  Mongolian inline, English in hub-i18n-strings.js -- see the "Search results" note in
                  CLAUDE.md for why the inline copy is the Mongolian on every i18n page. -->
             <div class="hub-stage">
@@ -471,7 +468,7 @@
                     </nav>
 
                     <!-- THE DESK (desk.js, desk.css). On a desktop the seals above give way to it: the
-                         same six tools as blocks, with progress and Study Path, which a visitor can
+                         same six tools as blocks, with progress, which a visitor can
                          move, fold, remove, add back and resize. The phone keeps the seals. -->
                     <div class="desk-bar" hidden>
                         <button type="button" class="desk-cust" id="desk-cust" aria-expanded="false" aria-controls="desk-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="15" cy="7" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="9" cy="12" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="17" cy="17" r="2"/></svg><span data-i18n="desk.customize">Тохируулах</span></button>
@@ -489,18 +486,6 @@
                     <div class="desk" id="desk" hidden></div>
                 </div>
             </div>
-
-            <!-- Below the fold on purpose. Study Path is a route through the tools rather than a
-                 tool, so it sits under the sheet instead of taking a seal of its own. -->
-            <section class="hub-path" id="study-path" aria-labelledby="study-path-h">
-                <span class="hub-path-glyph" aria-hidden="true"><svg class="seal-mark" aria-hidden="true"><use href="icons/marks.svg#m-road"/></svg></span>
-                <div class="hub-path-text">
-                    <span class="hub-path-kicker" data-i18n="hub.path.kicker">Шинэ хэрэглэгч үү?</span>
-                    <h2 class="hub-path-name" id="study-path-h" data-i18n="hub.path.name">Тэгээс N1 хүртэлх зам</h2>
-                    <p class="hub-path-desc" data-i18n="hub.path.desc">Нэг ч үсэг танихгүй байхаас N1 хүртэлх зургаан үе шат — үе шат бүрт ямар хэрэгсэл нээх, аль шатыг хийх, дараагийнх руу шилжихэд юу чадсан байвал зохихыг бичсэн.</p>
-                </div>
-                <a class="hub-path-cta" href="path.html" data-i18n="hub.path.cta">Замыг үзэх →</a>
-            </section>
         </main>
     </div>
 
@@ -518,7 +503,6 @@
                 <div class="footer-col">
                     <h2 class="footer-heading" data-i18n="footer.studyTools">Сургалтын хэрэгсэл</h2>
                     <ul class="footer-list">
-                        <li><a href="path.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-path"/></svg><span data-i18n="nav.studyPath">Сурах зам</span></a></li>
                         <li><a href="origins.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Канагийн үүсэл</span></a></li>
                         <li><a href="game.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span data-i18n="nav.wordGame">Үг холбох дасгал</span></a></li>
                         <li><a href="reading.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Уншлагын дадлага</span></a></li>
@@ -565,7 +549,6 @@
                 <a href="dictionary.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-vocabulary"/></svg><span data-i18n="nav.dictionary">Толь бичиг</span></a>
             </span>
         </span>
-        <a class="tab" href="path.html" data-tab-pages="path.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-path"/></svg><span class="tab-label" data-i18n="nav.studyPath">Сурах зам</span></a>
         <a class="tab" href="dashboard.html" data-tab-pages="dashboard.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="tab-label" data-i18n="dash.titleSub">Хянах самбар</span></a>
         <!-- Settings is not a page: it opens the same modal the account panel's Settings row
              does, by pressing that row's own button, so there is one handler and not two. -->

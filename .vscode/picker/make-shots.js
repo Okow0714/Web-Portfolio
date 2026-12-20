@@ -51,7 +51,6 @@ const VIEWS = {
     'home': { url: 'index.html' },
     'home-hover': { url: 'index.html', go: async p => { await p.hover('.desk-blk.is-tool'); await W(400); } },
     'home-menu': { url: 'index.html', go: async p => { await p.click('#desk-cust'); await W(400); } },
-    'home-below': { url: 'index.html', go: async p => { await p.evaluate(() => document.getElementById('study-path').scrollIntoView({ block: 'center' })); await W(400); } },
     'home-phone': { url: 'index.html', phone: true },
 
     'home-stage': { url: 'path.html?start=level', go: async p => { await p.click('.wl [data-stop="1"]'); await p.click('[data-wl="finish"]'); await p.waitForSelector('.desk-blk'); await W(900); } },
@@ -146,21 +145,20 @@ put(WS + ' › Footer (desktop)', 'footer', { '': '.site-footer', 'Brand column'
 put(WS + ' › Phone: bottom tab bar', 'phone-tabs', { '': '.tabbar', 'The five tabs': '.tabbar .tab' });
 put(WS + ' › Phone: bottom tab bar', 'phone-sheet', { 'Tools sheet (list of six tools)': '.tab-sheet' });
 put(WS + ' › Phone: drawer menu', 'phone-drawer', { '': '.header-nav', 'Tool rows': '.header-nav .nav-tool',
-    'Home / Study Path links': '.header-nav .nav-drawer-only:not(.nav-more)', 'About Me & legal row': '.header-nav .nav-more' });
+    'Home link': '.header-nav .nav-drawer-only:not(.nav-more)', 'About Me & legal row': '.header-nav .nav-more' });
 put(WS, 'tour', { 'Page tours & "?" help button': '.tour-tip, .tour-ring, .tour-help-btn' });
 put(WS, 'settings-pop', { 'Settings pop-up': '#settings-modal .modal-card' });
 
 put('Home page', 'home', { '': 'ALL', 'Desktop': 'ALL', 'Desktop › Desk (customisable blocks)': '#desk',
     'Desktop › Desk (customisable blocks) › Tool blocks': '.desk-blk.is-tool', 'Desktop › Desk (customisable blocks) › Progress block': '[data-bid="progress"]',
-    'Desktop › Desk (customisable blocks) › Study Path block': '[data-bid="path"]', 'Desktop › Desk (customisable blocks) › Default layout': '#desk',
+    'Desktop › Desk (customisable blocks) › Default layout': '#desk',
     'Desktop › Desk (customisable blocks) › Block header (move, fold, remove)': '.desk-head',
     'Desktop › Big wordmark & tagline': '.hub-top', 'Desktop › K watermark': '.hub-mark',
     'Desktop › Background scene (day / night, moon)': 'ALL',
     'Desktop › Top-right controls (stamp, seal, bookmark)': '.site-header-wrap .lang-switch, .site-header-wrap #account-menu-trigger' });
 put('Home page', 'home-hover', { 'Desktop › Desk (customisable blocks) › Resize corner': '.desk-blk.is-tool:hover .desk-size' });
 put('Home page', 'home-menu', { 'Desktop › Desk (customisable blocks) › Customize button & menu': '.desk-bar' });
-put('Home page', 'home-below', { 'Desktop › Study Path band (below the fold)': '#study-path' });
-put('Home page › Phone launcher', 'home-phone', { '': 'ALL', 'Six icon tiles': '.hub-seal', 'Study Path card': '#study-path', 'Top-left logo': '.site-brand' });
+put('Home page › Phone launcher', 'home-phone', { '': 'ALL', 'Six icon tiles': '.hub-seal', 'Top-left logo': '.site-brand' });
 
 put('Home page', 'home-stage', { 'Desktop › Desk (customisable blocks) › Your stage block': '[data-bid="stage"]' });
 put('Home page', 'home-tool-phone', { 'Phone: full-screen tool description': 'ALL' });

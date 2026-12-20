@@ -21,10 +21,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Япон хэлийг үндсээс нь сургах зургаан туслах'
     },
 
-    'hub.path.kicker': { en: 'New here?', mn: 'Шинэ хэрэглэгч үү?' },
+    // Read by tools/share-cards/make-cards.js only: the home page no longer shows Study Path.
     'hub.path.name': { en: 'The path from zero to N1', mn: 'Тэгээс N1 хүртэлх зам' },
-    'hub.path.desc': { en: 'Six stages, from not knowing a single character to N1 — which tool to open at each one, exactly which levels to do, and how you know you are ready for the next.', mn: 'Нэг ч үсэг танихгүй байхаас N1 хүртэлх зургаан үе шат — үе шат бүрт ямар хэрэгсэл нээх, аль шатыг хийх, дараагийнх руу шилжихэд юу чадсан байвал зохихыг бичсэн.' },
-    'hub.path.cta': { en: 'See the path →', mn: 'Замыг үзэх →' },
 
     'hub.origins.name': { en: 'Kana Origins', mn: 'Кана үсэг' },
     'hub.origins.tag': { en: '46 KANA · 9 ERAS', mn: '46 КАНА · 9 ҮЕ ШАТ' },

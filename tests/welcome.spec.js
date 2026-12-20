@@ -43,10 +43,13 @@ module.exports = async function run(page, assert, baseUrl) {
     await p.click('[data-wl="finish"]');
     await atHome(p);
     await p.waitForSelector('[data-bid="stage"]');
-    assert.deepStrictEqual(await desk(p), ['stage', 'path', 'recent', 't-game', 't-grammar', 't-reading', 't-dictionary', 't-origins', 't-phonetics', 'progress']);
+    assert.deepStrictEqual(await desk(p), ['stage', 'recent', 't-game', 't-grammar', 't-reading', 't-dictionary', 't-origins', 't-phonetics', 'progress']);
     assert.strictEqual(await saved(p, 'khanjp-stage'), '2');
     assert.strictEqual(await p.locator('.desk-rows a').count(), 4);
-    assert(/N4/.test(await p.textContent('.desk-stage-name')) && /N3/.test(await p.textContent('.desk-path-desc')));
+    assert(/N4/.test(await p.textContent('.desk-stage-name')));
+    // Study Path is for the first visit alone: nothing on the home page leads back to its map.
+    const toMap = p => p.locator('a[href^="path"]:not([href="path.html?start=level"])').count();
+    assert.strictEqual(await toMap(p), 0);
     await p.reload();
     await p.waitForSelector('[data-bid="stage"]');
     assert.strictEqual(await at(p), 'index.html', 'the second visit opens the home page itself');
@@ -64,7 +67,7 @@ module.exports = async function run(page, assert, baseUrl) {
     assert(!(await desk(p)).includes('t-origins'), 'a block the visitor removed stays removed');
     await p.click('#desk-cust');
     await p.click('#desk-reset');
-    assert.deepStrictEqual((await desk(p)).slice(0, 3), ['stage', 'path', 'weak']);
+    assert.deepStrictEqual((await desk(p)).slice(0, 2), ['stage', 'weak']);
     assert.strictEqual(await saved(p, 'khanjp-desk'), null, 'Reset goes back to following the stage');
     await p.context().close();
 
@@ -77,7 +80,7 @@ module.exports = async function run(page, assert, baseUrl) {
     assert.strictEqual((await desk(p))[0], 't-origins', 'skipping gives the standard home page');
     await p.context().close();
     for (const [what, opts, local, url] of [
-        ['a returning visitor', {}, { 'khanjp-theme': 'dark' }, '/index.html'],
+        ['a returning visitor', {}, { 'khanjp-theme': 'dark', 'khanjp-desk': '[{"id":"path","c":2,"r":1},{"id":"t-game","c":1,"r":1}]' }, '/index.html'],
         ['a search engine', { userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' }, {}, '/index.html'],
         ['a sign-in coming back', {}, {}, '/index.html?code=abc'],
     ]) {
@@ -85,6 +88,7 @@ module.exports = async function run(page, assert, baseUrl) {
         await p.goto(baseUrl + url);
         await p.waitForSelector('.desk-blk');
         assert(/^index\.html/.test(await at(p)), what + ' gets the home page itself');
+        if (local['khanjp-desk']) assert.deepStrictEqual(await desk(p), ['t-game'], 'a saved Study Path block is dropped');
         await p.context().close();
     }
 
@@ -127,7 +131,8 @@ module.exports = async function run(page, assert, baseUrl) {
     await atHome(p);
     await p.waitForSelector('.hub-seal');
     assert.strictEqual(await p.getAttribute('.hub-seal', 'href'), 'origins.html');
-    assert.strictEqual(await p.getAttribute('.hub-path-cta', 'href'), 'path-kana.html');
+    assert.strictEqual(await toMap(p), 0);
+    assert.strictEqual(await p.locator('.tabbar .tab').count(), 4);
     await p.tap('.hub-seal[href="game.html"]');
     await p.waitForSelector('.wl-sheet[data-id="game"] .wl-where');
     assert(await p.evaluate(() => document.querySelector('.container').inert), 'the page behind is out of reach');

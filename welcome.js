@@ -30,12 +30,12 @@
     // Each stage's tools and where to start in them are the ones its own Study Path page gives:
     // [tool, the row's number in path.sN.wK / dK, a query the tool understands].
     const STAGES = [
-        { mark: 'かな', page: 'path-kana.html', extra: 'progress', tools: [['origins', 1], ['game', 3]] },
-        { mark: 'N5', page: 'path-n5.html', extra: 'progress', tools: [['game', 1], ['grammar', 2, '?track=foundation'], ['reading', 3], ['phonetics', 4, '?level=N5']] },
-        { mark: 'N4', page: 'path-n4.html', extra: 'recent', tools: [['game', 1], ['grammar', 2, '?track=foundation'], ['reading', 3], ['dictionary', 4]] },
-        { mark: 'N3', page: 'path-n3.html', extra: 'skipped', tools: [['game', 1], ['grammar', 2, '?track=foundation'], ['reading', 3], ['phonetics', 4]] },
-        { mark: 'N2', page: 'path-n2.html', extra: 'weak', tools: [['game', 1], ['grammar', 2, '?track=advanced'], ['reading', 3]] },
-        { mark: 'N1', page: 'path-n1.html', extra: 'weak', tools: [['game', 1], ['grammar', 2, '?track=advanced'], ['reading', 3]] },
+        { mark: 'かな', extra: 'progress', tools: [['origins', 1], ['game', 3]] },
+        { mark: 'N5', extra: 'progress', tools: [['game', 1], ['grammar', 2, '?track=foundation'], ['reading', 3], ['phonetics', 4, '?level=N5']] },
+        { mark: 'N4', extra: 'recent', tools: [['game', 1], ['grammar', 2, '?track=foundation'], ['reading', 3], ['dictionary', 4]] },
+        { mark: 'N3', extra: 'skipped', tools: [['game', 1], ['grammar', 2, '?track=foundation'], ['reading', 3], ['phonetics', 4]] },
+        { mark: 'N2', extra: 'weak', tools: [['game', 1], ['grammar', 2, '?track=advanced'], ['reading', 3]] },
+        { mark: 'N1', extra: 'weak', tools: [['game', 1], ['grammar', 2, '?track=advanced'], ['reading', 3]] },
     ];
     const KEY = 'khanjp-stage';
     const Stage = window.KhanStage = {
@@ -249,13 +249,6 @@
         const stage = Stage.get();
         if (stage !== null) {
             Stage.order(stage).forEach(id => launcher.appendChild(launcher.querySelector('[href="' + id + '.html"]')));
-            // The Study Path card names the visitor's own stage instead of greeting a newcomer.
-            const band = document.getElementById('study-path');
-            const put = (sel, key) => { const el = band.querySelector(sel); el.dataset.i18n = key; el.textContent = t(key); return el; };
-            put('.hub-path-kicker', 'wl.yourStage');
-            put('.hub-path-name', 'path.s' + stage + '.title');
-            put('.hub-path-desc', 'path.s' + stage + '.goal');
-            put('.hub-path-cta', 'wl.seeStage').setAttribute('href', STAGES[stage].page);
         }
         launcher.addEventListener('click', e => {
             const a = e.target.closest('.hub-seal');

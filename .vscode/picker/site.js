@@ -23,7 +23,7 @@ const SITE = [
     { n: 'Log-in / sign-up pop-up', f: '_chrome.html, auth-shared.js, style.css', c: ['Email + password form', 'Continue with Google', 'Two-step code', 'Error messages'] },
     { n: 'Footer (desktop)', c: ['Brand column', 'Study tools column', 'About Me column', 'Bottom links (Data & licensing, Privacy, Terms)'] },
     { n: 'Phone: bottom tab bar', c: ['The five tabs', 'Tools sheet (list of six tools)'] },
-    { n: 'Phone: drawer menu', c: ['Tool rows', 'Home / Study Path links', 'About Me & legal row'] },
+    { n: 'Phone: drawer menu', c: ['Tool rows', 'Home link', 'About Me & legal row'] },
     { n: 'Page customization (move / fold / remove / resize blocks)', f: 'modules.js, modules.css, then each page\'s data-mod attributes and CSS', c: ['Customize button (floating, or in the reader rail)', 'Block chips (move, fold, remove)', 'Removed-blocks list (put back)', 'Resize handles and the size readout', 'Side-panel divider', 'Drop areas', 'Hint bar and Reset'] },
     { n: 'Loading screen' },
     { n: 'Page tours & "?" help button', f: 'tutorial.js, tutorial.css, tutorial-i18n-strings.js' },
@@ -37,14 +37,13 @@ const SITE = [
 
   { n: 'Home page', f: 'index.html, hub.css, desk.js, desk.css, hub-i18n-strings.js', c: [
     { n: 'Desktop', c: [
-      { n: 'Desk (customisable blocks)', c: ['Tool blocks', 'Your stage block', 'Progress block', 'Study Path block', 'Recent / Skipped / Grammar-missed blocks', 'Block header (move, fold, remove)', 'Resize corner', 'Customize button & menu', 'Default layout'] },
+      { n: 'Desk (customisable blocks)', c: ['Tool blocks', 'Your stage block', 'Progress block', 'Recent / Skipped / Grammar-missed blocks', 'Block header (move, fold, remove)', 'Resize corner', 'Customize button & menu', 'Default layout'] },
       { n: 'Big wordmark & tagline' },
       { n: 'K watermark' },
       { n: 'Background scene (day / night, moon)' },
-      { n: 'Study Path band (below the fold)' },
       { n: 'Top-right controls (stamp, seal, bookmark)' },
     ] },
-    { n: 'Phone launcher', c: ['Six icon tiles', 'Study Path card', 'Top-left logo'] },
+    { n: 'Phone launcher', c: ['Six icon tiles', 'Top-left logo'] },
     { n: 'Phone: full-screen tool description', f: 'welcome.js, welcome.css, welcome-i18n-strings.js, images/hub/ (tools/hub-shots.js)' },
   ] },
 
