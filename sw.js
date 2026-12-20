@@ -1,8 +1,15 @@
 // Service worker for the Khan Japanese PWA: the site is kept as WHOLE RELEASES (2026-11-22).
 //
-// WHAT A RELEASE IS. GitHub Pages stamps every file of one deployment with the same Last-Modified,
-// to the second (measured on all 317 deployed files, HEAD and GET, both encodings). That stamp is
-// the version. There is nothing to bump, generate or remember on a push.
+// WHAT A RELEASE IS. GitHub Pages stamps every file of one deployment with the moment it was
+// written, so that Last-Modified is the version. There is nothing to bump, generate or remember on
+// a push. NOT the same second for every file: a deployment written across a second boundary has two
+// (2026-12-20: 108 files at :12 and 7 at :13). Asking for an exact match meant that release could
+// never be saved, and everybody kept falling back to the one before. Stamps within SAME_RELEASE of
+// each other are one release.
+//
+// NO WAY BACK. The newest release any page has been shown is remembered (`seen`), and from then on
+// a page is never answered from an older one because a check was slow or an edge was behind; only
+// when the network is gone, or that release has answered with another release's file.
 //
 // SERVING. A page is answered from the saved release and stays PINNED to the release it opened
 // with: its styles, scripts and later lazy loads come from that release, so a page can never be
@@ -171,6 +178,8 @@ const PROBE = ORIGIN + '/manifest.json';
 const FILE_TIMEOUT = 30000;
 const NAV_WAIT = 800;
 const PROBE_FRESH = 1000;
+const LIVE_WAIT = 5000;        // for a page straight from the network, before a saved one is used
+const SAME_RELEASE = 20000;    // far more than one deployment's spread, far less than a build takes
 const PARALLEL = 8;
 // Same byte count means same file for a compressed binary, so these are copied into a new release
 // without being downloaded again. Never text: a colour edit leaves a stylesheet the same size.
@@ -179,6 +188,8 @@ const PASS_THROUGH = /\.(mp3|ogg|wav|m4a|mp4|webm)$|^\/sw\.js$|^\/\.well-known\/
 
 const cacheOf = (stamp) => caches.open(RELEASE_PREFIX + stamp);
 const stampOf = (response) => Date.parse(response.headers.get('last-modified') || '') || 0;
+const sameRelease = (a, b) => Math.abs(a - b) <= SAME_RELEASE;
+const newerRelease = (a, b) => a - b > SAME_RELEASE;
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // One file, one key. The query and hash are dropped: they can carry sign-in codes, and no file
@@ -208,9 +219,31 @@ async function getState() {
     return stateMemo;
 }
 
-async function setState(state) {
-    await (await caches.open(STATE_CACHE)).put(STATE_KEY, new Response(JSON.stringify(state)));
-    stateMemo = state;
+// { current, previous, seen }. Merged, so a check and a download finishing together keep both.
+async function setState(patch) {
+    await getState();
+    stateMemo = { ...stateMemo, ...patch };
+    await (await caches.open(STATE_CACHE)).put(STATE_KEY, new Response(JSON.stringify(stateMemo)));
+    return stateMemo;
+}
+
+// Records a stamp the site answered with, and returns the one name its release goes by here.
+// Open pages are told of a newer one at once: one not in use can move without waiting for the
+// download.
+async function noteSeen(stamp) {
+    const state = await getState();
+    if (!stamp || !state) return stamp;
+    for (const known of [state.seen, state.current]) if (known && sameRelease(stamp, known)) return known;
+    if (newerRelease(stamp, Math.max(state.seen || 0, state.current))) {
+        await setState({ seen: stamp });
+        await tellPages();
+    }
+    return stamp;
+}
+
+async function tellPages() {
+    const pages = await self.clients.matchAll({ type: 'window' });
+    pages.forEach((page) => page.postMessage({ type: 'khanjp-release-ready' }));
 }
 
 // Pins are written down as well as remembered, because the browser stops an idle worker freely.
@@ -250,7 +283,7 @@ async function saveFile(url, stamp, target, from) {
         if (held) {
             const { response } = await fetchFile(url, 'HEAD');
             const body = await held.blob();
-            if (response.ok && stampOf(response) === stamp
+            if (response.ok && sameRelease(stampOf(response), stamp)
                 && Number(response.headers.get('content-length')) === body.size) {
                 await target.put(url, new Response(body, { headers: response.headers }));
                 return;
@@ -261,7 +294,7 @@ async function saveFile(url, stamp, target, from) {
     const { response, body } = await fetchFile(url, 'GET');
     if (response.status === 404 && url !== ORIGIN + '/index.html') return;   // deleted from the site
     if (response.status !== 200) throw new Error('HTTP ' + response.status + ' for ' + url);
-    if (stampOf(response) !== stamp) throw new Error('another release answered for ' + url);
+    if (!sameRelease(stampOf(response), stamp)) throw new Error('another release answered for ' + url);
     await target.put(url, new Response(body, { headers: response.headers }));
 }
 
@@ -323,15 +356,27 @@ function probeLatest(fresh) {
 // A release that answered one of its files with another release's: never served live again.
 let edgeBehind = 0;
 
-// The page from release `latest`, straight from the network, or null to use the saved release.
-async function liveNavigation(event, key, latest) {
-    let response;
+// The page from release `wanted` or a newer one, straight from the network; else from what has
+// been saved of `wanted` so far; else null, to use the last whole release.
+async function liveNavigation(event, key, wanted) {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), LIVE_WAIT);
+    let response = null;
     try {
-        response = await fetch(event.request.url, { cache: 'no-store', credentials: 'same-origin', redirect: 'manual' });
+        response = await fetch(event.request.url, { cache: 'no-store', credentials: 'same-origin', redirect: 'manual', signal: abort.signal });
     } catch (e) {
-        return null;
+        return null;   // offline, or as good as: only a whole release will work
+    } finally {
+        clearTimeout(timer);
     }
-    if (response.status !== 200 || response.type !== 'basic' || stampOf(response) !== latest) return null;
+    const stamp = stampOf(response);
+    if (response.status !== 200 || response.type !== 'basic' || newerRelease(wanted, stamp)) {
+        const saved = await (await cacheOf(wanted)).match(key, { ignoreVary: true });
+        if (!saved) return null;
+        if (event.resultingClientId) event.waitUntil(setPin(event.resultingClientId, wanted));
+        return servable(saved);
+    }
+    const latest = sameRelease(stamp, wanted) ? wanted : await noteSeen(stamp);
     if (event.resultingClientId) event.waitUntil(setPin(event.resultingClientId, latest));
     const copy = response.clone();
     event.waitUntil(cacheOf(latest).then((c) => c.put(key, copy)).catch(() => {}));
@@ -342,19 +387,17 @@ async function checkForRelease() {
     for (let attempt = 0; attempt < 3; attempt++) {
         if (attempt) await pause(3000);
         let latest;
-        try { latest = await probeLatest(attempt > 0); } catch (e) { return; }   // offline
+        try { latest = await noteSeen(await probeLatest(attempt > 0)); } catch (e) { return; }   // offline
         const state = await getState();
         // Not newer includes OLDER: a CDN edge behind the others must not roll a visitor back.
-        if (!latest || (state && latest <= state.current)) return;
+        if (!latest || (state && !newerRelease(latest, state.current))) return;
         try {
             await downloadRelease(latest, state);
         } catch (e) {
             continue;   // what is current stays current
         }
-        const next = { current: latest, previous: state ? state.current : 0 };
-        await setState(next);
-        const pages = await self.clients.matchAll({ type: 'window' });
-        pages.forEach((page) => page.postMessage({ type: 'khanjp-release-ready' }));
+        const next = await setState({ current: latest, previous: state ? state.current : 0 });
+        await tellPages();
         await tidy(next);
         return;
     }
@@ -393,9 +436,11 @@ async function answer(event, url, navigating) {
         if (navigating) {
             stamp = state ? state.current : 0;
             if (stamp) {
-                const latest = await Promise.race([probeLatest().catch(() => 0), pause(NAV_WAIT).then(() => 0)]);
-                if (latest > stamp && latest !== edgeBehind) {
-                    const live = await liveNavigation(event, key, latest);
+                const probed = await Promise.race([probeLatest().catch(() => 0), pause(NAV_WAIT).then(() => 0)]);
+                // A slow answer, or an older edge's, does not undo what has already been shown.
+                const wanted = Math.max(await noteSeen(probed), state.seen || 0);
+                if (newerRelease(wanted, stamp) && wanted !== edgeBehind) {
+                    const live = await liveNavigation(event, key, wanted);
                     if (live) return live;
                 }
             }
@@ -415,14 +460,16 @@ async function answer(event, url, navigating) {
         const response = await fetch(request, navigating ? undefined : { cache: 'no-cache' });
         if (response.status !== 200 || response.type !== 'basic') return response;
         // Kept only if it really is a file of the release this page is on.
-        if (stamp && stampOf(response) === stamp) {
+        if (stamp && sameRelease(stampOf(response), stamp)) {
             const copy = response.clone();
             event.waitUntil(cacheOf(stamp).then((c) => c.put(key, copy)).catch(() => {}));
         } else if (stamp && !navigating && event.clientId) {
             // A page opened live on a release not saved whole yet, given another release's file.
             const state = await getState().catch(() => null);
             if (stamp > (state ? state.current : 0)) {
-                edgeBehind = stamp;
+                // Newer than the page: the site has moved on again, and the reload gets that one.
+                if (newerRelease(stampOf(response), stamp)) await noteSeen(stampOf(response));
+                else edgeBehind = stamp;
                 event.waitUntil(self.clients.get(event.clientId)
                     .then((page) => page && page.postMessage({ type: 'khanjp-release-mixed', stamp }))
                     .catch(() => {}));
@@ -456,6 +503,12 @@ self.addEventListener('message', (event) => {
     event.waitUntil((async () => {
         if (type === 'khanjp-check') await update();
         const state = await getState();
-        page.postMessage({ type: 'khanjp-release', current: state ? state.current : 0, mine: await getPin(page.id) });
+        const seen = (state && state.seen) || 0;
+        page.postMessage({
+            type: 'khanjp-release',
+            current: state ? state.current : 0,
+            newest: Math.max(state ? state.current : 0, seen === edgeBehind ? 0 : seen),
+            mine: await getPin(page.id),
+        });
     })().catch(() => {}));
 });

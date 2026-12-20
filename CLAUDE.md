@@ -1712,6 +1712,15 @@ saved once its stamp checks. If one answers with another stamp (an edge behind),
 live (`edgeBehind`). Cost: every navigation waits one HEAD round trip. `tests/release.spec.js` step 2
 now requires one load showing the new release; it fails on the previous worker, and step 4 fails with
 the mixed reload switched off.
+**ONE DEPLOY CAN CARRY TWO STAMPS, and one release shown is never taken back** (2026-12-20, the owner:
+"it suddenly reverts back to the version before"). "Identically, to the second" above is usually true
+and not guaranteed: that day's deploy had 108 files at :12 and 7 at :13, so the exact match rejected
+it for ever, the saved release stayed the old one, and any check slower than `NAV_WAIT` served it.
+Stamps within `SAME_RELEASE` (20s) are one release now; the newest release seen is kept in the state
+(`seen`) and a slow check or an older edge cannot go behind it. **Live**: a page on screen checks every
+30s and reloads itself if unused; the stateless pages also after 15s without a touch. A tool in use
+still waits for its next navigation. A page being left never reloads (`beforeunload`): that reload
+cancelled the navigation. Never compare two stamps with `===`.
 **The worker never reloads a page; `pwa-register.js` does, and only one not used yet** (no trusted
 pointer, key, wheel or input), once per release, never with a modal or typed text open or a
 one-time code in the URL. A page in use keeps its release until its next navigation. The stateless

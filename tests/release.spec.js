@@ -9,7 +9,9 @@
 //   2. a page opened after a deploy is the new release on its first load, html and css together
 //   3. a page in use is never reloaded and never mixes releases
 //   4. a half-arrived or older deploy is never served
-//   5. it works offline, and stores no query strings (they can carry sign-in codes) and no audio
+//   5. once a new release has been shown, no later page goes back to the old one (2026-12-20)
+//   6. an open page picks a deploy up by itself, with no refresh and no return to its tab
+//   7. it works offline, and stores no query strings (they can carry sign-in codes) and no audio
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -33,15 +35,17 @@ module.exports = async function run(page, assert) {
     let stale = null;       // a path the "CDN" still answers with the deploy before
     let broken = null;      // a path answering 503
     let probeDeploy = null; // an edge whose manifest.json is behind
+    let probeDelay = 0;     // a slow answer to "what is the newest release?"
     let down = false;
     let log = [];
 
-    const server = http.createServer((req, res) => {
+    const server = http.createServer(async (req, res) => {
         if (down) return req.socket.destroy();
         let file = decodeURIComponent(req.url.split('?')[0]);
         if (file === '/') file = '/index.html';
         log.push({ method: req.method, file, update: !!req.headers['service-worker'] });
         if (file === broken) { res.writeHead(503); return res.end(); }
+        if (probeDelay && file === '/manifest.json' && req.method === 'HEAD') await sleep(probeDelay);
         let version = file === stale ? deploy - 1 : deploy;
         if (file === '/manifest.json' && req.method === 'HEAD' && probeDeploy) version = probeDeploy;
         let body;
@@ -55,7 +59,8 @@ module.exports = async function run(page, assert) {
             'content-type': TYPES[path.extname(file)] || 'application/octet-stream',
             'content-length': body.length,
             'cache-control': 'max-age=600',
-            'last-modified': new Date(T0 + version * 60000).toUTCString(),
+            // A deployment is written across a second boundary, as the one of 2026-12-20 was.
+            'last-modified': new Date(T0 + version * 60000 + (/\.(css|html)$/.test(file) ? 1000 : 0)).toUTCString(),
         });
         res.end(req.method === 'HEAD' ? undefined : body);
     });
@@ -96,7 +101,7 @@ module.exports = async function run(page, assert) {
         return p;
     }
     async function arrive(p, v) {
-        await until(`release ${v} saved`, async () => (await current(p)) === stampFor(v));
+        await until(`release ${v} saved`, async () => Math.abs((await current(p)) - stampFor(v)) < 5000);
     }
 
     try {
@@ -158,7 +163,7 @@ module.exports = async function run(page, assert) {
         stale = '/style.css';
         p = await open('settings.html');
         await sleep(4500);
-        assert.strictEqual(await current(p), stampFor(3), 'a mixed deploy became current');
+        assert.strictEqual(Math.round((await current(p) - T0) / 60000), 3, 'a mixed deploy became current');
         assert.ok(await isOn(p, 3), 'a mixed deploy was shown');
         stale = null;
         await arrive(p, 4);
@@ -170,7 +175,7 @@ module.exports = async function run(page, assert) {
         broken = '/game.css';
         p = await open('settings.html');
         await sleep(4500);
-        assert.strictEqual(await current(p), stampFor(4), 'a failed download became current');
+        assert.strictEqual(Math.round((await current(p) - T0) / 60000), 4, 'a failed download became current');
         broken = null;
         await arrive(p, 5);
         await until('the repaired deploy is shown', () => isOn(p, 5));
@@ -180,7 +185,7 @@ module.exports = async function run(page, assert) {
         probeDeploy = 2;
         p = await open('settings.html');
         await sleep(1500);
-        assert.strictEqual(await current(p), stampFor(5), 'an older edge rolled the visitor back');
+        assert.strictEqual(Math.round((await current(p) - T0) / 60000), 5, 'an older edge rolled the visitor back');
         assert.ok(await isOn(p, 5));
         probeDeploy = null;
         await p.close();
@@ -203,7 +208,52 @@ module.exports = async function run(page, assert) {
         await tool.close();
         await r.close();
 
-        // ---- 5. what is stored, and offline
+        // ---- 5. no way back: deploy 7 cannot finish downloading, so release 6 is still the saved one
+        await sleep(1200);
+        deploy = 7;
+        broken = '/game.css';
+        p = await open('grammar.html');
+        assert.ok(await isOn(p, 7), 'the new release was not shown: ' + await shown(p));
+        await sleep(1200);
+        probeDelay = 2500;
+        const tabs = [];
+        for (const url of ['settings.html', 'grammar.html', 'index.html']) {
+            tabs.push(await open(url));
+            assert.ok(await isOn(tabs[tabs.length - 1], 7), `a new tab on /${url} went back to the old release: ` + await shown(tabs[tabs.length - 1]));
+        }
+        probeDelay = 0;
+        probeDeploy = 6;
+        await sleep(4000);
+        tabs.push(await open('dictionary.html'));
+        assert.ok(await isOn(tabs[tabs.length - 1], 7), 'an older edge took a new tab back: ' + await shown(tabs[tabs.length - 1]));
+        probeDeploy = null;
+        assert.strictEqual(Math.round((await current(p) - T0) / 60000), 6, 'the test proves nothing: release 7 had finished');
+        for (const x of [p, ...tabs]) await x.close();
+
+        // ---- a check that answers too late for the page still moves it, before the download ends
+        await sleep(1200);
+        deploy = 8;
+        probeDelay = 2000;
+        p = await open('settings.html');
+        await until('the late answer moved the page', () => isOn(p, 8), 8000);
+        assert.ok(await current(p) < stampFor(8), 'the test proves nothing: release 8 had finished');
+        probeDelay = 0;
+        broken = null;
+        await p.close();
+
+        // ---- 6. live: two pages left open and on screen, one of them used a while ago
+        const openTool = await open('settings.html');
+        await arrive(openTool, 8);
+        const openHome = await open('index.html');
+        await openHome.mouse.click(5, 450);
+        await sleep(1500);
+        deploy = 9;
+        await until('an open page updated itself', () => isOn(openTool, 9), 60000);
+        await until('a home page at rest updated itself', () => isOn(openHome, 9), 60000);
+        await openTool.close();
+        await openHome.close();
+
+        // ---- 7. what is stored, and offline
         p = await open('grammar.html?track=advanced&code=secret');
         await p.evaluate(() => fetch('sound/grammar-music/n5-zen-drift.mp3').then((res) => res.arrayBuffer()));
         await sleep(1000);
@@ -222,10 +272,10 @@ module.exports = async function run(page, assert) {
         down = true;
         for (const url of ['', 'game.html', 'grammar.html?track=advanced', 'privacy.html']) {
             p = await open(url);
-            assert.ok(await isOn(p, 6), 'offline failed for /' + url);
+            assert.ok(await isOn(p, 9), 'offline failed for /' + url);
             await p.close();
         }
-        console.log('      releases: instant repeat visit, self-update, pinned in use, no mixed or older deploy, offline');
+        console.log('      releases: instant repeat visit, self-update, pinned in use, no mixed or older deploy, no way back, live update, offline');
     } finally {
         await context.close();
         server.closeAllConnections();
