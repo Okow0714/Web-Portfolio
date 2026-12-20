@@ -409,7 +409,7 @@ function gateStill() {
 
 function resetGateText() {
     document.getElementById('phonetics-gate-h').textContent = window.t('phonetics.gateTitle');
-    document.getElementById('phonetics-gate-p').textContent = window.t('phonetics.gateHint');
+    document.getElementById('phonetics-gate-p').textContent = '';
     document.getElementById('phonetics-gate-back').hidden = true;
 }
 

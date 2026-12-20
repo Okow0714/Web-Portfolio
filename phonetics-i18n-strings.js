@@ -44,11 +44,7 @@ Object.assign(window.I18N_STRINGS, {
 
     // The arrival gate. The pane used to default to N5, which answered this question for the
     // visitor; now it is asked once and the sidebar handles every change after that.
-    'phonetics.gateTitle': { en: 'Pick your level', mn: 'Түвшингээ сонгоно уу' },
-    'phonetics.gateHint': {
-        en: 'Phonetic families are different at every level. Once you have picked, this shrinks to a chip in the corner.',
-        mn: 'Дуудлагын бүлгүүд түвшин бүрт өөр өөр байна. Сонгосны дараа энэ хэсэг буланд багасна.'
-    },
+    'phonetics.gateTitle': { en: 'Pick your level', mn: 'Түвшнээ сонгоно уу' },
     'phonetics.gateAria': { en: '{level} — {n} shapes', mn: '{level} — {n} язгуур' },
     'phonetics.quickTest': { en: 'Quick Test', mn: 'Түргэн шалгалт' },
     'phonetics.allLevels': { en: 'All levels', mn: 'Бүх түвшин' },

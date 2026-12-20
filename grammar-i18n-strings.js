@@ -9,7 +9,7 @@ Object.assign(window.I18N_STRINGS, {
     'mod.gc.record': { en: 'Level card', mn: 'Шатны карт' },
     'grammar.cleared': { en: 'Cleared', mn: 'Дуусгасан' },
     'grammar.mistakes': { en: 'Mistakes', mn: 'Алдаа' },
-    'grammar.startModalDesc': { en: "Ten sentences, four grammar tiles each. Tap the tile that keeps the sentence's meaning unchanged. The timer starts when you hit Start.", mn: 'Арван өгүүлбэр, тус бүрт дөрвөн дүрмийн хавтан. Өгүүлбэрийн утгыг өөрчлөхгүй хавтанг дарна уу. Эхлүүлэх товч дарахад цаг эхэлнэ.' },
+    'grammar.startModalDesc': { en: 'Ten sentences, four choices each. Pick the one that keeps the sentence’s meaning unchanged. The timer starts when you hit Start.', mn: '10 өгүүлбэр, тус бүр дөрвөн сонголт. Өгүүлбэрийн утгыг өөрчлөхгүй сонголт хийнэ үү. Эхлүүлэх товч дарахад цаг эхэлнэ.' },
     'grammar.tileHint': { en: 'Tap the tile that replaces the underlined part without changing the meaning', mn: 'Утгыг өөрчлөхгүйгээр доогуур зураастай хэсгийг орлуулах хавтанг дарна уу' },
     'grammar.volMute': { en: 'Sound off', mn: 'Дуу унтраалттай' },
     'grammar.volLow': { en: 'Volume: low', mn: 'Дуу: намхан' },
@@ -19,7 +19,7 @@ Object.assign(window.I18N_STRINGS, {
     'grammar.clearedBeforeTimeOut': { en: 'Cleared {n} / {total} sentences before time ran out.', mn: 'Цаг дуусахаас өмнө {n} / {total} өгүүлбэрийг дуусгасан.' },
     'grammar.levelsCount': { en: '{n} levels', mn: '{n} шат' },
     'grammar.reviewTitle': { en: 'Review · your weak points', mn: 'Давталт · сул талууд' },
-    'grammar.clearedEmptyHint': { en: 'Solved sentences (with their translation) will appear here as you go.', mn: 'Шийдсэн өгүүлбэрүүд орчуулгынхаа хамт ажиллах тусам энд нэмэгдэнэ.' },
+    'grammar.clearedEmptyHint': { en: 'Answers to earlier questions...', mn: 'Өмнөх асуултын хариултууд...' },
 
     // The four bands of the level select. `note` says what a band is MOSTLY -- measured by
     // classifying every grammar point in grammar-data.js, not by what the track is called. No
@@ -41,7 +41,7 @@ Object.assign(window.I18N_STRINGS, {
     // wordmark and its description are gone, and the second is the line under it.
     'grammar.pickBandTitle': { en: 'Pick where to start', mn: 'Хаанаас эхлэхээ сонгоно уу' },
     'grammar.allBands': { en: 'All levels', mn: 'Бүх түвшин' },
-    'grammar.pickBand': { en: 'Four sets of ten levels.', mn: 'Арван шаттай дөрвөн багц.' },
+    'grammar.pickBand': { en: 'Four sets of ten levels.', mn: '10 шат бүхий дөрвөн түвшин.' },
     'grammar.recDone': { en: 'Cleared. Replaying only updates your best.', mn: 'Дуусгасан. Дахин тоглоход шилдэг дүн л шинэчлэгдэнэ.' },
     'grammar.recNew': { en: 'Not played yet. Ten sentences, four tiles each.', mn: 'Хараахан тоглоогүй. Арван өгүүлбэр, тус бүрт дөрвөн хавтан.' },
 });

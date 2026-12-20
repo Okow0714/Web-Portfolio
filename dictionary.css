@@ -807,15 +807,6 @@ body:has(.dictionary-main) {
 .dict-recent-item:hover { background: var(--card-edge); color: var(--terracotta); }
 .dict-recent-item:focus-visible { outline: 2px solid var(--terracotta); outline-offset: -2px; }
 
-.dict-recent-empty {
-    margin: 0;
-    font-size: var(--fs-14);
-    line-height: 1.5;
-    color: var(--ink-faint);
-}
-
-.dict-recent-empty.hidden { display: none; }
-
 @media (max-width: 900px) {
     /* One column: the aside drops between the search and the results, where it is still worth
        tapping, and its list becomes a wrapped strip of chips rather than a tall stack. */

@@ -75,24 +75,24 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- Phonetics Family -----------------------------------------------------
     'tour.phonetics.picker': {
-        en: 'Every phonetic shape at this stage, commonest first. Green means you answered it right in the drill, red means you missed it. Tap one to put it on the board.',
-        mn: 'Энэ шатны бүх дуудлагын язгуур, түгээмэлээсээ эхэлж. Ногоон бол дасгал дээр зөв хариулсан, улаан бол алдсан гэсэн үг. Аль нэгийг дарвал самбар дээр гарч ирнэ.'
+        en: 'Phonetic components, from commonest to rarest.',
+        mn: 'Дуудлагын язгуур түгээмлээс ховор хүртэл эрэмбэлэгдэнэ.'
     },
     'tour.phonetics.core': {
-        en: 'The shape in the middle gives you one reading to try. That is the whole claim a phonetic family makes.',
-        mn: 'Голын хэлбэр нь оролдох ганц дуудлага өгнө. Дуудлагын бүлэг гэдэг яг үүнийг л хэлж байгаа юм.'
+        en: 'The kanji in the middle is the phonetic component.',
+        mn: 'Энэхүү голын ханз нь дуудлагын язгуур болно.'
     },
     'tour.phonetics.node': {
         en: 'Each kanji around it is hidden until you tap it. Say the reading to yourself first, then check: the spoke turns solid green if the shape was right about it, and stops short if it was not. The exceptions are worth meeting too.',
         mn: 'Эргэн тойрны ханз бүр дарах хүртэл нуугдмал. Эхлээд дуудлагыг нь дотроо хэлээд дараа нь шалгаарай: хэлбэр нь таарсан бол холбоос бүтэн ногоон болно, таараагүй бол дундуураа тасарна. Таарахгүй тохиолдлуудыг ч мэдэх хэрэгтэй.'
     },
     'tour.phonetics.drill': {
-        en: 'When you want testing rather than reading, pick a deck here and start. The round opens on its own screen so the board is not sitting there with the answers.',
-        mn: 'Уншихаас илүү өөрийгөө шалгахыг хүсвэл эндээс багцаа сонгоод эхлээрэй. Шалгалт тусдаа дэлгэц дээр нээгддэг тул хариултууд нүдэнд харагдахгүй.'
+        en: 'If you want to test yourself, pick a deck.',
+        mn: 'Өөрийгөө шалгахыг хүсвэл багцаа сонгоорой.'
     },
     'tour.phonetics.info': {
         en: 'Not sure what a phonetic component is? This explains it in a paragraph.',
-        mn: 'Дуудлагын язгуур гэж юу болохыг мэдэхгүй байна уу? Энд нэг догол мөрөөр тайлбарласан байгаа.'
+        mn: 'Дуудлагын язгуур гэж юу болохыг мэдэхгүй байна уу? Энд нэг цогцолбороор тайлбарласан байгаа.'
     },
     'tour.phonetics.readings': {
         en: 'Each kanji shows two kinds of reading. The <b>on\'yomi</b> came from Chinese and is what a phonetic family shares; the <b>kun\'yomi</b> is the native Japanese word the character was matched to, and it does not follow the family at all.',
@@ -103,36 +103,36 @@ Object.assign(window.I18N_STRINGS, {
     'tour.grammar.tracks': {
         // The select has been four bands of ten since 2026-10-24; this still named the two
         // tracks underneath them, which is a screen the player never sees.
-        en: 'Four bands of ten levels, running roughly N4 up to N1. Start wherever you like.',
-        mn: 'Арван шаттай дөрвөн багц — ойролцоогоор N4-өөс N1 хүртэл. Хаанаас ч эхэлж болно.'
+        en: 'Four bands of ten levels, N4 up to N1. Start wherever you like.',
+        mn: 'Арван шаттай дөрвөн багц — N4-өөс N1 хүртэл. Хаанаас ч эхэлж болно.'
     },
     'tour.grammar.levels': {
         en: 'Ten sentences a level.',
-        mn: 'Шат бүрт арван өгүүлбэр.'
+        mn: 'Шат тус бүрд 10 өгүүлбэрээс бүрдэнэ.'
     },
     'tour.grammar.sentence': {
-        en: 'One grammar point in the sentence is underlined. That is the part you are replacing.',
-        mn: 'Өгүүлбэрийн дүрмийн нэг хэсэг доогуур зураастай байна. Та яг тэр хэсгийг солино.'
+        en: 'Replace the underlined part.',
+        mn: 'Доогуур зурсан хэсгийг солино уу.'
     },
     'tour.grammar.tiles': {
-        en: 'Pick the tile that takes its place without changing what the sentence means. Only one does.',
-        mn: 'Өгүүлбэрийн утгыг өөрчлөхгүйгээр орлож чадах хавтанг сонгоно уу. Ганцхан нь тохирно.'
+        en: 'Pick the one answer that keeps the sentence’s meaning unchanged.',
+        mn: 'Өгүүлбэрийн утгыг өөрчлөхгүй нэг хариултыг сонгоно уу.'
     },
     'tour.grammar.dots': {
-        en: 'Ten sentences to a level. These dots are how far through them you are.',
-        mn: 'Нэг шатад арван өгүүлбэр байна. Эдгээр цэг нь хэдэн дэх өгүүлбэр дээрээ явааг чинь харуулна.'
+        en: 'Ten sentences to a level.',
+        mn: 'Нэг шатанд арван өгүүлбэр байна.'
     },
     'tour.grammar.cleared': {
-        en: 'Sentences you have finished collect here with their translation, so the level doubles as a list to read back.',
-        mn: 'Дуусгасан өгүүлбэрүүд орчуулгынхаа хамт энд хуримтлагдах тул шат нь дараа нь эргэж уншиж болох жагсаалт болно.'
+        en: 'See the answers to earlier questions here.',
+        mn: 'Өмнөх асуултын хариуг эндээс харна уу.'
     },
     'tour.grammar.timer': {
-        en: 'Two minutes on the clock. Each sentence you solve adds ten seconds, and a wrong tile costs you ten.',
-        mn: 'Цаг хоёр минутаас эхэлнэ. Өгүүлбэр бүрийг зөв бөглөх бүрд 10 секунд нэмэгдэж, буруу хавтан дарвал 10 секунд хасагдана.'
+        en: 'Two minutes on the clock. Each correct answer adds ten seconds, and each wrong one takes ten away.',
+        mn: 'Хоёр минутын хугацаатай. Зөв хариулт бүрд 10 секунд нэмэгдэж, буруу хариулт бүрд 10 секунд хасагдана.'
     },
     'tour.grammar.stats': {
-        en: 'Beside the clock: how many of the ten you have solved, and how many wrong tiles you have tapped.',
-        mn: 'Цагны хажууд: арваас хэдийг нь зөв бөглөснөө, мөн хэдэн удаа буруу хавтан дарснаа харна.'
+        en: 'Keep track of your progress here.',
+        mn: 'Энэ хэсгээс та өөрийн явцаа хянана уу.'
     },
     'tour.grammar.sound': {
         en: 'Music and sound effects for the level. They start on.',
@@ -141,21 +141,21 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- Dictionary -----------------------------------------------------------
     'tour.dict.search': {
-        en: 'Type in Mongolian or Japanese — kanji, kana or romaji all work, and it searches as you type.',
-        mn: 'Монголоор ч, японоор ч бичиж болно — ханз, кана, латин үсэг бүгд ажиллана. Бичих явцад шууд хайна.'
+        en: 'Type in Mongolian or Japanese — you can search with kanji, kana or romaji.',
+        mn: 'Монголоор ч, японоор ч бичиж болно — ханз, кана, латин үсгээр ч хайх боломжтой.'
     },
     'tour.dict.results': {
         en: 'Every result says which source it came from, and about a third carry an example sentence. Tap a word to open it.',
         mn: 'Илэрц бүр дээр аль эх сурвалжаас авсныг нь тэмдэглэсэн, гуравны нэг орчимд нь жишээ өгүүлбэр байгаа. Үг дээр дарж дэлгэнэ үү.'
     },
     'tour.dict.wakan': {
-        en: 'A second dictionary lives on this tab: the formal Sino-Japanese word and the native Japanese word for the same thing, side by side.',
-        mn: 'Энэ таб дээр өөр нэг толь бичиг байна: нэг зүйлийг заасан хятад гаралтай албан ёсны үг, уугуул япон үг хоёр зэрэгцэж харагдана.'
+        en: 'Pick this section to see the kango and wago forms of the word you search.',
+        mn: 'Энэ хэсгийг сонгон хайх үгийнхээ канго, ваго хэлбэрийг харах боломжтой.'
     },
 
     'tour.dict.grammar': {
-        en: 'And a third: every grammar point from Grammar Connect, with what it does, the points it is easily confused with, and examples.',
-        mn: 'Гурав дахь хэсэгт Дүрэм холбох дасгалын дүрмүүд бий. Дүрэм бүр юунд хэрэглэгддэг, юутай андуурагддаг нь жишээ өгүүлбэртэйгээ хамт байна.'
+        en: 'The section for looking up grammar points, endings and forms.',
+        mn: 'Дүрэм болон нөхцөл, хэлбэрийг хайх хэсэг'
     },
 
     // --- Dashboard ------------------------------------------------------------

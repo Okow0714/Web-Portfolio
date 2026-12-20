@@ -945,7 +945,6 @@ function recentSave(list) {
 
 function recentRender() {
     const ul = document.getElementById('mnjp-recent-list');
-    const empty = document.getElementById('mnjp-recent-empty');
     const clear = document.getElementById('mnjp-recent-clear');
     if (!ul) return;
     const list = recentLoad();
@@ -969,7 +968,6 @@ function recentRender() {
         li.appendChild(b);
         ul.appendChild(li);
     });
-    empty.classList.toggle('hidden', list.length > 0);
     clear.classList.toggle('hidden', list.length === 0);
 }
 

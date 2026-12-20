@@ -22,7 +22,7 @@ Object.assign(window.I18N_STRINGS, {
     },
 
     // Read by tools/share-cards/make-cards.js only: the home page no longer shows Study Path.
-    'hub.path.name': { en: 'The path from zero to N1', mn: 'Тэгээс N1 хүртэлх зам' },
+    'hub.path.name': { en: 'The path from zero to N1', mn: '0-N1 хүртэлх зам' },
 
     'hub.origins.name': { en: 'Kana Origins', mn: 'Кана үсэг' },
     'hub.origins.tag': { en: '46 KANA · 9 ERAS', mn: '46 КАНА · 9 ҮЕ ШАТ' },
