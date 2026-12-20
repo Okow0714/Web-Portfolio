@@ -1561,6 +1561,15 @@ body:has(.dictionary-main) {
     --mod-accent-tint: light-dark(#f6e8de, #33231b);
     --mod-page: light-dark(#eee8da, #14120e);
 }
+/* The picked word's panel gets more of the row and the results less (2026-12-20, the owner's
+   request, this tab only): it carries the verb table now, and 360px left its forms cramped.
+   A share, not a fixed width, so a narrow window keeps the results readable. A width the
+   visitor dragged (.has-pane-w, below) still wins. */
+@media (min-width: 901px) {
+    #dict-panel-mnjp .dict-layout:not(:has(> .dict-aside.has-pane-w)) {
+        grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr);
+    }
+}
 @media (min-width: 901px) {
     .dict-layout:has(> .dict-aside.has-pane-w) { grid-template-columns: minmax(0, 1fr) auto; }
     .dict-aside.has-pane-w { width: var(--mod-pane-w); }
