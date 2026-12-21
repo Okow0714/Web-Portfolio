@@ -2352,10 +2352,12 @@ body:has(.khanjp-loader) .container {
        rectangle, so the holes survive only along the edge), a fine inner frame, tilted a little.
        Only the flag shows; the code ("EN") is kept for screen readers, so the button's spoken
        name still contains what it says. */
-    /* 50x42 (2026-12-21, the owner): at 36px tall the 18px flag sat on the inner frame. */
+    /* The flag FILLS the inner frame (2026-12-21, the owner): the frame is 6px in from each edge
+       (5px of paper, a 1px line), so the stamp is the flag's 40x20 plus 12px each way. Change one
+       and change the other, or a band of paper shows between the flag and the frame. */
     .lang-switch:not(.theme-switch) {
-        width: 50px;
-        height: 42px;
+        width: 52px;
+        height: 32px;
         padding: 0;
         justify-content: center;
         border: 0;
@@ -2371,7 +2373,7 @@ body:has(.khanjp-loader) .container {
     .lang-switch:not(.theme-switch):hover,
     .lang-switch:not(.theme-switch):focus-visible { transform: rotate(0deg) scale(1.08); color: #4a2c3a; }
     .lang-switch:not(.theme-switch):active { transform: rotate(0deg) scale(0.96); }
-    .lang-switch:not(.theme-switch) .lang-switch-flag svg { width: 36px; height: 18px; border-radius: 0; box-shadow: none; }
+    .lang-switch:not(.theme-switch) .lang-switch-flag svg { width: 40px; height: 20px; border-radius: 0; box-shadow: none; }
     .lang-switch:not(.theme-switch) .lang-switch-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* The seal imprint: the round mark a seal stamp leaves -- a wavy rim, a double ring with a
