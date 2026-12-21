@@ -1309,11 +1309,25 @@
             // still belongs to the host it came from). The host is the innermost one there that
             // may take this block: the side column inside the board, the counters inside it.
             const under = document.elementsFromPoint(e.clientX, e.clientY).filter(el => !m.contains(el));
-            const zone = under.map(el => el.closest && el.closest('[data-mod-host]')).find(h => h && hosts.includes(h) && mayTake(h, m));
+            let zone = under.map(el => el.closest && el.closest('[data-mod-host]')).find(h => h && hosts.includes(h) && mayTake(h, m));
+            // A strip a block has just entered grows, wraps, or shrinks its neighbour, which moves
+            // its own edge across the pointer, and the block flips in and out. So the host it is in
+            // keeps it until the pointer is STICKY_PX past that host's edge (a host inside it may
+            // still take it at once).
+            const cur = drag.origin;
+            if (cur && zone !== cur && hosts.includes(cur) && mayTake(cur, m) && !(zone && cur.contains(zone))) {
+                const r = cur.getBoundingClientRect();
+                if (r.width && e.clientX > r.left - STICKY_PX && e.clientX < r.right + STICKY_PX
+                    && e.clientY > r.top - STICKY_PX && e.clientY < r.bottom + STICKY_PX) zone = cur;
+            }
             const home = m.parentElement;
             if (zone && gridOf(zone)) {
                 target(zone !== drag.origin ? zone : null);
-                if (zone !== home) enterGrid(zone, e);
+                if (zone !== home) {
+                    if (settling(e)) return;
+                    enterGrid(zone, e);
+                    settled(e);
+                }
                 gridMove(e);
                 return;
             }
@@ -1342,16 +1356,42 @@
                 ref = null;
             }
             if (key === drag.last) return;
+            if (settling(e)) return;
             drag.last = key;
             const from = listOf(drag.id), was = state.order[from].slice();
             if (gridOf(m.parentElement)) leaveGrid(m.parentElement);
             drag.origin = zone;
             moveTo(drag.id, hostName(zone), ref);
             if (from === hostName(zone) && same(state.order[from], was)) return;
+            settled(e);
             const snap = rects();
             apply(false);
             glide(snap, m);
             follow(e);
+        }
+        // A rearrangement moves the blocks around the pointer, so the pointer can land on
+        // another block, or another strip, without the hand moving, and set off the next one:
+        // in a crowded strip that loops and the blocks twitch. After each one the next waits
+        // until the pointer has travelled SETTLE_PX from where it happened AND SETTLE_MS have
+        // passed; a pointer that stops inside the wait is looked at again when it ends, so a
+        // real drop target is still taken.
+        const SETTLE_MS = 160, SETTLE_PX = 10, STICKY_PX = 14, CELL_HOLD = 0.8;
+        function settled(e) {
+            drag.settle = { t: performance.now(), x: e.clientX, y: e.clientY };
+        }
+        function settling(e) {
+            const s = drag.settle;
+            if (!s) return false;
+            if (Math.hypot(e.clientX - s.x, e.clientY - s.y) < SETTLE_PX) return true;
+            const left = SETTLE_MS - (performance.now() - s.t);
+            if (left <= 0) return false;
+            const d = drag;
+            clearTimeout(d.retry);
+            d.retry = setTimeout(() => {
+                if (drag !== d || !d.live || !d.lastE) return;
+                onMove({ pointerId: d.pid, clientX: d.lastE.clientX, clientY: d.lastE.clientY, preventDefault() {} });
+            }, left + 10);
+            return true;
         }
         // May host h take block m? Not a host inside the block itself, and for a block kept to
         // one part of the page (data-mod-within) only a host there that does not follow the view.
@@ -1395,9 +1435,16 @@
             if (!drag.base) drag.base = drawnHeights(copy(own(h)), h);
             const p0 = drag.base[drag.id];
             if (!p0) return;
-            const x = Math.max(0, Math.min(g.C - p0.w, Math.round((e.clientX - drag.dx - g.left) / g.px)));
-            const y = Math.max(0, Math.round((e.clientY - drag.dy - g.top) / g.py));
+            const fx = (e.clientX - drag.dx - g.left) / g.px, fy = (e.clientY - drag.dy - g.top) / g.py;
             const cur = state.grid[hostName(h)][drag.id];
+            let x = Math.max(0, Math.min(g.C - p0.w, Math.round(fx)));
+            let y = Math.max(0, Math.round(fy));
+            // A hand never holds still: a pointer resting on the line between two cells crossed it
+            // with every wobble, and each crossing pushed the blocks below down and back up. The
+            // block keeps its cell until the pointer is CELL_HOLD of a cell away from it. Not when
+            // it is going to an EDGE cell: the window's edge stops the pointer short of that.
+            if (cur && Math.abs(fx - cur.x) < CELL_HOLD && x !== 0 && x !== g.C - p0.w) x = cur.x;
+            if (cur && Math.abs(fy - cur.y) < CELL_HOLD && y !== 0) y = cur.y;
             if (!cur || cur.x !== x || cur.y !== y) {
                 const L = copy(drag.base);
                 L[drag.id].x = x; L[drag.id].y = y;
@@ -1447,6 +1494,7 @@
             window.removeEventListener('pointerup', onUp);
             window.removeEventListener('pointercancel', onUp);
             const { m, live, held } = drag;
+            clearTimeout(drag.retry);
             drag = null;
             target(null);
             if (slot) { slot.remove(); slot = null; }
