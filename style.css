@@ -2352,9 +2352,10 @@ body:has(.khanjp-loader) .container {
        rectangle, so the holes survive only along the edge), a fine inner frame, tilted a little.
        Only the flag shows; the code ("EN") is kept for screen readers, so the button's spoken
        name still contains what it says. */
+    /* 50x42 (2026-12-21, the owner): at 36px tall the 18px flag sat on the inner frame. */
     .lang-switch:not(.theme-switch) {
-        width: 48px;
-        height: 36px;
+        width: 50px;
+        height: 42px;
         padding: 0;
         justify-content: center;
         border: 0;
