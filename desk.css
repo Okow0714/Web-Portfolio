@@ -24,7 +24,6 @@
     --desk-unit: calc((100cqw - var(--hub-rail) - var(--hub-gutter) - 3 * 14px) / 4);
 }
 /* The bar spans the desk's own width, so the menu's right edge is the desk's. */
-.hub-col.has-desk .hub-intro { grid-row: 1; }
 .desk-bar { justify-self: start; width: 100%; display: flex; justify-content: flex-end; pointer-events: none; }
 .desk-bar > * { pointer-events: auto; }
 .desk-cust {

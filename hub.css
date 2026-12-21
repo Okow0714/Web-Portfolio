@@ -256,34 +256,6 @@ body:has(.hub-main) .header-nav {
     margin-inline: auto;
 }
 
-.hub-intro {
-    grid-column: 2;
-    max-width: 46ch;
-    margin: 0 0 12px;
-}
-
-/* The display face, which has Cyrillic now. */
-.hub-lede {
-    font-family: var(--font-display);
-    font-size: var(--fs-26);
-    font-weight: 400;
-    line-height: 1.26;
-    letter-spacing: 0.004em;
-    text-wrap: balance;
-    margin: 0 0 7px;
-    color: var(--hub-ink);
-}
-@media (max-width: 600px) {
-    .hub-lede { font-size: var(--fs-21); }
-}
-
-.hub-sub {
-    margin: 0;
-    color: var(--hub-soft);
-    font-size: var(--fs-14);
-    text-wrap: balance;
-}
-
 /* ---------------------------------------------------------------------------------------------
    The seals
    --------------------------------------------------------------------------------------------- */
@@ -493,7 +465,6 @@ body:has(.hub-main) .header-nav {
         gap: 14px;
     }
 
-    .hub-intro,
     .hub-sheet {
         grid-column: 1;
     }
@@ -601,10 +572,6 @@ body:has(.hub-main) .header-nav {
     .hub-tagline {
         font-size: var(--fs-12);
         letter-spacing: 0.18em;
-    }
-
-    .hub-intro {
-        margin-bottom: 22px;
     }
 
     .hub-sheet {
@@ -764,12 +731,11 @@ body:has(.hub-main)::before {
 }
 :root[data-theme="dark"] .hub-mark { opacity: 0.2; }
 
-/* The two small lines over the scene. --hub-soft was solved against flat paper (5.3:1) and drops
+/* The tagline over the scene. --hub-soft was solved against flat paper (5.3:1) and drops
    to ~3:1 over the washed day sky, measured on the real composited pixels; the night value only
-   just cleared, so it moves up a step too. Scoped to these two lines: --hub-soft is used on the
+   just cleared, so it moves up a step too. Scoped to that line: --hub-soft is used on the
    seals and elsewhere, over grounds that did not change. */
-.hub-tagline,
-.hub-sub {
+.hub-tagline {
     color: #55464f;
     color: light-dark(#55464f, #b8a8b3);
 }
