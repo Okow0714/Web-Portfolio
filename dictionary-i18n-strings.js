@@ -16,7 +16,7 @@ Object.assign(window.I18N_STRINGS, {
     'dict.recentClear': { en: 'Clear', mn: 'Цэвэрлэх' },
     'a11y.dictSections': { en: 'Dictionary section', mn: 'Толь бичгийн хэсэг' },
     'a11y.filterPos': { en: 'Filter by part of speech', mn: 'Үгсийн аймгаар шүүх' },
-    'a11y.filterLevel': { en: 'Filter by JLPT level', mn: 'JLPT түвшингээр шүүх' },
+    'a11y.filterLevel': { en: 'Filter by JLPT level', mn: 'JLPT түвшнээр шүүх' },
     'a11y.searchBtn': { en: 'Search', mn: 'Хайх' },
     'xlink.jlptLevel': { en: 'JLPT level {lv}', mn: 'JLPT {lv} түвшин' },
     'xlink.readerWhere': { en: '{track} · level {n}', mn: '{track} · {n}-р шат' },
@@ -185,7 +185,7 @@ Object.assign(window.I18N_STRINGS, {
     'dict.grammarMeaning': { en: 'What it does', mn: 'Юу хийдэг вэ?' },
     'dict.grammarConfused': { en: 'Easily confused with', mn: 'Андуурч таардаг' },
     'dict.grammarExamples': { en: 'Examples', mn: 'Жишээ өгүүлбэр' },
-    'dict.grammarPractise': { en: 'Practise in Grammar Connect', mn: 'Дүрэм холбох дасгалаар давтах' },
+    'dict.grammarPractise': { en: 'Practise in Grammar Connect', mn: 'Дүрэм нөхцөл дасгалаар давтах' },
     // The levels a point can be filed at. A point this repo does not file shows no chip at all,
     // so there is no "unfiled" bucket to name.
     'dict.grammarLevelAll': { en: 'All', mn: 'Бүгд' },

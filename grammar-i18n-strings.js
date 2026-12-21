@@ -10,7 +10,7 @@ Object.assign(window.I18N_STRINGS, {
     'grammar.cleared': { en: 'Cleared', mn: 'Дуусгасан' },
     'grammar.mistakes': { en: 'Mistakes', mn: 'Алдаа' },
     'grammar.startModalDesc': { en: 'Ten sentences, four choices each. Pick the one that keeps the sentence’s meaning unchanged. The timer starts when you hit Start.', mn: '10 өгүүлбэр, тус бүр дөрвөн сонголт. Өгүүлбэрийн утгыг өөрчлөхгүй сонголт хийнэ үү. Эхлүүлэх товч дарахад цаг эхэлнэ.' },
-    'grammar.tileHint': { en: 'Tap the tile that replaces the underlined part without changing the meaning', mn: 'Утгыг өөрчлөхгүйгээр доогуур зураастай хэсгийг орлуулах хавтанг дарна уу' },
+    'grammar.tileHint': { en: 'Replace the underlined part with the answer that keeps the meaning', mn: 'Доогуур зурсан хэсгийг утгыг нь өөрчлөхгүй хариултаар солино уу' },
     'grammar.volMute': { en: 'Sound off', mn: 'Дуу унтраалттай' },
     'grammar.volLow': { en: 'Volume: low', mn: 'Дуу: намхан' },
     'grammar.volMedium': { en: 'Volume: medium', mn: 'Дуу: дунд' },
@@ -41,7 +41,7 @@ Object.assign(window.I18N_STRINGS, {
     // wordmark and its description are gone, and the second is the line under it.
     'grammar.pickBandTitle': { en: 'Pick where to start', mn: 'Хаанаас эхлэхээ сонгоно уу' },
     'grammar.allBands': { en: 'All levels', mn: 'Бүх түвшин' },
-    'grammar.pickBand': { en: 'Four sets of ten levels.', mn: '10 шат бүхий дөрвөн түвшин.' },
+    'grammar.pickBand': { en: 'Four bands of 10 levels each.', mn: '10 шат бүхий дөрвөн түвшин.' },
     'grammar.recDone': { en: 'Cleared. Replaying only updates your best.', mn: 'Дуусгасан. Дахин тоглоход шилдэг дүн л шинэчлэгдэнэ.' },
-    'grammar.recNew': { en: 'Not played yet. Ten sentences, four tiles each.', mn: 'Хараахан тоглоогүй. Арван өгүүлбэр, тус бүрт дөрвөн хавтан.' },
+    'grammar.recNew': { en: 'Not played yet. Ten sentences, four choices each.', mn: 'Хараахан тоглоогүй. 10 өгүүлбэр, тус бүр дөрвөн сонголт.' },
 });

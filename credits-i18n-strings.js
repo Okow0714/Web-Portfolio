@@ -28,7 +28,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Эдгээрийг үйлдвэрлэгчийнх нь сүлжээнээс биш, энэ сайтаас өөрөөс нь дуудаж байгаа тул хуудас нээхэд таны IP хаяг гуравдагч этгээдэд очихгүй. Фонтын лицензийн эх бичвэрийг <code>fonts/OFL.txt</code> дотор хамт нийлүүлсэн.'
     },
 
-    'credits.origins.h': { en: 'Kana Origins — historical photography', mn: 'Канагийн үүсэл — түүхэн гэрэл зураг' },
+    'credits.origins.h': { en: 'Kana Origins — historical photography', mn: 'Кана үсэг — түүхэн гэрэл зураг' },
     'credits.origins.note': {
         en: 'All sourced from Wikimedia Commons, resized and re-compressed for use here; no other changes made. The read-order diagram in the same section is drawn in HTML rather than reproduced from any source.',
         mn: 'Бүгд Wikimedia Commons-оос авсан бөгөөд энд ашиглахын тулд хэмжээг өөрчилж, дахин шахсанаас өөр өөрчлөлт ороогүй. Уг хэсэгт байгаа уншлагын дарааллын зургийг эх сурвалжаас хуулаагүй, HTML-ээр шинээр зуржээ.'
@@ -50,7 +50,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Бүх 31 хөгжмийн бичлэг Pixabay Music-аас, Pixabay-ийн контентийн зөвшөөрлийн дагуу (арилжааны зориулалтаар үнэгүй ашиглаж болно, эх сурвалж заавал дурдах шаардлагагүй ч энд заасан болно). Файлын хэмжээг багасгахын тулд 112kbps болгож дахин кодлосноос өөр өөрчлөлт ороогүй. N1 дээр soul jazz, N2 дээр jazz-study, N3 дээр smooth jazz, N4 ба N5 дээр (нэг сан хуваалцдаг) lofi jazz ээлжлэн тоглоно; дээрх 30 бичлэгийг Alex-Beats (Alex Morgan) хийсэн бол Jazzy Pop Piano / Japan City-г WELC0MEИ0 хийсэн бөгөөд энэ нь шат сонгох дэлгэц дээр тоглоно.',
     },
 
-    'credits.gcMusic.h': { en: 'Grammar Connect — background music', mn: 'Дүрэм холбох — дэвсгэр хөгжим' },
+    'credits.gcMusic.h': { en: 'Grammar Connect — background music', mn: 'Дүрэм нөхцөл — дэвсгэр хөгжим' },
     'credits.gcMusic.note': {
         en: 'All 16 tracks via Pixabay Music, used under the Pixabay Content License (free for commercial use, no attribution required — credited here anyway). Three tracks cycle per JLPT tier (N5 through N1); Zen Garden Beats by eggshy plays on the level-select screen while browsing between levels.',
         mn: 'Бүх 16 хөгжмийн бичлэг Pixabay Music-аас, Pixabay-ийн контентийн зөвшөөрлийн дагуу (арилжааны зориулалтаар үнэгүй ашиглаж болно, эх сурвалж заавал дурдах шаардлагагүй ч энд заасан болно). JLPT түвшин (N5-аас N1 хүртэл) тутамд гурван бичлэг ээлжлэн тоглоно; eggshy хийсэн Zen Garden Beats нь шат сонгох дэлгэц дээр тоглоно.',

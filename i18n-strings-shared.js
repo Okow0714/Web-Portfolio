@@ -47,16 +47,16 @@ window.I18N_STRINGS = {
     'nav.resume': { en: 'Resume', mn: 'Намтар' },
     // Drawer-only: on a phone the brand opens the menu instead of going home.
     'nav.home': { en: 'Home', mn: 'Нүүр' },
-    'nav.kanaOrigins': { en: 'Kana Origins', mn: 'Канагийн үүсэл' },
+    'nav.kanaOrigins': { en: 'Kana Origins', mn: 'Кана үсэг' },
     'nav.wordGame': { en: 'Word Match', mn: 'Үг холбох дасгал' },
     'nav.n5Beginner': { en: 'N5 · Beginner', mn: 'N5 · Анхан шат' },
     'nav.n4Elementary': { en: 'N4 · Elementary', mn: 'N4 · Суурь шат' },
     'nav.n3Intermediate': { en: 'N3 · Intermediate', mn: 'N3 · Дунд шат' },
     'nav.n2UpperIntermediate': { en: 'N2 · Upper Intermediate', mn: 'N2 · Ахисан дунд шат' },
     'nav.n1Advanced': { en: 'N1 · Advanced', mn: 'N1 · Гүнзгий шат' },
-    'nav.dokkaiReader': { en: 'Dokkai Reader', mn: 'Уншлагын дадлага' },
-    'nav.phoneticsFamily': { en: 'Phonetics Family', mn: 'Дуудлагын бүлэг' },
-    'nav.grammarConnect': { en: 'Grammar Connect', mn: 'Дүрэм холбох' },
+    'nav.dokkaiReader': { en: 'Dokkai Reader', mn: 'Унших дадлага' },
+    'nav.phoneticsFamily': { en: 'Phonetics Family', mn: 'Дуудлагаар цээжлэхүй' },
+    'nav.grammarConnect': { en: 'Grammar Connect', mn: 'Дүрэм нөхцөл' },
     'nav.dictionary': { en: 'Dictionary', mn: 'Толь бичиг' },
     'nav.tools': { en: 'Main tools', mn: 'Үндсэн туслахууд' },
     // The page's own heading is the full "Чөлөөт цагаараа"; the bar has room for two words at most
@@ -137,7 +137,7 @@ window.I18N_STRINGS = {
     'account.resetProgress': { en: 'Reset study progress', mn: 'Сурсан явцаа тэглэх' },
     'account.resetWarning': {
         en: 'Resetting your study progress clears your Word Match times, Grammar Connect results, the texts you have read, the families you opened in Phonetics Family, your Kana Origins points, your study days and every word attempt behind the dashboard. Your account, name and bookmarks stay. This can\'t be undone.',
-        mn: 'Явцаа тэглэвэл Үг холбох дасгалын хугацаа, Дүрэм холбохын дүн, уншиж дуусгасан бичвэрүүд, Дуудлагын бүлэгт нээсэн бүлгүүд, Канагийн үүслийн оноо, суралцсан өдрүүд, мөн хянах самбарт харагдах үгийн оролдлого бүр арилна. Бүртгэл, нэр, хавчуурга тань хэвээр үлдэнэ. Үүнийг буцаах боломжгүй.',
+        mn: 'Явцаа тэглэвэл Үг холбох дасгалын хугацаа, Дүрэм нөхцөл дасгалын дүн, уншиж дуусгасан бичвэрүүд, Дуудлагаар цээжлэхүй хэсэгт нээсэн бүлгүүд, Кана үсэг хэсгийн оноо, суралцсан өдрүүд, мөн хянах самбарт харагдах үгийн оролдлого бүр арилна. Бүртгэл, нэр, хавчуурга тань хэвээр үлдэнэ. Үүнийг буцаах боломжгүй.',
     },
     'account.resetConfirmAsk': {
         en: 'Clear all study progress? There is no way back.',

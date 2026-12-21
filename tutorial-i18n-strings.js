@@ -15,7 +15,7 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- the notation key, shown once for the whole site ----------------------
     'tour.key.furigana': { en: 'The small letters above a kanji (<b>furigana</b>) show how it is read.', mn: 'Ханзны дээр байгаа жижиг үсгүүдээр (<b>фуригана</b>) дуудлагыг заав.' },
-    'tour.key.jlpt': { en: 'JLPT levels N5 to N1, told apart by colour.', mn: 'JLPT N5-N1 хүртэлх түвшнийг өнгөөр ялган үзүүлэв.' },
+    'tour.key.jlpt': { en: 'Colours mark the JLPT levels, N5 to N1.', mn: 'JLPT N5-N1 хүртэлх түвшнийг өнгөөр ялган үзүүлэв.' },
 
     // --- Word Match -----------------------------------------------------------
     'tour.game.tiers': {
@@ -32,7 +32,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'tour.game.stats': {
         en: 'Clicks are your score, and fewer is better — so is misses. Bonus counts the extra pairs you catch in the five-second rounds.',
-        mn: 'Дарсан тоогоор оноо тань тоологдоно: цөөн байх тусам сайн. Алдаа ч мөн адил. Урамшуулал нь таван секундын тойрогт олсон нэмэлт хосуудыг тоолно.'
+        mn: 'Дарсан тоогоор оноо тань тоологдоно: цөөн байх тусам сайн. Алдаа ч мөн адил. Бонус нь таван секундын тойрогт олсон нэмэлт хосуудыг тоолно.'
     },
     'tour.game.start': {
         en: 'The twelve cards stay face up until you press this. Nothing is counted while you are reading them.',
@@ -50,7 +50,7 @@ Object.assign(window.I18N_STRINGS, {
     // --- Dokkai Reader --------------------------------------------------------
     'tour.reading.tracks': {
         en: 'Two tracks. Foundation runs N5 to N3, Advanced N3 to N1 — each level is a set of short passages.',
-        mn: 'Хоёр зам байна. «Суурь» нь N5-аас N3, «Ахисан» нь N3-аас N1 хүртэл — шат бүр богино текстүүдээс бүрдэнэ.'
+        mn: 'Хоёр зам байна. «Суурь» нь N5-аас N3, «Ахисан» нь N3-аас N1 хүртэл — шат бүр богино бичвэрүүдээс бүрдэнэ.'
     },
     'tour.reading.mic': {
         en: 'This tool listens to you read, so it needs microphone permission and works best in Chrome or Edge.',
@@ -70,7 +70,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'tour.reading.progress': {
         en: 'How far through the passage you are. Finish one and the next opens by itself.',
-        mn: 'Текстийн хэдэн хувийг уншсаныг харуулна. Нэгийг дуусгамагц дараагийнх нь өөрөө нээгдэнэ.'
+        mn: 'Бичвэрийн хэдэн хувийг уншсаныг харуулна. Нэгийг дуусгамагц дараагийнх нь өөрөө нээгдэнэ.'
     },
 
     // --- Phonetics Family -----------------------------------------------------
@@ -91,7 +91,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Өөрийгөө шалгахыг хүсвэл багцаа сонгоорой.'
     },
     'tour.phonetics.info': {
-        en: 'Not sure what a phonetic component is? This explains it in a paragraph.',
+        en: 'Not sure what a phonetic component is? Here is a short explanation.',
         mn: 'Дуудлагын язгуур гэж юу болохыг мэдэхгүй байна уу? Энд нэг цогцолбороор тайлбарласан байгаа.'
     },
     'tour.phonetics.readings': {
@@ -107,7 +107,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Арван шаттай дөрвөн багц — N4-өөс N1 хүртэл. Хаанаас ч эхэлж болно.'
     },
     'tour.grammar.levels': {
-        en: 'Ten sentences a level.',
+        en: 'Each level has 10 sentences.',
         mn: 'Шат тус бүрд 10 өгүүлбэрээс бүрдэнэ.'
     },
     'tour.grammar.sentence': {
@@ -165,11 +165,11 @@ Object.assign(window.I18N_STRINGS, {
     },
     'tour.dash.score': {
         en: 'One score across all the tools, next to the site average. It moves when you clear a level or finish a text.',
-        mn: 'Бүх хэрэгслийн нийлбэр оноо, хажууд нь сайтын дундаж. Шат гүйцээх, текст дуусгах бүрд өөрчлөгдөнө.'
+        mn: 'Бүх хэрэгслийн нийлбэр оноо, хажууд нь сайтын дундаж. Шат гүйцээх, бичвэр дуусгах бүрд өөрчлөгдөнө.'
     },
     'tour.dash.missed': {
-        en: 'Every wrong pair, wrong tile and skipped word is counted here, worst first — along with what you picked instead, which is usually the more useful half.',
-        mn: 'Буруу холбосон хос, буруу дарсан хавтан, алгассан үг бүрийг энд тоолж, хамгийн их алдсанаас нь эхлэн харуулна. Оронд нь юу сонгосныг тань ч бас харуулдаг бөгөөд энэ нь ихэвчлэн илүү хэрэгтэй.'
+        en: 'Every wrong pair, wrong grammar answer and skipped word is counted here, worst first, along with what you picked instead.',
+        mn: 'Буруу холбосон хос, буруу сонгосон дүрэм, алгассан үг бүрийг энд тоолж, хамгийн их алдсанаас нь эхлэн харуулна. Оронд нь юу сонгосныг тань ч бас харуулдаг бөгөөд энэ нь ихэвчлэн илүү хэрэгтэй.'
     },
 
     'tour.dash.tools': {

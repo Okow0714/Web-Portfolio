@@ -133,7 +133,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'path.s1.ready': {
         en: '<b>Ready when:</b> all twelve N5 Word Match levels are cleared and Grammar Connect Foundation 7 goes through without mistakes.',
-        mn: '<b>Дараагийн шат руу:</b> Үг холбохын N5-ын арван хоёр шатыг бүгдийг дуусгаж, Дүрэм холбохын Суурь 7-г алдаагүй давсан үед.',
+        mn: '<b>Дараагийн шат руу:</b> Үг холбохын N5-ын арван хоёр шатыг бүгдийг дуусгаж, Дүрэм нөхцөл дасгалын Суурь 7-г алдаагүй давсан үед.',
     },
 
     // ---- Stage 2 ----
@@ -170,7 +170,7 @@ Object.assign(window.I18N_STRINGS, {
 
     // ---- Stage 3 ----
     'path.s3.title': { en: 'Stage 3 · N3', mn: '3-р шат · N3' },
-    'path.s3.hours': { en: '700–1,100 hours', mn: '700–1,100 цаг' },
+    'path.s3.hours': { en: '700–1,100 hours', mn: '700–1100 цаг' },
     'path.s3.goal': {
         en: 'The wall. Vocabulary stops being concrete and starts being abstract, and there is no way through but volume.',
         mn: 'Хамгийн хэцүү хэсэг. Үгсийн сан бодит зүйлээс хийсвэр ойлголт руу шилжих тул их давтахаас өөр арга байхгүй.',
@@ -202,7 +202,7 @@ Object.assign(window.I18N_STRINGS, {
 
     // ---- Stage 4 ----
     'path.s4.title': { en: 'Stage 4 · N2', mn: '4-р шат · N2' },
-    'path.s4.hours': { en: '1,150–1,800 hours', mn: '1,150–1,800 цаг' },
+    'path.s4.hours': { en: '1,150–1,800 hours', mn: '1150–1800 цаг' },
     'path.s4.goal': {
         en: 'Newspaper Japanese: technical words, formal writing, and grammar that only appears in print.',
         mn: 'Сонины япон хэл: мэргэжлийн нэр томьёо, албан бичгийн хэв маяг, зөвхөн бичгийн хэлэнд гардаг дүрмүүд.',
@@ -234,7 +234,7 @@ Object.assign(window.I18N_STRINGS, {
 
     // ---- Stage 5 ----
     'path.s5.title': { en: 'Stage 5 · N1', mn: '5-р шат · N1' },
-    'path.s5.hours': { en: '2,150–3,900 hours', mn: '2,150–3,900 цаг' },
+    'path.s5.hours': { en: '2,150–3,900 hours', mn: '2150–3900 цаг' },
     'path.s5.goal': {
         en: 'Abstract Sino-Japanese, the register of official writing, and words that have no everyday equivalent.',
         mn: 'Хийсвэр утгатай хятад гаралтай үгс, албан бичгийн хэв маяг, өдөр тутмын ярианд орлуулах үггүй нэр томьёо.',

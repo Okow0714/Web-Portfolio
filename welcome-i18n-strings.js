@@ -49,7 +49,7 @@ Object.assign(window.I18N_STRINGS, {
     },
     'wl.full.game': {
         en: 'Match a Japanese word with the Mongolian word that means the same. 60 levels across the five JLPT levels, about 1,500 words.',
-        mn: 'Япон үгийг утга нь ижил монгол үгтэй холбох дасгал. JLPT-ийн таван зэрэглэлд 60 шат, ойролцоогоор 1,500 үг.'
+        mn: 'Япон үгийг утга нь ижил монгол үгтэй холбох дасгал. JLPT-ийн таван зэрэглэлд 60 шат, ойролцоогоор 1500 үг.'
     },
     'wl.full.phonetics': {
         en: 'Instead of memorising each kanji’s reading on its own, learn kanji that share a sound component as one family. 399 families, 684 kanji.',
@@ -61,10 +61,10 @@ Object.assign(window.I18N_STRINGS, {
     },
     'wl.full.reading': {
         en: 'Read a text aloud and it recognises your voice, highlighting the word you are on. 72 texts on two tracks, Foundation and Advanced.',
-        mn: 'Текстийг чангаар уншихад таны дуу хоолойг танин, уншиж буй үгийг автоматаар тодруулна. Суурь ба ахисан хоёр замд 72 текст.'
+        mn: 'Бичвэрийг чангаар уншихад таны дуу хоолойг танин, уншиж буй үгийг автоматаар тодруулна. Суурь ба ахисан хоёр замд 72 бичвэр.'
     },
     'wl.full.dictionary': {
         en: 'Search for a Mongolian or a Japanese word and its counterpart in the other language comes up. 3,537 words merged from five sources. No sign-up needed.',
-        mn: 'Монгол эсвэл япон үг хайхад нөгөө хэлний хос үг нь гарч ирнэ. Таван эх сурвалжаас нэгтгэсэн 3,537 үг. Бүртгүүлэх шаардлагагүй.'
+        mn: 'Монгол эсвэл япон үг хайхад нөгөө хэлний хос үг нь гарч ирнэ. Таван эх сурвалжаас нэгтгэсэн 3537 үг. Бүртгүүлэх шаардлагагүй.'
     },
 });

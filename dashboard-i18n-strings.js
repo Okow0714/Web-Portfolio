@@ -20,12 +20,12 @@ Object.assign(window.I18N_STRINGS, {
     'dash.yourScore': { en: 'Your Score', mn: 'Таны оноо' },
     'dash.you': { en: 'You', mn: 'Та' },
     'dash.average': { en: 'Average', mn: 'Дундаж' },
-    'dash.scoreNote': { en: '{n} points per tool for full completion (Word Match, Grammar Connect, Dokkai Reader), 3,000 max. Compared against every registered user.', mn: 'Хэрэгсэл бүрийг бүрэн дуусгавал {n} оноо (Үг холбох дасгал, Дүрэм холбох, Уншлагын дадлага), дээд тал нь 3,000. Бүх бүртгэлтэй хэрэглэгчийн дундажтай харьцуулж харуулав.' },
+    'dash.scoreNote': { en: '{n} points per tool for full completion (Word Match, Grammar Connect, Dokkai Reader), 3,000 max. Compared against every registered user.', mn: 'Хэрэгсэл бүрийг бүрэн дуусгавал {n} оноо (Үг холбох дасгал, Дүрэм нөхцөл, Унших дадлага), дээд тал нь 3000. Бүх бүртгэлтэй хэрэглэгчийн дундажтай харьцуулж харуулав.' },
     'dash.usersCounted': { en: 'Based on {n} registered users.', mn: 'Бүртгэлтэй {n} хэрэглэгчийн дата дээр үндэслэсэн.' },
 
     'dash.tools.game': { en: 'Word Match', mn: 'Үг холбох дасгал' },
-    'dash.tools.grammar': { en: 'Grammar Connect', mn: 'Дүрэм холбох' },
-    'dash.tools.reading': { en: 'Dokkai Reader', mn: 'Уншлагын дадлага' },
+    'dash.tools.grammar': { en: 'Grammar Connect', mn: 'Дүрэм нөхцөл' },
+    'dash.tools.reading': { en: 'Dokkai Reader', mn: 'Унших дадлага' },
     'dash.streak.title': { en: 'Study streak', mn: 'Суралцсан өдрийн цуваа' },
     'dash.streak.todayDone': { en: 'Practised today. The last 14 days are shown below.', mn: 'Өнөөдөр дасгал хийсэн байна. Сүүлийн 14 өдөр доор харагдана.' },
     'dash.streak.todayLeft': { en: 'Practise today to keep it going.', mn: 'Үргэлжлүүлэхийн тулд өнөөдөр дасгал хийгээрэй.' },
@@ -41,14 +41,14 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Алдсан үг тань тэр даруй дахин гарч ирэх бөгөөд зөв хариулах бүрд 1, 3, 7, 16, 35, 90 хоногийн дараа давтагдана. Дахин алдвал эхнээсээ эхэлнэ.',
     },
     'dash.levelsDone': { en: '{done} / {total} levels', mn: '{done} / {total} шат' },
-    'dash.textsDone': { en: '{done} / {total} texts', mn: '{done} / {total} текст' },
+    'dash.textsDone': { en: '{done} / {total} texts', mn: '{done} / {total} бичвэр' },
     'dash.continue': { en: 'Continue →', mn: 'Үргэлжлүүлэх →' },
 
     'dash.missed.practise': { en: 'Practise these in Word Match →', mn: 'Эдгээрийг «Үг холбох дасгал» дээр давтах →' },
     'dash.missed.h': { en: 'Words you keep missing', mn: 'Байнга алддаг үгс' },
     'dash.missed.sub': {
         en: 'Counted from every wrong pair in Word Match and every word skipped in Dokkai Reader. Grammar has its own list below.',
-        mn: '«Үг холбох» дээр буруу холбосон хос, «Уншлагын дадлага» дээр алгасасан үг бүрээс тоолсон. Дүрмийн жагсаалт доор тусдаа байна.'
+        mn: '«Үг холбох» дээр буруу холбосон хос, «Унших дадлага» дээр алгасасан үг бүрээс тоолсон. Дүрмийн жагсаалт доор тусдаа байна.'
     },
     'dash.gmissed.h': { en: 'Grammar you keep missing', mn: 'Байнга алддаг дүрмүүд' },
     'dash.gmissed.sub': {
@@ -57,9 +57,9 @@ Object.assign(window.I18N_STRINGS, {
     },
     'dash.gmissed.empty': {
         en: 'Nothing here yet. Play a Grammar Connect level and anything you trip over will show up.',
-        mn: 'Одоохондоо юу ч алга. «Дүрэм холбох» шат тоглоод үзвэл бүдэрсэн бүхэн чинь энд гарч ирнэ.'
+        mn: 'Одоохондоо юу ч алга. «Дүрэм нөхцөл» дасгалын шат тоглоод үзвэл бүдэрсэн бүхэн чинь энд гарч ирнэ.'
     },
-    'dash.gmissed.practise': { en: 'Drill these in Grammar Connect →', mn: 'Эдгээрийг «Дүрэм холбох» дээр давтах →' },
+    'dash.gmissed.practise': { en: 'Drill these in Grammar Connect →', mn: 'Эдгээрийг «Дүрэм нөхцөл» дээр давтах →' },
     'dash.missed.empty': {
         en: 'Nothing here yet. Play a level and anything you trip over will show up.',
         mn: 'Одоохондоо юу ч алга. Нэг шат тоглоод үзвэл бүдэрсэн бүхэн чинь энд гарч ирнэ.'

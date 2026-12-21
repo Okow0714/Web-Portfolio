@@ -15,54 +15,54 @@
 Object.assign(window.I18N_STRINGS, {
     'a11y.toolsNav': { en: 'Tools', mn: 'Хэрэгслүүд' },
     'hub.tagline': { en: 'Tools for learning Japanese', mn: 'Япон хэл сурах хэрэгсэл' },
-    'hub.heroTitle': { en: "Let's make friends with Japanese.", mn: 'Япон хэлтэй найзалцгаая' },
+    'hub.heroTitle': { en: 'Let\'s make friends with Japanese', mn: 'Япон хэлтэй найзалцгаая' },
     'hub.heroBody': {
-        en: 'Six sections for learning Japanese from the fundamentals.',
+        en: 'Six tools for learning Japanese from the ground up',
         mn: 'Япон хэлийг үндсээс нь сургах зургаан туслах'
     },
 
     // Read by tools/share-cards/make-cards.js only: the home page no longer shows Study Path.
-    'hub.path.name': { en: 'The path from zero to N1', mn: '0-N1 хүртэлх зам' },
+    'hub.path.name': { en: 'From zero to N1', mn: '0-N1 хүртэлх зам' },
 
     'hub.origins.name': { en: 'Kana Origins', mn: 'Кана үсэг' },
     'hub.origins.tag': { en: '46 KANA · 9 ERAS', mn: '46 КАНА · 9 ҮЕ ШАТ' },
     'hub.origins.short': {
-        en: 'Start here if Japanese writing still looks like three unrelated alphabets.',
+        en: 'Does Japanese writing feel like a jumble of unrelated letters and kanji? Then start here!',
         mn: 'Япон бичиг хоорондоо ямар ч хамааралгүй олон үсэг, ханзны бөөгнөрөл мэт санагдаж байна уу? Тэгвэл эндээс эхэл!'
     },
 
     'hub.game.name': { en: 'Word Match', mn: 'Үг холбох дасгал' },
     'hub.game.tag': { en: '~1,500 WORDS · 60 LEVELS', mn: '~1500 ҮГ · 60 ШАТ' },
     'hub.game.short': {
-        en: 'Twelve cards, six pairs, turned face down. Find them from memory, four hands to a level.',
+        en: 'Flip the cards and master new words',
         mn: 'Хөзрөө эргүүлээд шинэ үгийн мастер бол'
     },
 
     'hub.phonetics.name': { en: 'Phonetics Family', mn: 'Дуудлагаар цээжлэхүй' },
     'hub.phonetics.tag': { en: '684 KANJI', mn: '684 ХАНЗ' },
     'hub.phonetics.short': {
-        en: 'Kanji grouped by the phonetic component they share. Learn one and you can guess the rest.',
+        en: 'Group kanji by their sound component, and one kanji teaches you to read many',
         mn: 'Ханзуудыг дуудлагын язгуураар нь бүлэглэчихвэл нэг ханзаар олон ханзыг уншиж сурах болно'
     },
 
     'hub.grammar.name': { en: 'Grammar Connect', mn: 'Дүрэм нөхцөл' },
     'hub.grammar.tag': { en: '400 SENTENCES', mn: '400 ӨГҮҮЛБЭР' },
     'hub.grammar.short': {
-        en: "Swap the sentence's underlined part for another word without changing what it means.",
+        en: 'Learn how endings work in Japanese sentences',
         mn: 'Япон хэлний өгүүлбэр дэх нөхцөлийн хэрэглээг ойлгох нь'
     },
 
     'hub.reading.name': { en: 'Dokkai Reader', mn: 'Унших дадлага' },
     'hub.reading.tag': { en: '72 TEXTS', mn: '72 бичвэр' },
     'hub.reading.short': {
-        en: 'Read aloud and it follows your voice, highlighting the word you are on.',
+        en: 'Read aloud and improve your pronunciation',
         mn: 'Унших дадлага хийж дуудлагаа сайжруулаарай'
     },
 
     'hub.dictionary.name': { en: 'Mongol-Japan Dictionary', mn: 'Монгол-Япон толь бичиг' },
     'hub.dictionary.tag': { en: '3,537 WORDS', mn: '3537 ҮГ' },
     'hub.dictionary.short': {
-        en: 'Search in Mongolian or Japanese and the counterpart comes back. It merges five sources.',
+        en: 'Search by Mongolian, kanji, kana or English',
         mn: 'Монгол, ханз, кана, англи, хирагана'
     },
 
@@ -80,14 +80,14 @@ Object.assign(window.I18N_STRINGS, {
     'desk.size': { en: '{c} wide, {r} tall', mn: 'өргөн {c}, өндөр {r}' },
     'desk.progress': { en: 'Your progress', mn: 'Таны явц' },
     'desk.levels': { en: '{done} / {total} levels', mn: '{done} / {total} шат' },
-    'desk.texts': { en: '{done} / {total} texts', mn: '{done} / {total} текст' },
+    'desk.texts': { en: '{done} / {total} texts', mn: '{done} / {total} бичвэр' },
     'desk.unavailable': { en: 'Progress could not be loaded just now.', mn: 'Явцыг одоогоор ачаалж чадсангүй.' },
     'desk.recent': { en: 'Recent searches', mn: 'Сүүлд хайсан' },
     'desk.recentEmpty': { en: 'Words you search for in the dictionary appear here.', mn: 'Толь бичгээс хайсан үгс тань энд гарна.' },
     'desk.skipped': { en: 'Skipped Words', mn: 'Алгассан үгс' },
     'desk.skippedEmpty': { en: 'Words you skip while reading aloud appear here.', mn: 'Чанга уншихдаа алгассан үгс тань энд гарна.' },
     'desk.weak': { en: 'Grammar you keep missing', mn: 'Байнга алддаг дүрмүүд' },
-    'desk.weakEmpty': { en: 'Appears after your first rounds of Grammar Connect.', mn: 'Дүрэм холбох дасгалын эхний тойргуудын дараа энд гарна.' },
+    'desk.weakEmpty': { en: 'Appears after your first rounds of Grammar Connect.', mn: 'Дүрэм нөхцөл дасгалын эхний тойргуудын дараа энд гарна.' },
     'desk.needLogin': { en: 'Log in to keep this list across visits.', mn: 'Энэ жагсаалтыг хадгалахын тулд нэвтэрнэ үү.' },
     'desk.times': { en: 'missed {n}×', mn: '{n} удаа алдсан' },
 });

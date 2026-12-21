@@ -168,11 +168,11 @@
                          the open one by matching href="page" class="nav-trigger nav-tool" -- keep that attribute order.
                          The names stay in the markup even when a narrow bar shows only icons: they are the
                          accessible names and the tooltips. -->
-                    <div class="nav-item nav-tool-item"><a href="origins.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Канагийн үүсэл</span></a></div>
+                    <div class="nav-item nav-tool-item"><a href="origins.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Кана үсэг</span></a></div>
                     <div class="nav-item nav-tool-item"><a href="game.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span data-i18n="nav.wordGame">Үг холбох дасгал</span></a></div>
-                    <div class="nav-item nav-tool-item"><a href="phonetics.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Дуудлагын бүлэг</span></a></div>
-                    <div class="nav-item nav-tool-item"><a href="grammar.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм холбох</span></a></div>
-                    <div class="nav-item nav-tool-item"><a href="reading.html" class="nav-trigger nav-tool nav-current" aria-current="page"><svg class="nav-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Уншлагын дадлага</span></a></div>
+                    <div class="nav-item nav-tool-item"><a href="phonetics.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Дуудлагаар цээжлэхүй</span></a></div>
+                    <div class="nav-item nav-tool-item"><a href="grammar.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм нөхцөл</span></a></div>
+                    <div class="nav-item nav-tool-item"><a href="reading.html" class="nav-trigger nav-tool nav-current" aria-current="page"><svg class="nav-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Унших дадлага</span></a></div>
                     <div class="nav-item nav-tool-item"><a href="dictionary.html" class="nav-trigger nav-tool"><svg class="nav-ico" aria-hidden="true"><use href="#i-vocabulary"/></svg><span data-i18n="nav.dictionary">Толь бичиг</span></a></div>
                     <!-- Drawer-only, last row: on a phone the footer is not shown (the tab bar owns
                          the bottom edge), so what it carried lives here. The study tools are the
@@ -383,7 +383,7 @@
                 <div class="rail-head">
                     <span class="rail-seal" aria-hidden="true"><svg class="seal-mark" aria-hidden="true"><use href="#i-reader"/></svg></span>
                     <span class="rail-head-text">
-                        <span class="rail-wordmark" data-i18n="reading.title">Уншлагын дадлага</span>
+                        <span class="rail-wordmark" data-i18n="reading.title">Унших дадлага</span>
                         <span class="rail-romaji" aria-hidden="true">&#35501;&#35299; &middot; DOKKAI</span>
                     </span>
                     <button type="button" class="mod-toggle" data-mod-toggle aria-pressed="false" aria-label="Тохируулах"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mod-ico-edit" d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/><circle class="mod-ico-edit" cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle class="mod-ico-edit" cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path class="mod-ico-done" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/></svg></button>
@@ -395,7 +395,7 @@
                         <span class="rail-v"><b id="rail-done">0</b> / <span id="rail-total">72</span></span>
                     </div>
                     <div class="rail-bar"><span id="rail-bar-fill" class="rail-bar-fill"></span></div>
-                    <p class="rail-note" data-i18n="reading.railShape">Хоёр зам, тус бүр 12 шат, шат бүрт 3 текст.</p>
+                    <p class="rail-note" data-i18n="reading.railShape">Хоёр зам, тус бүр 12 шат, шат бүрт 3 бичвэр.</p>
                 </div>
 
                 <!-- Built by renderRail(): the track on the level select, the text in the reader. -->
@@ -434,7 +434,7 @@
                         <aside class="track-notes" data-mod="notes" data-mod-name="mod.notes" data-mod-rank="99" data-mod-resize="wh" data-mod-w="180 420">
                             <svg class="track-notes-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/></svg>
                             <p class="reading-mic-hint" data-i18n="reading.micHint">Микрофон ашиглана. Chrome эсвэл Edge дээр хамгийн сайн ажиллана — бусад хөтөч яриаг шууд таних боломжгүй.</p>
-                            <p id="reading-guest-hint" class="reading-guest-hint hidden" data-i18n="reading.guestHint">Дуусгасан текстүүдээ хадгалахын тулд нэвтэрнэ үү.</p>
+                            <p id="reading-guest-hint" class="reading-guest-hint hidden" data-i18n="reading.guestHint">Дуусгасан бичвэрүүдээ хадгалахын тулд нэвтэрнэ үү.</p>
                         </aside>
                     </div>
                     <div class="stage-slot" data-mod-slot="stage-bottom"><div class="stage-zone" data-mod-host="stage-bottom" data-mod-group="reading-side" data-mod-follow data-mod-drop="mod.dropHere"></div></div>
@@ -449,7 +449,7 @@
                         <span id="level-select-title" class="crumb-here"></span>
                     </nav>
                     <h2 class="reading-title" data-i18n="reading.pickLevel">Шатаа сонгоно уу</h2>
-                    <p class="reading-subtitle" data-i18n="reading.pickLevelSub">Шат бүр гурван текст. Гурвуулангаа дуусгавал дараагийн таван өнцөгт нээгдэнэ.</p>
+                    <p class="reading-subtitle" data-i18n="reading.pickLevelSub">Шат бүр гурван бичвэр. Гурвуулангаа дуусгавал дараагийн таван өнцөгт нээгдэнэ.</p>
                     <div class="stage-slot" data-mod-slot="stage-top"></div>
                     <div class="level-row" data-mod-host="reading-levels">
                         <div class="level-pack" data-mod="pack" data-mod-name="mod.pack" data-mod-can="move" data-mod-resize="w" data-mod-w="300 600">
@@ -499,8 +499,8 @@
         <!-- Text Complete Modal -->
         <div id="complete-modal" class="modal-overlay hidden">
             <div class="modal-card">
-                <h3 id="complete-title" data-i18n="reading.textComplete">Текст дууслаа!</h3>
-                <p id="complete-desc" data-i18n="reading.textCompleteDesc">Сайхан уншлаа. Дараагийн текст рүү шилжиж байна…</p>
+                <h3 id="complete-title" data-i18n="reading.textComplete">Бичвэр дууслаа!</h3>
+                <p id="complete-desc" data-i18n="reading.textCompleteDesc">Сайхан уншлаа. Дараагийн бичвэр рүү шилжиж байна…</p>
                 <div class="result-actions">
                     <button id="complete-next-btn" class="auth-btn" type="button" data-i18n="reading.continueNow">Одоо үргэлжлүүлэх</button>
                     <button id="complete-levels-btn" class="auth-btn auth-btn-outline" type="button" data-i18n="game.backToLevels">Шатууд руу буцах</button>
@@ -523,11 +523,11 @@
                 <div class="footer-col">
                     <h2 class="footer-heading" data-i18n="footer.studyTools">Сургалтын хэрэгсэл</h2>
                     <ul class="footer-list">
-                        <li><a href="origins.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Канагийн үүсэл</span></a></li>
+                        <li><a href="origins.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Кана үсэг</span></a></li>
                         <li><a href="game.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span data-i18n="nav.wordGame">Үг холбох дасгал</span></a></li>
-                        <li><a href="reading.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Уншлагын дадлага</span></a></li>
-                        <li><a href="phonetics.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Дуудлагын бүлэг</span></a></li>
-                        <li><a href="grammar.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм холбох</span></a></li>
+                        <li><a href="reading.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Унших дадлага</span></a></li>
+                        <li><a href="phonetics.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Дуудлагаар цээжлэхүй</span></a></li>
+                        <li><a href="grammar.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм нөхцөл</span></a></li>
                         <li><a href="dictionary.html"><svg class="foot-ico" aria-hidden="true"><use href="#i-vocabulary"/></svg><span data-i18n="nav.dictionary">Толь бичиг</span></a></li>
                     </ul>
                 </div>
@@ -561,11 +561,11 @@
         <span class="tab-group">
             <button type="button" class="tab tab-on" data-tab-pages="origins.html game.html phonetics.html grammar.html reading.html dictionary.html" aria-expanded="false" aria-controls="tab-sheet-tools"><svg class="tab-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span class="tab-label" data-i18n="nav.tools">Үндсэн туслахууд</span></button>
             <span class="tab-sheet" id="tab-sheet-tools">
-                <a href="origins.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Канагийн үүсэл</span></a>
+                <a href="origins.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Кана үсэг</span></a>
                 <a href="game.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span data-i18n="nav.wordGame">Үг холбох дасгал</span></a>
-                <a href="phonetics.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Дуудлагын бүлэг</span></a>
-                <a href="grammar.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм холбох</span></a>
-                <a href="reading.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Уншлагын дадлага</span></a>
+                <a href="phonetics.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Дуудлагаар цээжлэхүй</span></a>
+                <a href="grammar.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм нөхцөл</span></a>
+                <a href="reading.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-reader"/></svg><span data-i18n="nav.dokkaiReader">Унших дадлага</span></a>
                 <a href="dictionary.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-vocabulary"/></svg><span data-i18n="nav.dictionary">Толь бичиг</span></a>
             </span>
         </span>

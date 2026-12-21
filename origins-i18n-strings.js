@@ -16,88 +16,88 @@ Object.assign(window.I18N_STRINGS, {
     'mod.or.fig': { en: 'Figure', mn: 'Жишээ' },
     'mod.or.pts': { en: 'Key points', mn: 'Гол санаа' },
 
-    'origins.eyebrow': { en: 'Start here · for absolute beginners', mn: 'Шинэ суралцагчид · эндээс эхэлнэ үү' },
-    'origins.title': { en: 'Where kana came from', mn: 'Япон бичиг хаанаас үүссэн бэ?' },
+    'origins.eyebrow': { en: 'New learners · start here', mn: 'Шинэ суралцагчид · эндээс эхэлнэ үү' },
+    'origins.title': { en: 'Where did Japanese writing come from?', mn: 'Япон бичиг хаанаас үүссэн бэ?' },
     'origins.standfirst': {
-        en: "Japanese uses three scripts at once, and every beginner is told to just accept that. You don't have to. Each one arrived for a reason, at a datable moment, and once you know the reasons the rules stop needing to be memorised — <em>including why English words are written in katakana</em>.",
+        en: 'Modern Japanese mixes three scripts, but beginners are rarely told why. Each one appeared for a reason, at a particular time. Once you understand those reasons, you no longer have to memorise the rules blindly — <em>and it also becomes clear why English words are written in katakana</em>.',
         mn: 'Орчин үеийн япон хэлэнд гурван өөр бичгийг хослуулан хэрэглэдэг. Гэхдээ шинээр сурч байгаа суралцагчдад яагаад гэдгийг төдийлөн сайн тайлбарлаж өгдөггүй. Бичиг бүр тодорхой шалтгаанаар, тодорхой цагт бий болсон байдаг. Тэрхүү шалтгааныг ойлгочихвол дүрмийг нь харанхуйгаар цээжлэх шаардлагагүй болно — <em>англи үгсийг яагаад катаканагаар бичдэг нь ч бас ойлгомжтой болно</em>.'
     },
 
     // --- the three scripts, up front ------------------------------------------
     'origins.scripts.h': { en: '1 · The three scripts', mn: '1 · Гурван бичиг' },
     'origins.scripts.sub': {
-        en: 'Before any history: what the three actually are, and what each one does inside a sentence. This is the whole system in about a minute.',
+        en: 'Before the history, let’s take a minute to see what each of the three scripts does in a sentence.',
         mn: 'Үүсэл гарлын тухай ярихаас өмнө энэхүү гурван бичиг нь өгүүлбэрт ямар ямар үүрэг гүйцэтгэдэг тухай нэг минутад багтаан танилцацгаая.'
     },
     'origins.scripts.jobLabel': { en: 'Carries:', mn: 'Үүрэг:' },
 
     'origins.scripts.kanji.name': { en: 'kanji', mn: 'ханз' },
     'origins.scripts.kanji.what': {
-        en: 'Characters borrowed from Chinese. Each one carries a meaning of its own, and most carry more than one reading.',
+        en: 'Characters borrowed from Chinese. Each kanji stands for its own meaning, and most have more than one reading.',
         mn: 'Хятадаас зээлж авсан тэмдэг үсгүүд. Ханз тус бүр нь өөр өөр утгыг илэрхийлэх бөгөөд ихэнх нь нэгээс олон уншлагатай.'
     },
     'origins.scripts.kanji.job': {
-        en: 'the meaning — nouns, and the stem of verbs and adjectives.',
+        en: 'shows meaning — nouns, and the stems of verbs and adjectives',
         mn: 'утга заах — нэр үг, үйл үг, тэмдэг нэрийн үндэс байна'
     },
     'origins.scripts.kanji.count': { en: '2,136 in daily use', mn: 'Өдөр тутам 2136' },
 
     'origins.scripts.hira.name': { en: 'hiragana', mn: 'хирагана' },
     'origins.scripts.hira.what': {
-        en: 'Forty-six curved signs, one per sound. They mean nothing on their own — a kana is pure pronunciation.',
+        en: 'One letter for each sound, 46 in all. They carry no meaning — kana is pure pronunciation.',
         mn: 'Дуудлага тус бүрд нэг, нийт 46 бичмэл үсэг. Ямар нэг утга илэрхийлэхгүй — кана бол цэвэр дуудлага.'
     },
     'origins.scripts.hira.job': {
-        en: 'the grammar — particles, endings, and any Japanese word not written in kanji.',
+        en: 'shows grammar — used for endings, particles and any Japanese word not written in kanji, and to write a word by its sound in place of a kanji',
         mn: 'дүрэм заах — ханзыг дуудлагаар нь орлуулан бичихэд болон нөхцөл, сул үг зэрэг ханзаар бичдэггүй бүх япон үгийг бичихэд хэрэглэнэ'
     },
     'origins.scripts.hira.count': { en: '46 signs', mn: '46 тэмдэг' },
 
     'origins.scripts.kata.name': { en: 'katakana', mn: 'катакана' },
     'origins.scripts.kata.what': {
-        en: 'The same forty-six sounds again, drawn in straight lines. A second set of signs for sounds hiragana already covers.',
+        en: 'A block-letter alphabet of 46 letters with the same sounds as hiragana.',
         mn: 'Хираганатай адил дуудлагатай 46 үсэг бүхий дармал цагаан толгой.'
     },
     'origins.scripts.kata.job': {
-        en: 'anything set apart — foreign words, names, sound effects, emphasis.',
+        en: 'special sounds — used for foreign words, foreign names and sound words',
         mn: 'онцгой дуудлага — гадаад үг, гадаад нэр, дуурайх язгуурт хэрэглэнэ'
     },
     'origins.scripts.kata.count': { en: '46 signs', mn: '46 тэмдэг' },
 
     'origins.demo.gloss': { en: '“I study Japanese in Mongolia.”', mn: '«Би Монголд япон хэл сурдаг.»' },
     'origins.demo.read': {
-        en: 'The <b class="ss-kanji">kanji</b> carry the meanings — <em>I</em>, <em>Japanese</em>, <em>study</em>. The <b class="ss-hira">hiragana</b> between them say who is doing what to what. The one <b class="ss-kata">katakana</b> word is the one that came from outside. Every Japanese sentence you will ever read is this same division of labour.',
+        en: 'The <b class="ss-kanji">kanji</b> show the meaning — <em>I</em>, <em>Japanese</em>, <em>study</em>. The <b class="ss-hira">hiragana</b> show the endings. <b class="ss-kata">Katakana</b> is used for special words that came from other languages. Every Japanese sentence you will read divides the work this way.',
         mn: '<b class="ss-kanji">Ханз</b> нь утгыг заана — <em>би</em>, <em>япон хэл</em>, <em>сурах</em>. <b class="ss-hira">Хирагана</b> нөхцөлийг заана. <b class="ss-kata">Катакана</b> үсгээр гадаад хэлнээс орж ирсэн онцгой үгийг бичдэг. Таны цаашид унших бүх япон өгүүлбэр яг ийм үүрэг хуваарилалттай байна.'
     },
 
-    'origins.chronology.h': { en: '2 · The chronology', mn: '2 · Он цагийн товчоон' },
+    'origins.chronology.h': { en: '2 · Timeline', mn: '2 · Он цагийн товчоон' },
     'origins.chronology.sub': {
-        en: 'Nine moments, each adding exactly one piece of the modern writing system. Click a title to open it.',
+        en: 'Nine stages in the history of Japanese writing.',
         mn: 'Япон бичгийн хөгжлийн есөн үе шат.'
     },
 
     // --- eras -----------------------------------------------------------------
-    'origins.era1.when': { en: 'before 400', mn: 'НТ 400-аад он хүртэл' },
+    'origins.era1.when': { en: 'until the AD 400s', mn: 'НТ 400-аад он хүртэл' },
     'origins.era1.sub': { en: 'Yayoi–Kofun', mn: 'Яёи–Кофун' },
     'origins.era1.title': { en: 'Japanese had no writing at all', mn: 'Япон хэлэнд огт бичиг байгаагүй' },
     'origins.era1.p1': {
-        en: 'Spoken Japanese existed for centuries with nothing to write it in. This matters more than it sounds: the script was never designed for the language. Everything that follows is an adaptation of somebody else\'s system.',
+        en: 'For centuries Japanese was only spoken, with no writing. Japanese “writing” was not created together with the language. Its whole history is the story of adapting another language’s script to Japanese.',
         mn: 'Япон хэл олон зууны турш зөвхөн амаар яригдаж, бичиг үсэггүй байжээ. Япон "бичиг" гэдэг анхнаасаа өөрийн хэлтэй зэрэг зохиогдсон бичиг биш. Япон бичгийн бүх түүх өөр хэлний бичгийг өөрийн хэлэндээ тааруулж өөрчилсөн түүх аж.'
     },
     'origins.era1.cap': {
-        en: 'Haniwa figure, Kofun period. Grave goods like these are most of what survives from a Japan that kept no written records. <em>Wikimedia Commons, CC0.</em>',
+        en: 'Haniwa clay figure, Kofun period. The finds from this period in Japan carry no writing at all. <em>Wikimedia Commons, CC0.</em>',
         mn: 'Ханива хэмээх шавар дүрс, Кофун үе. Японоос олдсон энэ үеийн олдворуудад ямар ч бичгийн баримт байдаггүй. <em>Wikimedia Commons, CC0.</em>'
     },
 
-    'origins.era2.when': { en: 'c. 400s', mn: 'НТ 400-аад он' },
-    'origins.era2.sub': { en: 'via Baekje', mn: 'Пэкжэгээр дамжин орж ирэв' },
+    'origins.era2.when': { en: 'AD 400s', mn: 'НТ 400-аад он' },
+    'origins.era2.sub': { en: 'arrived through Baekje', mn: 'Пэкжэгээр дамжин орж ирэв' },
     'origins.era2.title': { en: 'Chinese characters arrive', mn: 'Хятад ханз нэвтэрлээ' },
     'origins.era2.p1': {
-        en: 'Kanji came with Buddhism and Chinese statecraft, carried through the Korean kingdom of Baekje. Educated Japanese learned to read and write <em>Chinese</em> — not Japanese written down, but a foreign language on the page.',
+        en: 'Kanji first came through the Korean kingdom of Baekje, together with Buddhism and Chinese culture. Educated Japanese learned to read and write <em>Chinese</em> — they kept records in a foreign script.',
         mn: 'Ханз үсэг анх буддын шашин, хятад соёлын хамт Солонгосын Пэкжэ улсаар дамжиж ирсэн. Боловсролтой япончууд <em>хятад хэл</em> уншиж бичиж сурч байв — гаднын бичгийг тэмдэглэж ашиглаж байжээ.'
     },
     'origins.era2.pull': {
-        en: 'The inscription on this sword spells a Japanese name, 獲加多支鹵 — <b>ва-ка-та-кэ-ру</b> — using Chinese characters purely for their sound. The trick that becomes man\'yōgana is already here, in 471.',
+        en: 'The inscription on this sword carves a Japanese name, 獲加多支鹵 — <b>ва-ка-та-кэ-ру</b> — using the sounds of Chinese characters. Writing Japanese sounds with Chinese characters had begun by 471.',
         mn: 'Энэ сэлэм дээрх бичээст 獲加多支鹵 — <b>ва-ка-та-кэ-ру</b> хэмээх япон нэрийг хятад ханзны дуудлагыг ашиглан сийлсэн байна. Япон дуудлагыг хятад ханзаар тэмдэглэх болсон арга 471 онд бий болжээ.'
     },
     'origins.era2.cap': {
@@ -105,39 +105,39 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Инариямагийн сэлэм. 471 онд сийлсэн энэ бичээс нь Японоос олдсон хамгийн эртний бичээсүүдийн нэг юм. <em>Wikimedia Commons, CC0.</em>'
     },
 
-    'origins.era3.when': { en: 'c. 600s', mn: 'НТ 600-аад он' },
-    'origins.era3.sub': { en: 'the mismatch', mn: 'хэл хоорондын зөрүү' },
+    'origins.era3.when': { en: 'AD 600s', mn: 'НТ 600-аад он' },
+    'origins.era3.sub': { en: 'the gap between the languages', mn: 'хэл хоорондын зөрүү' },
     'origins.era3.title': { en: "The system doesn't fit the language", mn: 'Бичиг нь хэлэндээ таарсангүй' },
     'origins.era3.p1': {
-        en: 'Chinese barely inflects: characters sit in order and the order carries the grammar. Japanese glues endings onto stems — 書く, 書いた, 書かない, 書かせられる. Chinese characters have no way to write が, を, ました.',
+        en: 'In Chinese, words do not change with endings. Characters follow one another, and their order does the grammatical work. Japanese changes a word by adding endings to its stem — 書く, 書いた, 書かない, 書かせられる. There was no way to write endings like が, を and ました in kanji.',
         mn: 'Хятад хэлэнд үг нөхцөлөөр хувирдаггүй. Ханзууд дараалан орох ба тэрхүү дараалал нь өөрөө дүрмийн үүргийг гүйцэтгэдэг. Япон хэл харин үндэс дээрээ нөхцөл залгаж хувирдаг зүй тогтолтой. — 書く, 書いた, 書かない, 書かせられる. Харин が, を, ました гэх мэт нөхцөлийг ханзаар бичих ямар ч аргагүй байв.'
     },
     'origins.era3.p2': {
-        en: 'Japanese readers coped by inventing <em>kaeriten</em> — little marks telling you to jump backwards and read the characters out of order, in Japanese sequence. An entire notation, just to make somebody else\'s writing system survivable.',
+        en: 'So the Japanese had no choice but to invent <em>kaeriten</em>, “return marks”. These small marks tell the reader to go back and read the characters in Japanese order, not in the order they are written. Trying to use another language’s script led to a whole system of notation.',
         mn: 'Тиймээс япончууд аргагүй эрхэнд <em>каэритэн</em> буюу «буцах тэмдэг» зохиожээ. Энэ нь ханзыг бичсэн дарааллаар нь биш, япон дарааллаар нь ухрааж унших ёстой жижиг тэмдэгт юм. Өөр хэлний бичгийг ашиглах гэсэн оролдлого бүтэн нэг тэмдэглэгээний тогтолцоо зохиоход хүргэжээ.'
     },
     'origins.era3.pull': {
-        en: 'Mongolian has exactly this shape too — endings stacked on a stem, particles doing the grammatical work. The problem Japanese hit in the 600s is one Mongolian would have hit with the same borrowed system.',
+        en: 'Mongolian has the same structure. Endings attach to a stem and do the grammatical work. If we had tried to write Mongolian in kanji, we would have run into exactly the problem the Japanese faced in the 600s.',
         mn: 'Монгол хэл ч гэсэн яг ийм бүтэцтэй. Үндэс дээрээ нөхцөл залгаж, дүрмийн үүргийг нөхцөл гүйцэтгэдэг. Хэрэв бид ч бас монгол хэлээ ханзаар бичих гэж оролдсон бол 600-аад онд япончуудад тулгарсан асуудал яг адилхан тулгарах байсан.'
     },
     'origins.era3.cap': {
-        en: 'A line from the Han Feizi, written in Chinese order. The numbers are the order a Japanese reader has to take the characters in — <strong>1 2 8 6 3 5 4 7</strong>. Redrawn after the diagram on Wikimedia Commons, public domain.',
+        en: 'A sentence from the Han Feizi, written in Chinese order. The numbers show the order in which a Japanese reader must read the characters — <strong>1 2 8 6 3 5 4 7</strong>. Redrawn from the image on Wikimedia Commons.',
         mn: '«Хан Фэйзи» дэх хятад дарааллаар бичсэн өгүүлбэр. Тоонууд нь япон хүн ханзыг ямар дарааллаар унших ёстойг заана — <strong>1 2 8 6 3 5 4 7</strong>. Wikimedia Commons дээрх зургийг үндэслэн дахин зурав.'
     },
 
-    'origins.era4.when': { en: 'c. 700s', mn: 'НТ 700-аад он' },
+    'origins.era4.when': { en: 'AD 700s', mn: 'НТ 700-аад он' },
     'origins.era4.sub': { en: 'Kojiki · Man\'yōshū', mn: 'Кожики · Манъёшю' },
     'origins.era4.title': { en: "Man'yōgana: kanji used only for sound", mn: 'Манъёгана: ханзыг зөвхөн дуудлагаар нь ашиглав' },
     'origins.era4.p1': {
-        en: 'Scribes started ignoring what a character <em>meant</em> and using it purely for its sound — 阿 for <b>а</b>, 伊 for <b>и</b>. It worked, but it was heavy: every syllable needed a full character, and different writers picked different ones.',
+        en: 'Scribes began to ignore what a character <em>meant</em> and used only its sound: 阿 for <b>а</b>, 伊 for <b>и</b>. It was easier, but still clumsy. Each scribe used different kanji for the same sound, with no fixed rule.',
         mn: 'Бичээчид ханзны <em>утгыг</em> нь үл харгалзаж, зөвхөн дуудлагыг нь авч хэрэглэж эхэлсэн. 阿 гэвэл <b>а</b>, 伊 гэвэл <b>и</b>. Бичихэд хялбар хэдий ч төвөгтэй хэвээр байлаа. Бичээч бүр ижил дуудлагатай өөр өөр ханзыг ямар ч тогтсон журамгүйгээр хэрэглэж байв.'
     },
     'origins.era4.cap': {
-        en: 'The Kojiki, 712 — Japan\'s oldest surviving book, and a text you cannot read as Chinese: much of it is characters standing in for Japanese sounds. Shown in the Shinpukuji manuscript, copied 1371–72. <em>Wikimedia Commons, public domain.</em>',
+        en: 'The Kojiki, 712 — the oldest text that survives in Japan. It is written in Chinese characters but cannot be read as Chinese: most of the characters stand for Japanese sounds. Shown: the Shinpukuji manuscript, copied in 1371–1372. <em>Wikimedia Commons.</em>',
         mn: '«Кожики», 712 он — Японд өнөөг хүртэл хадгалагдан үлдсэн хамгийн эртний судар. Хятад ханзаар бичигдсэн хэдий ч хятад хэлээр уншигдахгүй. Ихэнх ханз нь япон дуудлагыг орлож байгаа аж. Зурагт 1371–1372 онд хуулсан Шинпүкүжийн гар бичмэл байна. <em>Wikimedia Commons.</em>'
     },
 
-    'origins.era5.when': { en: 'c. 800s', mn: 'НТ 800-аад он' },
+    'origins.era5.when': { en: 'AD 800s', mn: 'НТ 800-аад он' },
     'origins.era5.sub': { en: 'Heian court', mn: 'Хэйаны ордон' },
     'origins.era5.title': { en: 'Hiragana: the cursive hand', mn: 'Хирагана: бийрийн гүйлгэн бичиг' },
     'origins.era5.p1': {
@@ -153,7 +153,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: '«Гэнжи моногатари эмаки». «Гэнжийн үлгэр» роман кана бичгээр ч жинхэнэ уран зохиол бүтээж болохыг харуулжээ. <em>Wikimedia Commons, нийтийн эзэмшил.</em>'
     },
 
-    'origins.era6.when': { en: 'c. 800s', mn: 'НТ 800-аад он' },
+    'origins.era6.when': { en: 'AD 800s', mn: 'НТ 800-аад он' },
     'origins.era6.sub': { en: 'temple margins', mn: 'сүмийн тэмдэглэл' },
     'origins.era6.title': { en: "Katakana: the monks' shorthand", mn: 'Катакана: лам нарын товчлол' },
     'origins.era6.p1': {
@@ -169,7 +169,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Бадамлянхуа судрын гар бичмэл. Катакана яг ийм нягт хятад бичвэрийн захад тэмдэглэл хийх зорилгоор бий болсон юм. <em>Wikimedia Commons, CC0.</em>'
     },
 
-    'origins.era7.when': { en: '800s–1868', mn: 'НТ 800–1868 он' },
+    'origins.era7.when': { en: 'AD 800–1868', mn: 'НТ 800–1868 он' },
     'origins.era7.sub': { en: 'a thousand years', mn: 'мянган жил' },
     'origins.era7.title': { en: 'The two scripts keep their jobs', mn: 'Хоёр бичиг үүргээ хадгалсаар' },
     'origins.era7.p1': {
@@ -181,7 +181,7 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Мянган жил бол зуршил тогтоход хангалттай хугацаа. Япончуудад гадаад үг бичих бичиг хэрэгтэй болох үед катакана 40 үеийн турш «энгийн бичвэр биш» гэдгийг илтгэсээр ирсэн байлаа.'
     },
 
-    'origins.era8.when': { en: '1868–1945', mn: 'НТ 1868–1945 он' },
+    'origins.era8.when': { en: 'AD 1868–1945', mn: 'НТ 1868–1945 он' },
     'origins.era8.sub': { en: 'Meiji onward', mn: 'Мэйжигээс хойш' },
     'origins.era8.title': { en: 'Foreign words arrive in bulk', mn: 'Гадаад үгс олноор нэвтэрлээ' },
     'origins.era8.p1': {
@@ -216,7 +216,7 @@ Object.assign(window.I18N_STRINGS, {
     'origins.legend.kanji': { en: 'source kanji', mn: 'гарал ханз' },
 
     // The section bar, and the wall's own controls.
-    'origins.bar.chronology': { en: 'Chronology', mn: 'Он цагийн товчоон' },
+    'origins.bar.chronology': { en: 'Timeline', mn: 'Он цагийн товчоон' },
     'origins.kana.shapeNote': {
         en: 'Each vowel row has its own shape — three sides for the a- row, then four, five, six, and the circle the sequence was heading for. A tile tells you its vowel before you read it.',
         mn: 'Эгшиг бүр өөрийн хэлбэртэй: «а» мөр гурвалжин, «и» мөр дөрвөлжин, «у» мөр таван өнцөгт, «э» мөр зургаан өнцөгт, «о» мөр дугуй. Тиймээс үсгийг уншихаас өмнө аль эгшигтэйг нь хэлбэрээр нь таньж болно.'
