@@ -35,12 +35,12 @@ const mn = key => {
 
 const CARDS = [
     { out: 'home', title: mn('hub.heroTitle'), stat: '6 ХЭРЭГСЭЛ · БҮРТГҮҮЛЭХ ШААРДЛАГАГҮЙ' },
-    { out: 'dictionary', title: mn('hub.dictionary.name'), stat: mn('hub.dictionary.stat'), shot: 'dictionary' },
-    { out: 'game', title: mn('hub.game.name'), stat: mn('hub.game.stat'), shot: 'game' },
-    { out: 'grammar', title: mn('hub.grammar.name'), stat: mn('hub.grammar.stat'), shot: 'grammar' },
-    { out: 'reading', title: mn('hub.reading.name'), stat: mn('hub.reading.stat'), shot: 'reading' },
-    { out: 'phonetics', title: mn('hub.phonetics.name'), stat: mn('hub.phonetics.stat'), shot: 'phonetics' },
-    { out: 'origins', title: mn('hub.origins.name'), stat: mn('hub.origins.stat'), shot: 'origins' },
+    { out: 'dictionary', title: mn('hub.dictionary.name'), stat: mn('hub.dictionary.tag'), shot: 'dictionary' },
+    { out: 'game', title: mn('hub.game.name'), stat: mn('hub.game.tag'), shot: 'game' },
+    { out: 'grammar', title: mn('hub.grammar.name'), stat: mn('hub.grammar.tag'), shot: 'grammar' },
+    { out: 'reading', title: mn('hub.reading.name'), stat: mn('hub.reading.tag'), shot: 'reading' },
+    { out: 'phonetics', title: mn('hub.phonetics.name'), stat: mn('hub.phonetics.tag'), shot: 'phonetics' },
+    { out: 'origins', title: mn('hub.origins.name'), stat: mn('hub.origins.tag'), shot: 'origins' },
     { out: 'path', title: mn('hub.path.name'), stat: '6 ҮЕ ШАТ · ТЭГЭЭС N1 ХҮРТЭЛ' },
     // brandMark: the real K seal rather than the 言 the older cards still carry.
 ];
@@ -58,11 +58,11 @@ function html(card) {
     // leaves behind is what the first render of this card showed.
     const markSrc = 'http://localhost:8123/icons/brand-mark.png';
     const shotBand = hasShot
-        ? `<div class="band"><img src="file:///${__dirname.split('\\').join('/')}/shot-${card.shot}.png"></div>`
-        : (card.brandMark
+        ? `<div class="band"><img src="http://localhost:8123/tools/share-cards/shot-${card.shot}.png"></div>`
+        : (card.brandMark !== false
             ? `<div class="seal-wash mark-wash"><img src="${markSrc}"></div>`
             : '<div class="seal-wash">言</div>');
-    const seal = card.brandMark
+    const seal = card.brandMark !== false
         ? `<div class="seal seal-mark"><img src="${markSrc}"></div>`
         : '<div class="seal">言</div>';
     return `<!doctype html><html lang="mn"><head><meta charset="utf-8">
