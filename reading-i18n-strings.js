@@ -29,6 +29,11 @@ Object.assign(window.I18N_STRINGS, {
     'mod.pack': { en: 'Levels', mn: 'Шатууд' },
     'mod.texts': { en: 'Texts', mn: 'Бичвэрүүд' },
     'mod.mic': { en: 'Microphone', mn: 'Микрофон' },
+    // Claude drafts (2026-12-21), open to the owner's rewrite.
+    'mod.rd.back': { en: 'Back to levels', mn: 'Шат руу буцах' },
+    'mod.rd.title': { en: 'Text name', mn: 'Бичвэрийн нэр' },
+    'mod.rd.progress': { en: 'Words read', mn: 'Уншсан үг' },
+    'mod.rd.tip': { en: 'Tip', mn: 'Зөвлөгөө' },
     'reading.railMicNo': { en: 'This browser cannot listen', mn: 'Энэ хөтөч сонсох боломжгүй' },
 
     // --- the pentagon level select -------------------------------------------

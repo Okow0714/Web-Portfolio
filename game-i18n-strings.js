@@ -13,6 +13,10 @@ Object.assign(window.I18N_STRINGS, {
     'mod.wm.side': { en: 'Side column', mn: 'Хажуугийн багана' },
     'mod.wm.stats': { en: 'Score', mn: 'Оноо' },
     'mod.wm.rules': { en: 'Rules', mn: 'Дүрэм' },
+    // Claude drafts (2026-12-21), open to the owner's rewrite.
+    'mod.wm.back': { en: 'Back to levels', mn: 'Шат руу буцах' },
+    'mod.wm.level': { en: 'Level name', mn: 'Шатны нэр' },
+    'mod.wm.sound': { en: 'Sound', mn: 'Дуу' },
     'mod.wm.head': { en: 'Heading', mn: 'Гарчиг' },
     'mod.wm.tiers': { en: 'Level dial', mn: 'Түвшний дугуй' },
     'mod.wm.levels': { en: 'Levels', mn: 'Шатууд' },

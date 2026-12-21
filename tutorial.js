@@ -560,9 +560,20 @@
             if (!anchor) return;
             const next = anchor.nextElementSibling;
             if (next && next.classList.contains('tour-help-btn')) return;
+            // One button per anchor, ever. A customised page re-orders the blocks around it
+            // (modules.js: Word Match's level name can leave its toolbar), so "the next sibling"
+            // stops being the button and every check used to add another one. The button stays
+            // where it was put -- beside its anchor while the two share a strip, and in that strip
+            // when the anchor is carried somewhere else.
+            const had = document.querySelector('.tour-help-btn[data-help-for="' + sel + '"]');
+            if (had) {
+                if (had.parentElement === anchor.parentElement) anchor.insertAdjacentElement('afterend', had);
+                return;
+            }
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'tour-help-btn';
+            btn.dataset.helpFor = sel;
             btn.innerHTML = '<span aria-hidden="true">?</span><span class="tour-help-label">' + window.t('tour.help') + '</span>';
             btn.setAttribute('aria-label', window.t('tour.help'));
             btn.addEventListener('click', (e) => {

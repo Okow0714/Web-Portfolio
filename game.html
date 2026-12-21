@@ -411,15 +411,19 @@
 
             <!-- Board -->
             <section id="board-section" class="game-section hidden">
-                <div class="board-toolbar">
-                    <button id="board-back-btn" class="ghost-btn" type="button"><span aria-hidden="true">&larr;</span> <span data-i18n="game.levels">Шатууд</span></button>
-                    <div class="board-level-label" id="board-level-label"></div>
-                    <button class="sound-toggle on" id="board-sound-toggle" type="button" data-vol="3" title="Дууны түвшин">
+                <!-- The toolbar, the board, the side column and its counters are one region
+                     (data-mod-group="wm-board", the board's own name, so a saved board layout
+                     is kept): every button and figure can be carried out of its strip, onto the
+                     board's grid or into the other strip. -->
+                <div class="board-toolbar" data-mod-host="wm-bar" data-mod-group="wm-board" data-mod-chip="above">
+                    <button id="board-back-btn" class="ghost-btn" type="button" data-mod="back" data-mod-name="mod.wm.back" data-mod-can="move"><span aria-hidden="true">&larr;</span> <span data-i18n="game.levels">Шатууд</span></button>
+                    <div class="board-level-label" id="board-level-label" data-mod="level" data-mod-name="mod.wm.level" data-mod-can="move hide"></div>
+                    <button class="sound-toggle on" id="board-sound-toggle" type="button" data-vol="3" title="Дууны түвшин" data-mod="sound" data-mod-name="mod.wm.sound" data-mod-can="move hide">
                         <span id="board-sound-icon" class="sound-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8.5" width="1.5" height="7"/><rect x="8" y="8.5" width="1.5" height="7"/><rect x="3" y="9.25" width="6.5" height="1.5"/><rect x="3" y="13.25" width="6.5" height="1.5"/><rect class="bar b1" x="12" y="8" width="1.5" height="8"/><rect class="bar b2" x="15.5" y="6.5" width="1.5" height="11"/><rect class="bar b3" x="19" y="5" width="1.5" height="14"/></svg></span>
                     </button>
                 </div>
 
-                <div class="board-layout" data-mod-host="wm-board" data-mod-grid="48" data-mod-screen>
+                <div class="board-layout" data-mod-host="wm-board" data-mod-group="wm-board" data-mod-grid="48" data-mod-screen>
                     <div class="board-wrap" id="board-wrap" data-mod="board" data-mod-name="mod.wm.board" data-mod-can="move">
                         <!-- Four hands to a level. This sits above the board rather than in the
                              toolbar's corner, because it is about THIS board: four dots by the
@@ -445,14 +449,14 @@
                         </div>
                     </div>
 
-                    <div class="board-side" data-mod="side" data-mod-name="mod.wm.side" data-mod-can="move hide" data-mod-resize="w" data-mod-w="220 420" data-mod-host="wm-side" data-mod-chip="above" data-mod-grid="6">
-                        <div class="board-stats" data-mod="stats" data-mod-name="mod.wm.stats">
-                            <span><span class="stat-k" data-i18n="game.clicks">Товшилт</span><span class="stat-v gold" id="st-clicks">0</span></span>
-                            <span><span class="stat-k" data-i18n="game.pairs">Хос</span><span class="stat-v" id="st-pairs">0/6</span></span>
-                            <span><span class="stat-k" data-i18n="game.misses">Алдаа</span><span class="stat-v crimson" id="st-miss">0</span></span>
-                            <span><span class="stat-k" data-i18n="game.bonus">Бонус</span><span class="stat-v pine" id="st-bonus">0</span></span>
-                            <span id="stat-clock" hidden><span class="stat-k" data-i18n="game.mode.clock">Цаг</span><span class="stat-v" id="st-clock">03:00</span></span>
-                            <span id="stat-lives" hidden><span class="stat-k" data-i18n="game.mode.lives">Амь</span><span class="stat-v lives" id="st-lives"></span></span>
+                    <div class="board-side" data-mod="side" data-mod-name="mod.wm.side" data-mod-can="move hide" data-mod-resize="w" data-mod-w="220 420" data-mod-host="wm-side" data-mod-group="wm-board" data-mod-chip="above" data-mod-grid="6">
+                        <div class="board-stats" data-mod="stats" data-mod-name="mod.wm.stats" data-mod-host="wm-stats" data-mod-group="wm-board" data-mod-chip="above">
+                            <span class="stat-cell" data-mod="clicks" data-mod-name="game.clicks" data-mod-can="move hide"><span class="stat-k" data-i18n="game.clicks">Товшилт</span><span class="stat-v gold" id="st-clicks">0</span></span>
+                            <span class="stat-cell" data-mod="pairs" data-mod-name="game.pairs" data-mod-can="move hide"><span class="stat-k" data-i18n="game.pairs">Хос</span><span class="stat-v" id="st-pairs">0/6</span></span>
+                            <span class="stat-cell" data-mod="misses" data-mod-name="game.misses" data-mod-can="move hide"><span class="stat-k" data-i18n="game.misses">Алдаа</span><span class="stat-v crimson" id="st-miss">0</span></span>
+                            <span class="stat-cell" data-mod="bonus" data-mod-name="game.bonus" data-mod-can="move hide"><span class="stat-k" data-i18n="game.bonus">Бонус</span><span class="stat-v pine" id="st-bonus">0</span></span>
+                            <span class="stat-cell" id="stat-clock" hidden data-mod="clock" data-mod-name="game.mode.clock" data-mod-can="move hide"><span class="stat-k" data-i18n="game.mode.clock">Цаг</span><span class="stat-v" id="st-clock">03:00</span></span>
+                            <span class="stat-cell" id="stat-lives" hidden data-mod="lives" data-mod-name="game.mode.lives" data-mod-can="move hide"><span class="stat-k" data-i18n="game.mode.lives">Амь</span><span class="stat-v lives" id="st-lives"></span></span>
                         </div>
                         <p class="say" id="board-say"></p>
                         <div class="btn-rail" data-mod="hint" data-mod-name="game.hint">

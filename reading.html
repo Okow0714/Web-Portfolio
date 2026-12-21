@@ -466,10 +466,14 @@
 
                 <!-- Reader -->
                 <section id="reader-section" class="reading-section hidden">
-                    <div class="reader-toolbar">
-                        <button id="reader-back-btn" class="ghost-btn" type="button"><span aria-hidden="true">&larr;</span> <span data-i18n="game.levels">Шатууд</span></button>
-                        <div class="reader-title" id="reader-title"></div>
-                        <div class="reader-progress" id="reader-progress"></div>
+                    <!-- The reader's toolbar, its bottom bar and the area beside the passage are
+                         part of the rail's region: each button and figure can be carried into any
+                         of them, and the rail's blocks into the area beside the passage. The
+                         reader's own parts stay in the reader (data-mod-within). -->
+                    <div class="reader-toolbar" data-mod-host="reader-top" data-mod-group="reading-side" data-mod-chip="above" data-mod-accept="[data-mod-within]">
+                        <button id="reader-back-btn" class="ghost-btn" type="button" data-mod="rback" data-mod-name="mod.rd.back" data-mod-can="move" data-mod-within="#reader-section"><span aria-hidden="true">&larr;</span> <span data-i18n="game.levels">Шатууд</span></button>
+                        <div class="reader-title" id="reader-title" data-mod="rtitle" data-mod-name="mod.rd.title" data-mod-can="move hide" data-mod-within="#reader-section"></div>
+                        <div class="reader-progress" id="reader-progress" data-mod="rprogress" data-mod-name="mod.rd.progress" data-mod-can="move hide" data-mod-within="#reader-section"></div>
                     </div>
                     <div class="stage-slot" data-mod-slot="stage-top"></div>
                     <div class="reader-body">
@@ -481,16 +485,17 @@
                                 <button id="hint-speak-btn" class="speak-btn" type="button" title="Энэ үгийг сонсох" aria-label="Энэ үгийг сонсох" data-i18n-aria="reading.hearWord" data-i18n-title="reading.hearWord">&#128266;</button>
                             </div>
                         </div>
+                        <div class="stage-zone reader-side-zone" data-mod-host="reader-side" data-mod-group="reading-side" data-mod-chip="above" data-mod-drop="mod.dropHere"></div>
                     </div>
                     <div class="stage-slot" data-mod-slot="stage-bottom"></div>
-                    <div class="reader-controls">
-                        <button id="reader-mic-btn" class="auth-btn" type="button"><span aria-hidden="true">&#127908;</span> <span data-i18n="reading.startReading">Унших эхлэх</span></button>
-                        <button id="reader-skip-btn" class="ghost-btn" type="button"><span data-i18n="reading.skipWord">Үг алгасах</span> <span aria-hidden="true">&rarr;</span></button>
+                    <div class="reader-controls" data-mod-host="reader-bar" data-mod-group="reading-side" data-mod-chip="above" data-mod-accept="[data-mod-within]">
+                        <button id="reader-mic-btn" class="auth-btn" type="button" data-mod="rmic" data-mod-name="reading.startReading" data-mod-can="move" data-mod-within="#reader-section"><span aria-hidden="true">&#127908;</span> <span data-i18n="reading.startReading">Унших эхлэх</span></button>
+                        <button id="reader-skip-btn" class="ghost-btn" type="button" data-mod="rskip" data-mod-name="reading.skipWord" data-mod-can="move hide" data-mod-within="#reader-section"><span data-i18n="reading.skipWord">Үг алгасах</span> <span aria-hidden="true">&rarr;</span></button>
                         <span id="reader-level" class="reader-level" title="Microphone level">
                             <span id="reader-level-fill" class="reader-level-fill"></span>
                         </span>
                         <p id="reader-status" class="reader-status"></p>
-                        <p class="reader-tap-hint" data-i18n="reading.tapHint">Аль ч үг дээр дарвал тодотгол тэр үг рүү шилжинэ.</p>
+                        <p class="reader-tap-hint" data-i18n="reading.tapHint" data-mod="rtip" data-mod-name="mod.rd.tip" data-mod-can="move hide" data-mod-within="#reader-section">Аль ч үг дээр дарвал тодотгол тэр үг рүү шилжинэ.</p>
                     </div>
                 </section>
             </div>

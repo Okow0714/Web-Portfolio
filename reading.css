@@ -859,14 +859,14 @@ body:has(.reading-main) .container {
     padding: 14px 20px;
 }
 
-.reader-controls #reader-mic-btn {
+#reader-mic-btn {
     flex: 0 0 auto;
     font-size: var(--fs-16);
     padding: 12px 22px;
     white-space: nowrap;
 }
 
-.reader-controls #reader-skip-btn {
+#reader-skip-btn {
     flex: 0 0 auto;
     white-space: nowrap;
 }
@@ -1343,6 +1343,23 @@ html[data-contrast="darker"] .site-footer {
     color: var(--text-muted);
 }
 .stage-zone.is-mod-target { border-color: var(--accent); background: var(--accent-tint); }
+/* Beside the passage: a column the reader's buttons and the rail's blocks can be put in. Empty and
+   at rest it is not drawn, and the passage keeps its own measure. */
+.reader-body:has(> .reader-side-zone.has-mods:not(:empty)),
+.reader-body:has(> .reader-side-zone.is-mod-editing) {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 1120px;
+}
+.reader-side-zone { flex: 0 0 280px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.reader-side-zone > [data-mod] { max-width: none !important; flex: none !important; }
+.reader-side-zone > .ghost-btn, .reader-side-zone > .auth-btn { align-self: flex-start; }
+.reader-side-zone > .reader-tap-hint { opacity: 1; }
+@media (max-width: 860px) {
+    .reader-body:has(> .reader-side-zone.has-mods:not(:empty)) { flex-direction: column; }
+    .reader-side-zone { flex: none; width: 100%; }
+}
 .reading-rail.is-mod-target { background-color: var(--bg-surface-alt); }
 .stage-zone.is-mod-editing > .rail-foot[data-mod] { padding-top: calc(var(--mod-chip-h) + 8px); border-radius: 14px; }
 

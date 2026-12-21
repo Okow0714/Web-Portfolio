@@ -16,6 +16,8 @@
 //                   cannot be shorter than what it holds stops at its content; one marked
 //   data-mod-scroll scrolls instead (a list).
 //   data-mod-rank   its default place among the host's blocks (lower first, default 50)
+//   data-mod-within a selector: the block may go only into hosts inside it, and never into a
+//                   host that follows the view (the reader's Start button stays in the reader)
 // Per host, optional:
 //   data-mod-chip="above"  each block's controls sit above it instead of inside its top
 //   data-mod-chip="over"   ... or over its top corner, with no room made for them (a tile whose
@@ -24,6 +26,8 @@
 //   data-mod-follow        the host moves into whichever [data-mod-slot="<name>"] is in the view
 //                          on screen, so a block placed in it is there on every view
 //   data-mod-drop          an i18n key for the empty host's "drop here" label
+//   data-mod-accept        a selector a block must match to be put here (the reader's toolbar
+//                          and bottom bar take only the reader's own buttons, not the rail's cards)
 //   data-mod-axes          the axes its blocks may be resized on here (default "wh"): the rail
 //                          sets their width itself, so it allows "h" only
 //   data-mod-pane          "min max": the host itself can be made wider or narrower (the rail)
@@ -34,6 +38,9 @@
 //                          down out of its way. Until then the page's own layout stands: starting
 //                          to edit measures where each block is and turns that into cells.
 // One [data-mod-toggle] button starts and stops editing for every region at once.
+// A region may mix grids and plain hosts: a block carried out of a grid goes into the plain host
+// under the pointer, and one carried over a grid takes the cell under it (Word Match's toolbar
+// buttons onto its board, a counter out of the side column).
 //
 // A host whose blocks are REBUILT by the page (the reader re-renders its track cards on every
 // visit and language switch) is watched: new blocks are put back in the visitor's order.
@@ -494,6 +501,12 @@
             set('justify-self', 'start');
             set('flex', 'none');
             set('margin-right', '0');
+            // Lined up from no margin at all, and only while it is drawn: measured inside a hidden
+            // view every left is 0, and adding to the margin already there pushed the board
+            // further over on each drawing (-736px after a reload). The host is drawn again,
+            // and lined up, when its view is shown.
+            if (!h.getClientRects().length) return;
+            set('margin-left', '0px');
             // Twice: a first move can change what the parent does with the rest of the row.
             for (let i = 0; i < 2; i++) {
                 const off = PAD - h.getBoundingClientRect().left;
@@ -687,6 +700,7 @@
                 m.classList.toggle('is-mod-folded', !!state.fold[id]);
                 m.classList.toggle('is-mod-hidden', !!state.hide[id]);
                 if ('modFold' in m.dataset) m.classList.add('has-mod-fold');
+                if (!gridOf(m.parentElement)) clearCell(m);
                 applySize(m);
             });
             hosts.forEach(applyPane);
@@ -1291,13 +1305,20 @@
             e.preventDefault();
             drag.lastE = { clientX: e.clientX, clientY: e.clientY };
             follow(e);
-            if (gridOf(drag.origin) && m.parentElement === drag.origin) { gridMove(e); return; }
             // What is under the pointer, minus the block being carried (it is under it too, and
-            // still belongs to the host it came from).
+            // still belongs to the host it came from). The host is the innermost one there that
+            // may take this block: the side column inside the board, the counters inside it.
             const under = document.elementsFromPoint(e.clientX, e.clientY).filter(el => !m.contains(el));
-            const hit = under.map(el => el.closest && el.closest('[data-mod]'))
-                .find(el => el && el !== m && hosts.includes(el.parentElement));
-            const zone = hit ? hit.parentElement : under.map(el => el.closest && el.closest('[data-mod-host]')).find(h => hosts.includes(h));
+            const zone = under.map(el => el.closest && el.closest('[data-mod-host]')).find(h => h && hosts.includes(h) && mayTake(h, m));
+            const home = m.parentElement;
+            if (zone && gridOf(zone)) {
+                target(zone !== drag.origin ? zone : null);
+                if (zone !== home) enterGrid(zone, e);
+                gridMove(e);
+                return;
+            }
+            if (!zone && gridOf(home)) { target(null); gridMove(e); return; }
+            const hit = zone && under.map(el => el.closest && el.closest('[data-mod]')).find(el => el && el !== m && el.parentElement === zone);
             target(zone && zone !== drag.origin ? zone : null);
             if (!zone) { drag.last = null; return; }
             let key, ref;
@@ -1323,12 +1344,48 @@
             if (key === drag.last) return;
             drag.last = key;
             const from = listOf(drag.id), was = state.order[from].slice();
+            if (gridOf(m.parentElement)) leaveGrid(m.parentElement);
+            drag.origin = zone;
             moveTo(drag.id, hostName(zone), ref);
             if (from === hostName(zone) && same(state.order[from], was)) return;
             const snap = rects();
             apply(false);
             glide(snap, m);
             follow(e);
+        }
+        // May host h take block m? Not a host inside the block itself, and for a block kept to
+        // one part of the page (data-mod-within) only a host there that does not follow the view.
+        function mayTake(h, m) {
+            if (m.contains(h)) return false;
+            if (h.dataset.modAccept && h !== m.parentElement && !m.matches(h.dataset.modAccept)) return false;
+            const w = m.dataset.modWithin;
+            return !w || (!!h.closest(w) && h.dataset.modFollow === undefined);
+        }
+        // A block carried over a grid from somewhere else takes the cell under the pointer, as
+        // wide as it is now; the grid it left (if it came from one) gets back its own layout.
+        function enterGrid(zone, e) {
+            const m = drag.m, from = m.parentElement;
+            if (gridOf(from)) leaveGrid(from);
+            moveTo(drag.id, hostName(zone), null);
+            const L = own(zone), g = metrics(zone);
+            const w = Math.max(1, Math.min(g.C, Math.ceil((drag.w + GAP) / g.px - 0.08)));
+            L[drag.id] = {
+                x: Math.max(0, Math.min(g.C - w, Math.round((e.clientX - drag.dx - g.left) / g.px))),
+                y: Math.max(0, Math.round((e.clientY - drag.dy - g.top) / g.py)), w, h: 1,
+            };
+            drag.origin = zone;
+            drag.base = null;
+            drag.last = null;
+            const snap = rects();
+            apply(false);
+            glide(snap, m);
+        }
+        // Carried out of a grid: the blocks it pushed down come back, and its cell is let go.
+        function leaveGrid(from) {
+            const B = copy(drag.base && drag.origin === from ? drag.base : own(from));
+            delete B[drag.id];
+            state.grid[hostName(from)] = B;
+            drag.base = null;
         }
         // In a grid the block's corner picks the cell it goes to; whatever it lands on moves down
         // out of its way, and comes back when it moves on (each step starts from the layout the
