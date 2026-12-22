@@ -582,7 +582,10 @@ body.nav-drawer-open .nav-scrim {
 /* Sizes the flag the language switch carries. This rule used to style a 翻 glyph standing in for
    a flag; the flag is an inline SVG because emoji flags do not render on Windows. */
 /* The stamp's holder: it carries the light-mode outline, which the stamp's own mask would clip. */
-.lang-stamp { display: inline-flex; align-self: center; flex: none; }
+.lang-stamp { position: relative; display: inline-flex; align-self: center; flex: none; }
+/* The outline is the stamp's own shape grown by 0.8px on every side (feMorphology), so it is one
+   even line around the perforation. Four stacked drop-shadows were tried first and read as 3D. */
+.lang-stamp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* On a phone the switch is a plain pill, so its own border is the outline. An id, to outrank the
    home page's phone rule. */
 @media (max-width: 860px) {
@@ -592,7 +595,7 @@ body.nav-drawer-open .nav-scrim {
     :root:not([data-theme="dark"]) #lang-switch { border-color: #000; }
 }
 @media (min-width: 861px) and (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) .lang-stamp { filter: drop-shadow(0.5px 0 0 #000) drop-shadow(-0.5px 0 0 #000) drop-shadow(0 0.5px 0 #000) drop-shadow(0 -0.5px 0 #000); }
+    :root:not([data-theme="dark"]) .lang-stamp { filter: url(#stamp-outline); }
 }
 
 .lang-switch .lang-switch-flag {
@@ -2389,7 +2392,7 @@ body:has(.khanjp-loader) .container {
     /* A thin black outline in light mode (2026-12-23, the owner: cream paper against a light
        sky). The mask clips a border, an outline and any shadow drawn on the stamp itself, so the
        line is a filter on the wrapper, which follows the perforated edge as drawn. */
-    :root[data-theme="light"] .lang-stamp { filter: drop-shadow(0.5px 0 0 #000) drop-shadow(-0.5px 0 0 #000) drop-shadow(0 0.5px 0 #000) drop-shadow(0 -0.5px 0 #000); }
+    :root[data-theme="light"] .lang-stamp { filter: url(#stamp-outline); }
     .lang-switch:not(.theme-switch):active { transform: rotate(0deg) scale(0.96); }
     .lang-switch:not(.theme-switch) .lang-switch-flag svg { width: 40px; height: 20px; border-radius: 0; box-shadow: none; }
     .lang-switch:not(.theme-switch) .lang-switch-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
