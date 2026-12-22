@@ -583,7 +583,8 @@ body.nav-drawer-open .nav-scrim {
    a flag; the flag is an inline SVG because emoji flags do not render on Windows. */
 /* The stamp's holder: it carries the light-mode outline, which the stamp's own mask would clip. */
 .lang-stamp { position: relative; display: inline-flex; align-self: center; flex: none; }
-/* The outline is the stamp's own shape grown by 0.8px on every side (feMorphology), so it is one
+/* The outline is the stamp's own shape grown by 0.6px on every side (feMorphology), black at 30%:
+   barely there, only enough to part the paper from a bright ground. It is one
    even line around the perforation. Four stacked drop-shadows were tried first and read as 3D. */
 .lang-stamp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* On a phone the switch is a plain pill, so its own border is the outline. An id, to outrank the
@@ -2370,11 +2371,12 @@ body:has(.khanjp-loader) .container {
        Only the flag shows; the code ("EN") is kept for screen readers, so the button's spoken
        name still contains what it says. */
     /* The flag FILLS the inner frame (2026-12-21, the owner): the frame is 6px in from each edge
-       (5px of paper, a 1px line), so the stamp is the flag's 40x20 plus 12px each way. Change one
+       (5px of paper, a 1px line), so the stamp is the flag's 48x24 plus 12px each way (60x36, the owner's
+       pick on 2026-12-23: at 40x20 the stamp was a flat 52x32 strip). Change one
        and change the other, or a band of paper shows between the flag and the frame. */
     .lang-switch:not(.theme-switch) {
-        width: 52px;
-        height: 32px;
+        width: 60px;
+        height: 36px;
         padding: 0;
         justify-content: center;
         border: 0;
@@ -2394,7 +2396,7 @@ body:has(.khanjp-loader) .container {
        line is a filter on the wrapper, which follows the perforated edge as drawn. */
     :root[data-theme="light"] .lang-stamp { filter: url(#stamp-outline); }
     .lang-switch:not(.theme-switch):active { transform: rotate(0deg) scale(0.96); }
-    .lang-switch:not(.theme-switch) .lang-switch-flag svg { width: 40px; height: 20px; border-radius: 0; box-shadow: none; }
+    .lang-switch:not(.theme-switch) .lang-switch-flag svg { width: 48px; height: 24px; border-radius: 0; box-shadow: none; }
     .lang-switch:not(.theme-switch) .lang-switch-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* The seal imprint: the round mark a seal stamp leaves -- a wavy rim, a double ring with a

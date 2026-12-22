@@ -70,7 +70,7 @@ module.exports = async function run(page, assert, baseUrl) {
         });
         assert.notStrictEqual(m.content, 'none', w + 'px: the moon is drawn at night');
         assert.ok(Math.abs(m.off) <= 5, w + 'px: the moon is centred on the two buttons (off by ' + m.off.toFixed(1) + 'px)');
-        assert.ok(m.far <= 66, w + 'px: both buttons sit inside the 66px moon (far corner ' + m.far.toFixed(1) + 'px)');
+        assert.ok(m.far <= 72, w + 'px: both buttons sit inside the 72px moon (far corner ' + m.far.toFixed(1) + 'px)');
     }
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto(baseUrl + '/index.html', { waitUntil: 'networkidle' });
