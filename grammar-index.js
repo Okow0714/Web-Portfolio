@@ -4,9 +4,9 @@
 // Every English and Mongolian string in here was written by the site's author in grammar-data.js;
 // nothing is machine translated. Re-run the generator after editing grammar-data.js.
 //
-// 264 points: 46 hand-authored (tools/grammar-foundation.json, the
+// 263 points: 46 hand-authored (tools/grammar-foundation.json, the
 // core particles and the N5 floor -- these carry NO t/l, since the drill does not teach them)
-// and 218 derived from grammar-data.js.
+// and 217 derived from grammar-data.js.
 //
 // Fields: g point, t track, l level (derived only), j JLPT level where filed, e/m explanation
 // EN/MN, v up to 3 example sentences {j JP with furigana, e EN, m MN}, a the near-synonyms it
@@ -976,9 +976,9 @@ const GRAMMAR_INDEX = [
     "m": "Цалин нэмэгдсэн ч амьдрал амаргүй хэвээр байна."
    },
    {
-    "j": "<ruby>新人<rp>(</rp><rt>しんじん</rt><rp>)</rp></ruby>であるものの、もう<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>ししっかりしてほしい。",
-    "e": "Even though he's a newcomer, I'd like him to be a bit more reliable.",
-    "m": "Шинэ ажилтан ч гэсэн бага зэрэг илүү найдвартай байгаасай гэж хүсдэг."
+    "j": "<ruby>新人<rp>(</rp><rt>しんじん</rt><rp>)</rp></ruby>であるものの、<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>ぶりはベテランにも<ruby>負<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>けない。",
+    "e": "Though he's a newcomer, his work is a match for any veteran's.",
+    "m": "Шинэ ажилтан боловч түүний ажил туршлагатай хүмүүсийнхээс дутахгүй."
    },
    {
     "j": "<ruby>完璧<rp>(</rp><rt>かんぺき</rt><rp>)</rp></ruby>ではないものの、この<ruby>案<rp>(</rp><rt>あん</rt><rp>)</rp></ruby>は<ruby>十分<rp>(</rp><rt>じゅうぶん</rt><rp>)</rp></ruby><ruby>実用的<rp>(</rp><rt>じつようてき</rt><rp>)</rp></ruby>だ。",
@@ -1098,13 +1098,13 @@ const GRAMMAR_INDEX = [
   "t": "advanced",
   "l": 1,
   "j": "N1",
-  "e": "とはいえ and ものの both concede a fact while pointing out it doesn't fully excuse what follows; とはいえ is a touch more formal and often introduces a mild rebuttal.",
-  "m": "とはいえ болон ものの хоёулаа баримтыг хүлээн зөвшөөрөх зэрэгцээ дараах зүйлийг бүрэн зөвтгөхгүй гэдгийг заадаг; とはいえ нь бага зэрэг илүү албан ёсны бөгөөд ихэвчлэн зөөлөн эсэргүүцлийг танилцуулдаг.",
+  "e": "とはいえ and ものの both grant a fact (he is new) and then state something it would not lead you to expect. ものの needs a statement of fact after it, never a wish or a request (〜してほしい), so the second half here is a fact; とはいえ takes either.",
+  "m": "とはいえ болон ものの хоёулаа нэг баримтыг (шинэ ажилтан гэдгийг) хүлээн зөвшөөрөөд, түүнээс хүлээгдэхгүй зүйлийг хэлдэг. ものの-ийн араас хүсэл, хүсэлт (〜してほしい) биш, зөвхөн баримт ирдэг тул энд хоёр дахь хэсэг нь баримт; とはいえ аль алинтай нь хэрэглэгдэнэ.",
   "v": [
    {
-    "j": "<ruby>新人<rp>(</rp><rt>しんじん</rt><rp>)</rp></ruby>だとはいえ、もう<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>ししっかりしてほしい。",
-    "e": "Even though he's a newcomer, I'd like him to be a bit more reliable.",
-    "m": "Шинэ ажилтан ч гэсэн бага зэрэг илүү найдвартай байгаасай гэж хүсдэг."
+    "j": "<ruby>新人<rp>(</rp><rt>しんじん</rt><rp>)</rp></ruby>だとはいえ、<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>ぶりはベテランにも<ruby>負<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>けない。",
+    "e": "Though he's a newcomer, his work is a match for any veteran's.",
+    "m": "Шинэ ажилтан боловч түүний ажил туршлагатай хүмүүсийнхээс дутахгүй."
    },
    {
     "j": "<ruby>完全<rp>(</rp><rt>かんぜん</rt><rp>)</rp></ruby>に<ruby>解決<rp>(</rp><rt>かいけつ</rt><rp>)</rp></ruby>していないとはいえ、<ruby>状況<rp>(</rp><rt>じょうきょう</rt><rp>)</rp></ruby>は<ruby>改善<rp>(</rp><rt>かいぜん</rt><rp>)</rp></ruby>しつつある。",
@@ -1985,9 +1985,9 @@ const GRAMMAR_INDEX = [
     "m": "Бүгдийн хамтын хүчингүйгээр энэ төсөл амжилттай болохгүй байсан."
    },
    {
-    "j": "<ruby>事前<rp>(</rp><rt>じぜん</rt><rp>)</rp></ruby>の<ruby>連絡<rp>(</rp><rt>れんらく</rt><rp>)</rp></ruby>なくして、<ruby>訪問<rp>(</rp><rt>ほうもん</rt><rp>)</rp></ruby>するのは<ruby>失礼<rp>(</rp><rt>しつれい</rt><rp>)</rp></ruby>だ。",
-    "e": "It's rude to visit without contacting someone beforehand.",
-    "m": "Урьдчилан мэдэгдэлгүйгээр очих нь эелдэг бус хэрэг."
+    "j": "<ruby>皆<rp>(</rp><rt>みな</rt><rp>)</rp></ruby>さんの<ruby>協力<rp>(</rp><rt>きょうりょく</rt><rp>)</rp></ruby>なくしては、この<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>は<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>しなかった。",
+    "e": "Without everyone's cooperation, this plan would never have succeeded.",
+    "m": "Та бүхний тусламжгүйгээр энэ төлөвлөгөө амжилтад хүрэхгүй байсан."
    },
    {
     "j": "この<ruby>地域<rp>(</rp><rt>ちいき</rt><rp>)</rp></ruby>の<ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>は<ruby>観光業<rp>(</rp><rt>かんこうぎょう</rt><rp>)</rp></ruby>なくしては<ruby>成<rp>(</rp><rt>な</rt><rp>)</rp></ruby>り<ruby>立<rp>(</rp><rt>た</rt><rp>)</rp></ruby>たない。",
@@ -2240,14 +2240,14 @@ const GRAMMAR_INDEX = [
   "m": "とあいまって болон と重なって хоёулаа хоёр хүчин зүйл нийлж нөлөөг өсгөхийг тодорхойлдог бөгөөд とあいまって нь илүү албан ёсны, бичгийн хэллэг юм.",
   "v": [
    {
-    "j": "<ruby>好調<rp>(</rp><rt>こうちょう</rt><rp>)</rp></ruby>な<ruby>天候<rp>(</rp><rt>てんこう</rt><rp>)</rp></ruby>が<ruby>観光客<rp>(</rp><rt>かんこうきゃく</rt><rp>)</rp></ruby>の<ruby>増加<rp>(</rp><rt>ぞうか</rt><rp>)</rp></ruby>とあいまって、<ruby>町<rp>(</rp><rt>まち</rt><rp>)</rp></ruby>は<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>いに<ruby>賑<rp>(</rp><rt>にぎ</rt><rp>)</rp></ruby>わった。",
-    "e": "The good weather, combined with the rise in tourists, made the town bustle greatly.",
-    "m": "Сайхан цаг агаар аялагчдын өсөлттэй хослон хотыг ихэд амьд болгосон."
+    "j": "<ruby>好天<rp>(</rp><rt>こうてん</rt><rp>)</rp></ruby>が<ruby>連休<rp>(</rp><rt>れんきゅう</rt><rp>)</rp></ruby>とあいまって、<ruby>町<rp>(</rp><rt>まち</rt><rp>)</rp></ruby>は<ruby>観光客<rp>(</rp><rt>かんこうきゃく</rt><rp>)</rp></ruby>で<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>いに<ruby>賑<rp>(</rp><rt>にぎ</rt><rp>)</rp></ruby>わった。",
+    "e": "The fine weather, coming on top of the long holiday, filled the town with tourists.",
+    "m": "Сайхан цаг агаар урт амралттай давхацсанаар хот жуулчдаар дүүрч, хөл хөдөлгөөн ихтэй байлаа."
    },
    {
-    "j": "<ruby>今回<rp>(</rp><rt>こんかい</rt><rp>)</rp></ruby>の<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>は、チーム<ruby>全員<rp>(</rp><rt>ぜんいん</rt><rp>)</rp></ruby>の<ruby>努力<rp>(</rp><rt>どりょく</rt><rp>)</rp></ruby>とあいまってもたらされたものだ。",
-    "e": "This success was brought about by the combined effort of the whole team.",
-    "m": "Энэ амжилт нь бүхэл бүтэн багийн хамтын хүчний үр дүн юм."
+    "j": "<ruby>今回<rp>(</rp><rt>こんかい</rt><rp>)</rp></ruby>の<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>は、チーム<ruby>全員<rp>(</rp><rt>ぜんいん</rt><rp>)</rp></ruby>の<ruby>努力<rp>(</rp><rt>どりょく</rt><rp>)</rp></ruby>が<ruby>幸運<rp>(</rp><rt>こううん</rt><rp>)</rp></ruby>とあいまってもたらされたものだ。",
+    "e": "This success came from the whole team's effort combined with good luck.",
+    "m": "Энэ амжилт нь бүх багийн хичээл зүтгэл аз завшаантай хосолсны үр дүн юм."
    }
   ],
   "a": []
@@ -2601,13 +2601,13 @@ const GRAMMAR_INDEX = [
   "t": "advanced",
   "l": 6,
   "j": "N1",
-  "e": "なしに and なくして both mean \"without doing X,\" and are near-interchangeable in written Japanese, with なくして sounding slightly more formal and literary.",
-  "m": "なしに болон なくして хоёулаа \"X хийхгүйгээр\" гэсэн утгатай бөгөөд бичгийн япон хэлэнд бараг сольж хэрэглэгддэг, なくして нь бага зэрэг илүү албан ёсны, утга зохиолын сонстог.",
+  "e": "なしには and なくしては both mean 'without X', and both want what follows to say that without X something cannot or did not happen. なくしては is the more formal, written one. A plain 'without' (visiting without calling ahead) takes なしに, not なくして.",
+  "m": "なしには болон なくしては хоёулаа «X-гүйгээр» гэсэн утгатай бөгөөд араас нь X байхгүй бол ямар нэг зүйл болохгүй, эсвэл болоогүй гэдгийг хэлдэг. なくしては нь илүү албан ёсны, бичгийн хэлбэр. Зүгээр «X-гүйгээр» (урьдчилан мэдэгдэлгүй очих) гэхэд なくして биш, なしに хэрэглэнэ.",
   "v": [
    {
-    "j": "<ruby>事前<rp>(</rp><rt>じぜん</rt><rp>)</rp></ruby>の<ruby>連絡<rp>(</rp><rt>れんらく</rt><rp>)</rp></ruby>なしに、<ruby>訪問<rp>(</rp><rt>ほうもん</rt><rp>)</rp></ruby>するのは<ruby>失礼<rp>(</rp><rt>しつれい</rt><rp>)</rp></ruby>だ。",
-    "e": "It's rude to visit without contacting someone beforehand.",
-    "m": "Урьдчилан мэдэгдэлгүйгээр очих нь эелдэг бус хэрэг."
+    "j": "<ruby>皆<rp>(</rp><rt>みな</rt><rp>)</rp></ruby>さんの<ruby>協力<rp>(</rp><rt>きょうりょく</rt><rp>)</rp></ruby>なしには、この<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>は<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>しなかった。",
+    "e": "Without everyone's cooperation, this plan would never have succeeded.",
+    "m": "Та бүхний тусламжгүйгээр энэ төлөвлөгөө амжилтад хүрэхгүй байсан."
    },
    {
     "j": "この<ruby>地域<rp>(</rp><rt>ちいき</rt><rp>)</rp></ruby>の<ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>は<ruby>観光業<rp>(</rp><rt>かんこうぎょう</rt><rp>)</rp></ruby>なしには<ruby>成<rp>(</rp><rt>な</rt><rp>)</rp></ruby>り<ruby>立<rp>(</rp><rt>た</rt><rp>)</rp></ruby>たない。",
@@ -3240,9 +3240,9 @@ const GRAMMAR_INDEX = [
     "m": "Энэ бүтээгдэхүүний өндөр чанарыг төсөөлөхөд амархан."
    },
    {
-    "j": "<ruby>被害者<rp>(</rp><rt>ひがいしゃ</rt><rp>)</rp></ruby>の<ruby>苦痛<rp>(</rp><rt>くつう</rt><rp>)</rp></ruby>は、<ruby>想像する<rp>(</rp><rt>そうぞうする</rt><rp>)</rp></ruby>にかたくない。",
-    "e": "The victim's suffering is more than one can imagine.",
-    "m": "Хохирогчийн зовлон төсөөлж баршгүй их байна."
+    "j": "この<ruby>惨事<rp>(</rp><rt>さんじ</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにした<ruby>者<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>なら、その<ruby>恐怖<rp>(</rp><rt>きょうふ</rt><rp>)</rp></ruby>は<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>に<ruby>難<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>くないだろう。",
+    "e": "Anyone who witnessed this disaster firsthand could easily imagine the terror of it.",
+    "m": "Энэ гамшгийг өөрийн нүдээр харсан хэн боловч түүний аймшгийг амархан төсөөлж чадна."
    }
   ],
   "a": []
@@ -3598,22 +3598,6 @@ const GRAMMAR_INDEX = [
   "a": []
  },
  {
-  "g": "にしても",
-  "t": "advanced",
-  "l": 14,
-  "j": "N3",
-  "e": "においても and にしても can both mean 'even in terms of X' when adding another point of praise — they're close, standard partners for extending an evaluation to a second dimension.",
-  "m": "においても болон にしても хоёулаа өөр нэг магтаалын санааг нэмэхдээ \"X-ийн хувьд ч гэсэн\" гэсэн утгатай байж болно — эдгээр нь үнэлгээг хоёр дахь хэмжээст өргөжүүлэх ойролцоо, стандарт хос юм.",
-  "v": [
-   {
-    "j": "この<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>の<ruby>製品<rp>(</rp><rt>せいひん</rt><rp>)</rp></ruby>は<ruby>安全性<rp>(</rp><rt>あんぜんせい</rt><rp>)</rp></ruby>のみならず、デザインの<ruby>美<rp>(</rp><rt>うつく</rt><rp>)</rp></ruby>しさにしても<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>く<ruby>評価<rp>(</rp><rt>ひょうか</rt><rp>)</rp></ruby>されている。",
-    "e": "This company's products are highly rated not only for safety but also for design beauty.",
-    "m": "Энэ компанийн бүтээгдэхүүн аюулгүй байдлаараа төдийгүй загварын гоо үзэсгэлэнгээрээ ч өндөр үнэлэгддэг."
-   }
-  ],
-  "a": []
- },
- {
   "g": "ことにより",
   "t": "advanced",
   "l": 16,
@@ -3842,6 +3826,7 @@ const GRAMMAR_INDEX = [
    }
   ],
   "a": [
+   "よう",
    "らしい"
   ]
  },
@@ -4449,13 +4434,13 @@ const GRAMMAR_INDEX = [
   "t": "foundation",
   "l": 3,
   "j": "N4",
-  "e": "食べやすい (easy to eat) and 食べにくくない (not hard to eat) end up describing the same thing from opposite directions, so in a plain statement like this they land on the same meaning.",
-  "m": "食べやすい (идэхэд амархан) болон 食べにくくない (идэхэд хэцүү биш) хоёулаа эсрэг талаас нь ижил зүйлийг тодорхойлдог тул ийм энгийн өгүүлбэрт ижил утгатай болдог.",
+  "e": "飲みやすい says taking it is easy; 飲みにくくない only says nothing makes it hard. The sentence has just removed the one difficulty (the bitterness), so here the two meet; on their own, やすい is the stronger, positive claim. とても is left out because it does not go with a negative like にくくない.",
+  "m": "飲みやすい нь уухад амархан гэдгийг, 飲みにくくない нь зөвхөн уухад саад болох зүйл байхгүй гэдгийг хэлдэг. Өгүүлбэр цорын ганц бэрхшээлийг (гашуун амтыг) үгүйсгэсэн тул энд хоёр утга нийлдэг; дангаараа бол やすい нь илүү хүчтэй, эерэг санаа. とても нь にくくない шиг үгүйсгэлтэй хамт хэрэглэгддэггүй тул энд байхгүй.",
   "v": [
    {
-    "j": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>の<ruby>ラーメンは<rp>(</rp><rt></rt><rp>)</rp></ruby>とても<ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby>べやすいです。",
-    "e": "This shop's ramen is very easy to eat.",
-    "m": "Энэ дэлгүүрийн рамен идэхэд маш амархан."
+    "j": "この<ruby>薬<rp>(</rp><rt>くすり</rt><rp>)</rp></ruby>は<ruby>苦<rp>(</rp><rt>にが</rt><rp>)</rp></ruby>くないので、<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>でも<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>みやすいです。",
+    "e": "This medicine isn't bitter, so even children find it easy to take.",
+    "m": "Энэ эм гашуун биш болохоор хүүхэд ч амархан ууж чадна."
    }
   ],
   "a": []
@@ -4580,17 +4565,45 @@ const GRAMMAR_INDEX = [
   ]
  },
  {
+  "g": "あまりに",
+  "t": "foundation",
+  "l": 3,
+  "j": "N3",
+  "e": "小さすぎて and あまりに小さくて both say it has gone past what works, and the clause after them says what that rules out. すぎる puts the 'too' on the word itself; あまりに puts it in front of the adjective, and needs a result like 履けません after it or it sounds unfinished.",
+  "m": "小さすぎて болон あまりに小さくて хоёулаа хэмжээнээсээ хэтэрснийг, араас нь ирэх хэсэг нь үүнээс болж юу болохгүйг хэлдэг. すぎる нь «хэтэрхий» гэсэн утгыг тухайн үгэндээ, あまりに нь тэмдэг нэрийн өмнө тавьдаг бөгөөд араас нь 履けません шиг үр дүн ирэхгүй бол өгүүлбэр дутуу сонсогддог.",
+  "v": [
+   {
+    "j": "この<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>はあまりに<ruby>小<rp>(</rp><rt>ちい</rt><rp>)</rp></ruby>さくて、<ruby>履<rp>(</rp><rt>は</rt><rp>)</rp></ruby>けません。",
+    "e": "These shoes are too small to wear.",
+    "m": "Энэ гутал хэтэрхий жижиг болохоор өмсөж чадахгүй байна."
+   },
+   {
+    "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>はあまりに<ruby>簡単<rp>(</rp><rt>かんたん</rt><rp>)</rp></ruby>で、<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>に<ruby>怪<rp>(</rp><rt>あや</rt><rp>)</rp></ruby>しいです。",
+    "e": "This problem is too easy, which is exactly what makes it suspicious.",
+    "m": "Энэ бодлого хэтэрхий амархан, яг үүнд нь сэжиг төрж байна."
+   },
+   {
+    "j": "このスープはあまりに<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>くて、<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>めません。",
+    "e": "This soup is too hot to drink.",
+    "m": "Энэ шөл хэтэрхий халуун болохоор ууж чадахгүй байна."
+   }
+  ],
+  "a": [
+   "すぎる"
+  ]
+ },
+ {
   "g": "すぎる",
   "t": "foundation",
   "l": 3,
   "j": "N4",
-  "e": "すぎる marks something as excessive, and とても+adjective can land on nearly the same reading when the degree is clearly over the top, as it is here.",
-  "m": "すぎる нь хэт хэмжээг заадаг бол とても+тэмдэг нэр нь хэмжээ маш тод хэтэрхий байх үед бараг ижил утгад хүрдэг, энэ тохиолдолд яг тэгж байна.",
+  "e": "小さすぎて and あまりに小さくて both say it has gone past what works, and the clause after them says what that rules out. すぎる puts the 'too' on the word itself; あまりに puts it in front of the adjective, and needs a result like 履けません after it or it sounds unfinished.",
+  "m": "小さすぎて болон あまりに小さくて хоёулаа хэмжээнээсээ хэтэрснийг, араас нь ирэх хэсэг нь үүнээс болж юу болохгүйг хэлдэг. すぎる нь «хэтэрхий» гэсэн утгыг тухайн үгэндээ, あまりに нь тэмдэг нэрийн өмнө тавьдаг бөгөөд араас нь 履けません шиг үр дүн ирэхгүй бол өгүүлбэр дутуу сонсогддог.",
   "v": [
    {
-    "j": "この<ruby>荷物<rp>(</rp><rt>にもつ</rt><rp>)</rp></ruby>は<ruby>重<rp>(</rp><rt>おも</rt><rp>)</rp></ruby>すぎます。",
-    "e": "This luggage is too heavy.",
-    "m": "Энэ ачаа хэтэрхий хүнд байна."
+    "j": "この<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>は<ruby>小<rp>(</rp><rt>ちい</rt><rp>)</rp></ruby>さすぎて、<ruby>履<rp>(</rp><rt>は</rt><rp>)</rp></ruby>けません。",
+    "e": "These shoes are too small to wear.",
+    "m": "Энэ гутал хэтэрхий жижиг болохоор өмсөж чадахгүй байна."
    },
    {
     "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>は<ruby>簡単<rp>(</rp><rt>かんたん</rt><rp>)</rp></ruby>すぎて、<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>に<ruby>怪<rp>(</rp><rt>あや</rt><rp>)</rp></ruby>しいです。",
@@ -4598,9 +4611,9 @@ const GRAMMAR_INDEX = [
     "m": "Энэ бодлого хэтэрхий амархан, яг үүнд нь сэжиг төрж байна."
    },
    {
-    "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>には<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しすぎます。",
-    "e": "This problem is too difficult for me.",
-    "m": "Энэ бодлого надад хэтэрхий хэцүү байна."
+    "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>には<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しすぎて、<ruby>解<rp>(</rp><rt>と</rt><rp>)</rp></ruby>けません。",
+    "e": "This problem is too difficult for me to solve.",
+    "m": "Энэ бодлого надад хэтэрхий хэцүү болохоор бодож чадахгүй байна."
    }
   ],
   "a": [
@@ -4660,6 +4673,7 @@ const GRAMMAR_INDEX = [
    }
   ],
   "a": [
+   "そう",
    "みたい",
    "らしい"
   ]
@@ -4872,7 +4886,7 @@ const GRAMMAR_INDEX = [
     "m": "Дараагийн шалгалт хэцүү байх нь гарцаагүй."
    },
    {
-    "j": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>の<ruby>プロジェクトは<rp>(</rp><rt></rt><rp>)</rp></ruby><ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きく<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わるに<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>いありません。",
+    "j": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>のプロジェクトは<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きく<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わるに<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>いありません。",
     "e": "The next project is bound to change significantly.",
     "m": "Дараагийн төсөл ихээхэн өөрчлөгдөх нь гарцаагүй."
    }
@@ -4900,7 +4914,7 @@ const GRAMMAR_INDEX = [
     "m": "Дараагийн шалгалт хэцүү байх нь гарцаагүй."
    },
    {
-    "j": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>の<ruby>プロジェクトは<rp>(</rp><rt></rt><rp>)</rp></ruby><ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きく<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わるはずです。",
+    "j": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>のプロジェクトは<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きく<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わるはずです。",
     "e": "The next project is bound to change significantly.",
     "m": "Дараагийн төсөл ихээхэн өөрчлөгдөх нь гарцаагүй."
    }
@@ -4963,29 +4977,6 @@ const GRAMMAR_INDEX = [
   ],
   "a": [
    "づらい"
-  ]
- },
- {
-  "g": "あまりに",
-  "t": "foundation",
-  "l": 4,
-  "j": "N3",
-  "e": "すぎる and あまりに…で both say something has gone past a limit — あまりに puts the emphasis up front, before the adjective, and leads naturally into a result like this one.",
-  "m": "すぎる болон あまりに…で хоёулаа ямар нэг зүйл хэмжээнээсээ хэтэрснийг илэрхийлдэг — あまりに нь онцлолыг тэмдэг нэрийн өмнө тавьдаг бөгөөд ийм үр дагаврын өгүүлбэр рүү байгалиар шилждэг.",
-  "v": [
-   {
-    "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>はあまりに<ruby>簡単<rp>(</rp><rt>かんたん</rt><rp>)</rp></ruby>で、<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>に<ruby>怪<rp>(</rp><rt>あや</rt><rp>)</rp></ruby>しいです。",
-    "e": "This problem is too easy, which is exactly what makes it suspicious.",
-    "m": "Энэ бодлого хэтэрхий амархан, яг үүнд нь сэжиг төрж байна."
-   },
-   {
-    "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>はあまりに<ruby>複雑<rp>(</rp><rt>ふくざつ</rt><rp>)</rp></ruby>で、<ruby>誰<rp>(</rp><rt>だれ</rt><rp>)</rp></ruby>も<ruby>説明<rp>(</rp><rt>せつめい</rt><rp>)</rp></ruby>できません。",
-    "e": "This problem is too complicated for anyone to explain.",
-    "m": "Энэ асуудал хэтэрхий төвөгтэй тул хэн ч тайлбарлаж чадахгүй."
-   }
-  ],
-  "a": [
-   "すぎる"
   ]
  },
  {
@@ -5464,7 +5455,7 @@ const GRAMMAR_INDEX = [
   "m": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд хямд үнэтэй ч гэсэн гайхмаар сайн байгаа тохиолдолд аль холбогч ч ижилхэн уншигдана.",
   "v": [
    {
-    "j": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>いにしては、とても<ruby>おいしいです<rp>(</rp><rt></rt><rp>)</rp></ruby>。",
+    "j": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>いにしては、とてもおいしいです。",
     "e": "For how cheap it is, this shop is very delicious.",
     "m": "Энэ дэлгүүр хямд атлаа маш амттай."
    },
@@ -5492,7 +5483,7 @@ const GRAMMAR_INDEX = [
   "m": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд хямд үнэтэй ч гэсэн гайхмаар сайн байгаа тохиолдолд аль холбогч ч ижилхэн уншигдана.",
   "v": [
    {
-    "j": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>いわりに、とても<ruby>おいしいです<rp>(</rp><rt></rt><rp>)</rp></ruby>。",
+    "j": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>いわりに、とてもおいしいです。",
     "e": "For how cheap it is, this shop is very delicious.",
     "m": "Энэ дэлгүүр хямд атлаа маш амттай."
    },
@@ -5582,7 +5573,7 @@ const GRAMMAR_INDEX = [
     "m": "Энэ дэлгүүрт ажилладаг учраас би үйлчлүүлэгчидтэй анхааралтай харьцахыг хүсдэг."
    },
    {
-    "j": "この<ruby>チームに<rp>(</rp><rt></rt><rp>)</rp></ruby><ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>った<ruby>以上<rp>(</rp><rt>いじょう</rt><rp>)</rp></ruby>、<ruby>最後<rp>(</rp><rt>さいご</rt><rp>)</rp></ruby>まで<ruby>頑張<rp>(</rp><rt>がんば</rt><rp>)</rp></ruby>りたい。",
+    "j": "このチームに<ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>った<ruby>以上<rp>(</rp><rt>いじょう</rt><rp>)</rp></ruby>、<ruby>最後<rp>(</rp><rt>さいご</rt><rp>)</rp></ruby>まで<ruby>頑張<rp>(</rp><rt>がんば</rt><rp>)</rp></ruby>りたい。",
     "e": "Since I've joined this team, I want to give it my all until the end.",
     "m": "Энэ багт нэгдсэн учраас эцсээ хүртэл бүх хүчээ дайчлахыг хүсдэг."
    }

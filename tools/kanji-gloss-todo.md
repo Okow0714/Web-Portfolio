@@ -11,14 +11,14 @@ To confirm one, delete its `, "draft": true` in `tools/kanji-gloss-manual.json`.
 one, change its `mn` and delete the flag in the same edit. Re-run the build either way; the
 count it prints is the progress bar.
 
-Ordered by how many of the dictionary's 3145 kanji-bearing entries each character appears
+Ordered by how many of the dictionary's 3147 kanji-bearing entries each character appears
 in, so the top of the list is what gets read most.
 
 | kanji | entries | drafted gloss | English | on | kun |
 |---|---|---|---|---|---|
 | [出](https://jisho.org/search/%E5%87%BA%23kanji) | 34 | **гарах** | exit, leave, go out, come out | シュツ スイ | で.る -で だ.す -だ.す |
+| [大](https://jisho.org/search/%E5%A4%A7%23kanji) | 34 | **том** | large, big | ダイ タイ | おお- おお.きい -おお.いに |
 | [日](https://jisho.org/search/%E6%97%A5%23kanji) | 34 | **өдөр; нар** | day, sun, Japan, counter for days | ニチ ジツ | ひ -び -か |
-| [大](https://jisho.org/search/%E5%A4%A7%23kanji) | 33 | **том** | large, big | ダイ タイ | おお- おお.きい -おお.いに |
 | [学](https://jisho.org/search/%E5%AD%A6%23kanji) | 30 | **сурах** | study, learning, science | ガク | まな.ぶ |
 | [生](https://jisho.org/search/%E7%94%9F%23kanji) | 28 | **амьдрал; төрөх; түүхий** | life, genuine, birth | セイ ショウ | い.きる い.かす い.ける う.まれる |
 | [入](https://jisho.org/search/%E5%85%A5%23kanji) | 22 | **орох** | enter, insert | ニュウ ジュ | い.る -い.る -い.り い.れる |
@@ -31,7 +31,7 @@ in, so the top of the list is what gets read most.
 | [産](https://jisho.org/search/%E7%94%A3%23kanji) | 17 | **төрүүлэх** | products, bear, give birth, yield | サン | う.む う.まれる うぶ- む.す |
 | [見](https://jisho.org/search/%E8%A6%8B%23kanji) | 16 | **харах** | see, hopes, chances, idea | ケン | み.る み.える み.せる |
 | [重](https://jisho.org/search/%E9%87%8D%23kanji) | 16 | **хүнд** | heavy, important, esteem, respect | ジュウ チョウ | え おも.い おも.り おも.なう |
-| [明](https://jisho.org/search/%E6%98%8E%23kanji) | 15 | **гэгээн** | bright, light | メイ ミョウ ミン | あ.かり あか.るい あか.るむ あか.らむ |
+| [明](https://jisho.org/search/%E6%98%8E%23kanji) | 16 | **гэгээн** | bright, light | メイ ミョウ ミン | あ.かり あか.るい あか.るむ あか.らむ |
 | [言](https://jisho.org/search/%E8%A8%80%23kanji) | 15 | **хэлэх** | say, word | ゲン ゴン | い.う こと |
 | [通](https://jisho.org/search/%E9%80%9A%23kanji) | 15 | **нэвтрэх** | traffic, pass through, avenue, commute | ツウ ツ | とお.る とお.り -とお.り -どお.り |
 | [金](https://jisho.org/search/%E9%87%91%23kanji) | 15 | **алт** | gold | キン コン ゴン | かね かな- -がね |
@@ -58,8 +58,8 @@ in, so the top of the list is what gets read most.
 | [感](https://jisho.org/search/%E6%84%9F%23kanji) | 10 | **мэдрэмж** | emotion, feeling, sensation | カン | - |
 | [教](https://jisho.org/search/%E6%95%99%23kanji) | 10 | **заах** | teach, faith, doctrine | キョウ | おし.える おそ.わる |
 | [電](https://jisho.org/search/%E9%9B%BB%23kanji) | 10 | **цахилгаан** | electricity | デン | - |
-| [高](https://jisho.org/search/%E9%AB%98%23kanji) | 10 | **өндөр** | tall, high, expensive | コウ | たか.い たか -だか たか.まる |
 | [性](https://jisho.org/search/%E6%80%A7%23kanji) | 10 | **шинж чанар; хүйс** | sex, gender, nature | セイ ショウ | さが |
+| [高](https://jisho.org/search/%E9%AB%98%23kanji) | 9 | **өндөр** | tall, high, expensive | コウ | たか.い たか -だか たか.まる |
 | [公](https://jisho.org/search/%E5%85%AC%23kanji) | 9 | **нийтийн** | public, prince, official, governmental | コウ ク | おおやけ |
 | [意](https://jisho.org/search/%E6%84%8F%23kanji) | 9 | **санаа** | idea, mind, heart, taste | イ | - |
 | [細](https://jisho.org/search/%E7%B4%B0%23kanji) | 9 | **нарийн** | dainty, get thin, taper, slender | サイ | ほそ.い ほそ.る こま.か こま.かい |
@@ -71,7 +71,6 @@ in, so the top of the list is what gets read most.
 | [売](https://jisho.org/search/%E5%A3%B2%23kanji) | 8 | **худалдах** | sell | バイ | う.る う.れる |
 | [始](https://jisho.org/search/%E5%A7%8B%23kanji) | 8 | **эхлэх** | commence, begin | シ | はじ.める -はじ.める はじ.まる |
 | [度](https://jisho.org/search/%E5%BA%A6%23kanji) | 8 | **хэм** | degrees, occurrence, time, counter for occurrences | ド ト タク | たび -た.い |
-| [強](https://jisho.org/search/%E5%BC%B7%23kanji) | 8 | **хүчтэй** | strong | キョウ ゴウ | つよ.い つよ.まる つよ.める し.いる |
 | [打](https://jisho.org/search/%E6%89%93%23kanji) | 8 | **цохих** | strike, hit, knock, pound | ダ ダース | う.つ う.ち- ぶ.つ |
 | [無](https://jisho.org/search/%E7%84%A1%23kanji) | 8 | **үгүй** | nothingness, none, ain't, nothing | ム ブ | な.い |
 | [画](https://jisho.org/search/%E7%94%BB%23kanji) | 8 | **зураг** | brush-stroke, picture | ガ カク エ カイ | えが.く かく.する かぎ.る はかりごと |
@@ -80,6 +79,9 @@ in, so the top of the list is what gets read most.
 | [覚](https://jisho.org/search/%E8%A6%9A%23kanji) | 8 | **санах** | memorize, learn, remember, awake | カク | おぼ.える さ.ます さ.める さと.る |
 | [込](https://jisho.org/search/%E8%BE%BC%23kanji) | 8 | **багтах** | crowded, mixture, in bulk, included | - | -こ.む こ.む こ.み -こ.み |
 | [近](https://jisho.org/search/%E8%BF%91%23kanji) | 8 | **ойр** | near, early, akin, tantamount | キン コン | ちか.い |
+| [苦](https://jisho.org/search/%E8%8B%A6%23kanji) | 8 | **зовлон** | suffering, trial, worry, hardship | ク | くる.しい -ぐる.しい くる.しむ くる.しめる |
+| [空](https://jisho.org/search/%E7%A9%BA%23kanji) | 8 | **тэнгэр; хоосон** | empty, sky, void, vacant | クウ | そら あ.く あ.き あ.ける |
+| [強](https://jisho.org/search/%E5%BC%B7%23kanji) | 7 | **хүчтэй** | strong | キョウ ゴウ | つよ.い つよ.まる つよ.める し.いる |
 | [住](https://jisho.org/search/%E4%BD%8F%23kanji) | 7 | **амьдрах** | dwell, reside, live, inhabit | ジュウ ヂュウ チュウ | す.む す.まう -ず.まい |
 | [使](https://jisho.org/search/%E4%BD%BF%23kanji) | 7 | **хэрэглэх** | use, send on a mission, order, messenger | シ | つか.う つか.い -つか.い -づか.い |
 | [員](https://jisho.org/search/%E5%93%A1%23kanji) | 7 | **гишүүн** | employee, member, number, the one in charge | イン | - |
@@ -90,14 +92,13 @@ in, so the top of the list is what gets read most.
 | [残](https://jisho.org/search/%E6%AE%8B%23kanji) | 7 | **үлдэх** | remainder, leftover, balance | ザン サン | のこ.る のこ.す そこな.う のこ.り |
 | [流](https://jisho.org/search/%E6%B5%81%23kanji) | 7 | **урсах** | current, a sink, flow, forfeit | リュウ ル | なが.れる なが.れ なが.す -なが.す |
 | [素](https://jisho.org/search/%E7%B4%A0%23kanji) | 7 | **энгийн** | elementary, principle, naked, uncovered | ソ ス | もと |
-| [苦](https://jisho.org/search/%E8%8B%A6%23kanji) | 7 | **зовлон** | suffering, trial, worry, hardship | ク | くる.しい -ぐる.しい くる.しむ くる.しめる |
 | [試](https://jisho.org/search/%E8%A9%A6%23kanji) | 7 | **туршиж үзэх** | test, try, attempt, experiment | シ | こころ.みる ため.す |
 | [返](https://jisho.org/search/%E8%BF%94%23kanji) | 7 | **буцаах** | return, answer, fade, repay | ヘン | かえ.す -かえ.す かえ.る -かえ.る |
 | [連](https://jisho.org/search/%E9%80%A3%23kanji) | 7 | **дагуулах** | take along, lead, join, connect | レン | つら.なる つら.ねる つ.れる -づ.れ |
 | [選](https://jisho.org/search/%E9%81%B8%23kanji) | 7 | **сонгох** | elect, select, choose, prefer | セン | えら.ぶ え.る よ.る |
 | [飛](https://jisho.org/search/%E9%A3%9B%23kanji) | 7 | **нисэх** | fly, skip (pages), scatter | ヒ | と.ぶ と.ばす -と.ばす |
+| [悪](https://jisho.org/search/%E6%82%AA%23kanji) | 7 | **муу** | bad, vice, rascal, false | アク オ | わる.い わる- あ.し にく.い |
 | [相](https://jisho.org/search/%E7%9B%B8%23kanji) | 7 | **харилцан; дүр төрх** | inter-, mutual, together, each other | ソウ ショウ | あい- |
-| [空](https://jisho.org/search/%E7%A9%BA%23kanji) | 7 | **тэнгэр; хоосон** | empty, sky, void, vacant | クウ | そら あ.く あ.き あ.ける |
 | [雑](https://jisho.org/search/%E9%9B%91%23kanji) | 7 | **холимог, янз бүр** | miscellaneous | ザツ ゾウ | まじ.える まじ.る |
 | [不](https://jisho.org/search/%E4%B8%8D%23kanji) | 6 | **эс** | negative, non-, bad, ugly | フ ブ | - |
 | [与](https://jisho.org/search/%E4%B8%8E%23kanji) | 6 | **өгөх** | bestow, participate in, give, award | ヨ | あた.える あずか.る くみ.する ともに |
@@ -111,7 +112,6 @@ in, so the top of the list is what gets read most.
 | [就](https://jisho.org/search/%E5%B0%B1%23kanji) | 6 | **ажилд орох** | concerning, settle, take position, depart | シュウ ジュ | つ.く つ.ける |
 | [待](https://jisho.org/search/%E5%BE%85%23kanji) | 6 | **хүлээх** | wait, depend on | タイ | ま.つ -ま.ち |
 | [得](https://jisho.org/search/%E5%BE%97%23kanji) | 6 | **олох** | gain, get, find, earn | トク | え.る う.る |
-| [悪](https://jisho.org/search/%E6%82%AA%23kanji) | 6 | **муу** | bad, vice, rascal, false | アク オ | わる.い わる- あ.し にく.い |
 | [承](https://jisho.org/search/%E6%89%BF%23kanji) | 6 | **зөвшөөрөн хүлээх** | acquiesce, hear, listen to, be informed | ショウ ジョウ | うけたまわ.る う.ける |
 | [接](https://jisho.org/search/%E6%8E%A5%23kanji) | 6 | **залгах** | touch, contact, adjoin, piece together | セツ ショウ | つ.ぐ |
 | [最](https://jisho.org/search/%E6%9C%80%23kanji) | 6 | **хамгийн** | utmost, most, extreme | サイ シュ | もっと.も つま |
@@ -159,7 +159,6 @@ in, so the top of the list is what gets read most.
 | [汚](https://jisho.org/search/%E6%B1%9A%23kanji) | 5 | **бохир** | dirty, pollute, disgrace, rape | オ | けが.す けが.れる けが.らわしい よご.す |
 | [法](https://jisho.org/search/%E6%B3%95%23kanji) | 5 | **хууль** | method, law, rule, principle | ホウ ハッ ホッ フラン | のり |
 | [混](https://jisho.org/search/%E6%B7%B7%23kanji) | 5 | **холих** | mix, blend, confuse | コン | ま.じる -ま.じり ま.ざる ま.ぜる |
-| [減](https://jisho.org/search/%E6%B8%9B%23kanji) | 5 | **буурах** | dwindle, decrease, reduce, decline | ゲン | へ.る へ.らす |
 | [準](https://jisho.org/search/%E6%BA%96%23kanji) | 5 | **жишиг** | semi-, correspond to, proportionate to, conform | ジュン | じゅん.じる じゅん.ずる なぞら.える のり |
 | [番](https://jisho.org/search/%E7%95%AA%23kanji) | 5 | **ээлж** | turn, number in a series | バン | つが.い |
 | [知](https://jisho.org/search/%E7%9F%A5%23kanji) | 5 | **мэдэх** | know, wisdom | チ | し.る し.らせる |
@@ -177,6 +176,7 @@ in, so the top of the list is what gets read most.
 | [本](https://jisho.org/search/%E6%9C%AC%23kanji) | 5 | **ном; үндэс, гол** | book, present, main, origin | ホン | もと |
 | [熱](https://jisho.org/search/%E7%86%B1%23kanji) | 5 | **халуун; халуурал** | heat, temperature, fever, mania | ネツ | あつ.い |
 | [晩](https://jisho.org/search/%E6%99%A9%23kanji) | 5 | **орой** | nightfall, night | バン | - |
+| [減](https://jisho.org/search/%E6%B8%9B%23kanji) | 4 | **буурах** | dwindle, decrease, reduce, decline | ゲン | へ.る へ.らす |
 | [乳](https://jisho.org/search/%E4%B9%B3%23kanji) | 4 | **сүү** | milk, breasts | ニュウ | ちち ち |
 | [以](https://jisho.org/search/%E4%BB%A5%23kanji) | 4 | **ашиглан** | by means of, because, in view of, compared with | イ | もっ.て |
 | [仰](https://jisho.org/search/%E4%BB%B0%23kanji) | 4 | **дээш харах** | face-up, look up, depend, seek | ギョウ コウ | あお.ぐ おお.せ お.っしゃる おっしゃ.る |
@@ -432,6 +432,7 @@ in, so the top of the list is what gets read most.
 | [願](https://jisho.org/search/%E9%A1%98%23kanji) | 2 | **хүсэлт** | petition, request, vow, wish | ガン | ねが.う -ねがい |
 | [鳴](https://jisho.org/search/%E9%B3%B4%23kanji) | 2 | **дуугарах** | chirp, cry, bark, sound | メイ | な.く な.る な.らす |
 | [黄](https://jisho.org/search/%E9%BB%84%23kanji) | 2 | **шар** | yellow | コウ オウ | き こ- |
+| [犯](https://jisho.org/search/%E7%8A%AF%23kanji) | 2 | **гэмт хэрэг** | crime, sin, offense | ハン ボン | おか.す |
 | [蜂](https://jisho.org/search/%E8%9C%82%23kanji) | 2 | **зөгий** | bee, wasp, hornet | ホウ | はち |
 | [久](https://jisho.org/search/%E4%B9%85%23kanji) | 1 | **удаан хугацаа** | long time, old story | キュウ ク | ひさ.しい |
 | [乏](https://jisho.org/search/%E4%B9%8F%23kanji) | 1 | **хомс** | destitution, scarce, limited | ボウ | とぼ.しい とも.しい |
@@ -556,7 +557,6 @@ in, so the top of the list is what gets read most.
 | [煉](https://jisho.org/search/%E7%85%89%23kanji) | 1 | **цэвэршүүлэх** | refine metals, kneading over fire | レン | ね.る |
 | [熟](https://jisho.org/search/%E7%86%9F%23kanji) | 1 | **боловсрох** | mellow, ripen, mature, acquire skill | ジュク | う.れる |
 | [爬](https://jisho.org/search/%E7%88%AC%23kanji) | 1 | **мөлхөх** | scratch, crawl | ハ | か.く は.う |
-| [犯](https://jisho.org/search/%E7%8A%AF%23kanji) | 1 | **гэмт хэрэг** | crime, sin, offense | ハン ボン | おか.す |
 | [狐](https://jisho.org/search/%E7%8B%90%23kanji) | 1 | **үнэг** | fox | コ | きつね |
 | [獄](https://jisho.org/search/%E7%8D%84%23kanji) | 1 | **шорон** | prison, jail | ゴク | - |
 | [率](https://jisho.org/search/%E7%8E%87%23kanji) | 1 | **хувь хэмжээ** | ratio, rate, proportion, % | ソツ リツ シュツ | ひき.いる |

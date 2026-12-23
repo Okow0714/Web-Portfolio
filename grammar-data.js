@@ -467,16 +467,16 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "つもりだ болон 予定だ хоёулаа төлөвлөгөөг илэрхийлдэг — 予定だ нь хуваарьт аль хэдийн тогтоогдсон зүйлд арай илүү дөхдөг бол つもりだ нь илүү хувийн зорилго юм."
                 },
                 {
-                    "prefix": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>の<ruby>ラーメンは<rp>(</rp><rt></rt><rp>)</rp></ruby>とても",
-                    "old": "<ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby>べやすいです",
-                    "new": "<ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby>べにくくないです",
+                    "prefix": "この<ruby>薬<rp>(</rp><rt>くすり</rt><rp>)</rp></ruby>は<ruby>苦<rp>(</rp><rt>にが</rt><rp>)</rp></ruby>くないので、<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>でも",
+                    "old": "<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>みやすいです",
+                    "new": "<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>みにくくないです",
                     "suffix": "。",
-                    "translation": "This shop's ramen is very easy to eat.",
-                    "explanation": "食べやすい (easy to eat) and 食べにくくない (not hard to eat) end up describing the same thing from opposite directions, so in a plain statement like this they land on the same meaning.",
+                    "translation": "This medicine isn't bitter, so even children find it easy to take.",
+                    "explanation": "飲みやすい says taking it is easy; 飲みにくくない only says nothing makes it hard. The sentence has just removed the one difficulty (the bitterness), so here the two meet; on their own, やすい is the stronger, positive claim. とても is left out because it does not go with a negative like にくくない.",
                     "oldCore": "やすい",
                     "newCore": "にくくない",
-                    "translationMn": "Энэ дэлгүүрийн рамен идэхэд маш амархан.",
-                    "explanationMn": "食べやすい (идэхэд амархан) болон 食べにくくない (идэхэд хэцүү биш) хоёулаа эсрэг талаас нь ижил зүйлийг тодорхойлдог тул ийм энгийн өгүүлбэрт ижил утгатай болдог."
+                    "translationMn": "Энэ эм гашуун биш болохоор хүүхэд ч амархан ууж чадна.",
+                    "explanationMn": "飲みやすい нь уухад амархан гэдгийг, 飲みにくくない нь зөвхөн уухад саад болох зүйл байхгүй гэдгийг хэлдэг. Өгүүлбэр цорын ганц бэрхшээлийг (гашуун амтыг) үгүйсгэсэн тул энд хоёр утга нийлдэг; дангаараа бол やすい нь илүү хүчтэй, эерэг санаа. とても нь にくくない шиг үгүйсгэлтэй хамт хэрэглэгддэггүй тул энд байхгүй."
                 },
                 {
                     "prefix": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>で<ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby>い",
@@ -527,16 +527,16 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "てしまう болон түүний ярианы товчилсон хэлбэр ちゃう хоёулаа дууссан үйлдэлд харамсах өнгө нэмдэг — ちゃう нь хүмүүсийн жинхэнэ ярианд хэрэглэдэг энгийн хэллэг юм."
                 },
                 {
-                    "prefix": "この<ruby>荷物<rp>(</rp><rt>にもつ</rt><rp>)</rp></ruby>は",
-                    "old": "<ruby>重<rp>(</rp><rt>おも</rt><rp>)</rp></ruby>すぎます",
-                    "new": "とても<ruby>重<rp>(</rp><rt>おも</rt><rp>)</rp></ruby>いです",
-                    "suffix": "。",
-                    "translation": "This luggage is too heavy.",
-                    "explanation": "すぎる marks something as excessive, and とても+adjective can land on nearly the same reading when the degree is clearly over the top, as it is here.",
+                    "prefix": "この<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>は",
+                    "old": "<ruby>小<rp>(</rp><rt>ちい</rt><rp>)</rp></ruby>さすぎて",
+                    "new": "あまりに<ruby>小<rp>(</rp><rt>ちい</rt><rp>)</rp></ruby>さくて",
+                    "suffix": "、<ruby>履<rp>(</rp><rt>は</rt><rp>)</rp></ruby>けません。",
+                    "translation": "These shoes are too small to wear.",
+                    "explanation": "小さすぎて and あまりに小さくて both say it has gone past what works, and the clause after them says what that rules out. すぎる puts the 'too' on the word itself; あまりに puts it in front of the adjective, and needs a result like 履けません after it or it sounds unfinished.",
                     "oldCore": "すぎる",
-                    "newCore": null,
-                    "translationMn": "Энэ ачаа хэтэрхий хүнд байна.",
-                    "explanationMn": "すぎる нь хэт хэмжээг заадаг бол とても+тэмдэг нэр нь хэмжээ маш тод хэтэрхий байх үед бараг ижил утгад хүрдэг, энэ тохиолдолд яг тэгж байна."
+                    "newCore": "あまりに",
+                    "translationMn": "Энэ гутал хэтэрхий жижиг болохоор өмсөж чадахгүй байна.",
+                    "explanationMn": "小さすぎて болон あまりに小さくて хоёулаа хэмжээнээсээ хэтэрснийг, араас нь ирэх хэсэг нь үүнээс болж юу болохгүйг хэлдэг. すぎる нь «хэтэрхий» гэсэн утгыг тухайн үгэндээ, あまりに нь тэмдэг нэрийн өмнө тавьдаг бөгөөд араас нь 履けません шиг үр дүн ирэхгүй бол өгүүлбэр дутуу сонсогддог."
                 },
                 {
                     "prefix": "<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>っている",
@@ -652,15 +652,15 @@ const GRAMMAR_LEVELS = {
                     "newCore": "ないうちは"
                 },
                 {
-                    "prefix": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は",
-                    "old": "たかいだけです",
-                    "new": "たかいだけであって、おいしくないです",
-                    "suffix": "。",
-                    "translation": "This restaurant is just expensive — nothing more.",
-                    "explanation": "だけ (just/only) and だけであって both narrow a statement down to a single fact — だけであって just adds a formal-sounding clause connector on top of the same 'only' meaning.",
+                    "prefix": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>値段<rp>(</rp><rt>ねだん</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>い",
+                    "old": "だけで",
+                    "new": "だけであって",
+                    "suffix": "、おいしいわけではありません。",
+                    "translation": "This restaurant is merely expensive; that doesn't make it good.",
+                    "explanation": "Both say the only thing true of the place is its price, and the clause after them denies the rest. だけで simply links on; だけであって is the more formal way of setting 'only X' against 'not Y', which is what であって is for.",
                     "oldCore": null,
-                    "translationMn": "Энэ ресторан зүгээр л үнэтэй, өөр юу ч биш.",
-                    "explanationMn": "だけ (зөвхөн) болон だけであって хоёулаа мэдэгдлийг нэг баримт дээр төвлөрүүлдэг — だけであって нь ижил \"зөвхөн\"-гийн утга дээр албан ёсны сонстох холбогч нэмдэг.",
+                    "translationMn": "Энэ ресторан зүгээр л үнэтэй болохоос амттай гэсэн үг биш.",
+                    "explanationMn": "Хоёулаа энэ газрын тухай үнэн зүйл зөвхөн үнэ нь гэдгийг хэлээд, араас нь бусдыг үгүйсгэдэг. だけで нь энгийн холбогч; だけであって нь «зөвхөн X, Y биш» гэж эсрэгцүүлэх илүү албан ёсны хэлбэр бөгөөд であって яг үүнд зориулагдсан.",
                     "newCore": "であって"
                 },
                 {
@@ -731,15 +731,15 @@ const GRAMMAR_LEVELS = {
                 },
                 {
                     "prefix": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>には",
-                    "old": "<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しすぎます",
-                    "new": "とても<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しいです",
-                    "suffix": "。",
-                    "translation": "This problem is too difficult for me.",
-                    "explanation": "すぎる marks something as over the top, and とても+adjective can read the same way once the degree is already clearly excessive, as 'too difficult for me' implies.",
+                    "old": "<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しすぎて",
+                    "new": "とても<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しくて",
+                    "suffix": "、<ruby>解<rp>(</rp><rt>と</rt><rp>)</rp></ruby>けません。",
+                    "translation": "This problem is too difficult for me to solve.",
+                    "explanation": "難しすぎて says it is past what works; とても難しくて only says 'very', and here the result 解けません supplies the 'too'. Without that result the two are different claims: 難しすぎます is 'too', とても難しいです only 'very'.",
                     "oldCore": "すぎる",
                     "newCore": null,
-                    "translationMn": "Энэ бодлого надад хэтэрхий хэцүү байна.",
-                    "explanationMn": "すぎる нь хэтэрхий их хэмжээг заадаг бол とても+тэмдэг нэр нь хэмжээ аль хэдийн тодорхой хэтэрсэн үед ижил утгатай уншигдана, \"надад хэтэрхий хэцүү\" гэдэг шиг."
+                    "translationMn": "Энэ бодлого надад хэтэрхий хэцүү болохоор бодож чадахгүй байна.",
+                    "explanationMn": "難しすぎて нь хэмжээнээсээ хэтэрснийг хэлдэг; とても難しくて нь зөвхөн «маш» гэсэн утгатай бөгөөд энд «хэтэрхий» гэсэн санааг араас нь ирэх 解けません өгч байна. Тэр үр дүнгүйгээр хоёр өөр утгатай: 難しすぎます «хэтэрхий», とても難しいです зүгээр «маш»."
                 },
                 {
                     "prefix": "<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>を<ruby>辞<rp>(</rp><rt>や</rt><rp>)</rp></ruby>める",
@@ -778,7 +778,7 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "てみる нь энгийн мэдэгдэл дээр \"X-ийг оролдож үзэх\" гэсэн нюансыг нэмдэг — үүнийг хассан ч бараг ижил энгийн үйлдэл хэвээр үлддэг, зөвхөн туршин үзэх мэдрэмжгүй."
                 },
                 {
-                    "prefix": "この<ruby>ケーキは<rp>(</rp><rt></rt><rp>)</rp></ruby>とても",
+                    "prefix": "このケーキはとても",
                     "old": "<ruby>甘<rp>(</rp><rt>あま</rt><rp>)</rp></ruby>すぎます",
                     "new": "<ruby>甘<rp>(</rp><rt>あま</rt><rp>)</rp></ruby>ったるいです",
                     "suffix": "。",
@@ -892,16 +892,16 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "まま болон 状態で хоёулаа дараагийн үйлдэл рүү дамжсан өөрчлөгдөөгүй байдлыг заадаг — 状態で нь まま-ийн дүрмээс дангаараа биш \"байдал\" гэдгийг шууд хэлдэг."
                 },
                 {
-                    "prefix": "この<ruby>スープは<rp>(</rp><rt></rt><rp>)</rp></ruby>",
-                    "old": "<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>すぎます",
-                    "new": "とても<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>いです",
-                    "suffix": "。",
-                    "translation": "This soup is too hot.",
-                    "explanation": "すぎる marks something as excessive, and とても+adjective reads the same way once the degree described is already clearly over the top.",
+                    "prefix": "このスープは",
+                    "old": "<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>すぎて",
+                    "new": "あまりに<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>くて",
+                    "suffix": "、<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>めません。",
+                    "translation": "This soup is too hot to drink.",
+                    "explanation": "熱すぎて and あまりに熱くて both say it has gone past what works, and the clause after them says what that rules out. すぎる puts the 'too' on the word itself; あまりに puts it in front of the adjective, and needs a result like 飲めません after it or it sounds unfinished.",
                     "oldCore": "すぎる",
-                    "newCore": null,
-                    "translationMn": "Энэ шөл хэтэрхий халуун байна.",
-                    "explanationMn": "すぎる нь хэт хэмжээг заадаг бол とても+тэмдэг нэр нь тодорхойлсон хэмжээ аль хэдийн тод хэтэрсэн үед ижил утгатай уншигдана."
+                    "newCore": "あまりに",
+                    "translationMn": "Энэ шөл хэтэрхий халуун болохоор ууж чадахгүй байна.",
+                    "explanationMn": "熱すぎて болон あまりに熱くて хоёулаа хэмжээнээсээ хэтэрснийг, араас нь ирэх хэсэг нь үүнээс болж юу болохгүйг хэлдэг. すぎる нь «хэтэрхий» гэсэн утгыг тухайн үгэндээ, あまりに нь тэмдэг нэрийн өмнө тавьдаг бөгөөд араас нь 飲めません шиг үр дүн ирэхгүй бол өгүүлбэр дутуу сонсогддог."
                 },
                 {
                     "prefix": "<ruby>財布<rp>(</rp><rt>さいふ</rt><rp>)</rp></ruby>を",
@@ -1083,7 +1083,7 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "ので болон せいで хоёулаа шалтгааныг заадаг — せいで нь тухайн шалтгааныг хүсээгүй зүйлд буруутгах нэмэлт утга оруулдаг бөгөөд энэ нь өвдөж ажилдаа ирээгүйтэй сайн тохирдог."
                 },
                 {
-                    "prefix": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>の<ruby>プロジェクトは<rp>(</rp><rt></rt><rp>)</rp></ruby><ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きく<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わる",
+                    "prefix": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>のプロジェクトは<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きく<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わる",
                     "old": "はずです",
                     "new": "に<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>いありません",
                     "suffix": "。",
@@ -1143,15 +1143,15 @@ const GRAMMAR_LEVELS = {
                 },
                 {
                     "prefix": "この<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>は<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>には",
-                    "old": "むずかしすぎます",
-                    "new": "とてもむずかしいです",
-                    "suffix": "。",
-                    "translation": "This book is too difficult for children.",
-                    "explanation": "すぎる marks something as excessive, and とても+adjective reads the same way once the degree described is already clearly over the top.",
+                    "old": "<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しすぎて",
+                    "new": "とても<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しくて",
+                    "suffix": "、<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>めません。",
+                    "translation": "This book is too difficult for children to read.",
+                    "explanation": "難しすぎて says it is past what works; とても難しくて only says 'very', and here the result 読めません supplies the 'too'. Without that result the two are different claims: 難しすぎます is 'too', とても難しいです only 'very'.",
                     "oldCore": "すぎる",
                     "newCore": null,
-                    "translationMn": "Энэ ном хүүхдүүдэд хэтэрхий хэцүү байна.",
-                    "explanationMn": "すぎる нь хэт хэмжээг заадаг бол とても+тэмдэг нэр нь тодорхойлсон хэмжээ аль хэдийн тод хэтэрсэн үед ижил утгатай уншигдана."
+                    "translationMn": "Энэ ном хүүхдүүдэд уншихад хэтэрхий хэцүү байна.",
+                    "explanationMn": "難しすぎて нь хэмжээнээсээ хэтэрснийг хэлдэг; とても難しくて нь зөвхөн «маш» гэсэн утгатай бөгөөд энд «хэтэрхий» гэсэн санааг араас нь ирэх 読めません өгч байна. Тэр үр дүнгүйгээр хоёр өөр утгатай: 難しすぎます «хэтэрхий», とても難しいです зүгээр «маш»."
                 },
                 {
                     "prefix": "<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>、<ruby>駅<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>に<ruby>着<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>いた",
@@ -1273,11 +1273,11 @@ const GRAMMAR_LEVELS = {
                     "new": "とても<ruby>重<rp>(</rp><rt>おも</rt><rp>)</rp></ruby>くて<ruby>一人<rp>(</rp><rt>ひとり</rt><rp>)</rp></ruby>では<ruby>運<rp>(</rp><rt>はこ</rt><rp>)</rp></ruby>べません",
                     "suffix": "。",
                     "translation": "This luggage is too heavy for one person to carry.",
-                    "explanation": "すぎる marks something as excessive, and とても+adjective reads the same way once the degree described is already clearly over the top.",
+                    "explanation": "重すぎて says it is past what works; とても重くて only says 'very', and here the result 一人では運べません supplies the 'too'. Without that result the two are different claims: 重すぎます is 'too', とても重いです only 'very'.",
                     "oldCore": "すぎる",
                     "newCore": null,
                     "translationMn": "Энэ ачаа нэг хүн зөөхөд хэтэрхий хүнд байна.",
-                    "explanationMn": "すぎる нь хэт хэмжээг заадаг бол とても+тэмдэг нэр нь тодорхойлсон хэмжээ аль хэдийн тод хэтэрсэн үед ижил утгатай уншигдана."
+                    "explanationMn": "重すぎて нь хэмжээнээсээ хэтэрснийг хэлдэг; とても重くて нь зөвхөн «маш» гэсэн утгатай бөгөөд энд «хэтэрхий» гэсэн санааг араас нь ирэх 一人では運べません өгч байна. Тэр үр дүнгүйгээр хоёр өөр утгатай: 重すぎます «хэтэрхий», とても重いです зүгээр «маш»."
                 },
                 {
                     "prefix": "この<ruby>公園<rp>(</rp><rt>こうえん</rt><rp>)</rp></ruby>に<ruby>来<rp>(</rp><rt>き</rt><rp>)</rp></ruby>た",
@@ -1370,16 +1370,16 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "なければならない болон ないといけない хоёулаа хатуу үүргийг илэрхийлдэг — ないといけない нь өдөр тутмын ярианы хэлбэр юм."
                 },
                 {
-                    "prefix": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>の<ruby>ラーメンは<rp>(</rp><rt></rt><rp>)</rp></ruby>",
-                    "old": "からすぎます",
-                    "new": "とても<ruby>辛<rp>(</rp><rt>から</rt><rp>)</rp></ruby>いです",
-                    "suffix": "。",
-                    "translation": "This shop's ramen is too spicy.",
-                    "explanation": "すぎる marks something as excessive, and とても+adjective reads the same way once the degree is already clearly over the top.",
+                    "prefix": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>のラーメンは",
+                    "old": "からすぎて",
+                    "new": "あまりにからくて",
+                    "suffix": "、<ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby>べられません。",
+                    "translation": "This restaurant's ramen is too spicy to eat.",
+                    "explanation": "からすぎて and あまりにからくて both say it has gone past what works, and the clause after them says what that rules out. すぎる puts the 'too' on the word itself; あまりに puts it in front of the adjective, and needs a result like 食べられません after it or it sounds unfinished.",
                     "oldCore": "すぎる",
-                    "newCore": null,
-                    "translationMn": "Энэ дэлгүүрийн рамен хэтэрхий халуун ногоотой байна.",
-                    "explanationMn": "すぎる нь хэт хэмжээг заадаг бол とても+тэмдэг нэр нь хэмжээ аль хэдийн тод хэтэрсэн үед ижил утгатай уншигдана."
+                    "newCore": "あまりに",
+                    "translationMn": "Энэ газрын рамен хэтэрхий халуун ногоотой болохоор идэж чадахгүй байна.",
+                    "explanationMn": "からすぎて болон あまりにからくて хоёулаа хэмжээнээсээ хэтэрснийг, араас нь ирэх хэсэг нь үүнээс болж юу болохгүйг хэлдэг. すぎる нь «хэтэрхий» гэсэн утгыг тухайн үгэндээ, あまりに нь тэмдэг нэрийн өмнө тавьдаг бөгөөд араас нь 食べられません шиг үр дүн ирэхгүй бол өгүүлбэр дутуу сонсогддог."
                 },
                 {
                     "prefix": "<ruby>忙<rp>(</rp><rt>いそが</rt><rp>)</rp></ruby>しいから、その<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby>には",
@@ -1648,14 +1648,14 @@ const GRAMMAR_LEVELS = {
                 {
                     "prefix": "この<ruby>橋<rp>(</rp><rt>はし</rt><rp>)</rp></ruby>は<ruby>古<rp>(</rp><rt>ふる</rt><rp>)</rp></ruby>くて",
                     "old": "<ruby>渡<rp>(</rp><rt>わた</rt><rp>)</rp></ruby>るのが<ruby>危険<rp>(</rp><rt>きけん</rt><rp>)</rp></ruby>そうです",
-                    "new": "<ruby>渡<rp>(</rp><rt>わた</rt><rp>)</rp></ruby>るのが<ruby>危険<rp>(</rp><rt>きけん</rt><rp>)</rp></ruby>らしいです",
+                    "new": "<ruby>渡<rp>(</rp><rt>わた</rt><rp>)</rp></ruby>るのが<ruby>危険<rp>(</rp><rt>きけん</rt><rp>)</rp></ruby>なようです",
                     "suffix": "。",
                     "translation": "This bridge is old, and it looks dangerous to cross.",
-                    "explanation": "appearance-そう and らしい can both express an impression here, though そう leans on visible signs (like the bridge's condition) while らしい leans a bit more toward something heard — in a plain observation like this, either lands close to the same meaning.",
+                    "explanation": "そう says how the bridge looks to you right now; ようだ is a conclusion drawn from what you know (it is old). Both fit an old bridge. らしい would mean you heard so, which this sentence does not say.",
                     "oldCore": "そう",
-                    "newCore": "らしい",
+                    "newCore": "よう",
                     "translationMn": "Энэ гүүр хуучин бөгөөд гатлахад аюултай харагдаж байна.",
-                    "explanationMn": "харагдах байдлын そう болон らしい хоёулаа энд сэтгэгдлийг илэрхийлж болно, гэхдээ そう нь харагдах шинж тэмдэг дээр (гүүрний байдал шиг) дөхдөг бол らしい нь сонссон зүйлд арай илүү дөхдөг — ийм энгийн ажиглалтад аль нь ч бараг ижил утгад хүрдэг."
+                    "explanationMn": "そう нь гүүр яг одоо танд ямар харагдаж байгааг, ようだ нь мэдэж буй зүйлээсээ (хуучин гэдгээс) гаргасан дүгнэлтийг хэлдэг. Хуучин гүүрийн тухай хоёулаа тохирно. らしい нь «сонссон» гэсэн утга өгөх байсан ч энэ өгүүлбэрт тийм зүйл алга."
                 },
                 {
                     "prefix": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>には",
@@ -1787,7 +1787,7 @@ const GRAMMAR_LEVELS = {
                     "prefix": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>い",
                     "old": "わりに",
                     "new": "にしては",
-                    "suffix": "、とても<ruby>おいしいです<rp>(</rp><rt></rt><rp>)</rp></ruby>。",
+                    "suffix": "、とてもおいしいです。",
                     "translation": "For how cheap it is, this shop is very delicious.",
                     "explanation": "わりに and にしては both compare an outcome against what you'd expect from a given fact — here, being surprisingly good despite the low price, either connector reads the same way.",
                     "oldCore": null,
@@ -2353,7 +2353,7 @@ const GRAMMAR_LEVELS = {
                     "newCore": "としても"
                 },
                 {
-                    "prefix": "この<ruby>チームに<rp>(</rp><rt></rt><rp>)</rp></ruby><ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>った",
+                    "prefix": "このチームに<ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>った",
                     "old": "からには",
                     "new": "<ruby>以上<rp>(</rp><rt>いじょう</rt><rp>)</rp></ruby>",
                     "suffix": "、<ruby>最後<rp>(</rp><rt>さいご</rt><rp>)</rp></ruby>まで<ruby>頑張<rp>(</rp><rt>がんば</rt><rp>)</rp></ruby>りたい。",
@@ -2789,13 +2789,13 @@ const GRAMMAR_LEVELS = {
                     "prefix": "<ruby>新人<rp>(</rp><rt>しんじん</rt><rp>)</rp></ruby>",
                     "old": "だとはいえ",
                     "new": "であるものの",
-                    "suffix": "、もう<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>ししっかりしてほしい。",
-                    "translation": "Even though he's a newcomer, I'd like him to be a bit more reliable.",
-                    "explanation": "とはいえ and ものの both concede a fact while pointing out it doesn't fully excuse what follows; とはいえ is a touch more formal and often introduces a mild rebuttal.",
+                    "suffix": "、<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>ぶりはベテランにも<ruby>負<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>けない。",
+                    "translation": "Though he's a newcomer, his work is a match for any veteran's.",
+                    "explanation": "とはいえ and ものの both grant a fact (he is new) and then state something it would not lead you to expect. ものの needs a statement of fact after it, never a wish or a request (〜してほしい), so the second half here is a fact; とはいえ takes either.",
                     "oldCore": "とはいえ",
                     "newCore": "ものの",
-                    "translationMn": "Шинэ ажилтан ч гэсэн бага зэрэг илүү найдвартай байгаасай гэж хүсдэг.",
-                    "explanationMn": "とはいえ болон ものの хоёулаа баримтыг хүлээн зөвшөөрөх зэрэгцээ дараах зүйлийг бүрэн зөвтгөхгүй гэдгийг заадаг; とはいえ нь бага зэрэг илүү албан ёсны бөгөөд ихэвчлэн зөөлөн эсэргүүцлийг танилцуулдаг."
+                    "translationMn": "Шинэ ажилтан боловч түүний ажил туршлагатай хүмүүсийнхээс дутахгүй.",
+                    "explanationMn": "とはいえ болон ものの хоёулаа нэг баримтыг (шинэ ажилтан гэдгийг) хүлээн зөвшөөрөөд, түүнээс хүлээгдэхгүй зүйлийг хэлдэг. ものの-ийн араас хүсэл, хүсэлт (〜してほしい) биш, зөвхөн баримт ирдэг тул энд хоёр дахь хэсэг нь баримт; とはいえ аль алинтай нь хэрэглэгдэнэ."
                 },
                 {
                     "prefix": "<ruby>体<rp>(</rp><rt>からだ</rt><rp>)</rp></ruby>に<ruby>悪<rp>(</rp><rt>わる</rt><rp>)</rp></ruby>いと<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>り",
@@ -3179,14 +3179,14 @@ const GRAMMAR_LEVELS = {
                     "newCore": "の前に"
                 },
                 {
-                    "prefix": "<ruby>好調<rp>(</rp><rt>こうちょう</rt><rp>)</rp></ruby>な<ruby>天候<rp>(</rp><rt>てんこう</rt><rp>)</rp></ruby>が<ruby>観光客<rp>(</rp><rt>かんこうきゃく</rt><rp>)</rp></ruby>の<ruby>増加<rp>(</rp><rt>ぞうか</rt><rp>)</rp></ruby>",
+                    "prefix": "<ruby>好天<rp>(</rp><rt>こうてん</rt><rp>)</rp></ruby>が<ruby>連休<rp>(</rp><rt>れんきゅう</rt><rp>)</rp></ruby>",
                     "old": "とあいまって",
                     "oldCore": "とあいまって",
                     "new": "と<ruby>重<rp>(</rp><rt>かさ</rt><rp>)</rp></ruby>なって",
-                    "suffix": "、<ruby>町<rp>(</rp><rt>まち</rt><rp>)</rp></ruby>は<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>いに<ruby>賑<rp>(</rp><rt>にぎ</rt><rp>)</rp></ruby>わった。",
-                    "translation": "The good weather, combined with the rise in tourists, made the town bustle greatly.",
+                    "suffix": "、<ruby>町<rp>(</rp><rt>まち</rt><rp>)</rp></ruby>は<ruby>観光客<rp>(</rp><rt>かんこうきゃく</rt><rp>)</rp></ruby>で<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>いに<ruby>賑<rp>(</rp><rt>にぎ</rt><rp>)</rp></ruby>わった。",
+                    "translation": "The fine weather, coming on top of the long holiday, filled the town with tourists.",
                     "explanation": "とあいまって and と重なって both describe two factors combining to amplify an effect, with とあいまって being the more formal, written phrasing.",
-                    "translationMn": "Сайхан цаг агаар аялагчдын өсөлттэй хослон хотыг ихэд амьд болгосон.",
+                    "translationMn": "Сайхан цаг агаар урт амралттай давхацсанаар хот жуулчдаар дүүрч, хөл хөдөлгөөн ихтэй байлаа.",
                     "explanationMn": "とあいまって болон と重なって хоёулаа хоёр хүчин зүйл нийлж нөлөөг өсгөхийг тодорхойлдог бөгөөд とあいまって нь илүү албан ёсны, бичгийн хэллэг юм."
                 },
                 {
@@ -3323,15 +3323,16 @@ const GRAMMAR_LEVELS = {
                     "newCore": "まま"
                 },
                 {
-                    "prefix": "<ruby>事前<rp>(</rp><rt>じぜん</rt><rp>)</rp></ruby>の<ruby>連絡<rp>(</rp><rt>れんらく</rt><rp>)</rp></ruby>",
-                    "old": "なしに",
-                    "new": "なくして",
-                    "suffix": "、<ruby>訪問<rp>(</rp><rt>ほうもん</rt><rp>)</rp></ruby>するのは<ruby>失礼<rp>(</rp><rt>しつれい</rt><rp>)</rp></ruby>だ。",
-                    "translation": "It's rude to visit without contacting someone beforehand.",
-                    "explanation": "なしに and なくして both mean \"without doing X,\" and are near-interchangeable in written Japanese, with なくして sounding slightly more formal and literary.",
-                    "translationMn": "Урьдчилан мэдэгдэлгүйгээр очих нь эелдэг бус хэрэг.",
-                    "explanationMn": "なしに болон なくして хоёулаа \"X хийхгүйгээр\" гэсэн утгатай бөгөөд бичгийн япон хэлэнд бараг сольж хэрэглэгддэг, なくして нь бага зэрэг илүү албан ёсны, утга зохиолын сонстог.",
-                    "newCore": "なくして"
+                    "prefix": "<ruby>皆<rp>(</rp><rt>みな</rt><rp>)</rp></ruby>さんの<ruby>協力<rp>(</rp><rt>きょうりょく</rt><rp>)</rp></ruby>",
+                    "old": "なしには",
+                    "new": "なくしては",
+                    "suffix": "、この<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>は<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>しなかった。",
+                    "translation": "Without everyone's cooperation, this plan would never have succeeded.",
+                    "explanation": "なしには and なくしては both mean 'without X', and both want what follows to say that without X something cannot or did not happen. なくしては is the more formal, written one. A plain 'without' (visiting without calling ahead) takes なしに, not なくして.",
+                    "translationMn": "Та бүхний тусламжгүйгээр энэ төлөвлөгөө амжилтад хүрэхгүй байсан.",
+                    "explanationMn": "なしには болон なくしては хоёулаа «X-гүйгээр» гэсэн утгатай бөгөөд араас нь X байхгүй бол ямар нэг зүйл болохгүй, эсвэл болоогүй гэдгийг хэлдэг. なくしては нь илүү албан ёсны, бичгийн хэлбэр. Зүгээр «X-гүйгээр» (урьдчилан мэдэгдэлгүй очих) гэхэд なくして биш, なしに хэрэглэнэ.",
+                    "newCore": "なくして",
+                    "oldCore": "なしに"
                 },
                 {
                     "prefix": "<ruby>完全<rp>(</rp><rt>かんぜん</rt><rp>)</rp></ruby>に<ruby>解決<rp>(</rp><rt>かいけつ</rt><rp>)</rp></ruby>していない",
@@ -4053,16 +4054,16 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "にさきだち болон に先んじて хоёулаа \"X-ээс өмнө/урьд\" гэсэн утгатай — эдгээр нь хуваарьт үйл явдлын өмнө болж буй зүйлийг тэмдэглэх стандарт, сольж хэрэглэгддэг арга юм."
                 },
                 {
-                    "prefix": "<ruby>今回<rp>(</rp><rt>こんかい</rt><rp>)</rp></ruby>の<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>は、チーム<ruby>全員<rp>(</rp><rt>ぜんいん</rt><rp>)</rp></ruby>の<ruby>努力<rp>(</rp><rt>どりょく</rt><rp>)</rp></ruby>",
+                    "prefix": "<ruby>今回<rp>(</rp><rt>こんかい</rt><rp>)</rp></ruby>の<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>は、チーム<ruby>全員<rp>(</rp><rt>ぜんいん</rt><rp>)</rp></ruby>の<ruby>努力<rp>(</rp><rt>どりょく</rt><rp>)</rp></ruby>が<ruby>幸運<rp>(</rp><rt>こううん</rt><rp>)</rp></ruby>",
                     "old": "とあいまって",
-                    "new": "が<ruby>合<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>わさって",
+                    "new": "と<ruby>合<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>わさって",
                     "suffix": "もたらされたものだ。",
-                    "translation": "This success was brought about by the combined effort of the whole team.",
-                    "explanation": "とあいまって and が合わさって both describe multiple factors combining to produce a result — とあいまって is simply the more formal, written way of expressing the same combination.",
+                    "translation": "This success came from the whole team's effort combined with good luck.",
+                    "explanation": "とあいまって and と合わさって both join two factors (here effort and luck) that together produce the result; とあいまって is the formal, written one, and it needs both factors named.",
                     "oldCore": "とあいまって",
                     "newCore": null,
-                    "translationMn": "Энэ амжилт нь бүхэл бүтэн багийн хамтын хүчний үр дүн юм.",
-                    "explanationMn": "とあいまって болон が合わさって хоёулаа хэд хэдэн хүчин зүйл нийлж үр дүн гаргахыг тодорхойлдог — とあいまって нь зөвхөн ижил нийлбэрийг илэрхийлэх илүү албан ёсны, бичгийн арга юм."
+                    "translationMn": "Энэ амжилт нь бүх багийн хичээл зүтгэл аз завшаантай хосолсны үр дүн юм.",
+                    "explanationMn": "とあいまって болон と合わさって хоёулаа хамтдаа үр дүн гаргасан хоёр хүчин зүйлийг (энд хичээл зүтгэл, аз) холбодог; とあいまって нь албан ёсны, бичгийн хэлбэр бөгөөд хоёр хүчин зүйлийг хоёуланг нь нэрлэх шаардлагатай."
                 },
                 {
                     "prefix": "その<ruby>新製品<rp>(</rp><rt>しんせいひん</rt><rp>)</rp></ruby>が<ruby>発売<rp>(</rp><rt>はつばい</rt><rp>)</rp></ruby>され",
@@ -4312,16 +4313,15 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "疑問の余地がある болон 疑わしい点がある хоёулаа ямар нэг зүйлийн тухай үндэслэлтэй эргэлзээг заадаг — эдгээр нь ижил төрлийн сэжиглэлийг гаргах ойролцоо, стандарт арга юм."
                 },
                 {
-                    "prefix": "この<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>の<ruby>製品<rp>(</rp><rt>せいひん</rt><rp>)</rp></ruby>は<ruby>安全性<rp>(</rp><rt>あんぜんせい</rt><rp>)</rp></ruby>のみならず、デザインの<ruby>美<rp>(</rp><rt>うつく</rt><rp>)</rp></ruby>しさに",
-                    "old": "おいても<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>く<ruby>評価<rp>(</rp><rt>ひょうか</rt><rp>)</rp></ruby>されている",
-                    "new": "しても<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>く<ruby>評価<rp>(</rp><rt>ひょうか</rt><rp>)</rp></ruby>されている",
+                    "prefix": "この<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>の<ruby>製品<rp>(</rp><rt>せいひん</rt><rp>)</rp></ruby>は<ruby>安全性<rp>(</rp><rt>あんぜんせい</rt><rp>)</rp></ruby>のみならず、デザイン",
+                    "old": "においても<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>く<ruby>評価<rp>(</rp><rt>ひょうか</rt><rp>)</rp></ruby>されている",
+                    "new": "の<ruby>面<rp>(</rp><rt>めん</rt><rp>)</rp></ruby>でも<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>く<ruby>評価<rp>(</rp><rt>ひょうか</rt><rp>)</rp></ruby>されている",
                     "suffix": "。",
-                    "translation": "This company's products are highly rated not only for safety but also for design beauty.",
-                    "explanation": "においても and にしても can both mean 'even in terms of X' when adding another point of praise — they're close, standard partners for extending an evaluation to a second dimension.",
+                    "translation": "This company's products are highly rated not only for their safety but for their design as well.",
+                    "explanation": "においても and の面でも both extend the praise to a second area (design) after のみならず; においても is the formal, written one. にしても does not work here: it means 'even granting' or 'whether X or Y', not 'in X too'.",
                     "oldCore": null,
-                    "translationMn": "Энэ компанийн бүтээгдэхүүн аюулгүй байдлаараа төдийгүй загварын гоо үзэсгэлэнгээрээ ч өндөр үнэлэгддэг.",
-                    "explanationMn": "においても болон にしても хоёулаа өөр нэг магтаалын санааг нэмэхдээ \"X-ийн хувьд ч гэсэн\" гэсэн утгатай байж болно — эдгээр нь үнэлгээг хоёр дахь хэмжээст өргөжүүлэх ойролцоо, стандарт хос юм.",
-                    "newCore": "にしても"
+                    "translationMn": "Энэ компанийн бүтээгдэхүүн аюулгүй байдлаараа төдийгүй загвараараа ч өндөр үнэлэгддэг.",
+                    "explanationMn": "においても болон の面でも хоёулаа のみならず-ийн дараа магтаалыг хоёр дахь талбарт (загварт) өргөжүүлдэг; においても нь албан ёсны, бичгийн хэлбэр. にしても энд тохирохгүй: энэ нь «хэдийгээр ... ч гэсэн» эсвэл «X ч бай Y ч бай» гэсэн утгатай, «X-д ч бас» гэсэн утгагүй."
                 },
                 {
                     "prefix": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>周囲<rp>(</rp><rt>しゅうい</rt><rp>)</rp></ruby>の<ruby>心配<rp>(</rp><rt>しんぱい</rt><rp>)</rp></ruby>を",
@@ -4435,16 +4435,15 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "ざるを得ない болон ほかない хоёулаа дүгнэлтийг тойрч гарах аргагүйг илэрхийлдэг — эдгээр нь шүүмжлэл зайлшгүй болохыг заах ойролцоо, стандарт арга юм."
                 },
                 {
-                    "prefix": "<ruby>被害者<rp>(</rp><rt>ひがいしゃ</rt><rp>)</rp></ruby>の<ruby>苦痛<rp>(</rp><rt>くつう</rt><rp>)</rp></ruby>は、<ruby>想像する<rp>(</rp><rt>そうぞうする</rt><rp>)</rp></ruby>に",
-                    "old": "<ruby>余<rp>(</rp><rt>あま</rt><rp>)</rp></ruby>りある",
-                    "new": "かたくない",
+                    "prefix": "<ruby>被害者<rp>(</rp><rt>ひがいしゃ</rt><rp>)</rp></ruby>の<ruby>苦痛<rp>(</rp><rt>くつう</rt><rp>)</rp></ruby>は、<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>",
+                    "old": "するに<ruby>余<rp>(</rp><rt>あま</rt><rp>)</rp></ruby>りある",
+                    "new": "を<ruby>絶<rp>(</rp><rt>ぜっ</rt><rp>)</rp></ruby>する",
                     "suffix": "。",
                     "translation": "The victim's suffering is more than one can imagine.",
-                    "explanation": "想像するに余りある and 想像するにかたくない both mean the pain is easy or overwhelming to imagine — 余りある leans toward 'beyond imagining,' while かたくない leans toward 'not hard to imagine,' but both land on 'clearly immense' in this kind of sentence.",
+                    "explanation": "想像するに余りある and 想像を絶する both say the suffering is greater than imagination can take in; 余りある is the N1 written pattern (literally 'more than imagining can cover'). It is not 想像にかたくない, which says the opposite about imagining: that it is easy.",
                     "oldCore": null,
                     "translationMn": "Хохирогчийн зовлон төсөөлж баршгүй их байна.",
-                    "explanationMn": "想像するに余りある болон 想像するにかたくない хоёулаа өвдөлт төсөөлөхөд амархан буюу дийлдэшгүй гэдгийг илэрхийлдэг — 余りある нь \"төсөөлөхөөс давсан\"-д дөхдөг бол かたくない нь \"төсөөлөхөд хэцүү биш\"-д дөхдөг, гэхдээ ийм өгүүлбэрт хоёул \"мэдээж асар их\" гэдэгт хүрдэг.",
-                    "newCore": "にかたくない"
+                    "explanationMn": "想像するに余りある болон 想像を絶する хоёулаа зовлон нь төсөөлж чадахаас ч их гэдгийг хэлдэг; 余りある нь N1-ийн бичгийн хэллэг (шууд утгаараа «төсөөлөхөд ч илүүдэнэ»). Үүнийг 想像にかたくない-тай андуурч болохгүй: тэр нь эсрэгээрээ «төсөөлөхөд амархан» гэсэн утгатай."
                 },
                 {
                     "prefix": "この<ruby>方針<rp>(</rp><rt>ほうしん</rt><rp>)</rp></ruby>を<ruby>転換<rp>(</rp><rt>てんかん</rt><rp>)</rp></ruby>する",

@@ -106,22 +106,22 @@
  },
  {
   "id": "1:水曜日",
-  "hash": "0bafebf951d9",
+  "hash": "2189b41e71b8",
   "findings": []
  },
  {
   "id": "1:先月",
-  "hash": "d320017294be",
+  "hash": "e88aea1ba0ab",
   "findings": []
  },
  {
   "id": "1:先週",
-  "hash": "5c12a7da6ce2",
+  "hash": "a4419dd11a52",
   "findings": []
  },
  {
   "id": "1:誕生日",
-  "hash": "3478ded5d5d7",
+  "hash": "90aad1d8a825",
   "findings": []
  },
  {
@@ -231,22 +231,22 @@
  },
  {
   "id": "2:お兄さん",
-  "hash": "b6ac4b766555",
+  "hash": "2f50466557aa",
   "findings": []
  },
  {
   "id": "2:お姉さん",
-  "hash": "c6a005a8fcae",
+  "hash": "ceb610828094",
   "findings": []
  },
  {
   "id": "2:方",
-  "hash": "24bbf48c6bf6",
+  "hash": "2db16b398478",
   "findings": []
  },
  {
   "id": "2:自分",
-  "hash": "975f3ec69ad9",
+  "hash": "5cd6cdd0e6e5",
   "findings": []
  },
  {
@@ -366,12 +366,12 @@
  },
  {
   "id": "3:醤油",
-  "hash": "5ec8eb3a4c49",
+  "hash": "3fcb667566cf",
   "findings": []
  },
  {
   "id": "3:台所",
-  "hash": "374707acf6ed",
+  "hash": "09771509539b",
   "findings": []
  },
  {
@@ -476,32 +476,32 @@
  },
  {
   "id": "4:風邪",
-  "hash": "4400cbc4ef36",
+  "hash": "786e305a064d",
   "findings": []
  },
  {
   "id": "4:締める",
-  "hash": "001bc9eb4205",
+  "hash": "8a3c890f88cd",
   "findings": []
  },
  {
   "id": "4:丈夫",
-  "hash": "584b9c24f7ef",
+  "hash": "6f3acd95ec69",
   "findings": []
  },
  {
   "id": "4:吸う",
-  "hash": "6ceb582d90d3",
+  "hash": "fc3f08afb1a3",
   "findings": []
  },
  {
   "id": "4:座る",
-  "hash": "4da73e70a915",
+  "hash": "129ffb5e0d89",
   "findings": []
  },
  {
   "id": "4:立つ",
-  "hash": "1cc9f26c4a34",
+  "hash": "361be318da87",
   "findings": []
  },
  {
@@ -606,27 +606,27 @@
  },
  {
   "id": "5:お手洗い",
-  "hash": "daba1407ace8",
+  "hash": "29d15bbc37ba",
   "findings": []
  },
  {
   "id": "5:お風呂",
-  "hash": "225ddacd3f93",
+  "hash": "9cedd9c3e7a2",
   "findings": []
  },
  {
   "id": "5:背広",
-  "hash": "a3c1ca24d019",
+  "hash": "39ff83d211cf",
   "findings": []
  },
  {
   "id": "5:洗濯",
-  "hash": "da8747fc6c26",
+  "hash": "1e76353d0ae3",
   "findings": []
  },
  {
   "id": "5:掃除",
-  "hash": "fea504f3a132",
+  "hash": "f80a56444a6b",
   "findings": []
  },
  {
@@ -741,27 +741,27 @@
  },
  {
   "id": "6:授業",
-  "hash": "4aa3b1069483",
+  "hash": "5a8c86101c54",
   "findings": []
  },
  {
   "id": "6:宿題",
-  "hash": "b148238c59da",
+  "hash": "16666a23799d",
   "findings": []
  },
  {
   "id": "6:知る",
-  "hash": "cd9a2ef9c176",
+  "hash": "18fca183b501",
   "findings": []
  },
  {
   "id": "6:生徒",
-  "hash": "43ec84fc4795",
+  "hash": "f883fb56cf67",
   "findings": []
  },
  {
   "id": "6:先生",
-  "hash": "121de116ad5f",
+  "hash": "072e9aa5df5e",
   "findings": []
  },
  {
@@ -876,22 +876,22 @@
  },
  {
   "id": "7:映画館",
-  "hash": "a6d454fcbf8f",
+  "hash": "6aa2574e937d",
   "findings": []
  },
  {
   "id": "7:大使館",
-  "hash": "364ad696f4c7",
+  "hash": "9d9e7f627fc5",
   "findings": []
  },
  {
   "id": "7:建物",
-  "hash": "bf38b70a2d52",
+  "hash": "e54432502b0d",
   "findings": []
  },
  {
   "id": "7:地下鉄",
-  "hash": "ba8da4f5e997",
+  "hash": "baa99e75b4cf",
   "findings": []
  },
  {
@@ -1016,7 +1016,7 @@
  },
  {
   "id": "8:涼しい",
-  "hash": "e4413e519d24",
+  "hash": "0b53f9d4d18c",
   "findings": []
  },
  {
@@ -1111,27 +1111,27 @@
  },
  {
   "id": "9:青",
-  "hash": "20c9fd11f4a8",
+  "hash": "a7ff02458b13",
   "findings": []
  },
  {
   "id": "9:青い",
-  "hash": "3b77e22bed22",
+  "hash": "d2209b1eae84",
   "findings": []
  },
  {
   "id": "9:白",
-  "hash": "94e4a123d21b",
+  "hash": "3834ef1cfb29",
   "findings": []
  },
  {
   "id": "9:白い",
-  "hash": "e19b2d4ac5b6",
+  "hash": "d8822074cd7a",
   "findings": []
  },
  {
   "id": "9:狭い",
-  "hash": "ccbbb98ec90d",
+  "hash": "b535042c3b99",
   "findings": []
  },
  {
@@ -1256,12 +1256,12 @@
  },
  {
   "id": "10:消える",
-  "hash": "def2edfb8bd5",
+  "hash": "121529776303",
   "findings": []
  },
  {
   "id": "10:写真",
-  "hash": "b538dd87fbec",
+  "hash": "eb7ae391b948",
   "findings": []
  },
  {
@@ -1271,7 +1271,7 @@
  },
  {
   "id": "10:違う",
-  "hash": "fa71cd41a684",
+  "hash": "90d68b34e2c3",
   "findings": []
  },
  {
@@ -1396,22 +1396,22 @@
  },
  {
   "id": "11:一緒",
-  "hash": "7590f6ee9122",
+  "hash": "96d9c0feaab8",
   "findings": []
  },
  {
   "id": "11:大丈夫",
-  "hash": "cad04f926f42",
+  "hash": "46a4ad59bb03",
   "findings": []
  },
  {
   "id": "11:大切",
-  "hash": "327bc1a5af70",
+  "hash": "e22c1035b2d3",
   "findings": []
  },
  {
   "id": "11:多分",
-  "hash": "e8f6204d4c7d",
+  "hash": "70ed477679b1",
   "findings": []
  },
  {
@@ -1511,37 +1511,37 @@
  },
  {
   "id": "12:五日",
-  "hash": "b0ceb22244aa",
+  "hash": "429eb24f37dd",
   "findings": []
  },
  {
   "id": "12:お金",
-  "hash": "9d453eb30b0e",
+  "hash": "be85f3f3f1df",
   "findings": []
  },
  {
   "id": "12:九日",
-  "hash": "47398e8579ed",
+  "hash": "7dbfc691c13c",
   "findings": []
  },
  {
   "id": "12:少ない",
-  "hash": "cba07221b73d",
+  "hash": "d944a3ae45f2",
   "findings": []
  },
  {
   "id": "12:少し",
-  "hash": "e5aa419fe3fe",
+  "hash": "60c32c56f4d0",
   "findings": []
  },
  {
   "id": "12:高い",
-  "hash": "31342d884377",
+  "hash": "3d84b7f10616",
   "findings": []
  },
  {
   "id": "12:沢山",
-  "hash": "bb7a14d656f9",
+  "hash": "25b95c091c38",
   "findings": []
  },
  {
@@ -1656,17 +1656,17 @@
  },
  {
   "id": "13:今夜",
-  "hash": "da576aa78ad4",
+  "hash": "de8e63800384",
   "findings": []
  },
  {
   "id": "13:暮れる",
-  "hash": "c54168a9ddc9",
+  "hash": "92aede6a938b",
   "findings": []
  },
  {
   "id": "13:昼間",
-  "hash": "bf8a7532b465",
+  "hash": "0e412f2f2586",
   "findings": []
  },
  {
@@ -1766,32 +1766,32 @@
  },
  {
   "id": "14:皆",
-  "hash": "982d11ccbc03",
+  "hash": "ca68ae51c3a8",
   "findings": []
  },
  {
   "id": "14:校長",
-  "hash": "5684eced3daa",
+  "hash": "3b94f71fd5f6",
   "findings": []
  },
  {
   "id": "14:祖父",
-  "hash": "822ceb6fd4fc",
+  "hash": "b1a70bee8933",
   "findings": []
  },
  {
   "id": "14:部長",
-  "hash": "395e7eb9192a",
+  "hash": "9a829052edf2",
   "findings": []
  },
  {
   "id": "14:男性",
-  "hash": "c9c4dc4a77bb",
+  "hash": "4841d12e8f75",
   "findings": []
  },
  {
   "id": "14:女性",
-  "hash": "16635d437cb2",
+  "hash": "98cdb9287b69",
   "findings": []
  },
  {
@@ -1911,17 +1911,17 @@
  },
  {
   "id": "15:味噌",
-  "hash": "521101a3f40a",
+  "hash": "745e43cdb40d",
   "findings": []
  },
  {
   "id": "15:店員",
-  "hash": "8b4a4ed552c3",
+  "hash": "e02dff1d92dc",
   "findings": []
  },
  {
   "id": "15:味",
-  "hash": "45564ece8d9a",
+  "hash": "837973a08a8f",
   "findings": []
  },
  {
@@ -2026,27 +2026,27 @@
  },
  {
   "id": "16:真面目",
-  "hash": "422381c1e17d",
+  "hash": "9d222d1778d7",
   "findings": []
  },
  {
   "id": "16:喜ぶ",
-  "hash": "95a746f95e23",
+  "hash": "96cfe6ba18ac",
   "findings": []
  },
  {
   "id": "16:興味",
-  "hash": "a60227e68bf1",
+  "hash": "4db9589dafa9",
   "findings": []
  },
  {
   "id": "16:気持ち",
-  "hash": "acecb749e0eb",
+  "hash": "03190eeaca4d",
   "findings": []
  },
  {
   "id": "16:凄い",
-  "hash": "3aa6c6e11fb4",
+  "hash": "db868eac3fb6",
   "findings": []
  },
  {
@@ -2166,12 +2166,12 @@
  },
  {
   "id": "17:原因",
-  "hash": "63edad8b5ca8",
+  "hash": "f5977fd8cebe",
   "findings": []
  },
  {
   "id": "17:亡くなる",
-  "hash": "cd778f99084b",
+  "hash": "c98e84ee5e9f",
   "findings": []
  },
  {
@@ -2286,22 +2286,22 @@
  },
  {
   "id": "18:鏡",
-  "hash": "f87c86ff08e3",
+  "hash": "a81fbc776c42",
   "findings": []
  },
  {
   "id": "18:手袋",
-  "hash": "bf38fb91fabb",
+  "hash": "06a3fd0a3523",
   "findings": []
  },
  {
   "id": "18:冷房",
-  "hash": "ac2bfc23bcdf",
+  "hash": "359ed98f1402",
   "findings": []
  },
  {
   "id": "18:片付ける",
-  "hash": "010e41b7fc9e",
+  "hash": "eaa484de5f47",
   "findings": []
  },
  {
@@ -2411,32 +2411,32 @@
  },
  {
   "id": "19:線",
-  "hash": "297b38f3ef7f",
+  "hash": "8043499f491d",
   "findings": []
  },
  {
   "id": "19:消しゴム",
-  "hash": "df829952d228",
+  "hash": "301e67f5162c",
   "findings": []
  },
  {
   "id": "19:反対",
-  "hash": "ca89c0b291d3",
+  "hash": "c94861ecf4be",
   "findings": []
  },
  {
   "id": "19:試験",
-  "hash": "fd5972bbc092",
+  "hash": "8fc5b11575d5",
   "findings": []
  },
  {
   "id": "19:会話",
-  "hash": "1695f4e259be",
+  "hash": "feeb8c1b1abd",
   "findings": []
  },
  {
   "id": "19:理由",
-  "hash": "7bb7faefa110",
+  "hash": "b9d7f9cd21d8",
   "findings": []
  },
  {
@@ -2551,17 +2551,17 @@
  },
  {
   "id": "20:技術",
-  "hash": "8c229ff13d51",
+  "hash": "01710ed3d5a1",
   "findings": []
  },
  {
   "id": "20:貿易",
-  "hash": "247a10285298",
+  "hash": "934714716611",
   "findings": []
  },
  {
   "id": "20:都合",
-  "hash": "65899829a1e1",
+  "hash": "0d3f222a39a2",
   "findings": []
  },
  {
@@ -2651,42 +2651,42 @@
  },
  {
   "id": "21:旅館",
-  "hash": "9aa0bbc3695c",
+  "hash": "c249843c87e2",
   "findings": []
  },
  {
   "id": "21:乗り物",
-  "hash": "6022c9e4ce38",
+  "hash": "d4e512f569ce",
   "findings": []
  },
  {
   "id": "21:下宿",
-  "hash": "e7a7efd84e28",
+  "hash": "eb15861acd9c",
   "findings": []
  },
  {
   "id": "21:泊まる",
-  "hash": "d6b6c9632081",
+  "hash": "18a66f9b8ebd",
   "findings": []
  },
  {
   "id": "21:空港",
-  "hash": "bb0af4edf33d",
+  "hash": "720dd1e41324",
   "findings": []
  },
  {
   "id": "21:港",
-  "hash": "1bd767def5d9",
+  "hash": "e4869a66c055",
   "findings": []
  },
  {
   "id": "21:教会",
-  "hash": "d485ff24c206",
+  "hash": "55d88b45c2b5",
   "findings": []
  },
  {
   "id": "21:国際",
-  "hash": "b166f482bf9b",
+  "hash": "5c6d1610a6aa",
   "findings": []
  },
  {
@@ -2796,22 +2796,22 @@
  },
  {
   "id": "22:漫画",
-  "hash": "b16a8506fded",
+  "hash": "486ac168e460",
   "findings": []
  },
  {
   "id": "22:林",
-  "hash": "a1b2a1bef783",
+  "hash": "38c693c9aaf1",
   "findings": []
  },
  {
   "id": "22:海岸",
-  "hash": "c60a7e3b8222",
+  "hash": "c6aea91875ed",
   "findings": []
  },
  {
   "id": "22:空気",
-  "hash": "36bd754ee76d",
+  "hash": "b905d27cbf78",
   "findings": []
  },
  {
@@ -2921,32 +2921,32 @@
  },
  {
   "id": "23:連れる",
-  "hash": "fa31652b057e",
+  "hash": "c7a257252100",
   "findings": []
  },
  {
   "id": "23:申す",
-  "hash": "b507f0486562",
+  "hash": "bda542bdacf5",
   "findings": []
  },
  {
   "id": "23:差し上げる",
-  "hash": "ef4b931c786a",
+  "hash": "0d13e83d9c59",
   "findings": []
  },
  {
   "id": "23:予約",
-  "hash": "bab318965d68",
+  "hash": "927655df0b29",
   "findings": []
  },
  {
   "id": "23:謝る",
-  "hash": "80aec8242100",
+  "hash": "1333276a79c8",
   "findings": []
  },
  {
   "id": "23:邪魔",
-  "hash": "5b0ca742fcda",
+  "hash": "37068e9dcfeb",
   "findings": []
  },
  {
@@ -3176,12 +3176,12 @@
  },
  {
   "id": "25:安定",
-  "hash": "3f2a98c89d04",
+  "hash": "c50bd4021c2f",
   "findings": []
  },
  {
   "id": "25:市",
-  "hash": "a531522d54c0",
+  "hash": "b6fa840076d4",
   "findings": [
    [
     "mn",
@@ -3191,17 +3191,17 @@
  },
  {
   "id": "25:価格",
-  "hash": "e497d2db6855",
+  "hash": "27a9bd4629b1",
   "findings": []
  },
  {
   "id": "25:金銭",
-  "hash": "9842845d59c4",
+  "hash": "9c11aa30055e",
   "findings": []
  },
  {
   "id": "25:財産",
-  "hash": "9019537add09",
+  "hash": "4fd53eb53eca",
   "findings": []
  },
  {
@@ -3211,7 +3211,7 @@
  },
  {
   "id": "25:工場",
-  "hash": "01008372dcf7",
+  "hash": "e2ddf5505352",
   "findings": []
  },
  {
@@ -3351,7 +3351,7 @@
  },
  {
   "id": "26:結果",
-  "hash": "5ef023c42230",
+  "hash": "d1316cc94773",
   "findings": []
  },
  {
@@ -3461,17 +3461,17 @@
  },
  {
   "id": "27:一生",
-  "hash": "eb2b5258f664",
+  "hash": "dc6aedda0f00",
   "findings": []
  },
  {
   "id": "27:永遠",
-  "hash": "536e0dece44b",
+  "hash": "cf142e42cbce",
   "findings": []
  },
  {
   "id": "27:過去",
-  "hash": "fff95d19fdee",
+  "hash": "ff54858e1e25",
   "findings": []
  },
  {
@@ -3511,7 +3511,7 @@
  },
  {
   "id": "28:自殺",
-  "hash": "80125def84a4",
+  "hash": "3dd34170dc96",
   "findings": []
  },
  {
@@ -3601,22 +3601,22 @@
  },
  {
   "id": "28:神経",
-  "hash": "82637205e4d7",
+  "hash": "6e70935ac7d5",
   "findings": []
  },
  {
   "id": "28:汗",
-  "hash": "6ea6538c099a",
+  "hash": "f2aa2b840b5f",
   "findings": []
  },
  {
   "id": "28:皮",
-  "hash": "880585e80dfd",
+  "hash": "0f7f32270775",
   "findings": []
  },
  {
   "id": "28:感覚",
-  "hash": "2a43ac539615",
+  "hash": "160e251ad001",
   "findings": []
  },
  {
@@ -3711,37 +3711,37 @@
  },
  {
   "id": "29:性質",
-  "hash": "21a6a6ab265d",
+  "hash": "9b6a1d36fc41",
   "findings": []
  },
  {
   "id": "29:愛する",
-  "hash": "b384d1b2ec59",
+  "hash": "33ac46f75129",
   "findings": []
  },
  {
   "id": "29:感情",
-  "hash": "935b9ce479f3",
+  "hash": "6f8c123323b4",
   "findings": []
  },
  {
   "id": "29:感じる",
-  "hash": "be37c880a822",
+  "hash": "7c2410867a44",
   "findings": []
  },
  {
   "id": "29:感心",
-  "hash": "8b5c51f65014",
+  "hash": "c2ab9437f96b",
   "findings": []
  },
  {
   "id": "29:希望",
-  "hash": "d4221c6ce2ee",
+  "hash": "714ee8e504e0",
   "findings": []
  },
  {
   "id": "29:交際",
-  "hash": "143ea677d193",
+  "hash": "57f13fc1d98f",
   "findings": []
  },
  {
@@ -3831,27 +3831,27 @@
  },
  {
   "id": "30:生物",
-  "hash": "b4fc40ea13a2",
+  "hash": "73b9502aa04d",
   "findings": []
  },
  {
   "id": "30:飼う",
-  "hash": "8fa1e17e7461",
+  "hash": "491e807feec0",
   "findings": []
  },
  {
   "id": "30:化学",
-  "hash": "982f3909881a",
+  "hash": "a5b46f072292",
   "findings": []
  },
  {
   "id": "30:気候",
-  "hash": "b55ce65bd351",
+  "hash": "1d395c5b8c7a",
   "findings": []
  },
  {
   "id": "30:腐る",
-  "hash": "6c64715d1ac0",
+  "hash": "2155d8695121",
   "findings": []
  },
  {
@@ -3961,17 +3961,17 @@
  },
  {
   "id": "31:表す",
-  "hash": "da429e870eb3",
+  "hash": "2b42e614719f",
   "findings": []
  },
  {
   "id": "31:映す",
-  "hash": "70b55ac1eb2b",
+  "hash": "fd4525f69836",
   "findings": []
  },
  {
   "id": "31:言語",
-  "hash": "701f700014d4",
+  "hash": "6d5aa7fa8634",
   "findings": []
  },
  {
@@ -4101,27 +4101,27 @@
  },
  {
   "id": "32:政府",
-  "hash": "30ab6986116b",
+  "hash": "39ddbd003e0e",
   "findings": []
  },
  {
   "id": "32:決まり",
-  "hash": "4ec568b44e33",
+  "hash": "b24039a40b52",
   "findings": []
  },
  {
   "id": "32:義務",
-  "hash": "9fb79a96440c",
+  "hash": "90ff3377469f",
   "findings": []
  },
  {
   "id": "32:国民",
-  "hash": "0eda384c856c",
+  "hash": "0c2b33bad7db",
   "findings": []
  },
  {
   "id": "32:国家",
-  "hash": "9f39d34a5e27",
+  "hash": "de522cd8025a",
   "findings": []
  },
  {
@@ -4226,27 +4226,32 @@
  },
  {
   "id": "33:衣服",
-  "hash": "630b7765ddf2",
+  "hash": "416301fa5fd3",
   "findings": []
  },
  {
   "id": "33:香り",
-  "hash": "a906ce4d3100",
+  "hash": "01ee147eac6c",
   "findings": []
  },
  {
   "id": "33:家具",
-  "hash": "eb40a232beef",
+  "hash": "aeb937484500",
   "findings": []
  },
  {
   "id": "33:切れる",
-  "hash": "183e6e7fa693",
-  "findings": []
+  "hash": "d1b6e5bb040b",
+  "findings": [
+   [
+    "furigana",
+    "張 is given ぱ, which JMdict does not list (it has ちょう, は, ば)"
+   ]
+  ]
  },
  {
   "id": "33:粉",
-  "hash": "4bc8363a544c",
+  "hash": "a1fa3c6baf9f",
   "findings": []
  },
  {
@@ -4336,47 +4341,47 @@
  },
  {
   "id": "34:諦める",
-  "hash": "67209f899474",
+  "hash": "8a65e06de095",
   "findings": []
  },
  {
   "id": "34:抱く",
-  "hash": "097c5d702485",
+  "hash": "aba8e59ae220",
   "findings": []
  },
  {
   "id": "34:疑う",
-  "hash": "fa36543760c0",
+  "hash": "41a7b6c0b20a",
   "findings": []
  },
  {
   "id": "34:起こる",
-  "hash": "da278052656e",
+  "hash": "5b5fe0da3899",
   "findings": []
  },
  {
   "id": "34:堅い",
-  "hash": "b78b1f509472",
+  "hash": "7d6c8464e446",
   "findings": []
  },
  {
   "id": "34:恐怖",
-  "hash": "fd558ca7ee73",
+  "hash": "e2dba2405809",
   "findings": []
  },
  {
   "id": "34:嫌う",
-  "hash": "c8b2eb29f395",
+  "hash": "0f06774fbdff",
   "findings": []
  },
  {
   "id": "34:加える",
-  "hash": "2aaa897386a1",
+  "hash": "fce469fc29c2",
   "findings": []
  },
  {
   "id": "34:加わる",
-  "hash": "d92102d22624",
+  "hash": "10e64efb3b2c",
   "findings": []
  },
  {
@@ -4506,7 +4511,7 @@
  },
  {
   "id": "35:追う",
-  "hash": "a3982d3a872d",
+  "hash": "a0201f46ce3d",
   "findings": []
  },
  {
@@ -4596,7 +4601,7 @@
  },
  {
   "id": "36:一般",
-  "hash": "80a4ede9f368",
+  "hash": "bfc471c286c9",
   "findings": []
  },
  {
@@ -4711,7 +4716,7 @@
  },
  {
   "id": "37:整数",
-  "hash": "d92e14f03eb2",
+  "hash": "7917dd1d81a2",
   "findings": []
  },
  {
@@ -4756,17 +4761,17 @@
  },
  {
   "id": "37:広さ",
-  "hash": "41114ef34439",
+  "hash": "5c97b83231d8",
   "findings": []
  },
  {
   "id": "37:面積",
-  "hash": "857771ff93c9",
+  "hash": "2c50804522bc",
   "findings": []
  },
  {
   "id": "37:桁",
-  "hash": "d4cf470ad6be",
+  "hash": "149b918e7643",
   "findings": []
  },
  {
@@ -4871,27 +4876,27 @@
  },
  {
   "id": "38:水産",
-  "hash": "b64f458b71d7",
+  "hash": "813c2d9f75b7",
   "findings": []
  },
  {
   "id": "38:海洋",
-  "hash": "1317c3bda44d",
+  "hash": "04dba36e24a0",
   "findings": []
  },
  {
   "id": "38:透明",
-  "hash": "9c853133661c",
+  "hash": "97e07e09f52a",
   "findings": []
  },
  {
   "id": "38:地帯",
-  "hash": "9673202e5fb4",
+  "hash": "fa28dd552d1a",
   "findings": []
  },
  {
   "id": "38:火山",
-  "hash": "ed6c415bd17a",
+  "hash": "6454c9f4b536",
   "findings": []
  },
  {
@@ -5016,17 +5021,17 @@
  },
  {
   "id": "39:敬語",
-  "hash": "6e187ab28e33",
+  "hash": "5fbb14c8b1e1",
   "findings": []
  },
  {
   "id": "39:形容詞",
-  "hash": "88f7ef375430",
+  "hash": "3bd67d99b41c",
   "findings": []
  },
  {
   "id": "39:副詞",
-  "hash": "72c86fe2b701",
+  "hash": "377110e32249",
   "findings": []
  },
  {
@@ -5156,12 +5161,12 @@
  },
  {
   "id": "40:司会",
-  "hash": "09d674094553",
+  "hash": "bf39dbb66f58",
   "findings": []
  },
  {
   "id": "40:跳ねる",
-  "hash": "a250e943012b",
+  "hash": "fa76860fb53f",
   "findings": []
  },
  {
@@ -5426,17 +5431,17 @@
  },
  {
   "id": "42:家屋",
-  "hash": "fbc2a0c560d2",
+  "hash": "fe79c2d816a9",
   "findings": []
  },
  {
   "id": "42:便箋",
-  "hash": "91611c4ec9f4",
+  "hash": "f929c9f5c484",
   "findings": []
  },
  {
   "id": "42:櫛",
-  "hash": "b681d72053f4",
+  "hash": "b5670863f973",
   "findings": []
  },
  {
@@ -5546,32 +5551,32 @@
  },
  {
   "id": "43:感ずる",
-  "hash": "0a83ad6b2253",
+  "hash": "3aac68ccea13",
   "findings": []
  },
  {
   "id": "43:唇",
-  "hash": "063b2076a52b",
+  "hash": "0993b2aa25dd",
   "findings": []
  },
  {
   "id": "43:静まる",
-  "hash": "671abbc1c7e2",
+  "hash": "9c770b9d28a0",
   "findings": []
  },
  {
   "id": "43:味わう",
-  "hash": "e39cd693d5ab",
+  "hash": "cfda46beca28",
   "findings": []
  },
  {
   "id": "43:囁く",
-  "hash": "ed86ffa78573",
+  "hash": "386687775405",
   "findings": []
  },
  {
   "id": "43:騒がしい",
-  "hash": "9bd4510fe9f8",
+  "hash": "4d9344f28455",
   "findings": []
  },
  {
@@ -5681,32 +5686,32 @@
  },
  {
   "id": "44:悔やむ",
-  "hash": "94c9db9aef32",
+  "hash": "b347ebf9bc26",
   "findings": []
  },
  {
   "id": "44:慌ただしい",
-  "hash": "a9d3d6b93f97",
+  "hash": "ae62b1b9988c",
   "findings": []
  },
  {
   "id": "44:勇ましい",
-  "hash": "8031d15f26e2",
+  "hash": "621ef07c8db1",
   "findings": []
  },
  {
   "id": "44:打ち消す",
-  "hash": "f7a99390da67",
+  "hash": "28fe72bde8b4",
   "findings": []
  },
  {
   "id": "44:敬う",
-  "hash": "8fcfd5086cd3",
+  "hash": "f9a5056940e2",
   "findings": []
  },
  {
   "id": "44:誓う",
-  "hash": "aec8935ef3eb",
+  "hash": "87bc9fe797f0",
   "findings": []
  },
  {
@@ -5791,7 +5796,7 @@
  },
  {
   "id": "45:針路",
-  "hash": "109b13d615a5",
+  "hash": "864038d92f0d",
   "findings": []
  },
  {
@@ -5826,12 +5831,12 @@
  },
  {
   "id": "45:境界",
-  "hash": "0a421d6347fa",
+  "hash": "9ec78ac52501",
   "findings": []
  },
  {
   "id": "45:終点",
-  "hash": "96d9b95b4c1e",
+  "hash": "dbf202ec8647",
   "findings": []
  },
  {
@@ -6111,17 +6116,17 @@
  },
  {
   "id": "47:神様",
-  "hash": "7dedabc19d85",
+  "hash": "f434e4bf4a33",
   "findings": []
  },
  {
   "id": "47:坊や",
-  "hash": "b1b938b2d838",
+  "hash": "4786aaba0604",
   "findings": []
  },
  {
   "id": "47:努める",
-  "hash": "d7d5c0503d74",
+  "hash": "c8fcfddc449c",
   "findings": []
  },
  {
@@ -6161,22 +6166,22 @@
  },
  {
   "id": "48:被せる",
-  "hash": "4edac5ac2f39",
+  "hash": "1f8bc80a7206",
   "findings": []
  },
  {
   "id": "48:崩れる",
-  "hash": "02b7573b2a8b",
+  "hash": "1c885652b0e7",
   "findings": []
  },
  {
   "id": "48:擦る",
-  "hash": "9e3fa4cdd34e",
+  "hash": "1e587fda7152",
   "findings": []
  },
  {
   "id": "48:捜す",
-  "hash": "acea48635cf5",
+  "hash": "7d99b3829e24",
   "findings": [
    [
     "level",
@@ -6186,72 +6191,72 @@
  },
  {
   "id": "48:仕上がる",
-  "hash": "c60b2e7d6f97",
+  "hash": "f8731f56a1b9",
   "findings": []
  },
  {
   "id": "48:溶かす",
-  "hash": "4deda1bc4f37",
+  "hash": "6d0d11f0f294",
   "findings": []
  },
  {
   "id": "48:取り入れる",
-  "hash": "20b74b8ef6ca",
+  "hash": "a8dd5e1d9d1c",
   "findings": []
  },
  {
   "id": "48:逃がす",
-  "hash": "6b815de01e79",
+  "hash": "07c274176a5c",
   "findings": []
  },
  {
   "id": "48:捻る",
-  "hash": "70886d633910",
+  "hash": "e0808e422e45",
   "findings": []
  },
  {
   "id": "48:放る",
-  "hash": "09beb206d8c5",
+  "hash": "fe0f337703ae",
   "findings": []
  },
  {
   "id": "48:解く",
-  "hash": "a7f07e489fa0",
+  "hash": "fcb421242fbc",
   "findings": []
  },
  {
   "id": "48:掘る",
-  "hash": "6b5a0320a6eb",
+  "hash": "73cd49684d09",
   "findings": []
  },
  {
   "id": "48:縮む",
-  "hash": "dcc4d30a34c6",
+  "hash": "b4ff51e654c1",
   "findings": []
  },
  {
   "id": "48:縮める",
-  "hash": "b83c965adcc5",
+  "hash": "b22564a6e8a8",
   "findings": []
  },
  {
   "id": "48:砕く",
-  "hash": "9cf9ec99c17f",
+  "hash": "0ac94e697a7f",
   "findings": []
  },
  {
   "id": "48:配る",
-  "hash": "320346d9b57a",
+  "hash": "fa784bf7d157",
   "findings": []
  },
  {
   "id": "48:こしらえる",
-  "hash": "356984842275",
+  "hash": "169d5d35f97b",
   "findings": []
  },
  {
   "id": "48:錆びる",
-  "hash": "496d731b97bb",
+  "hash": "50c66a073d8f",
   "findings": []
  },
  {
@@ -6375,7 +6380,7 @@
  },
  {
   "id": "49:光熱費",
-  "hash": "657b358313c5",
+  "hash": "35b92bc7f0f2",
   "findings": []
  },
  {
@@ -6405,7 +6410,7 @@
  },
  {
   "id": "49:仕入れる",
-  "hash": "d4b865fc10a8",
+  "hash": "a7267b4b32ea",
   "findings": [
    [
     "mn",
@@ -6490,7 +6495,7 @@
  },
  {
   "id": "50:国定",
-  "hash": "1d13d5046494",
+  "hash": "b4c4176f6359",
   "findings": []
  },
  {
@@ -6530,12 +6535,12 @@
  },
  {
   "id": "50:強制",
-  "hash": "f99fb25a1560",
+  "hash": "f3debbbde7ca",
   "findings": []
  },
  {
   "id": "50:行政",
-  "hash": "28b0229a99f0",
+  "hash": "4856401e9ebe",
   "findings": []
  },
  {
@@ -6645,17 +6650,17 @@
  },
  {
   "id": "51:沿岸",
-  "hash": "2ec6d875f123",
+  "hash": "76672a3c4a88",
   "findings": []
  },
  {
   "id": "51:河川",
-  "hash": "9df76da82563",
+  "hash": "1d3f58797457",
   "findings": []
  },
  {
   "id": "51:惑星",
-  "hash": "4dc678a1b502",
+  "hash": "8f5efe291a7e",
   "findings": []
  },
  {
@@ -6665,7 +6670,7 @@
  },
  {
   "id": "51:蜂蜜",
-  "hash": "370bb1c27790",
+  "hash": "b17619f13ae9",
   "findings": []
  },
  {
@@ -6775,7 +6780,7 @@
  },
  {
   "id": "52:打ち明ける",
-  "hash": "15ac0f8c33e6",
+  "hash": "edd5ddbd2e80",
   "findings": [
    [
     "meaning",
@@ -6785,17 +6790,17 @@
  },
  {
   "id": "52:会見",
-  "hash": "97d0db3111e9",
+  "hash": "c34b8ce32c2f",
   "findings": []
  },
  {
   "id": "52:簡潔",
-  "hash": "99feecf73cc6",
+  "hash": "7715c96d1708",
   "findings": []
  },
  {
   "id": "52:記す",
-  "hash": "35335fde4841",
+  "hash": "94e01fad7737",
   "findings": []
  },
  {
@@ -6925,7 +6930,7 @@
  },
  {
   "id": "53:真実",
-  "hash": "f0683fdcb5a4",
+  "hash": "d4d0efc4d7c7",
   "findings": []
  },
  {
@@ -7045,22 +7050,22 @@
  },
  {
   "id": "54:尊ぶ",
-  "hash": "853c9970a1c4",
+  "hash": "60eac57db60d",
   "findings": []
  },
  {
   "id": "54:臆病",
-  "hash": "469c4f18cc8e",
+  "hash": "175ee928190d",
   "findings": []
  },
  {
   "id": "54:荒っぽい",
-  "hash": "1e4399371782",
+  "hash": "2fd4506589a2",
   "findings": []
  },
  {
   "id": "54:案じる",
-  "hash": "d49243c33af4",
+  "hash": "cff66f8802eb",
   "findings": []
  },
  {
@@ -7165,27 +7170,27 @@
  },
  {
   "id": "55:逃げ出す",
-  "hash": "1c4d8b186317",
+  "hash": "f3e3902a3252",
   "findings": []
  },
  {
   "id": "55:生まれつき",
-  "hash": "27ca42406612",
+  "hash": "f15cfacd8c82",
   "findings": []
  },
  {
   "id": "55:侵す",
-  "hash": "7aa68b2cb048",
+  "hash": "93d1162ef568",
   "findings": []
  },
  {
   "id": "55:傾ける",
-  "hash": "da483cc5c25b",
+  "hash": "17de2949ecef",
   "findings": []
  },
  {
   "id": "55:空腹",
-  "hash": "be856bf5084d",
+  "hash": "f0df63742219",
   "findings": [
    [
     "mn",
@@ -7195,7 +7200,7 @@
  },
  {
   "id": "55:体格",
-  "hash": "2ea5059f0163",
+  "hash": "a2ccf4c66a0f",
   "findings": []
  },
  {
@@ -7290,42 +7295,42 @@
  },
  {
   "id": "56:整える",
-  "hash": "54ad0af95f41",
+  "hash": "a7aebc54db55",
   "findings": []
  },
  {
   "id": "56:取り扱う",
-  "hash": "c8331feab28e",
+  "hash": "5bedf941a762",
   "findings": []
  },
  {
   "id": "56:担う",
-  "hash": "7400b71efb08",
+  "hash": "9e01fd9ab26b",
   "findings": []
  },
  {
   "id": "56:構える",
-  "hash": "1058595a77d7",
+  "hash": "77c860068a48",
   "findings": []
  },
  {
   "id": "56:操る",
-  "hash": "e9ec71b571b0",
+  "hash": "29f0b4f97db6",
   "findings": []
  },
  {
   "id": "56:準じる",
-  "hash": "faff5b30e738",
+  "hash": "bcc412acca07",
   "findings": []
  },
  {
   "id": "56:使用人",
-  "hash": "b6d8802a8b50",
+  "hash": "286f15d6d0ce",
   "findings": []
  },
  {
   "id": "56:従業員",
-  "hash": "06486c46bdd6",
+  "hash": "4ff7119c1598",
   "findings": []
  },
  {
@@ -7360,7 +7365,7 @@
  },
  {
   "id": "57:碁盤",
-  "hash": "30ddc1bf83d3",
+  "hash": "43be7062e5a6",
   "findings": []
  },
  {
@@ -7425,17 +7430,17 @@
  },
  {
   "id": "57:扉",
-  "hash": "f14d6ce700a7",
+  "hash": "494c52cdfdba",
   "findings": []
  },
  {
   "id": "57:地獄",
-  "hash": "1d1981dac12f",
+  "hash": "5e1f8980cb02",
   "findings": []
  },
  {
   "id": "57:網",
-  "hash": "47c158b1d866",
+  "hash": "f9cdeadef68d",
   "findings": []
  },
  {
@@ -7585,22 +7590,22 @@
  },
  {
   "id": "58:一連",
-  "hash": "6dc81047872b",
+  "hash": "1834683bf276",
   "findings": []
  },
  {
   "id": "58:確定",
-  "hash": "69b637bcf7ca",
+  "hash": "bf6c02cb493a",
   "findings": []
  },
  {
   "id": "58:兆し",
-  "hash": "4f0872ae5519",
+  "hash": "d162c589c43a",
   "findings": []
  },
  {
   "id": "58:中枢",
-  "hash": "147c83b9a830",
+  "hash": "6d67558c43be",
   "findings": []
  },
  {
@@ -7665,62 +7670,62 @@
  },
  {
   "id": "59:伴う",
-  "hash": "54c9dec93104",
+  "hash": "97e1ea4040ce",
   "findings": []
  },
  {
   "id": "59:取り除く",
-  "hash": "f1a1d9dc3873",
+  "hash": "b832627d9ffa",
   "findings": []
  },
  {
   "id": "59:練る",
-  "hash": "15523e25a502",
+  "hash": "f63cb206b133",
   "findings": []
  },
  {
   "id": "59:乗っ取る",
-  "hash": "67f5ee18d7ce",
+  "hash": "7845fbae6736",
   "findings": []
  },
  {
   "id": "59:乗り込む",
-  "hash": "f965cc71079e",
+  "hash": "f22a9341db17",
   "findings": []
  },
  {
   "id": "59:訪れる",
-  "hash": "9aa6ccea797d",
+  "hash": "c85cb194e629",
   "findings": []
  },
  {
   "id": "59:固める",
-  "hash": "5790f53b67c8",
+  "hash": "91d867078e3e",
   "findings": []
  },
  {
   "id": "59:覆す",
-  "hash": "2490462b164c",
+  "hash": "1788638e9b2a",
   "findings": []
  },
  {
   "id": "59:経過",
-  "hash": "6b417274a986",
+  "hash": "49681649c47f",
   "findings": []
  },
  {
   "id": "59:漂う",
-  "hash": "ed11e9ee4db3",
+  "hash": "7c2017c9cc06",
   "findings": []
  },
  {
   "id": "59:繕う",
-  "hash": "70dcb969eb22",
+  "hash": "b4206d713d25",
   "findings": []
  },
  {
   "id": "59:連ねる",
-  "hash": "99c94f434d32",
+  "hash": "098fea0a3b55",
   "findings": []
  },
  {
@@ -7785,7 +7790,7 @@
  },
  {
   "id": "60:公募",
-  "hash": "5eb346ca702f",
+  "hash": "b6b67cc01a58",
   "findings": []
  },
  {
@@ -7860,7 +7865,7 @@
  },
  {
   "id": "60:軌道",
-  "hash": "1ac717c42bc0",
+  "hash": "fac57b6122e3",
   "findings": []
  }
 ]

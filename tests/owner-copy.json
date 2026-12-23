@@ -1,5 +1,5 @@
 {
- "note": "The site owner's Mongolian, audited by a Mongolian writer. tests/owner-copy.spec.js fails if any of it changes. Do not edit these values to make the spec pass: only the owner changes this copy, and when they send new copy, regenerate this file from their commit.",
+ "note": "The site owner's Mongolian, audited by a Mongolian writer. tests/owner-copy.spec.js fails if any of it changes. Do not edit these values to make the spec pass: only the owner changes this copy, and when they send new copy, regenerate this file from their commit. Re-corrected at the owner's word on 2026-12-23 after a check against JMdict and a Mongolian news corpus: 5 dictionary rows (日記 太い 祝う 麝香腺 二連) and 2 kanji meanings (蒸 醤).",
  "strings": [
   {
    "file": "hub-i18n-strings.js",
@@ -350,7 +350,7 @@
   "然": "тийм, ийм; хэрэв тийм бол; за; гэвч; ~ байдалтай (дагавар)",
   "突": "хатгах, түлхэх; цоолох; цухуйх; мөргөх; огцом",
   "築": "барих, бүтээх",
-  "蒸": "жигнэх, уураар болгох; уур; халаах; бүгчим; мөөгөнцөрдөх",
+  "蒸": "жигнэх, уураар болгох; уур; халаах; бүгчим; хөгцрөх",
   "頼": "найдах, итгэх; гуйх, хүсэх; найдвартай",
   "傾": "хазайх, налах; хандах; чиг хандлага; буурах; сүйрэх; хэвийх",
   "占": "эзлэх; барих, эзэмших; мэргэлэх, төлөг тавих",
@@ -543,7 +543,7 @@
   "跡": "ул мөр, мөр; тэмдэг; туурь",
   "踏": "гишгэх; алхам; гүйцэтгэх; үнэлэх; үндэслэх; (төлбөрөөс) зугтах",
   "迎": "угтах, хүлээн авах",
-  "醤": "мисо төрлийн исгэлэн амтлагч; шар буурцгийн сүмс",
+  "醤": "мисо төрлийн исгэсэн амтлагч; шар буурцгийн сүмс",
   "野": "хээр, тал; талбай; зэрлэг; хөдөөний, бүдүүлэг; иргэний (албан бус) амьдрал; хүрээ, салбар",
   "鋭": "хурц, иртэй; ир; гярхай; ширүүн",
   "鎮": "тайвшруулах; дарах; намдах; эртний харуулын төв",
@@ -935,7 +935,7 @@
   {
    "jp": "二連",
    "reading": "にれん",
-   "mn": "давхар"
+   "mn": "хос"
   },
   {
    "jp": "保護者",
@@ -975,7 +975,7 @@
   {
    "jp": "太い",
    "reading": "ふとい",
-   "mn": "зузаан"
+   "mn": "бүдүүн"
   },
   {
    "jp": "太陽",
@@ -1015,7 +1015,7 @@
   {
    "jp": "日記",
    "reading": "にっき",
-   "mn": "журнал"
+   "mn": "өдрийн тэмдэглэл"
   },
   {
    "jp": "月間",
@@ -1030,7 +1030,7 @@
   {
    "jp": "祝う",
    "reading": "いわう",
-   "mn": "баярлах"
+   "mn": "баяр тэмдэглэх"
   },
   {
    "jp": "称する",
@@ -1075,7 +1075,7 @@
   {
    "jp": "麝香腺",
    "reading": "じゃこうせん",
-   "mn": "заар"
+   "mn": "заарын булчирхай"
   }
  ]
 }

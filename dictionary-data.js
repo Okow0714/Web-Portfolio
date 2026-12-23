@@ -311,8 +311,8 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "食事する",
-            "reading": "しょくじする"
+            "text": "食する",
+            "reading": "しょくする"
         },
         "wago": {
             "text": "食べる",
@@ -1722,12 +1722,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "せいこうする"
         },
         "wago": {
-            "text": "成し遂げる",
-            "reading": "なしとげる"
+            "text": "うまくいく",
+            "reading": "うまくいく"
         },
         "meaning": "to succeed",
         "pos": "verb",
-        "meaningMn": "амжилтад хүрэх"
+        "meaningMn": "амжилттай болох"
     },
     {
         "kango": {
@@ -2021,8 +2021,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "きょうふう"
         },
         "wago": {
-            "text": "強い風",
-            "reading": "つよいかぜ"
+            "text": "大風",
+            "reading": "おおかぜ"
         },
         "meaning": "strong wind",
         "pos": "noun",
@@ -2346,12 +2346,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "くうふく"
         },
         "wago": {
-            "text": "腹減り",
-            "reading": "はらへり"
+            "text": "空きっ腹",
+            "reading": "すきっぱら"
         },
-        "meaning": "hunger",
+        "meaning": "empty stomach, hunger",
         "pos": "noun",
-        "meaningMn": "өлсгөлөн"
+        "meaningMn": "өлөн гэдэс"
     },
     {
         "kango": {
@@ -2359,12 +2359,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "かつぼう"
         },
         "wago": {
-            "text": "喉の渇き",
-            "reading": "のどのかわき"
+            "text": "渇き",
+            "reading": "かわき"
         },
-        "meaning": "thirst",
+        "meaning": "craving, thirst (for)",
         "pos": "noun",
-        "meaningMn": "цангалт"
+        "meaningMn": "хүсэл тэмүүлэл"
     },
     {
         "kango": {
@@ -2775,8 +2775,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "こうかな"
         },
         "wago": {
-            "text": "値段が高い",
-            "reading": "ねだんがたかい"
+            "text": "高い",
+            "reading": "たかい"
         },
         "meaning": "expensive",
         "pos": "adjective",
@@ -2853,8 +2853,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "あんぜんな"
         },
         "wago": {
-            "text": "危なくない",
-            "reading": "あぶなくない"
+            "text": "危なげない",
+            "reading": "あぶなげない"
         },
         "meaning": "safe",
         "pos": "adjective",
@@ -3308,8 +3308,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "あっかする"
         },
         "wago": {
-            "text": "ひどくなる",
-            "reading": "ひどくなる"
+            "text": "悪くなる",
+            "reading": "わるくなる"
         },
         "meaning": "to worsen",
         "pos": "verb",
@@ -3932,10 +3932,10 @@ const DICTIONARY_ENTRIES = [
             "reading": "だきょうする"
         },
         "wago": {
-            "text": "譲る",
-            "reading": "ゆずる"
+            "text": "折れる",
+            "reading": "おれる"
         },
-        "meaning": "to compromise, yield",
+        "meaning": "to compromise, give in",
         "pos": "verb",
         "meaningMn": "буулт хийх"
     },
@@ -4016,8 +4016,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "りんじん"
         },
         "wago": {
-            "text": "隣の人",
-            "reading": "となりのひと"
+            "text": "お隣さん",
+            "reading": "おとなりさん"
         },
         "meaning": "neighbor",
         "pos": "noun",
@@ -4120,12 +4120,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "かんみ"
         },
         "wago": {
-            "text": "甘さ",
-            "reading": "あまさ"
+            "text": "甘み",
+            "reading": "あまみ"
         },
         "meaning": "sweetness",
         "pos": "noun",
-        "meaningMn": "амттан, чихэрлэг"
+        "meaningMn": "чихэрлэг амт"
     },
     {
         "kango": {
@@ -4146,8 +4146,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "さんみ"
         },
         "wago": {
-            "text": "酸っぱさ",
-            "reading": "すっぱさ"
+            "text": "酸っぱみ",
+            "reading": "すっぱみ"
         },
         "meaning": "sourness",
         "pos": "noun",
@@ -4406,12 +4406,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "よか"
         },
         "wago": {
-            "text": "暇な時間",
-            "reading": "ひまなじかん"
+            "text": "暇",
+            "reading": "ひま"
         },
         "meaning": "leisure time",
         "pos": "noun",
-        "meaningMn": "амралтын цаг"
+        "meaningMn": "чөлөөт цаг"
     },
     {
         "kango": {
@@ -4523,8 +4523,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "めいりょうな"
         },
         "wago": {
-            "text": "はっきりした",
-            "reading": "はっきりした"
+            "text": "明らかな",
+            "reading": "あきらかな"
         },
         "meaning": "clear, distinct",
         "pos": "adjective",
@@ -4568,19 +4568,6 @@ const DICTIONARY_ENTRIES = [
         "meaning": "accurate, correct",
         "pos": "adjective",
         "meaningMn": "зөв, нарийвчлалтай"
-    },
-    {
-        "kango": {
-            "text": "不正確な",
-            "reading": "ふせいかくな"
-        },
-        "wago": {
-            "text": "間違った",
-            "reading": "まちがった"
-        },
-        "meaning": "inaccurate",
-        "pos": "adjective",
-        "meaningMn": "буруу, нарийвчлалгүй"
     },
     {
         "kango": {
@@ -4640,8 +4627,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "ふてきせつな"
         },
         "wago": {
-            "text": "ふさわしくない",
-            "reading": "ふさわしくない"
+            "text": "そぐわない",
+            "reading": "そぐわない"
         },
         "meaning": "inappropriate",
         "pos": "adjective",
@@ -4718,8 +4705,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "ひぼんな"
         },
         "wago": {
-            "text": "並外れた",
-            "reading": "なみはずれた"
+            "text": "並々ならぬ",
+            "reading": "なみなみならぬ"
         },
         "meaning": "extraordinary",
         "pos": "adjective",
@@ -5004,12 +4991,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "わんきょくする"
         },
         "wago": {
-            "text": "曲げる",
-            "reading": "まげる"
+            "text": "曲がる",
+            "reading": "まがる"
         },
-        "meaning": "to bend",
+        "meaning": "to curve, bend",
         "pos": "verb",
-        "meaningMn": "нугалах"
+        "meaningMn": "тахийх"
     },
     {
         "kango": {
@@ -5017,12 +5004,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "けいしゃする"
         },
         "wago": {
-            "text": "傾ける",
-            "reading": "かたむける"
+            "text": "傾く",
+            "reading": "かたむく"
         },
-        "meaning": "to lean",
+        "meaning": "to lean, slope",
         "pos": "verb",
-        "meaningMn": "хазайлгах"
+        "meaningMn": "хазайх"
     },
     {
         "kango": {
@@ -5065,14 +5052,14 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "進出する",
-            "reading": "しんしゅつする"
+            "text": "推進する",
+            "reading": "すいしんする"
         },
         "wago": {
             "text": "進める",
             "reading": "すすめる"
         },
-        "meaning": "to advance",
+        "meaning": "to push forward, promote",
         "pos": "verb",
         "meaningMn": "урагшлуулах"
     },
@@ -5416,19 +5403,6 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "傾斜する",
-            "reading": "けいしゃする"
-        },
-        "wago": {
-            "text": "傾げる",
-            "reading": "かしげる"
-        },
-        "meaning": "to tilt",
-        "pos": "verb",
-        "meaningMn": "хазайлгах"
-    },
-    {
-        "kango": {
             "text": "聴聞する",
             "reading": "ちょうもんする"
         },
@@ -5624,14 +5598,14 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "転移する",
-            "reading": "てんいする"
+            "text": "移転する",
+            "reading": "いてんする"
         },
         "wago": {
             "text": "移す",
             "reading": "うつす"
         },
-        "meaning": "to transfer",
+        "meaning": "to move, relocate",
         "pos": "verb",
         "meaningMn": "шилжүүлэх"
     },
@@ -5780,29 +5754,16 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "覚醒する",
-            "reading": "かくせいする"
-        },
-        "wago": {
-            "text": "覚ます",
-            "reading": "さます"
-        },
-        "meaning": "to awaken",
-        "pos": "verb",
-        "meaningMn": "сэрээх"
-    },
-    {
-        "kango": {
             "text": "分割する",
             "reading": "ぶんかつする"
         },
         "wago": {
-            "text": "割れる",
-            "reading": "われる"
+            "text": "分ける",
+            "reading": "わける"
         },
-        "meaning": "to split",
+        "meaning": "to divide, split",
         "pos": "verb",
-        "meaningMn": "хуваагдах"
+        "meaningMn": "хуваах"
     },
     {
         "kango": {
@@ -5888,12 +5849,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "きゅうこうする"
         },
         "wago": {
-            "text": "急かす",
-            "reading": "せかす"
+            "text": "駆けつける",
+            "reading": "かけつける"
         },
-        "meaning": "to hurry",
+        "meaning": "to rush (to a place)",
         "pos": "verb",
-        "meaningMn": "яаруулах"
+        "meaningMn": "яаран очих"
     },
     {
         "kango": {
@@ -5953,12 +5914,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "くじゅうする"
         },
         "wago": {
-            "text": "苦しめる",
-            "reading": "くるしめる"
+            "text": "苦しむ",
+            "reading": "くるしむ"
         },
-        "meaning": "to pain",
+        "meaning": "to suffer, be in anguish",
         "pos": "verb",
-        "meaningMn": "зовоох"
+        "meaningMn": "зовох"
     },
     {
         "kango": {
@@ -6005,12 +5966,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "こうりゅうする"
         },
         "wago": {
-            "text": "交える",
-            "reading": "まじえる"
+            "text": "交わる",
+            "reading": "まじわる"
         },
-        "meaning": "to mix",
+        "meaning": "to associate, mingle",
         "pos": "verb",
-        "meaningMn": "холих, солилцох"
+        "meaningMn": "харилцах"
     },
     {
         "kango": {
@@ -6027,42 +5988,16 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "合戦する",
-            "reading": "かっせんする"
+            "text": "存在する",
+            "reading": "そんざいする"
         },
         "wago": {
-            "text": "合わす",
-            "reading": "あわす"
-        },
-        "meaning": "to fight",
-        "pos": "verb",
-        "meaningMn": "тулалдах"
-    },
-    {
-        "kango": {
-            "text": "合戦する",
-            "reading": "かっせんする"
-        },
-        "wago": {
-            "text": "合わせる",
-            "reading": "あわせる"
-        },
-        "meaning": "to fight",
-        "pos": "verb",
-        "meaningMn": "тулалдах"
-    },
-    {
-        "kango": {
-            "text": "現有する",
-            "reading": "げんゆうする"
-        },
-        "wago": {
-            "text": "有る",
+            "text": "ある",
             "reading": "ある"
         },
-        "meaning": "to exist",
+        "meaning": "to exist, be (inanimate)",
         "pos": "verb",
-        "meaningMn": "байх"
+        "meaningMn": "байх (амьгүй биет)"
     },
     {
         "kango": {
@@ -6222,16 +6157,16 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "侵入する",
-            "reading": "しんにゅうする"
+            "text": "侵犯する",
+            "reading": "しんぱんする"
         },
         "wago": {
             "text": "侵す",
             "reading": "おかす"
         },
-        "meaning": "to raid",
+        "meaning": "to violate, invade (territory, rights)",
         "pos": "verb",
-        "meaningMn": "түрэмгийлэх, довтлох"
+        "meaningMn": "халдах"
     },
     {
         "kango": {
@@ -6239,25 +6174,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "しんどうする"
         },
         "wago": {
-            "text": "振り回す",
-            "reading": "ふりまわす"
+            "text": "揺れる",
+            "reading": "ゆれる"
         },
-        "meaning": "to swing",
+        "meaning": "to vibrate, shake",
         "pos": "verb",
-        "meaningMn": "савлуулах"
-    },
-    {
-        "kango": {
-            "text": "振動する",
-            "reading": "しんどうする"
-        },
-        "wago": {
-            "text": "振る",
-            "reading": "ふる"
-        },
-        "meaning": "to swing",
-        "pos": "verb",
-        "meaningMn": "савлах"
+        "meaningMn": "доргих, чичрэх"
     },
     {
         "kango": {
@@ -6460,12 +6382,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "つうようする"
         },
         "wago": {
-            "text": "通す",
-            "reading": "とおす"
+            "text": "通る",
+            "reading": "とおる"
         },
-        "meaning": "to let pass",
+        "meaning": "to be accepted, hold good",
         "pos": "verb",
-        "meaningMn": "нэвтрүүлэх"
+        "meaningMn": "хүчинтэй байх"
     },
     {
         "kango": {
@@ -6742,19 +6664,6 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "冒険する",
-            "reading": "ぼうけんする"
-        },
-        "wago": {
-            "text": "冒す",
-            "reading": "おかす"
-        },
-        "meaning": "to risk",
-        "pos": "verb",
-        "meaningMn": "эрсдэлд орох"
-    },
-    {
-        "kango": {
             "text": "埋蔵する",
             "reading": "まいぞうする"
         },
@@ -6889,12 +6798,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "れんけいする"
         },
         "wago": {
-            "text": "連ねる",
-            "reading": "つらねる"
+            "text": "つながる",
+            "reading": "つながる"
         },
-        "meaning": "to link",
+        "meaning": "to be linked, coordinate",
         "pos": "verb",
-        "meaningMn": "холбох"
+        "meaningMn": "холбогдох"
     },
     {
         "kango": {
@@ -6950,19 +6859,6 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "位置する",
-            "reading": "いちする"
-        },
-        "wago": {
-            "text": "位置付ける",
-            "reading": "いちづける"
-        },
-        "meaning": "to place",
-        "pos": "verb",
-        "meaningMn": "байрлуулах"
-    },
-    {
-        "kango": {
             "text": "鋳造する",
             "reading": "ちゅうぞうする"
         },
@@ -6993,12 +6889,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "だつらくする"
         },
         "wago": {
-            "text": "落とす",
-            "reading": "おとす"
+            "text": "抜け落ちる",
+            "reading": "ぬけおちる"
         },
-        "meaning": "to drop",
+        "meaning": "to fall off, be left out",
         "pos": "verb",
-        "meaningMn": "унагах"
+        "meaningMn": "унах, орхигдох"
     },
     {
         "kango": {
@@ -7012,19 +6908,6 @@ const DICTIONARY_ENTRIES = [
         "meaning": "to think",
         "pos": "verb",
         "meaningMn": "бодох"
-    },
-    {
-        "kango": {
-            "text": "下降する",
-            "reading": "かこうする"
-        },
-        "wago": {
-            "text": "下ろす",
-            "reading": "おろす"
-        },
-        "meaning": "to drop",
-        "pos": "verb",
-        "meaningMn": "буулгах"
     },
     {
         "kango": {
@@ -7071,10 +6954,10 @@ const DICTIONARY_ENTRIES = [
             "reading": "てんじょうする"
         },
         "wago": {
-            "text": "添える",
-            "reading": "そえる"
+            "text": "付き添う",
+            "reading": "つきそう"
         },
-        "meaning": "to accompany",
+        "meaning": "to accompany, escort",
         "pos": "verb",
         "meaningMn": "дагалдах"
     },
@@ -7288,19 +7171,6 @@ const DICTIONARY_ENTRIES = [
     },
     {
         "kango": {
-            "text": "回転する",
-            "reading": "かいてんする"
-        },
-        "wago": {
-            "text": "回す",
-            "reading": "まわす"
-        },
-        "meaning": "to turn",
-        "pos": "verb",
-        "meaningMn": "эргүүлэх"
-    },
-    {
-        "kango": {
             "text": "合流する",
             "reading": "ごうりゅうする"
         },
@@ -7383,12 +7253,12 @@ const DICTIONARY_ENTRIES = [
             "reading": "かいしんする"
         },
         "wago": {
-            "text": "改める",
-            "reading": "あらためる"
+            "text": "心を入れ替える",
+            "reading": "こころをいれかえる"
         },
-        "meaning": "to reform",
+        "meaning": "to reform oneself, mend one's ways",
         "pos": "verb",
-        "meaningMn": "засрах, өөрчлөгдөх"
+        "meaningMn": "засрах"
     },
     {
         "kango": {
@@ -7464,7 +7334,7 @@ const DICTIONARY_ENTRIES = [
             "text": "こしらえる",
             "reading": "こしらえる"
         },
-        "meaning": "to make, create",
+        "meaning": "to make, produce",
         "pos": "verb",
         "meaningMn": "бүтээх"
     },
@@ -7604,8 +7474,8 @@ const DICTIONARY_ENTRIES = [
             "reading": "けついする"
         },
         "wago": {
-            "text": "心に決める",
-            "reading": "こころにきめる"
+            "text": "心を決める",
+            "reading": "こころをきめる"
         },
         "meaning": "to resolve",
         "pos": "verb",

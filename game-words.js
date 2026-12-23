@@ -454,7 +454,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "Wednesday"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "次の水曜日は休みです。",
+                        "en": "Next Wednesday is a day off.",
+                        "furigana": "<ruby>次<rp>(</rp><rt>つぎ</rt><rp>)</rp></ruby>の<ruby>水曜日<rp>(</rp><rt>すいようび</rt><rp>)</rp></ruby>は<ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>みです。",
+                        "enMn": "Ирэх лхагва гарагт амарна."
+                    },
                     "phonetic": "翟",
                     "phoneticReading": "ヨウ",
                     "enMn": "лхагва",
@@ -469,7 +474,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "last month"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "先月は、ほとんど雨が降らなかった。",
+                        "en": "We had little rain last month.",
+                        "furigana": "<ruby>先月<rp>(</rp><rt>せんげつ</rt><rp>)</rp></ruby>は、ほとんど<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>らなかった。",
+                        "enMn": "Өнгөрсөн сард бараг бороо ороогүй."
+                    },
                     "phonetic": "先",
                     "phoneticReading": "セン",
                     "enMn": "өнгөрсөн сар",
@@ -484,7 +494,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "last week"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この本は先週一番売れた。",
+                        "en": "This was the best-selling book last week.",
+                        "furigana": "この<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>は<ruby>先週<rp>(</rp><rt>せんしゅう</rt><rp>)</rp></ruby><ruby>一番<rp>(</rp><rt>いちばん</rt><rp>)</rp></ruby><ruby>売<rp>(</rp><rt>う</rt><rp>)</rp></ruby>れた。",
+                        "enMn": "Энэ ном өнгөрсөн долоо хоногт хамгийн их зарагдсан."
+                    },
                     "phonetic": "先",
                     "phoneticReading": "セン",
                     "enMn": "өнгөрсөн долоо хоног",
@@ -499,7 +514,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "birthday"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "今日は、妹の誕生日です。",
+                        "en": "Today is my sister's birthday.",
+                        "furigana": "<ruby>今日<rp>(</rp><rt>きょう</rt><rp>)</rp></ruby>は、<ruby>妹<rp>(</rp><rt>いもうと</rt><rp>)</rp></ruby>の<ruby>誕生<rp>(</rp><rt>たんじょう</rt><rp>)</rp></ruby><ruby>日<rp>(</rp><rt>び</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Өнөөдөр миний охин дүүгийн төрсөн өдөр."
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "төрсөн өдөр",
@@ -955,7 +975,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "older brother (polite)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼のお兄さんは有名なサッカーの選手です。",
+                        "en": "His brother is a famous soccer player.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>のお<ruby>兄<rp>(</rp><rt>にい</rt><rp>)</rp></ruby>さんは<ruby>有名<rp>(</rp><rt>ゆうめい</rt><rp>)</rp></ruby>なサッカーの<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Түүний ах алдартай хөлбөмбөгчин."
+                    },
                     "phonetic": "兄",
                     "phoneticReading": "キョウ",
                     "enMn": "ах (хүндэтгэлийн)",
@@ -970,7 +995,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "older sister (polite)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたのお姉さんはどこに住んでいますか。",
+                        "en": "Where does your sister live?",
+                        "furigana": "あなたのお<ruby>姉<rp>(</rp><rt>ねえ</rt><rp>)</rp></ruby>さんはどこに<ruby>住<rp>(</rp><rt>す</rt><rp>)</rp></ruby>んでいますか。",
+                        "enMn": "Таны эгч хаана амьдардаг вэ?"
+                    },
                     "phonetic": "市",
                     "phoneticReading": "シ",
                     "enMn": "эгч (хүндэтгэлийн)",
@@ -986,7 +1016,12 @@ const WORD_LEVELS = [
                         "person (polite)",
                         "way of doing"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あの方は私たちの先生です。",
+                        "en": "She's our teacher.",
+                        "furigana": "あの<ruby>方<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちの<ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Тэр хүн манай багш."
+                    },
                     "phonetic": "方",
                     "phoneticReading": "ホウ、ボウ",
                     "enMn": "хүн (хүндэтгэлийн)",
@@ -1003,7 +1038,12 @@ const WORD_LEVELS = [
                         "myself",
                         "oneself"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あまり自分を責めないで。",
+                        "en": "Don't be too hard on yourself.",
+                        "furigana": "あまり<ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>を<ruby>責<rp>(</rp><rt>せ</rt><rp>)</rp></ruby>めないで。",
+                        "enMn": "Өөрийгөө хэт битгий буруутгаарай."
+                    },
                     "phonetic": "分",
                     "phoneticReading": "フン",
                     "enMn": "өөрөө",
@@ -1498,7 +1538,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "soy sauce"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "醤油を取ってください。",
+                        "en": "Please pass me the soy sauce.",
+                        "furigana": "<ruby>醤油<rp>(</rp><rt>しょうゆ</rt><rp>)</rp></ruby>を<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>ってください。",
+                        "enMn": "Шар буурцагны соусыг өгнө үү."
+                    },
                     "phonetic": "由",
                     "phoneticReading": "チュウ、ユ、テキ",
                     "enMn": "шар буурцагны соус",
@@ -1513,7 +1558,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "kitchen"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "台所に猫がいる。",
+                        "en": "There is a cat in the kitchen.",
+                        "furigana": "<ruby>台所<rp>(</rp><rt>だいどころ</rt><rp>)</rp></ruby>に<ruby>猫<rp>(</rp><rt>ねこ</rt><rp>)</rp></ruby>がいる。",
+                        "enMn": "Гал тогоонд муур байна."
+                    },
                     "phonetic": "台",
                     "phoneticReading": "タイ",
                     "enMn": "гал тогоо",
@@ -1939,7 +1989,12 @@ const WORD_LEVELS = [
                         "cold",
                         "flu"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ただの風邪でしょう。",
+                        "en": "You probably just have a cold.",
+                        "furigana": "ただの<ruby>風邪<rp>(</rp><rt>かぜ</rt><rp>)</rp></ruby>でしょう。",
+                        "enMn": "Зүгээр л ханиад байх."
+                    },
                     "phonetic": "風",
                     "phoneticReading": "フウ",
                     "enMn": "ханиад",
@@ -1950,13 +2005,18 @@ const WORD_LEVELS = [
                 {
                     "jp": "締める",
                     "reading": "しめる",
-                    "en": "to tie",
+                    "en": "to tighten, to tie",
                     "meanings": [
                         "to tie",
                         "to fasten",
                         "to tighten"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "靴のひもをしっかり締めた。",
+                        "en": "I tied my shoelaces tightly.",
+                        "furigana": "<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>のひもをしっかり<ruby>締<rp>(</rp><rt>し</rt><rp>)</rp></ruby>めた。",
+                        "enMn": "Би гутлынхаа үдээсийг сайтар чангалав."
+                    },
                     "phonetic": "帝",
                     "phoneticReading": "テイ",
                     "enMn": "чангалах",
@@ -1974,7 +2034,12 @@ const WORD_LEVELS = [
                         "solid",
                         "durable"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この生地は丈夫です。",
+                        "en": "This cloth wears well.",
+                        "furigana": "この<ruby>生地<rp>(</rp><rt>きじ</rt><rp>)</rp></ruby>は<ruby>丈夫<rp>(</rp><rt>じょうぶ</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Энэ даавуу бат бөх."
+                    },
                     "phonetic": "丈",
                     "phoneticReading": "ジョウ",
                     "enMn": "бат бөх",
@@ -1992,7 +2057,12 @@ const WORD_LEVELS = [
                         "to breathe in",
                         "to suck"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "息を深く吸いなさい。",
+                        "en": "Take a deep breath.",
+                        "furigana": "<ruby>息<rp>(</rp><rt>いき</rt><rp>)</rp></ruby>を<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>く<ruby>吸<rp>(</rp><rt>す</rt><rp>)</rp></ruby>いなさい。",
+                        "enMn": "Амьсгалаа гүнзгий татаарай."
+                    },
                     "phonetic": "及",
                     "phoneticReading": "キュウ",
                     "enMn": "татах",
@@ -2008,7 +2078,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to sit"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は私の前に座った。",
+                        "en": "He sat in front of me.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>座<rp>(</rp><rt>すわ</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Тэр миний урд суув."
+                    },
                     "phonetic": "坐",
                     "phoneticReading": "ザ",
                     "enMn": "суух",
@@ -2023,7 +2098,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to stand up"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "立って下さい。",
+                        "en": "Stand up, please.",
+                        "furigana": "<ruby>立<rp>(</rp><rt>た</rt><rp>)</rp></ruby>って<ruby>下<rp>(</rp><rt>くだ</rt><rp>)</rp></ruby>さい。",
+                        "enMn": "Босоод зогсоно уу."
+                    },
                     "phonetic": "立",
                     "phoneticReading": "リュウ",
                     "enMn": "зогсох",
@@ -2465,7 +2545,12 @@ const WORD_LEVELS = [
                         "bathroom (lit.",
                         "a place to wash one's hands)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "お手洗いはどこですか。",
+                        "en": "Where's the restroom?",
+                        "furigana": "お<ruby>手洗<rp>(</rp><rt>てあら</rt><rp>)</rp></ruby>いはどこですか。",
+                        "enMn": "Бие засах газар хаана байдаг вэ?"
+                    },
                     "phonetic": "先",
                     "phoneticReading": "セン",
                     "enMn": "бие засах газар",
@@ -2480,7 +2565,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "bath"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私はほとんど毎日お風呂に入ります。",
+                        "en": "I take a bath almost every day.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>はほとんど<ruby>毎日<rp>(</rp><rt>まいにち</rt><rp>)</rp></ruby>お<ruby>風呂<rp>(</rp><rt>ふろ</rt><rp>)</rp></ruby>に<ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>ります。",
+                        "enMn": "Би бараг өдөр бүр халуун усанд ордог."
+                    },
                     "phonetic": "風",
                     "phoneticReading": "フウ",
                     "enMn": "халуун ус",
@@ -2496,7 +2586,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "men's suit"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は新しい背広を買った。",
+                        "en": "I bought a new suit of clothes.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby>しい<ruby>背広<rp>(</rp><rt>せびろ</rt><rp>)</rp></ruby>を<ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Би шинэ костюм авлаа."
+                    },
                     "phonetic": "広",
                     "phoneticReading": "コウ",
                     "enMn": "костюм",
@@ -2512,7 +2607,12 @@ const WORD_LEVELS = [
                         "washing",
                         "laundry"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "日曜日には洗濯をする。",
+                        "en": "I do the laundry on Sundays.",
+                        "furigana": "<ruby>日曜日<rp>(</rp><rt>にちようび</rt><rp>)</rp></ruby>には<ruby>洗濯<rp>(</rp><rt>せんたく</rt><rp>)</rp></ruby>をする。",
+                        "enMn": "Ням гарагт угаалга хийдэг."
+                    },
                     "phonetic": "先",
                     "phoneticReading": "セン",
                     "enMn": "угаалга",
@@ -2528,7 +2628,12 @@ const WORD_LEVELS = [
                         "cleaning",
                         "sweeping"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたの部屋を掃除しましたか。",
+                        "en": "Did you clean your room?",
+                        "furigana": "あなたの<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>を<ruby>掃除<rp>(</rp><rt>そうじ</rt><rp>)</rp></ruby>しましたか。",
+                        "enMn": "Та өрөөгөө цэвэрлэсэн үү?"
+                    },
                     "phonetic": "余",
                     "phoneticReading": "ジョ、ト",
                     "enMn": "цэвэрлэгээ",
@@ -2969,7 +3074,12 @@ const WORD_LEVELS = [
                         "lesson",
                         "class"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "今日は英語の授業がある。",
+                        "en": "We have an English class today.",
+                        "furigana": "<ruby>今日<rp>(</rp><rt>きょう</rt><rp>)</rp></ruby>は<ruby>英語<rp>(</rp><rt>えいご</rt><rp>)</rp></ruby>の<ruby>授業<rp>(</rp><rt>じゅぎょう</rt><rp>)</rp></ruby>がある。",
+                        "enMn": "Өнөөдөр англи хэлний хичээл байна."
+                    },
                     "phonetic": "受",
                     "phoneticReading": "ジュ",
                     "enMn": "хичээл",
@@ -2984,7 +3094,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "homework"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "今日は宿題が無い。",
+                        "en": "I have no homework today.",
+                        "furigana": "<ruby>今日<rp>(</rp><rt>きょう</rt><rp>)</rp></ruby>は<ruby>宿題<rp>(</rp><rt>しゅくだい</rt><rp>)</rp></ruby>が<ruby>無<rp>(</rp><rt>な</rt><rp>)</rp></ruby>い。",
+                        "enMn": "Өнөөдөр гэрийн даалгавар байхгүй."
+                    },
                     "phonetic": "宿",
                     "phoneticReading": "シュク",
                     "enMn": "гэрийн даалгавар",
@@ -3000,7 +3115,12 @@ const WORD_LEVELS = [
                         "to know",
                         "to understand"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は秘密を知っている。",
+                        "en": "He knows the secret.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>秘密<rp>(</rp><rt>ひみつ</rt><rp>)</rp></ruby>を<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>っている。",
+                        "enMn": "Тэр нууцыг мэдэж байгаа."
+                    },
                     "phonetic": "知",
                     "phoneticReading": "チ",
                     "enMn": "мэдэх",
@@ -3016,7 +3136,12 @@ const WORD_LEVELS = [
                         "pupil",
                         "student"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたは何と賢い生徒なのでしょう。",
+                        "en": "What a clever student you are!",
+                        "furigana": "あなたは<ruby>何<rp>(</rp><rt>なん</rt><rp>)</rp></ruby>と<ruby>賢<rp>(</rp><rt>かしこ</rt><rp>)</rp></ruby>い<ruby>生徒<rp>(</rp><rt>せいと</rt><rp>)</rp></ruby>なのでしょう。",
+                        "enMn": "Чи ямар ухаантай сурагч вэ!"
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "сурагч",
@@ -3032,7 +3157,12 @@ const WORD_LEVELS = [
                         "teacher",
                         "professor; master; doctor"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その先生は生徒に厳しい。",
+                        "en": "The teacher is strict with his students.",
+                        "furigana": "その<ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>は<ruby>生徒<rp>(</rp><rt>せいと</rt><rp>)</rp></ruby>に<ruby>厳<rp>(</rp><rt>きび</rt><rp>)</rp></ruby>しい。",
+                        "enMn": "Тэр багш сурагчиддаа хатуу."
+                    },
                     "phonetic": "先",
                     "phoneticReading": "セン",
                     "enMn": "багш",
@@ -3493,7 +3623,12 @@ const WORD_LEVELS = [
                         "movie theater",
                         "cinema"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その映画館は人々でいっぱいだった。",
+                        "en": "The cinema was filled with people.",
+                        "furigana": "その<ruby>映画<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby><ruby>館<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>は<ruby>人々<rp>(</rp><rt>ひとびと</rt><rp>)</rp></ruby>でいっぱいだった。",
+                        "enMn": "Тэр кино театр хүмүүсээр дүүрэн байв."
+                    },
                     "phonetic": "央",
                     "phoneticReading": "エイ",
                     "enMn": "кино театр",
@@ -3508,7 +3643,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "embassy"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "大使館でビザをもらいました。",
+                        "en": "I got a visa at the embassy.",
+                        "furigana": "<ruby>大使館<rp>(</rp><rt>たいしかん</rt><rp>)</rp></ruby>でビザをもらいました。",
+                        "enMn": "Би элчин сайдын яамнаас виз авсан."
+                    },
                     "phonetic": "史",
                     "phoneticReading": "シ",
                     "enMn": "элчин сайдын яам",
@@ -3523,7 +3663,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "building"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "地震で建物が揺れた。",
+                        "en": "The buildings shook in the earthquake.",
+                        "furigana": "<ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>で<ruby>建物<rp>(</rp><rt>たてもの</rt><rp>)</rp></ruby>が<ruby>揺<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>れた。",
+                        "enMn": "Газар хөдлөлтөөр барилгууд доргив."
+                    },
                     "phonetic": "建",
                     "phoneticReading": "ケン",
                     "enMn": "барилга",
@@ -3539,7 +3684,12 @@ const WORD_LEVELS = [
                         "underground train",
                         "subway"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "地下鉄で行きたいのです。",
+                        "en": "I want to get there by subway.",
+                        "furigana": "<ruby>地下鉄<rp>(</rp><rt>ちかてつ</rt><rp>)</rp></ruby>で<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>きたいのです。",
+                        "enMn": "Би метрогоор явмаар байна."
+                    },
                     "phonetic": "也",
                     "phoneticReading": "チ",
                     "enMn": "метро",
@@ -4064,7 +4214,12 @@ const WORD_LEVELS = [
                         "cool",
                         "refreshing (in reference to weather)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "木陰は涼しかった。",
+                        "en": "It was cool in the shade of the trees.",
+                        "furigana": "<ruby>木陰<rp>(</rp><rt>こかげ</rt><rp>)</rp></ruby>は<ruby>涼<rp>(</rp><rt>すず</rt><rp>)</rp></ruby>しかった。",
+                        "enMn": "Модны сүүдэрт сэрүүн байлаа."
+                    },
                     "phonetic": "京",
                     "phoneticReading": "ケイ、リョウ",
                     "enMn": "сэрүүн",
@@ -4468,7 +4623,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "the color blue"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼はドアを青に塗った。",
+                        "en": "He painted the door blue.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はドアを<ruby>青<rp>(</rp><rt>あお</rt><rp>)</rp></ruby>に<ruby>塗<rp>(</rp><rt>ぬ</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Тэр хаалгыг хөх өнгөөр будав."
+                    },
                     "phonetic": "青",
                     "phoneticReading": "セイ、ショウ、ジョウ",
                     "enMn": "хөх өнгө",
@@ -4483,7 +4643,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "blue"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "なぜ空が青いか知っているか。",
+                        "en": "Do you know why the sky is blue?",
+                        "furigana": "なぜ<ruby>空<rp>(</rp><rt>そら</rt><rp>)</rp></ruby>が<ruby>青<rp>(</rp><rt>あお</rt><rp>)</rp></ruby>いか<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>っているか。",
+                        "enMn": "Тэнгэр яагаад хөх өнгөтэй байдгийг мэдэх үү?"
+                    },
                     "phonetic": "青",
                     "phoneticReading": "セイ、ショウ、ジョウ",
                     "enMn": "хөх өнгөтэй",
@@ -4498,7 +4663,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "the color white"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "白は私の好きな色です。",
+                        "en": "White is my favorite color.",
+                        "furigana": "<ruby>白<rp>(</rp><rt>しろ</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>好<rp>(</rp><rt>す</rt><rp>)</rp></ruby>きな<ruby>色<rp>(</rp><rt>いろ</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Би цагаан өнгөнд дуртай."
+                    },
                     "phonetic": "白",
                     "phoneticReading": "ハク",
                     "enMn": "цагаан өнгө",
@@ -4513,7 +4683,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "white"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "白い雲が空を流れていた。",
+                        "en": "There were white clouds sailing in the sky.",
+                        "furigana": "<ruby>白<rp>(</rp><rt>しろ</rt><rp>)</rp></ruby>い<ruby>雲<rp>(</rp><rt>くも</rt><rp>)</rp></ruby>が<ruby>空<rp>(</rp><rt>そら</rt><rp>)</rp></ruby>を<ruby>流<rp>(</rp><rt>なが</rt><rp>)</rp></ruby>れていた。",
+                        "enMn": "Тэнгэрт цагаан үүл хөвж байлаа."
+                    },
                     "phonetic": "白",
                     "phoneticReading": "ハク",
                     "enMn": "цагаан өнгөтэй",
@@ -4529,7 +4704,12 @@ const WORD_LEVELS = [
                         "narrow",
                         "small (of a room)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ホテルに続く道は狭い。",
+                        "en": "The road which leads to the hotel is narrow.",
+                        "furigana": "ホテルに<ruby>続<rp>(</rp><rt>つづ</rt><rp>)</rp></ruby>く<ruby>道<rp>(</rp><rt>みち</rt><rp>)</rp></ruby>は<ruby>狭<rp>(</rp><rt>せま</rt><rp>)</rp></ruby>い。",
+                        "enMn": "Зочид буудал руу явдаг зам нарийхан."
+                    },
                     "phonetic": "夹",
                     "phoneticReading": "キョウ",
                     "enMn": "нарийхан",
@@ -5011,7 +5191,12 @@ const WORD_LEVELS = [
                         "to vanish",
                         "to disappear"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "列車が視界から消えた。",
+                        "en": "The train disappeared from view.",
+                        "furigana": "<ruby>列車<rp>(</rp><rt>れっしゃ</rt><rp>)</rp></ruby>が<ruby>視界<rp>(</rp><rt>しかい</rt><rp>)</rp></ruby>から<ruby>消<rp>(</rp><rt>き</rt><rp>)</rp></ruby>えた。",
+                        "enMn": "Галт тэрэг нүднээс алга болов."
+                    },
                     "phonetic": "肖",
                     "phoneticReading": "ショウ",
                     "enMn": "алга болох",
@@ -5027,7 +5212,12 @@ const WORD_LEVELS = [
                         "photograph",
                         "photo"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたに何枚かの写真を見せましょう。",
+                        "en": "I will show you some pictures.",
+                        "furigana": "あなたに<ruby>何<rp>(</rp><rt>なん</rt><rp>)</rp></ruby><ruby>枚<rp>(</rp><rt>まい</rt><rp>)</rp></ruby>かの<ruby>写真<rp>(</rp><rt>しゃしん</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>せましょう。",
+                        "enMn": "Би танд хэдэн гэрэл зураг үзүүлье."
+                    },
                     "phonetic": "真",
                     "phoneticReading": "シン、テン",
                     "enMn": "гэрэл зураг",
@@ -5063,7 +5253,12 @@ const WORD_LEVELS = [
                         "to be different",
                         "to be wrong"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "野球はクリケットとは違うよ。",
+                        "en": "Baseball is different from cricket.",
+                        "furigana": "<ruby>野球<rp>(</rp><rt>やきゅう</rt><rp>)</rp></ruby>はクリケットとは<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>うよ。",
+                        "enMn": "Бейсбол крикетээс өөр шүү."
+                    },
                     "phonetic": "韋",
                     "phoneticReading": "イ",
                     "enMn": "өөр",
@@ -5551,7 +5746,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "together"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "「ご一緒してもいいですか」「もちろんです」",
+                        "en": "\"May I go with you?\" \"Of course.\"",
+                        "furigana": "「ご<ruby>一緒<rp>(</rp><rt>いっしょ</rt><rp>)</rp></ruby>してもいいですか」「もちろんです」",
+                        "enMn": "«Тантай хамт явж болох уу?» «Мэдээж.»"
+                    },
                     "phonetic": "者",
                     "phoneticReading": "シャ、ショ、チョ、ト",
                     "enMn": "хамт",
@@ -5567,7 +5767,12 @@ const WORD_LEVELS = [
                         "all right",
                         "safe"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この水は飲んでも大丈夫だ。",
+                        "en": "This water is safe to drink.",
+                        "furigana": "この<ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby>は<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>んでも<ruby>大丈夫<rp>(</rp><rt>だいじょうぶ</rt><rp>)</rp></ruby>だ。",
+                        "enMn": "Энэ усыг уусан ч зүгээр."
+                    },
                     "phonetic": "丈",
                     "phoneticReading": "ジョウ",
                     "enMn": "зүгээр",
@@ -5583,7 +5788,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "important"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "柔道では力より技のほうが大切である。",
+                        "en": "In judo, technique is more important than strength.",
+                        "furigana": "<ruby>柔道<rp>(</rp><rt>じゅうどう</rt><rp>)</rp></ruby>では<ruby>力<rp>(</rp><rt>ちから</rt><rp>)</rp></ruby>より<ruby>技<rp>(</rp><rt>わざ</rt><rp>)</rp></ruby>のほうが<ruby>大切<rp>(</rp><rt>たいせつ</rt><rp>)</rp></ruby>である。",
+                        "enMn": "Жүдод хүчнээс илүү ур чадвар чухал."
+                    },
                     "phonetic": "切",
                     "phoneticReading": "セツ",
                     "enMn": "чухал",
@@ -5600,7 +5810,12 @@ const WORD_LEVELS = [
                         "probably",
                         "maybe"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は多分失敗するだろう。",
+                        "en": "He will probably fail.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>多分<rp>(</rp><rt>たぶん</rt><rp>)</rp></ruby><ruby>失敗<rp>(</rp><rt>しっぱい</rt><rp>)</rp></ruby>するだろう。",
+                        "enMn": "Тэр магадгүй бүтэлгүйтэх байх."
+                    },
                     "phonetic": "分",
                     "phoneticReading": "フン",
                     "enMn": "магадгүй",
@@ -5991,7 +6206,12 @@ const WORD_LEVELS = [
                         "fifth day of the month",
                         "five days"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "休みは五日間です。",
+                        "en": "The holiday is five days long.",
+                        "furigana": "<ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>みは<ruby>五日<rp>(</rp><rt>いつか</rt><rp>)</rp></ruby><ruby>間<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Амралт таван хоног үргэлжилнэ."
+                    },
                     "phonetic": "五",
                     "phoneticReading": "ゴ",
                     "enMn": "таван хоног",
@@ -6007,7 +6227,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "money"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "どうやってそのお金を手に入れたんですか。",
+                        "en": "How did you come by the money?",
+                        "furigana": "どうやってそのお<ruby>金<rp>(</rp><rt>かね</rt><rp>)</rp></ruby>を<ruby>手<rp>(</rp><rt>て</rt><rp>)</rp></ruby>に<ruby>入<rp>(</rp><rt>い</rt><rp>)</rp></ruby>れたんですか。",
+                        "enMn": "Та тэр мөнгийг яаж олсон бэ?"
+                    },
                     "phonetic": "金",
                     "phoneticReading": "キン",
                     "enMn": "мөнгө",
@@ -6023,7 +6248,12 @@ const WORD_LEVELS = [
                         "ninth day of the month",
                         "nine days"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "旅行は九日間でした。",
+                        "en": "The trip lasted nine days.",
+                        "furigana": "<ruby>旅行<rp>(</rp><rt>りょこう</rt><rp>)</rp></ruby>は<ruby>九日<rp>(</rp><rt>ここのか</rt><rp>)</rp></ruby><ruby>間<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>でした。",
+                        "enMn": "Аялал есөн хоног үргэлжилсэн."
+                    },
                     "phonetic": "九",
                     "phoneticReading": "キュウ",
                     "enMn": "есөн хоног",
@@ -6040,7 +6270,12 @@ const WORD_LEVELS = [
                         "few",
                         "little"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この地区には書店が少ない。",
+                        "en": "There are few bookstores in this area.",
+                        "furigana": "この<ruby>地区<rp>(</rp><rt>ちく</rt><rp>)</rp></ruby>には<ruby>書店<rp>(</rp><rt>しょてん</rt><rp>)</rp></ruby>が<ruby>少<rp>(</rp><rt>すく</rt><rp>)</rp></ruby>ない。",
+                        "enMn": "Энэ хороололд номын дэлгүүр цөөн."
+                    },
                     "phonetic": "少",
                     "phoneticReading": "ショウ、サ",
                     "enMn": "цөөн",
@@ -6056,7 +6291,12 @@ const WORD_LEVELS = [
                         "a little",
                         "a bit"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼女は時折ワインを少し飲む。",
+                        "en": "She drinks a little wine at times.",
+                        "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>時折<rp>(</rp><rt>ときおり</rt><rp>)</rp></ruby>ワインを<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>し<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>む。",
+                        "enMn": "Тэр хааяа бага зэрэг дарс уудаг."
+                    },
                     "phonetic": "少",
                     "phoneticReading": "ショウ、サ",
                     "enMn": "бага зэрэг",
@@ -6073,7 +6313,12 @@ const WORD_LEVELS = [
                         "tall",
                         "expensive"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "富士山は日本で一番高い山です。",
+                        "en": "Mt. Fuji is the highest mountain in Japan.",
+                        "furigana": "<ruby>富士山<rp>(</rp><rt>ふじさん</rt><rp>)</rp></ruby>は<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>で<ruby>一番<rp>(</rp><rt>いちばん</rt><rp>)</rp></ruby><ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>い<ruby>山<rp>(</rp><rt>やま</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Фүжи уул Японы хамгийн өндөр уул."
+                    },
                     "phonetic": "高",
                     "phoneticReading": "コウ",
                     "enMn": "өндөр",
@@ -6090,7 +6335,12 @@ const WORD_LEVELS = [
                         "many",
                         "much"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "りんごを沢山買いました。",
+                        "en": "I bought a lot of apples.",
+                        "furigana": "りんごを<ruby>沢山<rp>(</rp><rt>たくさん</rt><rp>)</rp></ruby><ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いました。",
+                        "enMn": "Би их олон алим авлаа."
+                    },
                     "phonetic": "尺",
                     "phoneticReading": "シャク、タク",
                     "enMn": "их олон",
@@ -6578,7 +6828,12 @@ const WORD_LEVELS = [
                         "this evening",
                         "tonight"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "今夜、パーティーを開きます。",
+                        "en": "We're giving a party tonight.",
+                        "furigana": "<ruby>今夜<rp>(</rp><rt>こんや</rt><rp>)</rp></ruby>、パーティーを<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>きます。",
+                        "enMn": "Өнөө орой бид үдэшлэг хийнэ."
+                    },
                     "phonetic": "今",
                     "phoneticReading": "キン",
                     "enMn": "өнөө орой",
@@ -6594,7 +6849,12 @@ const WORD_LEVELS = [
                         "to get dark",
                         "to come to an end"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "日が暮れた。",
+                        "en": "It got dark.",
+                        "furigana": "<ruby>日<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>が<ruby>暮<rp>(</rp><rt>く</rt><rp>)</rp></ruby>れた。",
+                        "enMn": "Нар шингэж, харанхуйлав."
+                    },
                     "phonetic": "莫",
                     "phoneticReading": "ボ、モ、マク、バク",
                     "enMn": "харанхуйлах",
@@ -6610,7 +6870,12 @@ const WORD_LEVELS = [
                         "daytime",
                         "during the day"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "太陽は昼間輝く。",
+                        "en": "The sun shines during the day.",
+                        "furigana": "<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>は<ruby>昼間<rp>(</rp><rt>ひるま</rt><rp>)</rp></ruby><ruby>輝<rp>(</rp><rt>かがや</rt><rp>)</rp></ruby>く。",
+                        "enMn": "Нар өдрийн цагт гэрэлтдэг."
+                    },
                     "phonetic": "門",
                     "phoneticReading": "モン、カン",
                     "enMn": "өдрийн цагт",
@@ -7025,7 +7290,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "everyone"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その生徒たちは皆手をたたいた。",
+                        "en": "All the students clapped their hands.",
+                        "furigana": "その<ruby>生徒<rp>(</rp><rt>せいと</rt><rp>)</rp></ruby>たちは<ruby>皆<rp>(</rp><rt>みな</rt><rp>)</rp></ruby><ruby>手<rp>(</rp><rt>て</rt><rp>)</rp></ruby>をたたいた。",
+                        "enMn": "Тэр сурагчид бүгд алга ташив."
+                    },
                     "phonetic": "皆",
                     "phoneticReading": "カイ",
                     "enMn": "бүгд",
@@ -7041,7 +7311,12 @@ const WORD_LEVELS = [
                         "principal",
                         "headmaster"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私たちの校長先生は授業はしません。",
+                        "en": "Our principal does no teaching.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちの<ruby>校長<rp>(</rp><rt>こうちょう</rt><rp>)</rp></ruby><ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>は<ruby>授業<rp>(</rp><rt>じゅぎょう</rt><rp>)</rp></ruby>はしません。",
+                        "enMn": "Манай сургуулийн захирал хичээл заадаггүй."
+                    },
                     "phonetic": "交",
                     "phoneticReading": "コウ",
                     "enMn": "сургуулийн захирал",
@@ -7056,7 +7331,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "grandfather"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私の祖父は長生きだった。",
+                        "en": "My grandfather lived a long life.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>祖父<rp>(</rp><rt>そふ</rt><rp>)</rp></ruby>は<ruby>長生<rp>(</rp><rt>ながい</rt><rp>)</rp></ruby>きだった。",
+                        "enMn": "Миний өвөө урт насалсан."
+                    },
                     "phonetic": "且",
                     "phoneticReading": "ソ",
                     "enMn": "өвөө",
@@ -7071,7 +7351,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "department head"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "部長は今、会議中です。",
+                        "en": "The department head is in a meeting now.",
+                        "furigana": "<ruby>部長<rp>(</rp><rt>ぶちょう</rt><rp>)</rp></ruby>は<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>、<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby><ruby>中<rp>(</rp><rt>ちゅう</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Хэлтсийн дарга одоо хуралтай байна."
+                    },
                     "phonetic": "長",
                     "phoneticReading": "チョウ",
                     "enMn": "хэлтсийн дарга",
@@ -7087,7 +7372,12 @@ const WORD_LEVELS = [
                         "man",
                         "male"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "男性は女性よりも筋力がある。",
+                        "en": "Men are physically stronger than women.",
+                        "furigana": "<ruby>男性<rp>(</rp><rt>だんせい</rt><rp>)</rp></ruby>は<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>よりも<ruby>筋力<rp>(</rp><rt>きんりょく</rt><rp>)</rp></ruby>がある。",
+                        "enMn": "Эрэгтэйчүүд эмэгтэйчүүдээс илүү хүчтэй."
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "эрэгтэй хүн",
@@ -7102,7 +7392,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "woman"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その女性はメモを取っている。",
+                        "en": "The woman is taking notes.",
+                        "furigana": "その<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>はメモを<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>っている。",
+                        "enMn": "Тэр эмэгтэй тэмдэглэл хөтөлж байна."
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "эмэгтэй хүн",
@@ -7586,7 +7881,12 @@ const WORD_LEVELS = [
                         "miso",
                         "bean paste"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "味噌、納豆などの発酵食品は健康にいい。",
+                        "en": "Fermented foods like miso and natto are good for your health.",
+                        "furigana": "<ruby>味噌<rp>(</rp><rt>みそ</rt><rp>)</rp></ruby>、<ruby>納豆<rp>(</rp><rt>なっとう</rt><rp>)</rp></ruby>などの<ruby>発酵<rp>(</rp><rt>はっこう</rt><rp>)</rp></ruby><ruby>食品<rp>(</rp><rt>しょくひん</rt><rp>)</rp></ruby>は<ruby>健康<rp>(</rp><rt>けんこう</rt><rp>)</rp></ruby>にいい。",
+                        "enMn": "Мисо, натто зэрэг исгэсэн хүнс эрүүл мэндэд тустай."
+                    },
                     "phonetic": "未",
                     "phoneticReading": "ミ、マイ",
                     "enMn": "мисо",
@@ -7601,7 +7901,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "shop clerk"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "店員はその荷物にラベルをつけた。",
+                        "en": "The clerk labeled the baggage.",
+                        "furigana": "<ruby>店員<rp>(</rp><rt>てんいん</rt><rp>)</rp></ruby>はその<ruby>荷物<rp>(</rp><rt>にもつ</rt><rp>)</rp></ruby>にラベルをつけた。",
+                        "enMn": "Худалдагч тэр ачаанд шошго наав."
+                    },
                     "phonetic": "占",
                     "phoneticReading": "テン",
                     "enMn": "худалдагч",
@@ -7617,7 +7922,12 @@ const WORD_LEVELS = [
                         "flavor",
                         "taste"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "このチーズはピリッとした味がする。",
+                        "en": "This cheese has a sharp taste.",
+                        "furigana": "このチーズはピリッとした<ruby>味<rp>(</rp><rt>あじ</rt><rp>)</rp></ruby>がする。",
+                        "enMn": "Энэ бяслаг хурц амттай."
+                    },
                     "phonetic": "未",
                     "phoneticReading": "ミ、マイ",
                     "enMn": "амт",
@@ -8067,7 +8377,12 @@ const WORD_LEVELS = [
                         "earnest",
                         "diligent"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ここの学生は大半が真面目である。",
+                        "en": "The students are for the most part diligent.",
+                        "furigana": "ここの<ruby>学生<rp>(</rp><rt>がくせい</rt><rp>)</rp></ruby>は<ruby>大半<rp>(</rp><rt>たいはん</rt><rp>)</rp></ruby>が<ruby>真面目<rp>(</rp><rt>まじめ</rt><rp>)</rp></ruby>である。",
+                        "enMn": "Энд байгаа оюутнуудын ихэнх нь хичээнгүй."
+                    },
                     "phonetic": "真",
                     "phoneticReading": "シン、テン",
                     "enMn": "хичээнгүй",
@@ -8085,7 +8400,12 @@ const WORD_LEVELS = [
                         "to be delighted",
                         "to be glad"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼らは良い知らせを聞いて喜んだ。",
+                        "en": "They were delighted at the good news.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>良<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>い<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>らせを<ruby>聞<rp>(</rp><rt>き</rt><rp>)</rp></ruby>いて<ruby>喜<rp>(</rp><rt>よろこ</rt><rp>)</rp></ruby>んだ。",
+                        "enMn": "Тэд сайн мэдээ сонсоод баярлав."
+                    },
                     "phonetic": "喜",
                     "phoneticReading": "キ",
                     "enMn": "баярлах",
@@ -8100,7 +8420,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "interest (in something)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたは花に興味がありますか。",
+                        "en": "Are you interested in flowers?",
+                        "furigana": "あなたは<ruby>花<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>に<ruby>興味<rp>(</rp><rt>きょうみ</rt><rp>)</rp></ruby>がありますか。",
+                        "enMn": "Та цэцэг сонирхдог уу?"
+                    },
                     "phonetic": "未",
                     "phoneticReading": "ミ、マイ",
                     "enMn": "сонирхол",
@@ -8117,7 +8442,12 @@ const WORD_LEVELS = [
                         "sensation",
                         "mood"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は気持ちを隠せない。",
+                        "en": "I can't hide my feelings.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>気持<rp>(</rp><rt>きも</rt><rp>)</rp></ruby>ちを<ruby>隠<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>せない。",
+                        "enMn": "Би мэдрэмжээ нууж чадахгүй."
+                    },
                     "phonetic": "气",
                     "phoneticReading": "キ",
                     "enMn": "мэдрэмж",
@@ -8134,7 +8464,12 @@ const WORD_LEVELS = [
                         "terrific",
                         "great"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この映画は本当に凄い。",
+                        "en": "This movie is really amazing.",
+                        "furigana": "この<ruby>映画<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby>は<ruby>本当<rp>(</rp><rt>ほんとう</rt><rp>)</rp></ruby>に<ruby>凄<rp>(</rp><rt>すご</rt><rp>)</rp></ruby>い。",
+                        "enMn": "Энэ кино үнэхээр гайхалтай."
+                    },
                     "phonetic": "妻",
                     "phoneticReading": "セイ",
                     "enMn": "гайхалтай",
@@ -8642,7 +8977,12 @@ const WORD_LEVELS = [
                         "origin",
                         "source"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "火事の原因は不明である。",
+                        "en": "The cause of the fire is not known.",
+                        "furigana": "<ruby>火事<rp>(</rp><rt>かじ</rt><rp>)</rp></ruby>の<ruby>原因<rp>(</rp><rt>げんいん</rt><rp>)</rp></ruby>は<ruby>不明<rp>(</rp><rt>ふめい</rt><rp>)</rp></ruby>である。",
+                        "enMn": "Галын шалтгаан тодорхойгүй байна."
+                    },
                     "phonetic": "原",
                     "phoneticReading": "ゲン",
                     "enMn": "шалтгаан",
@@ -8657,7 +8997,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to pass away"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "父は２年前に亡くなった。",
+                        "en": "My father passed away two years ago.",
+                        "furigana": "<ruby>父<rp>(</rp><rt>ちち</rt><rp>)</rp></ruby>は２<ruby>年<rp>(</rp><rt>ねん</rt><rp>)</rp></ruby><ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>亡<rp>(</rp><rt>な</rt><rp>)</rp></ruby>くなった。",
+                        "enMn": "Аав маань хоёр жилийн өмнө нас барсан."
+                    },
                     "phonetic": "亡",
                     "phoneticReading": "ボウ、モウ",
                     "enMn": "нас барах",
@@ -9114,7 +9459,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "mirror"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "鏡は光を反射する。",
+                        "en": "A mirror reflects light.",
+                        "furigana": "<ruby>鏡<rp>(</rp><rt>かがみ</rt><rp>)</rp></ruby>は<ruby>光<rp>(</rp><rt>ひかり</rt><rp>)</rp></ruby>を<ruby>反射<rp>(</rp><rt>はんしゃ</rt><rp>)</rp></ruby>する。",
+                        "enMn": "Толь гэрлийг ойлгодог."
+                    },
                     "phonetic": "竟",
                     "phoneticReading": "キョウ",
                     "enMn": "толь",
@@ -9129,7 +9479,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "glove(s)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は手袋をはめている。",
+                        "en": "He is wearing gloves.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>手袋<rp>(</rp><rt>てぶくろ</rt><rp>)</rp></ruby>をはめている。",
+                        "enMn": "Тэр бээлий өмссөн байна."
+                    },
                     "phonetic": "代",
                     "phoneticReading": "タイ",
                     "enMn": "бээлий",
@@ -9145,7 +9500,12 @@ const WORD_LEVELS = [
                         "cooling",
                         "air conditioning"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その部屋は冷房がついていますか。",
+                        "en": "Does the room have air conditioning?",
+                        "furigana": "その<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>は<ruby>冷房<rp>(</rp><rt>れいぼう</rt><rp>)</rp></ruby>がついていますか。",
+                        "enMn": "Тэр өрөө агааржуулалттай юу?"
+                    },
                     "phonetic": "令",
                     "phoneticReading": "レイ",
                     "enMn": "агааржуулалт",
@@ -9161,7 +9521,12 @@ const WORD_LEVELS = [
                         "to tidy up",
                         "to put away"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "部屋を片付けてください。",
+                        "en": "Please tidy up your room.",
+                        "furigana": "<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>を<ruby>片付<rp>(</rp><rt>かたづ</rt><rp>)</rp></ruby>けてください。",
+                        "enMn": "Өрөөгөө цэгцэлнэ үү."
+                    },
                     "phonetic": "付",
                     "phoneticReading": "フ",
                     "enMn": "цэгцлэх",
@@ -9587,7 +9952,12 @@ const WORD_LEVELS = [
                         "line",
                         "wire"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は鉛筆で真っ直ぐな線を描いた。",
+                        "en": "He drew a straight line with his pencil.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>鉛筆<rp>(</rp><rt>えんぴつ</rt><rp>)</rp></ruby>で<ruby>真<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>っ<ruby>直<rp>(</rp><rt>す</rt><rp>)</rp></ruby>ぐな<ruby>線<rp>(</rp><rt>せん</rt><rp>)</rp></ruby>を<ruby>描<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いた。",
+                        "enMn": "Тэр харандаагаар шулуун шугам татав."
+                    },
                     "phonetic": "泉",
                     "phoneticReading": "セン",
                     "enMn": "шугам",
@@ -9602,7 +9972,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "eraser"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ちょっと消しゴムをかしてくれませんか。",
+                        "en": "Can I borrow your eraser for a moment?",
+                        "furigana": "ちょっと<ruby>消<rp>(</rp><rt>け</rt><rp>)</rp></ruby>しゴムをかしてくれませんか。",
+                        "enMn": "Баллуураа түр зээлүүлэхгүй юу?"
+                    },
                     "phonetic": "肖",
                     "phoneticReading": "ショウ",
                     "enMn": "баллуур",
@@ -9618,7 +9993,12 @@ const WORD_LEVELS = [
                         "opposition",
                         "opposite"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼はその計画に反対した。",
+                        "en": "He opposed the plan.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はその<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>に<ruby>反対<rp>(</rp><rt>はんたい</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Тэр уг төлөвлөгөөний эсрэг байв."
+                    },
                     "phonetic": "反",
                     "phoneticReading": "ハン",
                     "enMn": "эсрэг",
@@ -9635,7 +10015,12 @@ const WORD_LEVELS = [
                         "exam",
                         "test"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "試験はどうだった？",
+                        "en": "How did you do on your exam?",
+                        "furigana": "<ruby>試験<rp>(</rp><rt>しけん</rt><rp>)</rp></ruby>はどうだった？",
+                        "enMn": "Шалгалт чинь ямар болсон бэ?"
+                    },
                     "phonetic": "㑒",
                     "phoneticReading": "ケン",
                     "enMn": "шалгалт",
@@ -9650,7 +10035,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "conversation"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "会話に加われば？",
+                        "en": "Why don't you join in the conversation?",
+                        "furigana": "<ruby>会話<rp>(</rp><rt>かいわ</rt><rp>)</rp></ruby>に<ruby>加<rp>(</rp><rt>くわ</rt><rp>)</rp></ruby>われば？",
+                        "enMn": "Ярианд нэгдэхгүй юу?"
+                    },
                     "phonetic": "会",
                     "phoneticReading": "カイ、エ",
                     "enMn": "яриа",
@@ -9665,7 +10055,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "reason"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "健康上の理由で仕事を辞めます。",
+                        "en": "I'll quit my job for the sake of my health.",
+                        "furigana": "<ruby>健康<rp>(</rp><rt>けんこう</rt><rp>)</rp></ruby><ruby>上<rp>(</rp><rt>じょう</rt><rp>)</rp></ruby>の<ruby>理由<rp>(</rp><rt>りゆう</rt><rp>)</rp></ruby>で<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>を<ruby>辞<rp>(</rp><rt>や</rt><rp>)</rp></ruby>めます。",
+                        "enMn": "Би эрүүл мэндийн шалтгаанаар ажлаасаа гарна."
+                    },
                     "phonetic": "由",
                     "phoneticReading": "チュウ、ユ、テキ",
                     "enMn": "шалтгаан",
@@ -10158,7 +10553,12 @@ const WORD_LEVELS = [
                         "technique",
                         "skill"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "アメリカは宇宙技術において進んでいる。",
+                        "en": "America is ahead in space technology.",
+                        "furigana": "アメリカは<ruby>宇宙<rp>(</rp><rt>うちゅう</rt><rp>)</rp></ruby><ruby>技術<rp>(</rp><rt>ぎじゅつ</rt><rp>)</rp></ruby>において<ruby>進<rp>(</rp><rt>すす</rt><rp>)</rp></ruby>んでいる。",
+                        "enMn": "Америк сансрын технологиор тэргүүлдэг."
+                    },
                     "phonetic": "朮",
                     "phoneticReading": "ジュツ",
                     "enMn": "технологи",
@@ -10174,7 +10574,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "trade"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "日本は貿易に頼っている。",
+                        "en": "Japan depends on foreign trade.",
+                        "furigana": "<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>は<ruby>貿易<rp>(</rp><rt>ぼうえき</rt><rp>)</rp></ruby>に<ruby>頼<rp>(</rp><rt>たよ</rt><rp>)</rp></ruby>っている。",
+                        "enMn": "Япон гадаад худалдаанаас хамааралтай."
+                    },
                     "phonetic": "卯",
                     "phoneticReading": "リュウ、ル、ボウ",
                     "enMn": "гадаад худалдаа",
@@ -10190,7 +10595,12 @@ const WORD_LEVELS = [
                         "circumstances",
                         "convenience"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "家庭の都合で会社を辞めました。",
+                        "en": "I left the company for family reasons.",
+                        "furigana": "<ruby>家庭<rp>(</rp><rt>かてい</rt><rp>)</rp></ruby>の<ruby>都合<rp>(</rp><rt>つごう</rt><rp>)</rp></ruby>で<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>を<ruby>辞<rp>(</rp><rt>や</rt><rp>)</rp></ruby>めました。",
+                        "enMn": "Гэр бүлийн нөхцөл байдлын улмаас компаниасаа гарсан."
+                    },
                     "phonetic": "者",
                     "phoneticReading": "シャ、ショ、チョ、ト",
                     "enMn": "нөхцөл байдал",
@@ -10569,7 +10979,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "Japanese inn"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この旅館は客の扱いがよい。",
+                        "en": "This inn gives good service.",
+                        "furigana": "この<ruby>旅館<rp>(</rp><rt>りょかん</rt><rp>)</rp></ruby>は<ruby>客<rp>(</rp><rt>きゃく</rt><rp>)</rp></ruby>の<ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いがよい。",
+                        "enMn": "Энэ япон маягийн зочид буудал үйлчилгээ сайтай."
+                    },
                     "phonetic": "官",
                     "phoneticReading": "カン",
                     "enMn": "япон маягийн зочид буудал",
@@ -10584,7 +10999,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "vehicle"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "車やバスやトラックはすべて乗り物である。",
+                        "en": "Cars, buses, and trucks are all vehicles.",
+                        "furigana": "<ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby>やバスやトラックはすべて<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>り<ruby>物<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>である。",
+                        "enMn": "Машин, автобус, ачааны машин бүгд тээврийн хэрэгсэл юм."
+                    },
                     "phonetic": "乗",
                     "phoneticReading": "ジョウ",
                     "enMn": "тээврийн хэрэгсэл",
@@ -10600,7 +11020,12 @@ const WORD_LEVELS = [
                         "lodging",
                         "boarding house"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は下宿を探していました。",
+                        "en": "I was on the hunt for lodgings.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>下宿<rp>(</rp><rt>げしゅく</rt><rp>)</rp></ruby>を<ruby>探<rp>(</rp><rt>さが</rt><rp>)</rp></ruby>していました。",
+                        "enMn": "Би түрээсийн байр хайж байсан."
+                    },
                     "phonetic": "宿",
                     "phoneticReading": "シュク",
                     "enMn": "түрээсийн байр",
@@ -10615,7 +11040,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to stay overnight"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼女はホテルに泊まった。",
+                        "en": "She stayed at a hotel.",
+                        "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>はホテルに<ruby>泊<rp>(</rp><rt>と</rt><rp>)</rp></ruby>まった。",
+                        "enMn": "Тэр зочид буудалд хонов."
+                    },
                     "phonetic": "白",
                     "phoneticReading": "ハク",
                     "enMn": "хонох",
@@ -10630,7 +11060,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "airport"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "どの空港から出発しますか。",
+                        "en": "Which airport do I leave from?",
+                        "furigana": "どの<ruby>空港<rp>(</rp><rt>くうこう</rt><rp>)</rp></ruby>から<ruby>出発<rp>(</rp><rt>しゅっぱつ</rt><rp>)</rp></ruby>しますか。",
+                        "enMn": "Би аль нисэх буудлаас гарах вэ?"
+                    },
                     "phonetic": "共",
                     "phoneticReading": "キョウ、コウ",
                     "enMn": "нисэх буудал",
@@ -10646,7 +11081,12 @@ const WORD_LEVELS = [
                         "harbor",
                         "port"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その船はいま港にある。",
+                        "en": "The ship is now in the harbor.",
+                        "furigana": "その<ruby>船<rp>(</rp><rt>ふね</rt><rp>)</rp></ruby>はいま<ruby>港<rp>(</rp><rt>みなと</rt><rp>)</rp></ruby>にある。",
+                        "enMn": "Тэр усан онгоц одоо боомтод байна."
+                    },
                     "phonetic": "共",
                     "phoneticReading": "キョウ、コウ",
                     "enMn": "боомт",
@@ -10661,7 +11101,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "church"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "わが家の近くに教会がある。",
+                        "en": "There is a church near my house.",
+                        "furigana": "わが<ruby>家<rp>(</rp><rt>や</rt><rp>)</rp></ruby>の<ruby>近<rp>(</rp><rt>ちか</rt><rp>)</rp></ruby>くに<ruby>教会<rp>(</rp><rt>きょうかい</rt><rp>)</rp></ruby>がある。",
+                        "enMn": "Манай гэрийн ойролцоо сүм бий."
+                    },
                     "phonetic": "会",
                     "phoneticReading": "カイ、エ",
                     "enMn": "сүм",
@@ -10676,7 +11121,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "international"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "英語は国際言語である。",
+                        "en": "English is an international language.",
+                        "furigana": "<ruby>英語<rp>(</rp><rt>えいご</rt><rp>)</rp></ruby>は<ruby>国際<rp>(</rp><rt>こくさい</rt><rp>)</rp></ruby><ruby>言語<rp>(</rp><rt>げんご</rt><rp>)</rp></ruby>である。",
+                        "enMn": "Англи хэл олон улсын хэл юм."
+                    },
                     "phonetic": "祭",
                     "phoneticReading": "サイ",
                     "enMn": "олон улсын",
@@ -11137,7 +11587,12 @@ const WORD_LEVELS = [
                         "comic (book)",
                         "cartoon"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "僕の趣味は漫画を読む事です。",
+                        "en": "My hobby is reading comics.",
+                        "furigana": "<ruby>僕<rp>(</rp><rt>ぼく</rt><rp>)</rp></ruby>の<ruby>趣味<rp>(</rp><rt>しゅみ</rt><rp>)</rp></ruby>は<ruby>漫画<rp>(</rp><rt>まんが</rt><rp>)</rp></ruby>を<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>む<ruby>事<rp>(</rp><rt>こと</rt><rp>)</rp></ruby>です。",
+                        "enMn": "Миний сонирхол манга унших."
+                    },
                     "phonetic": "曼",
                     "phoneticReading": "マン",
                     "enMn": "манга",
@@ -11154,7 +11609,12 @@ const WORD_LEVELS = [
                         "woods",
                         "forest"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "林の中を散歩しました。",
+                        "en": "I took a walk in the woods.",
+                        "furigana": "<ruby>林<rp>(</rp><rt>はやし</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>を<ruby>散歩<rp>(</rp><rt>さんぽ</rt><rp>)</rp></ruby>しました。",
+                        "enMn": "Би төгөл дундуур зугаалсан."
+                    },
                     "phonetic": "林",
                     "phoneticReading": "リン",
                     "enMn": "төгөл",
@@ -11170,7 +11630,12 @@ const WORD_LEVELS = [
                         "coast",
                         "seashore"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "このバスは、海岸に行きますか。",
+                        "en": "Does this bus go to the beach?",
+                        "furigana": "このバスは、<ruby>海岸<rp>(</rp><rt>かいがん</rt><rp>)</rp></ruby>に<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>きますか。",
+                        "enMn": "Энэ автобус далайн эрэг рүү явах уу?"
+                    },
                     "phonetic": "毎",
                     "phoneticReading": "カイ",
                     "enMn": "далайн эрэг",
@@ -11186,7 +11651,12 @@ const WORD_LEVELS = [
                         "air",
                         "atmosphere"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "朝は空気が新鮮だ。",
+                        "en": "The air is fresh in the morning.",
+                        "furigana": "<ruby>朝<rp>(</rp><rt>あさ</rt><rp>)</rp></ruby>は<ruby>空気<rp>(</rp><rt>くうき</rt><rp>)</rp></ruby>が<ruby>新鮮<rp>(</rp><rt>しんせん</rt><rp>)</rp></ruby>だ。",
+                        "enMn": "Өглөө агаар цэвэр байдаг."
+                    },
                     "phonetic": "气",
                     "phoneticReading": "キ",
                     "enMn": "агаар",
@@ -11614,7 +12084,12 @@ const WORD_LEVELS = [
                         "to take (someone) along",
                         "to bring along"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼女は犬を連れて出かけた。",
+                        "en": "She went out with her dog.",
+                        "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>を<ruby>連<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>れて<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>かけた。",
+                        "enMn": "Тэр нохойгоо дагуулаад гарав."
+                    },
                     "phonetic": "連",
                     "phoneticReading": "レン",
                     "enMn": "дагуулах",
@@ -11630,7 +12105,12 @@ const WORD_LEVELS = [
                         "to be called (humble)",
                         "to say (humble)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は決してうそは申しません。",
+                        "en": "I never say what is not true.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>決<rp>(</rp><rt>けっ</rt><rp>)</rp></ruby>してうそは<ruby>申<rp>(</rp><rt>もう</rt><rp>)</rp></ruby>しません。",
+                        "enMn": "Би хэзээ ч худлаа хэлдэггүй."
+                    },
                     "phonetic": "申",
                     "phoneticReading": "シン",
                     "enMn": "хэлэх (даруу хэлбэр)",
@@ -11645,7 +12125,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to give (humble)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "飲み物を差し上げましょうか。",
+                        "en": "May I offer you a drink?",
+                        "furigana": "<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>み<ruby>物<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>を<ruby>差<rp>(</rp><rt>さ</rt><rp>)</rp></ruby>し<ruby>上<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>げましょうか。",
+                        "enMn": "Танд уух юм өгөх үү?"
+                    },
                     "phonetic": "左",
                     "phoneticReading": "サ",
                     "enMn": "өгөх (даруу хэлбэр)",
@@ -11660,7 +12145,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "reservation"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "「ホテルの予約はしてありますか」「すみませんが、まだなんです」",
+                        "en": "\"Have you reserved a hotel room?\" \"Sorry, not yet.\"",
+                        "furigana": "「ホテルの<ruby>予約<rp>(</rp><rt>よやく</rt><rp>)</rp></ruby>はしてありますか」「すみませんが、まだなんです」",
+                        "enMn": "«Зочид буудлын захиалга хийсэн үү?» «Уучлаарай, хараахан хийгээгүй.»"
+                    },
                     "phonetic": "予",
                     "phoneticReading": "ヨ",
                     "enMn": "захиалга",
@@ -11675,7 +12165,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to apologize"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は彼女に謝らなければならない。",
+                        "en": "I must make an apology to her.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>に<ruby>謝<rp>(</rp><rt>あやま</rt><rp>)</rp></ruby>らなければならない。",
+                        "enMn": "Би түүнээс уучлал гуйх ёстой."
+                    },
                     "phonetic": "射",
                     "phoneticReading": "シャ",
                     "enMn": "уучлал гуйх",
@@ -11691,7 +12186,12 @@ const WORD_LEVELS = [
                         "hindrance",
                         "intrusion"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "それらの椅子は邪魔になっています。",
+                        "en": "Those chairs are in the way.",
+                        "furigana": "それらの<ruby>椅子<rp>(</rp><rt>いす</rt><rp>)</rp></ruby>は<ruby>邪魔<rp>(</rp><rt>じゃま</rt><rp>)</rp></ruby>になっています。",
+                        "enMn": "Тэдгээр сандал саад болж байна."
+                    },
                     "phonetic": "麻",
                     "phoneticReading": "マ",
                     "enMn": "саад",
@@ -12640,7 +13140,12 @@ const WORD_LEVELS = [
                         "stability",
                         "equilibrium"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "今日の政治状況はそれほど安定していない。",
+                        "en": "The current political situation is not very stable.",
+                        "furigana": "<ruby>今日<rp>(</rp><rt>こんにち</rt><rp>)</rp></ruby>の<ruby>政治<rp>(</rp><rt>せいじ</rt><rp>)</rp></ruby><ruby>状況<rp>(</rp><rt>じょうきょう</rt><rp>)</rp></ruby>はそれほど<ruby>安定<rp>(</rp><rt>あんてい</rt><rp>)</rp></ruby>していない。",
+                        "enMn": "Өнөөгийн улс төрийн байдал тийм ч тогтвортой биш."
+                    },
                     "phonetic": "安",
                     "phoneticReading": "アン",
                     "enMn": "тогтвор",
@@ -12656,7 +13161,12 @@ const WORD_LEVELS = [
                         "market",
                         "fair"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "市は月曜ごとに立つ。",
+                        "en": "The market is held every Monday.",
+                        "furigana": "<ruby>市<rp>(</rp><rt>いち</rt><rp>)</rp></ruby>は<ruby>月曜<rp>(</rp><rt>げつよう</rt><rp>)</rp></ruby>ごとに<ruby>立<rp>(</rp><rt>た</rt><rp>)</rp></ruby>つ。",
+                        "enMn": "Зах даваа гараг бүр болдог."
+                    },
                     "phonetic": "市",
                     "phoneticReading": "シ",
                     "enMn": "зах",
@@ -12673,7 +13183,12 @@ const WORD_LEVELS = [
                         "price",
                         "value"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "価格は需要を反映する。",
+                        "en": "The price reflects the demand.",
+                        "furigana": "<ruby>価格<rp>(</rp><rt>かかく</rt><rp>)</rp></ruby>は<ruby>需要<rp>(</rp><rt>じゅよう</rt><rp>)</rp></ruby>を<ruby>反映<rp>(</rp><rt>はんえい</rt><rp>)</rp></ruby>する。",
+                        "enMn": "Үнэ эрэлтийг тусгадаг."
+                    },
                     "phonetic": "各",
                     "phoneticReading": "カク、ラク",
                     "enMn": "үнэ",
@@ -12689,7 +13204,12 @@ const WORD_LEVELS = [
                         "money",
                         "cash"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "金銭のことで彼と争いになった。",
+                        "en": "I had a quarrel with him over money.",
+                        "furigana": "<ruby>金銭<rp>(</rp><rt>きんせん</rt><rp>)</rp></ruby>のことで<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>と<ruby>争<rp>(</rp><rt>あらそ</rt><rp>)</rp></ruby>いになった。",
+                        "enMn": "Мөнгөний асуудлаар түүнтэй маргалдсан."
+                    },
                     "phonetic": "金",
                     "phoneticReading": "キン",
                     "enMn": "мөнгө",
@@ -12706,7 +13226,12 @@ const WORD_LEVELS = [
                         "fortune",
                         "assets"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ミスで財産を失った。",
+                        "en": "My mistake cost me my fortune.",
+                        "furigana": "ミスで<ruby>財産<rp>(</rp><rt>ざいさん</rt><rp>)</rp></ruby>を<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Алдаанаасаа болж хөрөнгөө алдсан."
+                    },
                     "phonetic": "才",
                     "phoneticReading": "サイ、ザイ",
                     "enMn": "хөрөнгө хогшил",
@@ -12742,7 +13267,12 @@ const WORD_LEVELS = [
                         "factory",
                         "plant"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "父は小さな工場で働いています。",
+                        "en": "My father works at a small factory.",
+                        "furigana": "<ruby>父<rp>(</rp><rt>ちち</rt><rp>)</rp></ruby>は<ruby>小<rp>(</rp><rt>ちい</rt><rp>)</rp></ruby>さな<ruby>工場<rp>(</rp><rt>こうば</rt><rp>)</rp></ruby>で<ruby>働<rp>(</rp><rt>はたら</rt><rp>)</rp></ruby>いています。",
+                        "enMn": "Аав маань жижиг үйлдвэрт ажилладаг."
+                    },
                     "phonetic": "工",
                     "phoneticReading": "コウ、ク",
                     "enMn": "үйлдвэр",
@@ -13288,7 +13818,12 @@ const WORD_LEVELS = [
                         "result",
                         "consequence"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "結果は気にするな。",
+                        "en": "Don't worry about the results.",
+                        "furigana": "<ruby>結果<rp>(</rp><rt>けっか</rt><rp>)</rp></ruby>は<ruby>気<rp>(</rp><rt>き</rt><rp>)</rp></ruby>にするな。",
+                        "enMn": "Үр дүнд битгий санаа зов."
+                    },
                     "phonetic": "果",
                     "phoneticReading": "カ",
                     "enMn": "үр дүн",
@@ -13717,7 +14252,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "throughout (one's) life"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたは、一生勉強しなければならない。",
+                        "en": "You must study your whole life.",
+                        "furigana": "あなたは、<ruby>一生<rp>(</rp><rt>いっしょう</rt><rp>)</rp></ruby><ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby>しなければならない。",
+                        "enMn": "Та насан туршдаа суралцах ёстой."
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "насан туршдаа",
@@ -13734,7 +14274,12 @@ const WORD_LEVELS = [
                         "perpetuity",
                         "immortality"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その画家は、いわば永遠の少年だ。",
+                        "en": "The artist is eternally a boy.",
+                        "furigana": "その<ruby>画家<rp>(</rp><rt>がか</rt><rp>)</rp></ruby>は、いわば<ruby>永遠<rp>(</rp><rt>えいえん</rt><rp>)</rp></ruby>の<ruby>少年<rp>(</rp><rt>しょうねん</rt><rp>)</rp></ruby>だ。",
+                        "enMn": "Тэр зураач нэг ёсондоо мөнхийн хүү юм."
+                    },
                     "phonetic": "永",
                     "phoneticReading": "エイ",
                     "enMn": "мөнх",
@@ -13749,7 +14294,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "past"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "過去のことをくよくよするな。",
+                        "en": "Don't worry about the past.",
+                        "furigana": "<ruby>過去<rp>(</rp><rt>かこ</rt><rp>)</rp></ruby>のことをくよくよするな。",
+                        "enMn": "Өнгөрсөн үеийн талаар битгий шаналж бай."
+                    },
                     "phonetic": "咼",
                     "phoneticReading": "カ",
                     "enMn": "өнгөрсөн үе",
@@ -13927,7 +14477,13 @@ const WORD_LEVELS = [
                     "enMn": "амиа хорлолт",
                     "meaningsMn": [
                         "амиа хорлолт"
-                    ]
+                    ],
+                    "example": {
+                        "jp": "彼は自殺しようとしたが、未遂に終わった。",
+                        "en": "He tried to kill himself but it ended in failure.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>自殺<rp>(</rp><rt>じさつ</rt><rp>)</rp></ruby>しようとしたが、<ruby>未遂<rp>(</rp><rt>みすい</rt><rp>)</rp></ruby>に<ruby>終<rp>(</rp><rt>お</rt><rp>)</rp></ruby>わった。",
+                        "enMn": "Тэр амиа хорлохыг завдсан ч амьд үлджээ."
+                    }
                 },
                 {
                     "jp": "重体",
@@ -14266,7 +14822,12 @@ const WORD_LEVELS = [
                         "nerve",
                         "sensitivity"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私の夫は首の神経を痛めた。",
+                        "en": "My husband damaged a nerve in his neck.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>夫<rp>(</rp><rt>おっと</rt><rp>)</rp></ruby>は<ruby>首<rp>(</rp><rt>くび</rt><rp>)</rp></ruby>の<ruby>神経<rp>(</rp><rt>しんけい</rt><rp>)</rp></ruby>を<ruby>痛<rp>(</rp><rt>いた</rt><rp>)</rp></ruby>めた。",
+                        "enMn": "Нөхөр маань хүзүүнийхээ мэдрэлийг гэмтээсэн."
+                    },
                     "phonetic": "申",
                     "phoneticReading": "シン",
                     "enMn": "мэдрэл",
@@ -14282,7 +14843,12 @@ const WORD_LEVELS = [
                         "sweat",
                         "perspiration"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "額の汗をふきなさい。",
+                        "en": "Wipe the sweat from your brow.",
+                        "furigana": "<ruby>額<rp>(</rp><rt>ひたい</rt><rp>)</rp></ruby>の<ruby>汗<rp>(</rp><rt>あせ</rt><rp>)</rp></ruby>をふきなさい。",
+                        "enMn": "Духныхаа хөлсийг арчаарай."
+                    },
                     "phonetic": "干",
                     "phoneticReading": "カン",
                     "enMn": "хөлс",
@@ -14299,7 +14865,12 @@ const WORD_LEVELS = [
                         "hide",
                         "leather"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "動物の皮は毛でおおわれている。",
+                        "en": "The skin of animals is covered with hair.",
+                        "furigana": "<ruby>動物<rp>(</rp><rt>どうぶつ</rt><rp>)</rp></ruby>の<ruby>皮<rp>(</rp><rt>かわ</rt><rp>)</rp></ruby>は<ruby>毛<rp>(</rp><rt>け</rt><rp>)</rp></ruby>でおおわれている。",
+                        "enMn": "Амьтны арьс үсээр бүрхэгдсэн байдаг."
+                    },
                     "phonetic": "皮",
                     "phoneticReading": "ハ、ヒ",
                     "enMn": "арьс",
@@ -14315,7 +14886,12 @@ const WORD_LEVELS = [
                         "sense",
                         "sensation"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は指に感覚が無かった。",
+                        "en": "I had no feeling in my fingers.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>指<rp>(</rp><rt>ゆび</rt><rp>)</rp></ruby>に<ruby>感覚<rp>(</rp><rt>かんかく</rt><rp>)</rp></ruby>が<ruby>無<rp>(</rp><rt>な</rt><rp>)</rp></ruby>かった。",
+                        "enMn": "Хуруунд минь мэдрэмж байсангүй."
+                    },
                     "phonetic": "感",
                     "phoneticReading": "カン",
                     "enMn": "мэдрэмж",
@@ -14730,7 +15306,12 @@ const WORD_LEVELS = [
                         "property",
                         "disposition"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は性質が頑固だ。",
+                        "en": "He is obstinate in disposition.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>性質<rp>(</rp><rt>せいしつ</rt><rp>)</rp></ruby>が<ruby>頑固<rp>(</rp><rt>がんこ</rt><rp>)</rp></ruby>だ。",
+                        "enMn": "Тэр зан чанарын хувьд зөрүүд."
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "зан чанар",
@@ -14745,7 +15326,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to love"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "親は子を愛する。",
+                        "en": "Parents love their children.",
+                        "furigana": "<ruby>親<rp>(</rp><rt>おや</rt><rp>)</rp></ruby>は<ruby>子<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>を<ruby>愛<rp>(</rp><rt>あい</rt><rp>)</rp></ruby>する。",
+                        "enMn": "Эцэг эх хүүхдээ хайрладаг."
+                    },
                     "phonetic": "愛",
                     "phoneticReading": "アイ",
                     "enMn": "хайрлах",
@@ -14762,7 +15348,12 @@ const WORD_LEVELS = [
                         "feeling(s)",
                         "sentiment"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼女は自分の感情を隠そうとした。",
+                        "en": "She tried to hide her feelings.",
+                        "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>の<ruby>感情<rp>(</rp><rt>かんじょう</rt><rp>)</rp></ruby>を<ruby>隠<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>そうとした。",
+                        "enMn": "Тэр сэтгэл хөдлөлөө нуухыг оролдов."
+                    },
                     "phonetic": "感",
                     "phoneticReading": "カン",
                     "enMn": "сэтгэл хөдлөл",
@@ -14778,7 +15369,12 @@ const WORD_LEVELS = [
                         "to feel",
                         "to sense"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "肩に激痛を感じた。",
+                        "en": "I felt a severe pain in the shoulder.",
+                        "furigana": "<ruby>肩<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>に<ruby>激痛<rp>(</rp><rt>げきつう</rt><rp>)</rp></ruby>を<ruby>感<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>じた。",
+                        "enMn": "Мөрөндөө хүчтэй өвдөлт мэдэрлээ."
+                    },
                     "phonetic": "感",
                     "phoneticReading": "カン",
                     "enMn": "мэдрэх",
@@ -14793,7 +15389,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "admiration"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は君の仕事に非常に感心しています。",
+                        "en": "I'm very impressed by your work.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>君<rp>(</rp><rt>きみ</rt><rp>)</rp></ruby>の<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>に<ruby>非常<rp>(</rp><rt>ひじょう</rt><rp>)</rp></ruby>に<ruby>感心<rp>(</rp><rt>かんしん</rt><rp>)</rp></ruby>しています。",
+                        "enMn": "Би чиний ажлыг маш их гайхан бишрэж байна."
+                    },
                     "phonetic": "感",
                     "phoneticReading": "カン",
                     "enMn": "гайхан бишрэх",
@@ -14810,7 +15411,12 @@ const WORD_LEVELS = [
                         "wish",
                         "aspiration"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "これが彼のたった一つの希望であった。",
+                        "en": "This was his one and only hope.",
+                        "furigana": "これが<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>のたった<ruby>一<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby>つの<ruby>希望<rp>(</rp><rt>きぼう</rt><rp>)</rp></ruby>であった。",
+                        "enMn": "Энэ түүний цорын ганц найдвар байв."
+                    },
                     "phonetic": "希",
                     "phoneticReading": "キ",
                     "enMn": "найдвар",
@@ -14827,7 +15433,12 @@ const WORD_LEVELS = [
                         "association",
                         "acquaintance"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼との交際で得るところが多かった。",
+                        "en": "I benefited much from my association with him.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>との<ruby>交際<rp>(</rp><rt>こうさい</rt><rp>)</rp></ruby>で<ruby>得<rp>(</rp><rt>え</rt><rp>)</rp></ruby>るところが<ruby>多<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>かった。",
+                        "enMn": "Түүнтэй нөхөрлөснөөр би их зүйл олж авсан."
+                    },
                     "phonetic": "交",
                     "phoneticReading": "コウ",
                     "enMn": "нөхөрлөл",
@@ -15208,7 +15819,12 @@ const WORD_LEVELS = [
                         "living thing",
                         "organism"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "地球以外の天体に生物はいますか。",
+                        "en": "Is there life on other worlds?",
+                        "furigana": "<ruby>地球<rp>(</rp><rt>ちきゅう</rt><rp>)</rp></ruby><ruby>以外<rp>(</rp><rt>いがい</rt><rp>)</rp></ruby>の<ruby>天体<rp>(</rp><rt>てんたい</rt><rp>)</rp></ruby>に<ruby>生物<rp>(</rp><rt>せいぶつ</rt><rp>)</rp></ruby>はいますか。",
+                        "enMn": "Дэлхийгээс өөр гариг дээр амьд биет бий юу?"
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "амьд биет",
@@ -15223,7 +15839,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to keep; to own (a pet); to raise; to feed"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は農場で牛を飼っている。",
+                        "en": "He is breeding cattle on his farm.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>農場<rp>(</rp><rt>のうじょう</rt><rp>)</rp></ruby>で<ruby>牛<rp>(</rp><rt>うし</rt><rp>)</rp></ruby>を<ruby>飼<rp>(</rp><rt>か</rt><rp>)</rp></ruby>っている。",
+                        "enMn": "Тэр фермдээ үхэр тэжээдэг."
+                    },
                     "phonetic": "司",
                     "phoneticReading": "シ",
                     "enMn": "тэжээх",
@@ -15238,7 +15859,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "chemistry"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "貴方は、化学を勉強しますか。",
+                        "en": "Do you study chemistry?",
+                        "furigana": "<ruby>貴方<rp>(</rp><rt>あなた</rt><rp>)</rp></ruby>は、<ruby>化学<rp>(</rp><rt>かがく</rt><rp>)</rp></ruby>を<ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby>しますか。",
+                        "enMn": "Та хими судалдаг уу?"
+                    },
                     "phonetic": "化",
                     "phoneticReading": "カ",
                     "enMn": "хими",
@@ -15253,7 +15879,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "climate"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その国は気候が温和だ。",
+                        "en": "That country has a mild climate.",
+                        "furigana": "その<ruby>国<rp>(</rp><rt>くに</rt><rp>)</rp></ruby>は<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>が<ruby>温和<rp>(</rp><rt>おんわ</rt><rp>)</rp></ruby>だ。",
+                        "enMn": "Тэр орны уур амьсгал зөөлөн."
+                    },
                     "phonetic": "气",
                     "phoneticReading": "キ",
                     "enMn": "уур амьсгал",
@@ -15269,7 +15900,12 @@ const WORD_LEVELS = [
                         "to rot",
                         "to go bad"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "これらのオレンジは腐っている。",
+                        "en": "These oranges have gone bad.",
+                        "furigana": "これらのオレンジは<ruby>腐<rp>(</rp><rt>くさ</rt><rp>)</rp></ruby>っている。",
+                        "enMn": "Эдгээр жүрж ялзарчээ."
+                    },
                     "phonetic": "付",
                     "phoneticReading": "フ",
                     "enMn": "ялзрах",
@@ -15741,7 +16377,12 @@ const WORD_LEVELS = [
                         "to express",
                         "to show"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたのご親切に対し深く感謝の意を表します。",
+                        "en": "I wish to express my deep appreciation for your kindness.",
+                        "furigana": "あなたのご<ruby>親切<rp>(</rp><rt>しんせつ</rt><rp>)</rp></ruby>に<ruby>対<rp>(</rp><rt>たい</rt><rp>)</rp></ruby>し<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>く<ruby>感謝<rp>(</rp><rt>かんしゃ</rt><rp>)</rp></ruby>の<ruby>意<rp>(</rp><rt>い</rt><rp>)</rp></ruby>を<ruby>表<rp>(</rp><rt>あらわ</rt><rp>)</rp></ruby>します。",
+                        "enMn": "Таны эелдэг сэтгэлд гүн талархал илэрхийлье."
+                    },
                     "phonetic": "表",
                     "phoneticReading": "ヒョウ",
                     "enMn": "илэрхийлэх",
@@ -15758,7 +16399,12 @@ const WORD_LEVELS = [
                         "to reflect",
                         "to cast (shadow)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "山が湖に影を映している。",
+                        "en": "The mountains are reflected in the lake.",
+                        "furigana": "<ruby>山<rp>(</rp><rt>やま</rt><rp>)</rp></ruby>が<ruby>湖<rp>(</rp><rt>みずうみ</rt><rp>)</rp></ruby>に<ruby>影<rp>(</rp><rt>かげ</rt><rp>)</rp></ruby>を<ruby>映<rp>(</rp><rt>うつ</rt><rp>)</rp></ruby>している。",
+                        "enMn": "Уулс нуурын усанд сүүдрээ тусгаж байна."
+                    },
                     "phonetic": "央",
                     "phoneticReading": "エイ",
                     "enMn": "тусгах",
@@ -15773,7 +16419,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "language"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ドイツ語はやさしい言語ではありません。",
+                        "en": "German is not an easy language.",
+                        "furigana": "ドイツ<ruby>語<rp>(</rp><rt>ご</rt><rp>)</rp></ruby>はやさしい<ruby>言語<rp>(</rp><rt>げんご</rt><rp>)</rp></ruby>ではありません。",
+                        "enMn": "Герман хэл амархан хэл биш."
+                    },
                     "phonetic": "五",
                     "phoneticReading": "ゴ",
                     "enMn": "хэл",
@@ -16293,7 +16944,12 @@ const WORD_LEVELS = [
                         "government",
                         "administration"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "政府は倒された。",
+                        "en": "The government was overthrown.",
+                        "furigana": "<ruby>政府<rp>(</rp><rt>せいふ</rt><rp>)</rp></ruby>は<ruby>倒<rp>(</rp><rt>たお</rt><rp>)</rp></ruby>された。",
+                        "enMn": "Засгийн газрыг түлхэн унагасан."
+                    },
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
                     "enMn": "засгийн газар",
@@ -16310,7 +16966,12 @@ const WORD_LEVELS = [
                         "conclusion",
                         "rule"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "学校の決まりは守らないといけないぞ。",
+                        "en": "You must follow school rules.",
+                        "furigana": "<ruby>学校<rp>(</rp><rt>がっこう</rt><rp>)</rp></ruby>の<ruby>決<rp>(</rp><rt>き</rt><rp>)</rp></ruby>まりは<ruby>守<rp>(</rp><rt>まも</rt><rp>)</rp></ruby>らないといけないぞ。",
+                        "enMn": "Сургуулийн дүрмийг заавал сахих ёстой шүү."
+                    },
                     "phonetic": "夬",
                     "phoneticReading": "ケツ",
                     "enMn": "дүрэм",
@@ -16327,7 +16988,12 @@ const WORD_LEVELS = [
                         "obligation",
                         "responsibility"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "このような義務があるなんて知らなかった。",
+                        "en": "I never knew about such a duty.",
+                        "furigana": "このような<ruby>義務<rp>(</rp><rt>ぎむ</rt><rp>)</rp></ruby>があるなんて<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>らなかった。",
+                        "enMn": "Ийм үүрэг байдгийг мэдээгүй байлаа."
+                    },
                     "phonetic": "義",
                     "phoneticReading": "ギ",
                     "enMn": "үүрэг",
@@ -16344,7 +17010,12 @@ const WORD_LEVELS = [
                         "people",
                         "citizen"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "全国民が平和を望んでいる。",
+                        "en": "The whole nation wants peace.",
+                        "furigana": "<ruby>全<rp>(</rp><rt>ぜん</rt><rp>)</rp></ruby><ruby>国民<rp>(</rp><rt>こくみん</rt><rp>)</rp></ruby>が<ruby>平和<rp>(</rp><rt>へいわ</rt><rp>)</rp></ruby>を<ruby>望<rp>(</rp><rt>のぞ</rt><rp>)</rp></ruby>んでいる。",
+                        "enMn": "Бүх ард түмэн энх тайвныг хүсэж байна."
+                    },
                     "phonetic": "民",
                     "phoneticReading": "ミン",
                     "enMn": "ард түмэн",
@@ -16361,7 +17032,12 @@ const WORD_LEVELS = [
                         "country",
                         "nation"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "同じ事が国家についても当てはまる。",
+                        "en": "The same is true of the nation.",
+                        "furigana": "<ruby>同<rp>(</rp><rt>おな</rt><rp>)</rp></ruby>じ<ruby>事<rp>(</rp><rt>こと</rt><rp>)</rp></ruby>が<ruby>国家<rp>(</rp><rt>こっか</rt><rp>)</rp></ruby>についても<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>てはまる。",
+                        "enMn": "Энэ нь улс оронд ч мөн адил хамаатай."
+                    },
                     "phonetic": "家",
                     "phoneticReading": "カ",
                     "enMn": "улс",
@@ -16799,7 +17475,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "clothes"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼らは衣服をほとんど着用しない。",
+                        "en": "They wear very little clothing.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>衣服<rp>(</rp><rt>いふく</rt><rp>)</rp></ruby>をほとんど<ruby>着用<rp>(</rp><rt>ちゃくよう</rt><rp>)</rp></ruby>しない。",
+                        "enMn": "Тэд бараг хувцас өмсдөггүй."
+                    },
                     "phonetic": "衣",
                     "phoneticReading": "イ",
                     "enMn": "хувцас",
@@ -16815,7 +17496,12 @@ const WORD_LEVELS = [
                         "aroma",
                         "fragrance"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ゆりは甘い香りがする。",
+                        "en": "Lilies smell sweet.",
+                        "furigana": "ゆりは<ruby>甘<rp>(</rp><rt>あま</rt><rp>)</rp></ruby>い<ruby>香<rp>(</rp><rt>かお</rt><rp>)</rp></ruby>りがする。",
+                        "enMn": "Сараана цэцэг амтат анхилам үнэртэй."
+                    },
                     "phonetic": "香",
                     "phoneticReading": "キョウ",
                     "enMn": "анхилам үнэр",
@@ -16830,7 +17516,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "furniture"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "部屋には家具がない。",
+                        "en": "The room was bare of furniture.",
+                        "furigana": "<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>には<ruby>家具<rp>(</rp><rt>かぐ</rt><rp>)</rp></ruby>がない。",
+                        "enMn": "Өрөөнд тавилга байхгүй."
+                    },
                     "phonetic": "家",
                     "phoneticReading": "カ",
                     "enMn": "тавилга",
@@ -16846,7 +17537,12 @@ const WORD_LEVELS = [
                         "to cut well",
                         "to be sharp; to break (off)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "二人の子供は綱が切れるまで引っ張りあった。",
+                        "en": "The two children pulled at the rope until it broke.",
+                        "furigana": "<ruby>二人<rp>(</rp><rt>ふたり</rt><rp>)</rp></ruby>の<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>は<ruby>綱<rp>(</rp><rt>つな</rt><rp>)</rp></ruby>が<ruby>切<rp>(</rp><rt>き</rt><rp>)</rp></ruby>れるまで<ruby>引<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>っ<ruby>張<rp>(</rp><rt>ぱ</rt><rp>)</rp></ruby>りあった。",
+                        "enMn": "Хоёр хүүхэд олсыг тасартал нь татацгаав."
+                    },
                     "phonetic": "切",
                     "phoneticReading": "セツ",
                     "enMn": "тасрах",
@@ -16862,7 +17558,12 @@ const WORD_LEVELS = [
                         "flour",
                         "powder"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この小麦は粉にされる。",
+                        "en": "This wheat is made into flour.",
+                        "furigana": "この<ruby>小麦<rp>(</rp><rt>こむぎ</rt><rp>)</rp></ruby>は<ruby>粉<rp>(</rp><rt>こな</rt><rp>)</rp></ruby>にされる。",
+                        "enMn": "Энэ улаан буудайг гурил болгоно."
+                    },
                     "phonetic": "分",
                     "phoneticReading": "フン",
                     "enMn": "гурил",
@@ -17251,7 +17952,12 @@ const WORD_LEVELS = [
                         "to give up",
                         "to abandon"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は海外旅行を諦めた。",
+                        "en": "He gave up going abroad.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>海外<rp>(</rp><rt>かいがい</rt><rp>)</rp></ruby><ruby>旅行<rp>(</rp><rt>りょこう</rt><rp>)</rp></ruby>を<ruby>諦<rp>(</rp><rt>あきら</rt><rp>)</rp></ruby>めた。",
+                        "enMn": "Тэр гадаадад аялахаа орхив."
+                    },
                     "phonetic": "帝",
                     "phoneticReading": "テイ",
                     "enMn": "орхих",
@@ -17268,7 +17974,12 @@ const WORD_LEVELS = [
                         "to embrace",
                         "to harbor"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その子供は母親の腕の中に抱かれて安心した。",
+                        "en": "That child felt secure in his mother's arms.",
+                        "furigana": "その<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>は<ruby>母親<rp>(</rp><rt>ははおや</rt><rp>)</rp></ruby>の<ruby>腕<rp>(</rp><rt>うで</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>に<ruby>抱<rp>(</rp><rt>いだ</rt><rp>)</rp></ruby>かれて<ruby>安心<rp>(</rp><rt>あんしん</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Тэр хүүхэд ээжийнхээ тэвэрт тайвширчээ."
+                    },
                     "phonetic": "包",
                     "phoneticReading": "ホウ",
                     "enMn": "тэврэх",
@@ -17284,7 +17995,12 @@ const WORD_LEVELS = [
                         "to doubt",
                         "to distrust"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "僕の言葉をまだ疑っているんですか。",
+                        "en": "Are you still in doubt about what I have said?",
+                        "furigana": "<ruby>僕<rp>(</rp><rt>ぼく</rt><rp>)</rp></ruby>の<ruby>言葉<rp>(</rp><rt>ことば</rt><rp>)</rp></ruby>をまだ<ruby>疑<rp>(</rp><rt>うたが</rt><rp>)</rp></ruby>っているんですか。",
+                        "enMn": "Миний үгэнд одоо болтол эргэлзэж байна уу?"
+                    },
                     "phonetic": "疑",
                     "phoneticReading": "ギ",
                     "enMn": "эргэлзэх",
@@ -17300,7 +18016,12 @@ const WORD_LEVELS = [
                         "to occur",
                         "to happen"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "東京で大地震が起こった。",
+                        "en": "A big earthquake occurred in Tokyo.",
+                        "furigana": "<ruby>東京<rp>(</rp><rt>とうきょう</rt><rp>)</rp></ruby>で<ruby>大<rp>(</rp><rt>だい</rt><rp>)</rp></ruby><ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>が<ruby>起<rp>(</rp><rt>お</rt><rp>)</rp></ruby>こった。",
+                        "enMn": "Токиод хүчтэй газар хөдлөлт тохиолдов."
+                    },
                     "phonetic": "己",
                     "phoneticReading": "キ",
                     "enMn": "тохиолдох",
@@ -17317,7 +18038,12 @@ const WORD_LEVELS = [
                         "firm",
                         "solid"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "このステーキは堅すぎる。",
+                        "en": "This steak is too tough.",
+                        "furigana": "このステーキは<ruby>堅<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>すぎる。",
+                        "enMn": "Энэ шарсан мах хэтэрхий хатуу байна."
+                    },
                     "phonetic": "臤",
                     "phoneticReading": "ケン",
                     "enMn": "хатуу",
@@ -17333,7 +18059,12 @@ const WORD_LEVELS = [
                         "fear",
                         "terror"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は恐怖で青ざめた。",
+                        "en": "He turned pale with fear.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>恐怖<rp>(</rp><rt>きょうふ</rt><rp>)</rp></ruby>で<ruby>青<rp>(</rp><rt>あお</rt><rp>)</rp></ruby>ざめた。",
+                        "enMn": "Тэр айдсандаа цонхийв."
+                    },
                     "phonetic": "布",
                     "phoneticReading": "フ",
                     "enMn": "айдас",
@@ -17350,7 +18081,12 @@ const WORD_LEVELS = [
                         "to dislike",
                         "to loathe"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼女は人前で話をするのを嫌う。",
+                        "en": "She detests speaking in public.",
+                        "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>人前<rp>(</rp><rt>ひとまえ</rt><rp>)</rp></ruby>で<ruby>話<rp>(</rp><rt>はなし</rt><rp>)</rp></ruby>をするのを<ruby>嫌<rp>(</rp><rt>きら</rt><rp>)</rp></ruby>う。",
+                        "enMn": "Тэр олны өмнө үг хэлэхийг үзэн яддаг."
+                    },
                     "phonetic": "兼",
                     "phoneticReading": "ケン、レン",
                     "enMn": "үзэн ядах",
@@ -17368,7 +18104,12 @@ const WORD_LEVELS = [
                         "to sum up",
                         "to add (up)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "３を４に加えると７になる。",
+                        "en": "If you add three to four, you get seven.",
+                        "furigana": "３を４に<ruby>加<rp>(</rp><rt>くわ</rt><rp>)</rp></ruby>えると７になる。",
+                        "enMn": "Дөрөв дээр гурвыг нэмбэл долоо болно."
+                    },
                     "phonetic": "加",
                     "phoneticReading": "カ、ガ",
                     "enMn": "нэмэх",
@@ -17384,7 +18125,12 @@ const WORD_LEVELS = [
                         "to join in",
                         "to accede to"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私はその討論に加わった。",
+                        "en": "I participated in the discussion.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>はその<ruby>討論<rp>(</rp><rt>とうろん</rt><rp>)</rp></ruby>に<ruby>加<rp>(</rp><rt>くわ</rt><rp>)</rp></ruby>わった。",
+                        "enMn": "Би тэр хэлэлцүүлэгт оролцсон."
+                    },
                     "phonetic": "加",
                     "phoneticReading": "カ、ガ",
                     "enMn": "оролцох",
@@ -17894,7 +18640,12 @@ const WORD_LEVELS = [
                         "to chase",
                         "to run after"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その警官は泥棒を追っていた。",
+                        "en": "The policeman was after the thief.",
+                        "furigana": "その<ruby>警官<rp>(</rp><rt>けいかん</rt><rp>)</rp></ruby>は<ruby>泥棒<rp>(</rp><rt>どろぼう</rt><rp>)</rp></ruby>を<ruby>追<rp>(</rp><rt>お</rt><rp>)</rp></ruby>っていた。",
+                        "enMn": "Тэр цагдаа хулгайчийг хөөж байв."
+                    },
                     "phonetic": "追",
                     "phoneticReading": "ツイ",
                     "enMn": "хөөх",
@@ -18285,7 +19036,12 @@ const WORD_LEVELS = [
                         "general",
                         "average"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "子供は一般には菓子が好きだ。",
+                        "en": "In general, children are fond of candy.",
+                        "furigana": "<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>は<ruby>一般<rp>(</rp><rt>いっぱん</rt><rp>)</rp></ruby>には<ruby>菓子<rp>(</rp><rt>かし</rt><rp>)</rp></ruby>が<ruby>好<rp>(</rp><rt>す</rt><rp>)</rp></ruby>きだ。",
+                        "enMn": "Хүүхдүүд ерөнхийдөө чихэрт дуртай."
+                    },
                     "phonetic": "般",
                     "phoneticReading": "ハン、バン",
                     "enMn": "ерөнхий",
@@ -18753,7 +19509,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "integer"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "答えは整数で書いてください。",
+                        "en": "Please write the answer as an integer.",
+                        "furigana": "<ruby>答<rp>(</rp><rt>こた</rt><rp>)</rp></ruby>えは<ruby>整数<rp>(</rp><rt>せいすう</rt><rp>)</rp></ruby>で<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いてください。",
+                        "enMn": "Хариугаа бүхэл тоогоор бичнэ үү."
+                    },
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
                     "enMn": "бүхэл тоо",
@@ -18936,7 +19697,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "extent"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この家の広さはどのくらいありますか。",
+                        "en": "What is the area of this house?",
+                        "furigana": "この<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>の<ruby>広<rp>(</rp><rt>ひろ</rt><rp>)</rp></ruby>さはどのくらいありますか。",
+                        "enMn": "Энэ байшингийн талбайн хэмжээ ямар вэ?"
+                    },
                     "phonetic": "広",
                     "phoneticReading": "コウ",
                     "enMn": "талбайн хэмжээ",
@@ -18951,7 +19717,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "area"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この都市の面積はどれくらいか。",
+                        "en": "What is the area of this city?",
+                        "furigana": "この<ruby>都市<rp>(</rp><rt>とし</rt><rp>)</rp></ruby>の<ruby>面積<rp>(</rp><rt>めんせき</rt><rp>)</rp></ruby>はどれくらいか。",
+                        "enMn": "Энэ хотын талбай хэр вэ?"
+                    },
                     "phonetic": "面",
                     "phoneticReading": "メン",
                     "enMn": "талбай",
@@ -18968,7 +19739,12 @@ const WORD_LEVELS = [
                         "beam",
                         "digit"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "医者なら６桁の収入は珍しくない。",
+                        "en": "A six-figure income is not uncommon for physicians.",
+                        "furigana": "<ruby>医者<rp>(</rp><rt>いしゃ</rt><rp>)</rp></ruby>なら６<ruby>桁<rp>(</rp><rt>けた</rt><rp>)</rp></ruby>の<ruby>収入<rp>(</rp><rt>しゅうにゅう</rt><rp>)</rp></ruby>は<ruby>珍<rp>(</rp><rt>めずら</rt><rp>)</rp></ruby>しくない。",
+                        "enMn": "Эмчийн хувьд зургаан оронтой орлого ховор биш."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "орон (тооны)",
@@ -19417,7 +20193,12 @@ const WORD_LEVELS = [
                         "marine products",
                         "fisheries"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この店では水産加工品を売っています。",
+                        "en": "This shop sells processed marine products.",
+                        "furigana": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>では<ruby>水産<rp>(</rp><rt>すいさん</rt><rp>)</rp></ruby><ruby>加工<rp>(</rp><rt>かこう</rt><rp>)</rp></ruby><ruby>品<rp>(</rp><rt>ひん</rt><rp>)</rp></ruby>を<ruby>売<rp>(</rp><rt>う</rt><rp>)</rp></ruby>っています。",
+                        "enMn": "Энэ дэлгүүр боловсруулсан далайн бүтээгдэхүүн зардаг."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "далайн бүтээгдэхүүн",
@@ -19433,7 +20214,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "ocean"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "最近変わった海洋生物が発見された。",
+                        "en": "A strange marine creature was found recently.",
+                        "furigana": "<ruby>最近<rp>(</rp><rt>さいきん</rt><rp>)</rp></ruby><ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わった<ruby>海洋<rp>(</rp><rt>かいよう</rt><rp>)</rp></ruby><ruby>生物<rp>(</rp><rt>せいぶつ</rt><rp>)</rp></ruby>が<ruby>発見<rp>(</rp><rt>はっけん</rt><rp>)</rp></ruby>された。",
+                        "enMn": "Саяхан сонин хачин далайн амьтан олджээ."
+                    },
                     "phonetic": "毎",
                     "phoneticReading": "カイ",
                     "enMn": "далай",
@@ -19449,7 +20235,12 @@ const WORD_LEVELS = [
                         "transparency",
                         "cleanness"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この透明な液体には毒が含まれている。",
+                        "en": "This transparent liquid contains poison.",
+                        "furigana": "この<ruby>透明<rp>(</rp><rt>とうめい</rt><rp>)</rp></ruby>な<ruby>液体<rp>(</rp><rt>えきたい</rt><rp>)</rp></ruby>には<ruby>毒<rp>(</rp><rt>どく</rt><rp>)</rp></ruby>が<ruby>含<rp>(</rp><rt>ふく</rt><rp>)</rp></ruby>まれている。",
+                        "enMn": "Энэ тунгалаг шингэнд хор агуулагдаж байна."
+                    },
                     "phonetic": "明",
                     "phoneticReading": "メイ",
                     "enMn": "тунгалаг",
@@ -19465,7 +20256,12 @@ const WORD_LEVELS = [
                         "area",
                         "zone"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ツンドラ地帯の気候は厳しい。",
+                        "en": "The tundra has a harsh climate.",
+                        "furigana": "ツンドラ<ruby>地帯<rp>(</rp><rt>ちたい</rt><rp>)</rp></ruby>の<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>は<ruby>厳<rp>(</rp><rt>きび</rt><rp>)</rp></ruby>しい。",
+                        "enMn": "Тундрын бүсийн уур амьсгал хатуу ширүүн."
+                    },
                     "phonetic": "也",
                     "phoneticReading": "チ",
                     "enMn": "бүс",
@@ -19480,7 +20276,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "volcano"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "火山が再び活動を始めた。",
+                        "en": "The volcano has become active again.",
+                        "furigana": "<ruby>火山<rp>(</rp><rt>かざん</rt><rp>)</rp></ruby>が<ruby>再<rp>(</rp><rt>ふたた</rt><rp>)</rp></ruby>び<ruby>活動<rp>(</rp><rt>かつどう</rt><rp>)</rp></ruby>を<ruby>始<rp>(</rp><rt>はじ</rt><rp>)</rp></ruby>めた。",
+                        "enMn": "Галт уул дахин идэвхжиж эхлэв."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "галт уул",
@@ -19962,7 +20763,12 @@ const WORD_LEVELS = [
                         "honorific language (lit.",
                         "respect language)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "日本語には敬語があります。",
+                        "en": "The Japanese language has honorific expressions.",
+                        "furigana": "<ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby>には<ruby>敬語<rp>(</rp><rt>けいご</rt><rp>)</rp></ruby>があります。",
+                        "enMn": "Япон хэлэнд хүндэтгэлийн үг байдаг."
+                    },
                     "phonetic": "敬",
                     "phoneticReading": "ケイ",
                     "enMn": "хүндэтгэлийн үг",
@@ -19977,7 +20783,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "adjective"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "「赤い」は形容詞です。",
+                        "en": "\"Akai\" (red) is an adjective.",
+                        "furigana": "「<ruby>赤<rp>(</rp><rt>あか</rt><rp>)</rp></ruby>い」は<ruby>形容詞<rp>(</rp><rt>けいようし</rt><rp>)</rp></ruby>です。",
+                        "enMn": "«Улаан» гэдэг нь тэмдэг нэр."
+                    },
                     "phonetic": "容",
                     "phoneticReading": "ヨウ",
                     "enMn": "тэмдэг нэр",
@@ -19992,7 +20803,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "adverb"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "英語の副詞の中には形容詞の役目をするものがある。",
+                        "en": "Some English adverbs function as adjectives.",
+                        "furigana": "<ruby>英語<rp>(</rp><rt>えいご</rt><rp>)</rp></ruby>の<ruby>副詞<rp>(</rp><rt>ふくし</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>には<ruby>形容詞<rp>(</rp><rt>けいようし</rt><rp>)</rp></ruby>の<ruby>役目<rp>(</rp><rt>やくめ</rt><rp>)</rp></ruby>をするものがある。",
+                        "enMn": "Англи хэлний зарим дайвар үг тэмдэг нэрийн үүргийг гүйцэтгэдэг."
+                    },
                     "phonetic": "畐",
                     "phoneticReading": "フク",
                     "enMn": "дайвар үг",
@@ -20496,7 +21312,12 @@ const WORD_LEVELS = [
                         "host",
                         "chairperson"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "結婚式の司会を頼まれた。",
+                        "en": "I was asked to be the host at a wedding.",
+                        "furigana": "<ruby>結婚式<rp>(</rp><rt>けっこんしき</rt><rp>)</rp></ruby>の<ruby>司会<rp>(</rp><rt>しかい</rt><rp>)</rp></ruby>を<ruby>頼<rp>(</rp><rt>たの</rt><rp>)</rp></ruby>まれた。",
+                        "enMn": "Хуримын хөтлөгч болохыг надаас хүсэв."
+                    },
                     "phonetic": "司",
                     "phoneticReading": "シ",
                     "enMn": "хөтлөгч",
@@ -20512,7 +21333,12 @@ const WORD_LEVELS = [
                         "to jump",
                         "to leap"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "犬が跳ねるのをごらん。",
+                        "en": "Look at the dog jump.",
+                        "furigana": "<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>が<ruby>跳<rp>(</rp><rt>は</rt><rp>)</rp></ruby>ねるのをごらん。",
+                        "enMn": "Нохой үсэрч байгааг хараарай."
+                    },
                     "phonetic": "兆",
                     "phoneticReading": "チョウ、トウ",
                     "enMn": "үсрэх",
@@ -21540,7 +22366,12 @@ const WORD_LEVELS = [
                         "house",
                         "building"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この前の嵐で数軒の家屋が被害を受けた。",
+                        "en": "Several houses were damaged in the last storm.",
+                        "furigana": "この<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>の<ruby>嵐<rp>(</rp><rt>あらし</rt><rp>)</rp></ruby>で<ruby>数<rp>(</rp><rt>すう</rt><rp>)</rp></ruby><ruby>軒<rp>(</rp><rt>けん</rt><rp>)</rp></ruby>の<ruby>家屋<rp>(</rp><rt>かおく</rt><rp>)</rp></ruby>が<ruby>被害<rp>(</rp><rt>ひがい</rt><rp>)</rp></ruby>を<ruby>受<rp>(</rp><rt>う</rt><rp>)</rp></ruby>けた。",
+                        "enMn": "Өнгөрсөн шуурганд хэдэн байшин хохирол амссан."
+                    },
                     "phonetic": "家",
                     "phoneticReading": "カ",
                     "enMn": "байшин",
@@ -21556,7 +22387,12 @@ const WORD_LEVELS = [
                         "writing paper",
                         "stationery"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "便箋に手紙を書いた。",
+                        "en": "I wrote a letter on writing paper.",
+                        "furigana": "<ruby>便箋<rp>(</rp><rt>びんせん</rt><rp>)</rp></ruby>に<ruby>手紙<rp>(</rp><rt>てがみ</rt><rp>)</rp></ruby>を<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いた。",
+                        "enMn": "Бичгийн цаасан дээр захидал бичлээ."
+                    },
                     "phonetic": "便",
                     "phoneticReading": "ベン",
                     "enMn": "бичгийн цаас",
@@ -21571,7 +22407,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "comb"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "外出する前に髪を櫛でときなさい。",
+                        "en": "Comb your hair before you go out.",
+                        "furigana": "<ruby>外出<rp>(</rp><rt>がいしゅつ</rt><rp>)</rp></ruby>する<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>髪<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby>を<ruby>櫛<rp>(</rp><rt>くし</rt><rp>)</rp></ruby>でときなさい。",
+                        "enMn": "Гадагш гарахаасаа өмнө үсээ самаар самнаарай."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "сам",
@@ -21997,7 +22838,12 @@ const WORD_LEVELS = [
                         "to feel",
                         "to sense"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "人生から非常な喜びを感ずる。",
+                        "en": "I get a kick out of life.",
+                        "furigana": "<ruby>人生<rp>(</rp><rt>じんせい</rt><rp>)</rp></ruby>から<ruby>非常<rp>(</rp><rt>ひじょう</rt><rp>)</rp></ruby>な<ruby>喜<rp>(</rp><rt>よろこ</rt><rp>)</rp></ruby>びを<ruby>感<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>ずる。",
+                        "enMn": "Би амьдралаас асар их баяр баясгалан мэдэрдэг."
+                    },
                     "phonetic": "感",
                     "phoneticReading": "カン",
                     "enMn": "мэдрэх",
@@ -22012,7 +22858,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "lip"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "冬は唇があれます。",
+                        "en": "In winter, our lips get chapped.",
+                        "furigana": "<ruby>冬<rp>(</rp><rt>ふゆ</rt><rp>)</rp></ruby>は<ruby>唇<rp>(</rp><rt>くちびる</rt><rp>)</rp></ruby>があれます。",
+                        "enMn": "Өвөл уруул хагардаг."
+                    },
                     "phonetic": "辰",
                     "phoneticReading": "シン",
                     "enMn": "уруул",
@@ -22028,7 +22879,12 @@ const WORD_LEVELS = [
                         "to quieten down",
                         "to calm down"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "海をじっと眺めていると私は気が静まる感じがする。",
+                        "en": "When I contemplate the sea, I feel calm.",
+                        "furigana": "<ruby>海<rp>(</rp><rt>うみ</rt><rp>)</rp></ruby>をじっと<ruby>眺<rp>(</rp><rt>なが</rt><rp>)</rp></ruby>めていると<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>気<rp>(</rp><rt>き</rt><rp>)</rp></ruby>が<ruby>静<rp>(</rp><rt>しず</rt><rp>)</rp></ruby>まる<ruby>感<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>じがする。",
+                        "enMn": "Далайг ширтэж байхад сэтгэл минь тайвширдаг."
+                    },
                     "phonetic": "青",
                     "phoneticReading": "セイ、ショウ、ジョウ",
                     "enMn": "тайвшрах",
@@ -22044,7 +22900,12 @@ const WORD_LEVELS = [
                         "to taste",
                         "to savor"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼はそのチーズケーキを味わってみた。",
+                        "en": "He tasted the cheesecake.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はそのチーズケーキを<ruby>味<rp>(</rp><rt>あじ</rt><rp>)</rp></ruby>わってみた。",
+                        "enMn": "Тэр бяслагтай бялууг амталж үзэв."
+                    },
                     "phonetic": "未",
                     "phoneticReading": "ミ、マイ",
                     "enMn": "амтлах",
@@ -22060,7 +22921,12 @@ const WORD_LEVELS = [
                         "to whisper",
                         "to murmur"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は私の耳元でその答えを囁いた。",
+                        "en": "He whispered the answer in my ear.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>耳元<rp>(</rp><rt>みみもと</rt><rp>)</rp></ruby>でその<ruby>答<rp>(</rp><rt>こた</rt><rp>)</rp></ruby>えを<ruby>囁<rp>(</rp><rt>ささや</rt><rp>)</rp></ruby>いた。",
+                        "enMn": "Тэр хариултыг миний чихэнд шивнэв."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "шивнэх",
@@ -22075,7 +22941,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "noisy"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その通りは昼間は大変騒がしかった。",
+                        "en": "That street was very noisy during the day.",
+                        "furigana": "その<ruby>通<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>りは<ruby>昼間<rp>(</rp><rt>ひるま</rt><rp>)</rp></ruby>は<ruby>大変<rp>(</rp><rt>たいへん</rt><rp>)</rp></ruby><ruby>騒<rp>(</rp><rt>さわ</rt><rp>)</rp></ruby>がしかった。",
+                        "enMn": "Тэр гудамж өдөртөө их чимээ шуугиантай байв."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "чимээ шуугиантай",
@@ -22505,7 +23376,12 @@ const WORD_LEVELS = [
                         "to regret",
                         "to mourn"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は自分のばかげた行為を悔やんでいる。",
+                        "en": "He regrets his stupid acts.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>のばかげた<ruby>行為<rp>(</rp><rt>こうい</rt><rp>)</rp></ruby>を<ruby>悔<rp>(</rp><rt>く</rt><rp>)</rp></ruby>やんでいる。",
+                        "enMn": "Тэр өөрийн тэнэг үйлдэлдээ харамсаж байна."
+                    },
                     "phonetic": "毎",
                     "phoneticReading": "カイ",
                     "enMn": "харамсах",
@@ -22521,7 +23397,12 @@ const WORD_LEVELS = [
                         "busy",
                         "hurried"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "年末はいつも慌ただしい。",
+                        "en": "The end of the year is always busy.",
+                        "furigana": "<ruby>年末<rp>(</rp><rt>ねんまつ</rt><rp>)</rp></ruby>はいつも<ruby>慌<rp>(</rp><rt>あわ</rt><rp>)</rp></ruby>ただしい。",
+                        "enMn": "Оны эцэс үргэлж завгүй байдаг."
+                    },
                     "phonetic": "荒",
                     "phoneticReading": "コウ",
                     "enMn": "завгүй",
@@ -22537,7 +23418,12 @@ const WORD_LEVELS = [
                         "brave",
                         "valiant"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "一人で原始林へ乗り込もうとは君はなんて勇ましいんだ。",
+                        "en": "How brave of you to go alone into the primaeval forest!",
+                        "furigana": "<ruby>一人<rp>(</rp><rt>ひとり</rt><rp>)</rp></ruby>で<ruby>原始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby><ruby>林<rp>(</rp><rt>りん</rt><rp>)</rp></ruby>へ<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>り<ruby>込<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>もうとは<ruby>君<rp>(</rp><rt>きみ</rt><rp>)</rp></ruby>はなんて<ruby>勇<rp>(</rp><rt>いさ</rt><rp>)</rp></ruby>ましいんだ。",
+                        "enMn": "Ганцаараа онгон ой руу орох гэж, чи ямар зоригтой юм бэ!"
+                    },
                     "phonetic": "勇",
                     "phoneticReading": "ユウ",
                     "enMn": "зоригтой",
@@ -22553,7 +23439,12 @@ const WORD_LEVELS = [
                         "to deny",
                         "to negate"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼はうわさを打ち消した。",
+                        "en": "He denied the rumor.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はうわさを<ruby>打<rp>(</rp><rt>う</rt><rp>)</rp></ruby>ち<ruby>消<rp>(</rp><rt>け</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Тэр цуу яриаг үгүйсгэсэн."
+                    },
                     "phonetic": "肖",
                     "phoneticReading": "ショウ",
                     "enMn": "үгүйсгэх",
@@ -22569,7 +23460,12 @@ const WORD_LEVELS = [
                         "to show respect",
                         "to honor"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は年輩の人を敬う。",
+                        "en": "I respect elderly people.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>年輩<rp>(</rp><rt>ねんぱい</rt><rp>)</rp></ruby>の<ruby>人<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby>を<ruby>敬<rp>(</rp><rt>うやま</rt><rp>)</rp></ruby>う。",
+                        "enMn": "Би ахмад хүмүүсийг хүндэтгэдэг."
+                    },
                     "phonetic": "敬",
                     "phoneticReading": "ケイ",
                     "enMn": "хүндэтгэх",
@@ -22585,7 +23481,12 @@ const WORD_LEVELS = [
                         "to swear",
                         "to vow"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は禁煙を心に誓った。",
+                        "en": "He vowed to give up smoking.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>禁煙<rp>(</rp><rt>きんえん</rt><rp>)</rp></ruby>を<ruby>心<rp>(</rp><rt>こころ</rt><rp>)</rp></ruby>に<ruby>誓<rp>(</rp><rt>ちか</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Тэр тамхинаас гарна гэж дотроо тангараглав."
+                    },
                     "phonetic": "折",
                     "phoneticReading": "セイ",
                     "enMn": "тангараглах",
@@ -22952,7 +23853,12 @@ const WORD_LEVELS = [
                         "course",
                         "direction"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "船は針路を北に変えた。",
+                        "en": "The ship changed its course to the north.",
+                        "furigana": "<ruby>船<rp>(</rp><rt>ふね</rt><rp>)</rp></ruby>は<ruby>針路<rp>(</rp><rt>しんろ</rt><rp>)</rp></ruby>を<ruby>北<rp>(</rp><rt>きた</rt><rp>)</rp></ruby>に<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>えた。",
+                        "enMn": "Усан онгоц чиглэлээ хойд зүг рүү өөрчилсөн."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "чиглэл",
@@ -23089,7 +23995,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "boundary"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼らは境界を越えてスペインに入った。",
+                        "en": "They crossed the border into Spain.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>境界<rp>(</rp><rt>きょうかい</rt><rp>)</rp></ruby>を<ruby>越<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>えてスペインに<ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Тэд хил давж Испанид орсон."
+                    },
                     "phonetic": "竟",
                     "phoneticReading": "キョウ",
                     "enMn": "хил",
@@ -23106,7 +24017,12 @@ const WORD_LEVELS = [
                         "terminus",
                         "last stop (e.g train)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この線の終点はどこですか。",
+                        "en": "Where is the end of this line?",
+                        "furigana": "この<ruby>線<rp>(</rp><rt>せん</rt><rp>)</rp></ruby>の<ruby>終点<rp>(</rp><rt>しゅうてん</rt><rp>)</rp></ruby>はどこですか。",
+                        "enMn": "Энэ шугамын төгсгөлийн цэг хаана вэ?"
+                    },
                     "phonetic": "占",
                     "phoneticReading": "テン",
                     "enMn": "төгсгөлийн цэг",
@@ -24137,7 +25053,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "god"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "危険が過ぎると神様は忘れられる。",
+                        "en": "The danger past and God forgotten.",
+                        "furigana": "<ruby>危険<rp>(</rp><rt>きけん</rt><rp>)</rp></ruby>が<ruby>過<rp>(</rp><rt>す</rt><rp>)</rp></ruby>ぎると<ruby>神様<rp>(</rp><rt>かみさま</rt><rp>)</rp></ruby>は<ruby>忘<rp>(</rp><rt>わす</rt><rp>)</rp></ruby>れられる。",
+                        "enMn": "Аюул өнгөрөхөд бурханыг мартдаг."
+                    },
                     "phonetic": "申",
                     "phoneticReading": "シン",
                     "enMn": "бурхан",
@@ -24152,7 +25073,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "boy"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "坊や、おかあさんはどこだい？",
+                        "en": "Where is your mother, boy?",
+                        "furigana": "<ruby>坊<rp>(</rp><rt>ぼう</rt><rp>)</rp></ruby>や、おかあさんはどこだい？",
+                        "enMn": "Хүү минь, ээж чинь хаана байна?"
+                    },
                     "phonetic": "方",
                     "phoneticReading": "ホウ、ボウ",
                     "enMn": "бяцхан хүү",
@@ -24168,7 +25094,12 @@ const WORD_LEVELS = [
                         "to try",
                         "to aim"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その会社は常に顧客を満足させるように努めている。",
+                        "en": "The company always strives to satisfy its customers.",
+                        "furigana": "その<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>は<ruby>常<rp>(</rp><rt>つね</rt><rp>)</rp></ruby>に<ruby>顧客<rp>(</rp><rt>こきゃく</rt><rp>)</rp></ruby>を<ruby>満足<rp>(</rp><rt>まんぞく</rt><rp>)</rp></ruby>させるように<ruby>努<rp>(</rp><rt>つと</rt><rp>)</rp></ruby>めている。",
+                        "enMn": "Тэр компани үйлчлүүлэгчдээ сэтгэл ханамжтай байлгахыг үргэлж хичээдэг."
+                    },
                     "phonetic": "奴",
                     "phoneticReading": "ド",
                     "enMn": "хичээх",
@@ -24342,7 +25273,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to cover (with something)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は車にカバーを被せた。",
+                        "en": "He put a cover over his car.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby>にカバーを<ruby>被<rp>(</rp><rt>かぶ</rt><rp>)</rp></ruby>せた。",
+                        "enMn": "Тэр машинаа бүрээсээр бүрхэв."
+                    },
                     "phonetic": "皮",
                     "phoneticReading": "ハ、ヒ",
                     "enMn": "бүрхэх",
@@ -24358,7 +25294,12 @@ const WORD_LEVELS = [
                         "to collapse",
                         "to crumble"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "壁が地震で崩れた。",
+                        "en": "The wall gave way in the earthquake.",
+                        "furigana": "<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>で<ruby>崩<rp>(</rp><rt>くず</rt><rp>)</rp></ruby>れた。",
+                        "enMn": "Газар хөдлөлтөөр хана нурсан."
+                    },
                     "phonetic": "朋",
                     "phoneticReading": "ホウ",
                     "enMn": "нурах",
@@ -24377,7 +25318,12 @@ const WORD_LEVELS = [
                         "to frost (glass)",
                         "to strike (match)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼女は目を擦った。",
+                        "en": "She rubbed her eyes.",
+                        "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>を<ruby>擦<rp>(</rp><rt>こす</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Тэр нүдээ үрэв."
+                    },
                     "phonetic": "察",
                     "phoneticReading": "サツ",
                     "enMn": "үрэх",
@@ -24394,7 +25340,12 @@ const WORD_LEVELS = [
                         "to seek",
                         "to look for"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "警察は行方不明の少年を捜した。",
+                        "en": "The police searched for the lost boy.",
+                        "furigana": "<ruby>警察<rp>(</rp><rt>けいさつ</rt><rp>)</rp></ruby>は<ruby>行方<rp>(</rp><rt>ゆくえ</rt><rp>)</rp></ruby><ruby>不明<rp>(</rp><rt>ふめい</rt><rp>)</rp></ruby>の<ruby>少年<rp>(</rp><rt>しょうねん</rt><rp>)</rp></ruby>を<ruby>捜<rp>(</rp><rt>さが</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Цагдаа сураггүй болсон хүүг хайсан."
+                    },
                     "phonetic": "叟",
                     "phoneticReading": "ソウ",
                     "enMn": "хайх",
@@ -24409,7 +25360,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to be finished"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "それは１日か２日で仕上がる。",
+                        "en": "It will be finished in a day or two.",
+                        "furigana": "それは<ruby>１日<rp>(</rp><rt>いちにち</rt><rp>)</rp></ruby>か<ruby>２日<rp>(</rp><rt>ふつか</rt><rp>)</rp></ruby>で<ruby>仕上<rp>(</rp><rt>しあ</rt><rp>)</rp></ruby>がる。",
+                        "enMn": "Энэ нэг хоёр өдөрт дуусна."
+                    },
                     "phonetic": "士",
                     "phoneticReading": "シ",
                     "enMn": "дуусах",
@@ -24426,7 +25382,12 @@ const WORD_LEVELS = [
                         "to melt",
                         "to dissolve"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "太陽が雪を溶かした。",
+                        "en": "The sun melted the snow.",
+                        "furigana": "<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>が<ruby>雪<rp>(</rp><rt>ゆき</rt><rp>)</rp></ruby>を<ruby>溶<rp>(</rp><rt>と</rt><rp>)</rp></ruby>かした。",
+                        "enMn": "Нар цасыг хайлуулав."
+                    },
                     "phonetic": "容",
                     "phoneticReading": "ヨウ",
                     "enMn": "хайлуулах",
@@ -24443,7 +25404,12 @@ const WORD_LEVELS = [
                         "to take in",
                         "to adopt"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "秋になると、農家は稲を取り入れる。",
+                        "en": "In autumn, farmers harvest the rice.",
+                        "furigana": "<ruby>秋<rp>(</rp><rt>あき</rt><rp>)</rp></ruby>になると、<ruby>農家<rp>(</rp><rt>のうか</rt><rp>)</rp></ruby>は<ruby>稲<rp>(</rp><rt>いね</rt><rp>)</rp></ruby>を<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>り<ruby>入<rp>(</rp><rt>い</rt><rp>)</rp></ruby>れる。",
+                        "enMn": "Намар болоход тариаланчид будаагаа хураадаг."
+                    },
                     "phonetic": "取",
                     "phoneticReading": "シュ",
                     "enMn": "хураах",
@@ -24460,7 +25426,12 @@ const WORD_LEVELS = [
                         "to set free",
                         "to let escape"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "少年は、鳥を逃がしてやった。",
+                        "en": "The boy set a bird free.",
+                        "furigana": "<ruby>少年<rp>(</rp><rt>しょうねん</rt><rp>)</rp></ruby>は、<ruby>鳥<rp>(</rp><rt>とり</rt><rp>)</rp></ruby>を<ruby>逃<rp>(</rp><rt>に</rt><rp>)</rp></ruby>がしてやった。",
+                        "enMn": "Хүү шувууг суллаж тавив."
+                    },
                     "phonetic": "兆",
                     "phoneticReading": "チョウ、トウ",
                     "enMn": "суллах",
@@ -24476,7 +25447,12 @@ const WORD_LEVELS = [
                         "to twist",
                         "to turn"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "体を捻ってから下までしゃがみます。",
+                        "en": "After twisting your body, squat down.",
+                        "furigana": "<ruby>体<rp>(</rp><rt>からだ</rt><rp>)</rp></ruby>を<ruby>捻<rp>(</rp><rt>ひね</rt><rp>)</rp></ruby>ってから<ruby>下<rp>(</rp><rt>した</rt><rp>)</rp></ruby>までしゃがみます。",
+                        "enMn": "Биеэ мушгисны дараа доош тонгойж суугаарай."
+                    },
                     "phonetic": "念",
                     "phoneticReading": "ネン",
                     "enMn": "мушгих",
@@ -24491,7 +25467,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to let go"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "犬にボールを放る。",
+                        "en": "I throw the ball to the dog.",
+                        "furigana": "<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>にボールを<ruby>放<rp>(</rp><rt>ほう</rt><rp>)</rp></ruby>る。",
+                        "enMn": "Нохой руу бөмбөг шиднэ."
+                    },
                     "phonetic": "方",
                     "phoneticReading": "ホウ、ボウ",
                     "enMn": "шидэх",
@@ -24507,7 +25488,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to unfasten"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は靴の紐を解いた。",
+                        "en": "I loosened my shoelaces.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>の<ruby>紐<rp>(</rp><rt>ひも</rt><rp>)</rp></ruby>を<ruby>解<rp>(</rp><rt>ほど</rt><rp>)</rp></ruby>いた。",
+                        "enMn": "Би гутлынхаа үдээсийг тайлав."
+                    },
                     "phonetic": "解",
                     "phoneticReading": "カイ",
                     "enMn": "тайлах",
@@ -24523,7 +25509,12 @@ const WORD_LEVELS = [
                         "to dig",
                         "to excavate"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は庭に穴を掘った。",
+                        "en": "He dug a hole in the garden.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>庭<rp>(</rp><rt>にわ</rt><rp>)</rp></ruby>に<ruby>穴<rp>(</rp><rt>あな</rt><rp>)</rp></ruby>を<ruby>掘<rp>(</rp><rt>ほ</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Тэр цэцэрлэгт нүх малтав."
+                    },
                     "phonetic": "屈",
                     "phoneticReading": "クツ",
                     "enMn": "малтах",
@@ -24539,7 +25530,12 @@ const WORD_LEVELS = [
                         "to shrink",
                         "to be contracted"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "セーターが洗濯で縮んだ。",
+                        "en": "My sweater shrank in the wash.",
+                        "furigana": "セーターが<ruby>洗濯<rp>(</rp><rt>せんたく</rt><rp>)</rp></ruby>で<ruby>縮<rp>(</rp><rt>ちぢ</rt><rp>)</rp></ruby>んだ。",
+                        "enMn": "Ноосон цамц угаахад агшчихлаа."
+                    },
                     "phonetic": "宿",
                     "phoneticReading": "シュク",
                     "enMn": "агших",
@@ -24557,7 +25553,12 @@ const WORD_LEVELS = [
                         "to reduce",
                         "to shrink"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "この文を少し縮めてください。",
+                        "en": "Please shorten this sentence a little.",
+                        "furigana": "この<ruby>文<rp>(</rp><rt>ぶん</rt><rp>)</rp></ruby>を<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>し<ruby>縮<rp>(</rp><rt>ちぢ</rt><rp>)</rp></ruby>めてください。",
+                        "enMn": "Энэ өгүүлбэрийг жаахан богиносгоно уу."
+                    },
                     "phonetic": "宿",
                     "phoneticReading": "シュク",
                     "enMn": "богиносгох",
@@ -24573,7 +25574,12 @@ const WORD_LEVELS = [
                         "to break",
                         "to smash"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ハンマーで石を砕いた。",
+                        "en": "I broke the stone with a hammer.",
+                        "furigana": "ハンマーで<ruby>石<rp>(</rp><rt>いし</rt><rp>)</rp></ruby>を<ruby>砕<rp>(</rp><rt>くだ</rt><rp>)</rp></ruby>いた。",
+                        "enMn": "Алхаар чулууг хэмхлэв."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "хэмхлэх",
@@ -24589,7 +25595,12 @@ const WORD_LEVELS = [
                         "to distribute",
                         "to deliver"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "先生はテスト用紙を配った。",
+                        "en": "The teacher handed out the tests.",
+                        "furigana": "<ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>はテスト<ruby>用紙<rp>(</rp><rt>ようし</rt><rp>)</rp></ruby>を<ruby>配<rp>(</rp><rt>くば</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Багш шалгалтын хуудсыг тараав."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "тараах",
@@ -24600,16 +25611,22 @@ const WORD_LEVELS = [
                 {
                     "jp": "こしらえる",
                     "reading": "こしらえる",
-                    "en": "to make",
+                    "en": "to make, to prepare",
                     "meanings": [
                         "to make",
                         "to manufacture"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "２人の兄弟は協力して食事をこしらえた。",
+                        "en": "The two boys cooked their meal between them.",
+                        "furigana": "<ruby>２人<rp>(</rp><rt>ふたり</rt><rp>)</rp></ruby>の<ruby>兄弟<rp>(</rp><rt>きょうだい</rt><rp>)</rp></ruby>は<ruby>協力<rp>(</rp><rt>きょうりょく</rt><rp>)</rp></ruby>して<ruby>食事<rp>(</rp><rt>しょくじ</rt><rp>)</rp></ruby>をこしらえた。",
+                        "enMn": "Хоёр ах дүү хамтдаа хоол хийв."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "бүтээх",
+                    "enMn": "хийж бэлтгэх",
                     "meaningsMn": [
+                        "хийж бэлтгэх",
                         "бүтээх"
                     ]
                 },
@@ -24621,7 +25638,12 @@ const WORD_LEVELS = [
                         "to rust",
                         "to become rusty"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "雨の中に放置しておくと自転車は錆びるでしょう。",
+                        "en": "A bicycle will rust if you leave it in the rain.",
+                        "furigana": "<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>に<ruby>放置<rp>(</rp><rt>ほうち</rt><rp>)</rp></ruby>しておくと<ruby>自転車<rp>(</rp><rt>じてんしゃ</rt><rp>)</rp></ruby>は<ruby>錆<rp>(</rp><rt>さ</rt><rp>)</rp></ruby>びるでしょう。",
+                        "enMn": "Борооны дор орхивол унадаг дугуй зэвэрнэ."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "зэврэх",
@@ -25028,7 +26050,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "cost of fuel and light"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "今月は光熱費が高かった。",
+                        "en": "The utility bills were high this month.",
+                        "furigana": "<ruby>今月<rp>(</rp><rt>こんげつ</rt><rp>)</rp></ruby>は<ruby>光熱費<rp>(</rp><rt>こうねつひ</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>かった。",
+                        "enMn": "Энэ сард коммунал төлбөр өндөр байлаа."
+                    },
                     "phonetic": "光",
                     "phoneticReading": "コウ",
                     "enMn": "коммунал төлбөр",
@@ -25146,7 +26173,12 @@ const WORD_LEVELS = [
                         "to replenish stock",
                         "to procure"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私達は原料をマレーシアから仕入れている。",
+                        "en": "We get the materials from Malaysia.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby><ruby>達<rp>(</rp><rt>たち</rt><rp>)</rp></ruby>は<ruby>原料<rp>(</rp><rt>げんりょう</rt><rp>)</rp></ruby>をマレーシアから<ruby>仕入<rp>(</rp><rt>しい</rt><rp>)</rp></ruby>れている。",
+                        "enMn": "Бид түүхий эдээ Малайзаас татдаг."
+                    },
                     "phonetic": "士",
                     "phoneticReading": "シ",
                     "enMn": "бараа татах",
@@ -25495,7 +26527,12 @@ const WORD_LEVELS = [
                         "state-sponsored",
                         "national"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "昔は国定の教科書が使われていた。",
+                        "en": "In the past, state-sponsored textbooks were used.",
+                        "furigana": "<ruby>昔<rp>(</rp><rt>むかし</rt><rp>)</rp></ruby>は<ruby>国定<rp>(</rp><rt>こくてい</rt><rp>)</rp></ruby>の<ruby>教科書<rp>(</rp><rt>きょうかしょ</rt><rp>)</rp></ruby>が<ruby>使<rp>(</rp><rt>つか</rt><rp>)</rp></ruby>われていた。",
+                        "enMn": "Эрт дээр үед төрөөс тогтоосон сурах бичиг хэрэглэдэг байв."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "төрөөс тогтоосон",
@@ -25661,7 +26698,12 @@ const WORD_LEVELS = [
                         "compulsion",
                         "enforcement"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "参加は強制ではありません。",
+                        "en": "Participation is not compulsory.",
+                        "furigana": "<ruby>参加<rp>(</rp><rt>さんか</rt><rp>)</rp></ruby>は<ruby>強制<rp>(</rp><rt>きょうせい</rt><rp>)</rp></ruby>ではありません。",
+                        "enMn": "Оролцох албадлага байхгүй."
+                    },
                     "phonetic": "制",
                     "phoneticReading": "セイ",
                     "enMn": "албадлага",
@@ -25676,7 +26718,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "administration"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "首相は行政改革を提案した。",
+                        "en": "The Prime Minister proposed administrative reforms.",
+                        "furigana": "<ruby>首相<rp>(</rp><rt>しゅしょう</rt><rp>)</rp></ruby>は<ruby>行政<rp>(</rp><rt>ぎょうせい</rt><rp>)</rp></ruby><ruby>改革<rp>(</rp><rt>かいかく</rt><rp>)</rp></ruby>を<ruby>提案<rp>(</rp><rt>ていあん</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Ерөнхий сайд төрийн захиргааны шинэчлэл санал болгов."
+                    },
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
                     "enMn": "төрийн захиргаа",
@@ -26120,7 +27167,12 @@ const WORD_LEVELS = [
                         "coast",
                         "shore"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "天気予報によると、台風は沿岸に接近しそうだ。",
+                        "en": "According to the weather forecast, the typhoon is likely to approach the coast.",
+                        "furigana": "<ruby>天気<rp>(</rp><rt>てんき</rt><rp>)</rp></ruby><ruby>予報<rp>(</rp><rt>よほう</rt><rp>)</rp></ruby>によると、<ruby>台風<rp>(</rp><rt>たいふう</rt><rp>)</rp></ruby>は<ruby>沿岸<rp>(</rp><rt>えんがん</rt><rp>)</rp></ruby>に<ruby>接近<rp>(</rp><rt>せっきん</rt><rp>)</rp></ruby>しそうだ。",
+                        "enMn": "Цаг агаарын мэдээгээр хар шуурга далайн хөвөөнд ойртох бололтой."
+                    },
                     "phonetic": "㕣",
                     "phoneticReading": "エン",
                     "enMn": "далайн хөвөө",
@@ -26135,7 +27187,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "rivers"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "河川は豪雨で氾濫しました。",
+                        "en": "The rivers were flooded by the heavy rain.",
+                        "furigana": "<ruby>河川<rp>(</rp><rt>かせん</rt><rp>)</rp></ruby>は<ruby>豪雨<rp>(</rp><rt>ごうう</rt><rp>)</rp></ruby>で<ruby>氾濫<rp>(</rp><rt>はんらん</rt><rp>)</rp></ruby>しました。",
+                        "enMn": "Аадар борооноос болж голууд үерлэсэн."
+                    },
                     "phonetic": "可",
                     "phoneticReading": "カ",
                     "enMn": "гол",
@@ -26150,7 +27207,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "planet"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "他の惑星には生命が存在するのですか。",
+                        "en": "Is there life on other planets?",
+                        "furigana": "<ruby>他<rp>(</rp><rt>ほか</rt><rp>)</rp></ruby>の<ruby>惑星<rp>(</rp><rt>わくせい</rt><rp>)</rp></ruby>には<ruby>生命<rp>(</rp><rt>せいめい</rt><rp>)</rp></ruby>が<ruby>存在<rp>(</rp><rt>そんざい</rt><rp>)</rp></ruby>するのですか。",
+                        "enMn": "Бусад гараг дээр амьдрал байдаг уу?"
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "гараг",
@@ -26185,7 +27247,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "honey"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は砂糖の代わりに蜂蜜を使う。",
+                        "en": "He uses honey instead of sugar.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>砂糖<rp>(</rp><rt>さとう</rt><rp>)</rp></ruby>の<ruby>代<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わりに<ruby>蜂蜜<rp>(</rp><rt>はちみつ</rt><rp>)</rp></ruby>を<ruby>使<rp>(</rp><rt>つか</rt><rp>)</rp></ruby>う。",
+                        "enMn": "Тэр элсэн чихрийн оронд зөгийн бал хэрэглэдэг."
+                    },
                     "phonetic": "夆",
                     "phoneticReading": "ホウ",
                     "enMn": "бал",
@@ -26659,7 +27726,12 @@ const WORD_LEVELS = [
                         "to confess",
                         "to be open"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は彼に心配事を打ち明けた。",
+                        "en": "I confided my troubles to him.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>に<ruby>心配<rp>(</rp><rt>しんぱい</rt><rp>)</rp></ruby><ruby>事<rp>(</rp><rt>ごと</rt><rp>)</rp></ruby>を<ruby>打<rp>(</rp><rt>う</rt><rp>)</rp></ruby>ち<ruby>明<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>けた。",
+                        "enMn": "Би түүнд санаа зовж буйгаа нээлттэй хэлсэн."
+                    },
                     "phonetic": "明",
                     "phoneticReading": "メイ",
                     "enMn": "нээлттэй хэлэх",
@@ -26675,7 +27747,12 @@ const WORD_LEVELS = [
                         "interview",
                         "conference"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "首相は報道陣と会見した。",
+                        "en": "The Prime Minister met with the press.",
+                        "furigana": "<ruby>首相<rp>(</rp><rt>しゅしょう</rt><rp>)</rp></ruby>は<ruby>報道陣<rp>(</rp><rt>ほうどうじん</rt><rp>)</rp></ruby>と<ruby>会見<rp>(</rp><rt>かいけん</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Ерөнхий сайд хэвлэлийнхэнтэй уулзалт хийв."
+                    },
                     "phonetic": "会",
                     "phoneticReading": "カイ、エ",
                     "enMn": "уулзалт",
@@ -26692,7 +27769,12 @@ const WORD_LEVELS = [
                         "concise",
                         "simple"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "言い分を簡潔に述べよ。",
+                        "en": "State your case briefly.",
+                        "furigana": "<ruby>言<rp>(</rp><rt>い</rt><rp>)</rp></ruby>い<ruby>分<rp>(</rp><rt>ぶん</rt><rp>)</rp></ruby>を<ruby>簡潔<rp>(</rp><rt>かんけつ</rt><rp>)</rp></ruby>に<ruby>述<rp>(</rp><rt>の</rt><rp>)</rp></ruby>べよ。",
+                        "enMn": "Байр сууриа товч хэл."
+                    },
                     "phonetic": "門",
                     "phoneticReading": "モン、カン",
                     "enMn": "товч",
@@ -26708,7 +27790,12 @@ const WORD_LEVELS = [
                         "to note",
                         "to write down"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "後学のために、この出来事を記しておきます。",
+                        "en": "For future reference, I'm going to record this event.",
+                        "furigana": "<ruby>後学<rp>(</rp><rt>こうがく</rt><rp>)</rp></ruby>のために、この<ruby>出来事<rp>(</rp><rt>できごと</rt><rp>)</rp></ruby>を<ruby>記<rp>(</rp><rt>しる</rt><rp>)</rp></ruby>しておきます。",
+                        "enMn": "Ирээдүйд хэрэг болгох үүднээс энэ үйл явдлыг тэмдэглэж үлдээе."
+                    },
                     "phonetic": "己",
                     "phoneticReading": "キ",
                     "enMn": "тэмдэглэх",
@@ -27270,7 +28357,12 @@ const WORD_LEVELS = [
                         "truth",
                         "reality"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は真実を話した。",
+                        "en": "He told the truth.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>真実<rp>(</rp><rt>しんじつ</rt><rp>)</rp></ruby>を<ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Тэр үнэнийг хэлсэн."
+                    },
                     "phonetic": "真",
                     "phoneticReading": "シン、テン",
                     "enMn": "үнэн",
@@ -27766,11 +28858,17 @@ const WORD_LEVELS = [
                         "to prize",
                         "to esteem"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "我々は時間を守ることを尊ぶ。",
+                        "en": "We value punctuality.",
+                        "furigana": "<ruby>我々<rp>(</rp><rt>われわれ</rt><rp>)</rp></ruby>は<ruby>時間<rp>(</rp><rt>じかん</rt><rp>)</rp></ruby>を<ruby>守<rp>(</rp><rt>まも</rt><rp>)</rp></ruby>ることを<ruby>尊<rp>(</rp><rt>とうと</rt><rp>)</rp></ruby>ぶ。",
+                        "enMn": "Бид цаг баримтлахыг эрхэмлэдэг."
+                    },
                     "phonetic": "尊",
                     "phoneticReading": "ソン",
-                    "enMn": "хүндэтгэх",
+                    "enMn": "эрхэмлэх",
                     "meaningsMn": [
+                        "эрхэмлэх",
                         "хүндэтгэх"
                     ]
                 },
@@ -27782,7 +28880,12 @@ const WORD_LEVELS = [
                         "cowardice",
                         "timidity"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼がああ臆病だとは思わなかった。",
+                        "en": "I did not think he was so timid.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>がああ<ruby>臆病<rp>(</rp><rt>おくびょう</rt><rp>)</rp></ruby>だとは<ruby>思<rp>(</rp><rt>おも</rt><rp>)</rp></ruby>わなかった。",
+                        "enMn": "Түүнийг ийм хулчгар гэж бодоогүй."
+                    },
                     "phonetic": "意",
                     "phoneticReading": "オク",
                     "enMn": "хулчгар",
@@ -27798,7 +28901,12 @@ const WORD_LEVELS = [
                         "rough",
                         "rude"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "ボクシングは必ずしも荒っぽいスポーツではない。",
+                        "en": "Boxing is not always a rough sport.",
+                        "furigana": "ボクシングは<ruby>必<rp>(</rp><rt>かなら</rt><rp>)</rp></ruby>ずしも<ruby>荒<rp>(</rp><rt>あら</rt><rp>)</rp></ruby>っぽいスポーツではない。",
+                        "enMn": "Бокс заавал ширүүн спорт байх албагүй."
+                    },
                     "phonetic": "荒",
                     "phoneticReading": "コウ",
                     "enMn": "ширүүн",
@@ -27814,7 +28922,12 @@ const WORD_LEVELS = [
                         "to be anxious",
                         "to ponder"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "母は私の将来を案じている。",
+                        "en": "Mother is anxious about my future.",
+                        "furigana": "<ruby>母<rp>(</rp><rt>はは</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>将来<rp>(</rp><rt>しょうらい</rt><rp>)</rp></ruby>を<ruby>案<rp>(</rp><rt>あん</rt><rp>)</rp></ruby>じている。",
+                        "enMn": "Ээж миний ирээдүйд санаа зовж байна."
+                    },
                     "phonetic": "安",
                     "phoneticReading": "アン",
                     "enMn": "санаа зовох",
@@ -28243,7 +29356,12 @@ const WORD_LEVELS = [
                         "to run away",
                         "to escape from"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼らは刑務所から逃げ出した。",
+                        "en": "They escaped from prison.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>刑務所<rp>(</rp><rt>けいむしょ</rt><rp>)</rp></ruby>から<ruby>逃<rp>(</rp><rt>に</rt><rp>)</rp></ruby>げ<ruby>出<rp>(</rp><rt>だ</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Тэд шоронгоос зугтсан."
+                    },
                     "phonetic": "兆",
                     "phoneticReading": "チョウ、トウ",
                     "enMn": "зугтах",
@@ -28260,7 +29378,12 @@ const WORD_LEVELS = [
                         "by birth",
                         "native"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は生まれつき内気だ。",
+                        "en": "He is reserved by nature.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>生<rp>(</rp><rt>う</rt><rp>)</rp></ruby>まれつき<ruby>内気<rp>(</rp><rt>うちき</rt><rp>)</rp></ruby>だ。",
+                        "enMn": "Тэр төрөлхийн ичимхий."
+                    },
                     "phonetic": "生",
                     "phoneticReading": "セイ、ショウ",
                     "enMn": "төрөлхийн",
@@ -28277,7 +29400,12 @@ const WORD_LEVELS = [
                         "to raid",
                         "to trespass"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "敵が国境を侵した。",
+                        "en": "The enemy invaded across the border.",
+                        "furigana": "<ruby>敵<rp>(</rp><rt>てき</rt><rp>)</rp></ruby>が<ruby>国境<rp>(</rp><rt>こっきょう</rt><rp>)</rp></ruby>を<ruby>侵<rp>(</rp><rt>おか</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Дайсан хилээр түрэмгийлэн орж ирэв."
+                    },
                     "phonetic": "𠬶",
                     "phoneticReading": "シン",
                     "enMn": "түрэмгийлэх",
@@ -28295,7 +29423,12 @@ const WORD_LEVELS = [
                         "to tilt",
                         "to bend"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "体を少し右に傾けてください。",
+                        "en": "Please lean your body a little to the right.",
+                        "furigana": "<ruby>体<rp>(</rp><rt>からだ</rt><rp>)</rp></ruby>を<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>し<ruby>右<rp>(</rp><rt>みぎ</rt><rp>)</rp></ruby>に<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>けてください。",
+                        "enMn": "Биеэ бага зэрэг баруун тийш хазайлгана уу."
+                    },
                     "phonetic": "頃",
                     "phoneticReading": "ケイ",
                     "enMn": "хазайлгах",
@@ -28310,7 +29443,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "hunger"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "空腹で眠れない。",
+                        "en": "I am too hungry to sleep.",
+                        "furigana": "<ruby>空腹<rp>(</rp><rt>くうふく</rt><rp>)</rp></ruby>で<ruby>眠<rp>(</rp><rt>ねむ</rt><rp>)</rp></ruby>れない。",
+                        "enMn": "Өлөн байгаа болохоор унтаж чадахгүй байна."
+                    },
                     "phonetic": "复",
                     "phoneticReading": "フク",
                     "enMn": "өлөн байх",
@@ -28326,7 +29464,12 @@ const WORD_LEVELS = [
                         "physique",
                         "constitution"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "そのスポーツ選手はがっしりした体格をしていた。",
+                        "en": "The athlete had a strong build.",
+                        "furigana": "そのスポーツ<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>はがっしりした<ruby>体格<rp>(</rp><rt>たいかく</rt><rp>)</rp></ruby>をしていた。",
+                        "enMn": "Тэр тамирчин бат бөх биеийн бүтэцтэй байв."
+                    },
                     "phonetic": "各",
                     "phoneticReading": "カク、ラク",
                     "enMn": "биеийн бүтэц",
@@ -28673,7 +29816,12 @@ const WORD_LEVELS = [
                         "to adjust; to get ready",
                         "to prepare; to raise money"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は毎朝自分でベッドを整えます。",
+                        "en": "He makes his own bed every morning.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>毎朝<rp>(</rp><rt>まいあさ</rt><rp>)</rp></ruby><ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>でベッドを<ruby>整<rp>(</rp><rt>ととの</rt><rp>)</rp></ruby>えます。",
+                        "enMn": "Тэр өглөө бүр ороо өөрөө цэгцэлдэг."
+                    },
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
                     "enMn": "цэгцлэх",
@@ -28690,7 +29838,12 @@ const WORD_LEVELS = [
                         "to handle",
                         "to deal in"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼女は子供のように取り扱われることには我慢ならない。",
+                        "en": "She can't stand being treated like a child.",
+                        "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>のように<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>り<ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>われることには<ruby>我慢<rp>(</rp><rt>がまん</rt><rp>)</rp></ruby>ならない。",
+                        "enMn": "Түүнтэй хүүхэд шиг харьцахыг тэр тэвчдэггүй."
+                    },
                     "phonetic": "取",
                     "phoneticReading": "シュ",
                     "enMn": "харьцах",
@@ -28708,7 +29861,12 @@ const WORD_LEVELS = [
                         "to bear (burden)",
                         "to shoulder (gun)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "我々は、日常生活の中に多くの義務や責任を担っている。",
+                        "en": "In everyday life we have many obligations and responsibilities.",
+                        "furigana": "<ruby>我々<rp>(</rp><rt>われわれ</rt><rp>)</rp></ruby>は、<ruby>日常<rp>(</rp><rt>にちじょう</rt><rp>)</rp></ruby><ruby>生活<rp>(</rp><rt>せいかつ</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>に<ruby>多<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>くの<ruby>義務<rp>(</rp><rt>ぎむ</rt><rp>)</rp></ruby>や<ruby>責任<rp>(</rp><rt>せきにん</rt><rp>)</rp></ruby>を<ruby>担<rp>(</rp><rt>にな</rt><rp>)</rp></ruby>っている。",
+                        "enMn": "Бид өдөр тутмын амьдралдаа олон үүрэг хариуцлага үүрдэг."
+                    },
                     "phonetic": "旦",
                     "phoneticReading": "タン",
                     "enMn": "үүрэх",
@@ -28719,28 +29877,39 @@ const WORD_LEVELS = [
                 {
                     "jp": "構える",
                     "reading": "かまえる",
-                    "en": "to set up",
+                    "en": "to set up (a shop, a house)",
                     "meanings": [
                         "to set up"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は大通りに店を構えている。",
+                        "en": "He has a store on the main road.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>大通<rp>(</rp><rt>おおどお</rt><rp>)</rp></ruby>りに<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>を<ruby>構<rp>(</rp><rt>かま</rt><rp>)</rp></ruby>えている。",
+                        "enMn": "Тэр гол гудамжинд дэлгүүрээ байгуулжээ."
+                    },
                     "phonetic": "冓",
                     "phoneticReading": "コウ",
-                    "enMn": "бэлэн байх",
+                    "enMn": "байгуулах",
                     "meaningsMn": [
+                        "байгуулах",
                         "бэлэн байх"
                     ]
                 },
                 {
                     "jp": "操る",
                     "reading": "あやつる",
-                    "en": "to manipulate",
+                    "en": "to operate, to steer",
                     "meanings": [
                         "to manipulate",
                         "to operate",
                         "to pull strings"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は上手に船を操る。",
+                        "en": "He handles the boat skilfully.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>上手<rp>(</rp><rt>じょうず</rt><rp>)</rp></ruby>に<ruby>船<rp>(</rp><rt>ふね</rt><rp>)</rp></ruby>を<ruby>操<rp>(</rp><rt>あやつ</rt><rp>)</rp></ruby>る。",
+                        "enMn": "Тэр усан онгоцыг чадварлаг жолооддог."
+                    },
                     "phonetic": "喿",
                     "phoneticReading": "ソウ",
                     "enMn": "жолоодох",
@@ -28758,7 +29927,12 @@ const WORD_LEVELS = [
                         "to conform",
                         "to apply to"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "日本に住む外国人も、日本の法律に準じて裁かれる。",
+                        "en": "Foreigners who live in Japan are judged according to Japanese laws.",
+                        "furigana": "<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>に<ruby>住<rp>(</rp><rt>す</rt><rp>)</rp></ruby>む<ruby>外国<rp>(</rp><rt>がいこく</rt><rp>)</rp></ruby><ruby>人<rp>(</rp><rt>じん</rt><rp>)</rp></ruby>も、<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>の<ruby>法律<rp>(</rp><rt>ほうりつ</rt><rp>)</rp></ruby>に<ruby>準<rp>(</rp><rt>じゅん</rt><rp>)</rp></ruby>じて<ruby>裁<rp>(</rp><rt>さば</rt><rp>)</rp></ruby>かれる。",
+                        "enMn": "Японд амьдардаг гадаадынхан ч Японы хуулийг дагаж шүүгддэг."
+                    },
                     "phonetic": "隼",
                     "phoneticReading": "ジュン",
                     "enMn": "дагах",
@@ -28775,7 +29949,12 @@ const WORD_LEVELS = [
                         "servant",
                         "servant"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私は使用人の一人を首にした。",
+                        "en": "I discharged one of my servants.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>使用人<rp>(</rp><rt>しようにん</rt><rp>)</rp></ruby>の<ruby>一人<rp>(</rp><rt>ひとり</rt><rp>)</rp></ruby>を<ruby>首<rp>(</rp><rt>くび</rt><rp>)</rp></ruby>にした。",
+                        "enMn": "Би нэг зарцаа ажлаас халсан."
+                    },
                     "phonetic": "史",
                     "phoneticReading": "シ",
                     "enMn": "зарц",
@@ -28791,7 +29970,12 @@ const WORD_LEVELS = [
                         "employee",
                         "worker"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "従業員は制服を着用しなければならない。",
+                        "en": "Employees are required to wear uniforms.",
+                        "furigana": "<ruby>従業員<rp>(</rp><rt>じゅうぎょういん</rt><rp>)</rp></ruby>は<ruby>制服<rp>(</rp><rt>せいふく</rt><rp>)</rp></ruby>を<ruby>着用<rp>(</rp><rt>ちゃくよう</rt><rp>)</rp></ruby>しなければならない。",
+                        "enMn": "Ажилтнууд дүрэмт хувцас өмсөх ёстой."
+                    },
                     "phonetic": "従",
                     "phoneticReading": "ジュウ",
                     "enMn": "ажилтан",
@@ -28939,7 +30123,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "Go board"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "祖父は碁盤の前に座った。",
+                        "en": "My grandfather sat down in front of the Go board.",
+                        "furigana": "<ruby>祖父<rp>(</rp><rt>そふ</rt><rp>)</rp></ruby>は<ruby>碁盤<rp>(</rp><rt>ごばん</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>座<rp>(</rp><rt>すわ</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Өвөө го тоглоомын хөлгийн өмнө суув."
+                    },
                     "phonetic": "其",
                     "phoneticReading": "キ、ギ、ゴ",
                     "enMn": "го тоглоомын хөлөг",
@@ -29208,7 +30397,12 @@ const WORD_LEVELS = [
                         "door",
                         "opening"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その扉は永久に閉ざされた。",
+                        "en": "The door was closed for good.",
+                        "furigana": "その<ruby>扉<rp>(</rp><rt>とびら</rt><rp>)</rp></ruby>は<ruby>永久<rp>(</rp><rt>えいきゅう</rt><rp>)</rp></ruby>に<ruby>閉<rp>(</rp><rt>と</rt><rp>)</rp></ruby>ざされた。",
+                        "enMn": "Тэр хаалга үүрд хаагдав."
+                    },
                     "phonetic": "非",
                     "phoneticReading": "ハイ、ヒ",
                     "enMn": "хаалга",
@@ -29223,7 +30417,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "hell"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "そこはこの世の地獄となった。",
+                        "en": "The place became a hell on earth.",
+                        "furigana": "そこはこの<ruby>世<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>の<ruby>地獄<rp>(</rp><rt>じごく</rt><rp>)</rp></ruby>となった。",
+                        "enMn": "Тэр газар энэ хорвоогийн там болжээ."
+                    },
                     "phonetic": "也",
                     "phoneticReading": "チ",
                     "enMn": "там",
@@ -29238,7 +30437,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "net"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "クモは網を張る。",
+                        "en": "Spiders spin webs.",
+                        "furigana": "クモは<ruby>網<rp>(</rp><rt>あみ</rt><rp>)</rp></ruby>を<ruby>張<rp>(</rp><rt>は</rt><rp>)</rp></ruby>る。",
+                        "enMn": "Аалз тор нэхдэг."
+                    },
                     "phonetic": "亡",
                     "phoneticReading": "ボウ、モウ",
                     "enMn": "тор",
@@ -29814,7 +31018,12 @@ const WORD_LEVELS = [
                         "a chain",
                         "a ream (of paper)"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼らは一連の音楽会を開催した。",
+                        "en": "They gave a series of concerts.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>一連<rp>(</rp><rt>いちれん</rt><rp>)</rp></ruby>の<ruby>音楽<rp>(</rp><rt>おんがく</rt><rp>)</rp></ruby><ruby>会<rp>(</rp><rt>かい</rt><rp>)</rp></ruby>を<ruby>開催<rp>(</rp><rt>かいさい</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Тэд цуврал тоглолт зохион байгуулав."
+                    },
                     "phonetic": "連",
                     "phoneticReading": "レン",
                     "enMn": "цуврал",
@@ -29830,7 +31039,12 @@ const WORD_LEVELS = [
                         "decision",
                         "decision"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼がアメリカに行くのは、確定している。",
+                        "en": "It is definite that he will go to America.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>がアメリカに<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>くのは、<ruby>確定<rp>(</rp><rt>かくてい</rt><rp>)</rp></ruby>している。",
+                        "enMn": "Түүнийг Америк явах нь баталгаажсан."
+                    },
                     "phonetic": "定",
                     "phoneticReading": "ジョウ、テイ",
                     "enMn": "баталгаажих",
@@ -29847,7 +31061,12 @@ const WORD_LEVELS = [
                         "omen",
                         "indication"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その両国間に緊張が高まりつつある兆しがある。",
+                        "en": "There are signs of growing tensions between the two countries.",
+                        "furigana": "その<ruby>両国<rp>(</rp><rt>りょうこく</rt><rp>)</rp></ruby><ruby>間<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>に<ruby>緊張<rp>(</rp><rt>きんちょう</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>まりつつある<ruby>兆<rp>(</rp><rt>きざ</rt><rp>)</rp></ruby>しがある。",
+                        "enMn": "Хоёр улсын хооронд хурцадмал байдал нэмэгдэж буй шинж тэмдэг байна."
+                    },
                     "phonetic": "兆",
                     "phoneticReading": "チョウ、トウ",
                     "enMn": "шинж тэмдэг",
@@ -29865,7 +31084,12 @@ const WORD_LEVELS = [
                         "mainstay",
                         "nucleus"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "東京は今や世界経済の中枢だ。",
+                        "en": "Tokyo is now a center of the world economy.",
+                        "furigana": "<ruby>東京<rp>(</rp><rt>とうきょう</rt><rp>)</rp></ruby>は<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>や<ruby>世界<rp>(</rp><rt>せかい</rt><rp>)</rp></ruby><ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>の<ruby>中枢<rp>(</rp><rt>ちゅうすう</rt><rp>)</rp></ruby>だ。",
+                        "enMn": "Токио одоо дэлхийн эдийн засгийн төв болжээ."
+                    },
                     "phonetic": "中",
                     "phoneticReading": "チュウ",
                     "enMn": "төв",
@@ -30154,7 +31378,12 @@ const WORD_LEVELS = [
                         "to accompany",
                         "to bring with"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "権力には責任が伴う。",
+                        "en": "Power carries responsibility with it.",
+                        "furigana": "<ruby>権力<rp>(</rp><rt>けんりょく</rt><rp>)</rp></ruby>には<ruby>責任<rp>(</rp><rt>せきにん</rt><rp>)</rp></ruby>が<ruby>伴<rp>(</rp><rt>ともな</rt><rp>)</rp></ruby>う。",
+                        "enMn": "Эрх мэдэлд хариуцлага дагалддаг."
+                    },
                     "phonetic": "半",
                     "phoneticReading": "ハン",
                     "enMn": "дагалдах",
@@ -30171,7 +31400,12 @@ const WORD_LEVELS = [
                         "to take away",
                         "to set apart"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "靴から泥を取り除いてください。",
+                        "en": "Please remove the mud from your shoes.",
+                        "furigana": "<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>から<ruby>泥<rp>(</rp><rt>どろ</rt><rp>)</rp></ruby>を<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>り<ruby>除<rp>(</rp><rt>のぞ</rt><rp>)</rp></ruby>いてください。",
+                        "enMn": "Гутлынхаа шаврыг зайлуулна уу."
+                    },
                     "phonetic": "取",
                     "phoneticReading": "シュ",
                     "enMn": "зайлуулах",
@@ -30188,7 +31422,12 @@ const WORD_LEVELS = [
                         "to work over",
                         "to polish up"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "パンの生地をよく練る。",
+                        "en": "Knead the bread dough well.",
+                        "furigana": "パンの<ruby>生地<rp>(</rp><rt>きじ</rt><rp>)</rp></ruby>をよく<ruby>練<rp>(</rp><rt>ね</rt><rp>)</rp></ruby>る。",
+                        "enMn": "Талхны зуурмагийг сайн зуурна."
+                    },
                     "phonetic": "東",
                     "phoneticReading": "トウ、レン",
                     "enMn": "зуурах",
@@ -30205,7 +31444,12 @@ const WORD_LEVELS = [
                         "to occupy",
                         "to take over"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "軍が政府を乗っ取った。",
+                        "en": "The army took over the government.",
+                        "furigana": "<ruby>軍<rp>(</rp><rt>ぐん</rt><rp>)</rp></ruby>が<ruby>政府<rp>(</rp><rt>せいふ</rt><rp>)</rp></ruby>を<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>っ<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>った。",
+                        "enMn": "Арми засгийн газрыг булаан авав."
+                    },
                     "phonetic": "乗",
                     "phoneticReading": "ジョウ",
                     "enMn": "булаан авах",
@@ -30222,7 +31466,12 @@ const WORD_LEVELS = [
                         "to get into (a car); to march into",
                         "to enter"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "私たちは車に乗り込んだ。",
+                        "en": "We got into a car.",
+                        "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちは<ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby>に<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>り<ruby>込<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>んだ。",
+                        "enMn": "Бид машинд суув."
+                    },
                     "phonetic": "乗",
                     "phoneticReading": "ジョウ",
                     "enMn": "суух",
@@ -30237,7 +31486,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "to visit"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "あなたは何回京都を訪れましたか。",
+                        "en": "How often did you visit Kyoto?",
+                        "furigana": "あなたは<ruby>何<rp>(</rp><rt>なん</rt><rp>)</rp></ruby><ruby>回<rp>(</rp><rt>かい</rt><rp>)</rp></ruby><ruby>京都<rp>(</rp><rt>きょうと</rt><rp>)</rp></ruby>を<ruby>訪<rp>(</rp><rt>おとず</rt><rp>)</rp></ruby>れましたか。",
+                        "enMn": "Та Киотод хэдэн удаа зочилсон бэ?"
+                    },
                     "phonetic": "方",
                     "phoneticReading": "ホウ、ボウ",
                     "enMn": "зочлох",
@@ -30254,7 +31508,12 @@ const WORD_LEVELS = [
                         "to freeze",
                         "to fortify"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "彼は粘土を火に入れて固めた。",
+                        "en": "He hardened clay by putting it into a fire.",
+                        "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>粘土<rp>(</rp><rt>ねんど</rt><rp>)</rp></ruby>を<ruby>火<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>に<ruby>入<rp>(</rp><rt>い</rt><rp>)</rp></ruby>れて<ruby>固<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>めた。",
+                        "enMn": "Тэр шаврыг гал руу хийж хатууруулав."
+                    },
                     "phonetic": "古",
                     "phoneticReading": "コ",
                     "enMn": "хатууруулах",
@@ -30271,7 +31530,12 @@ const WORD_LEVELS = [
                         "to upset",
                         "to overthrow"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "大波がボートを覆した。",
+                        "en": "A big wave overturned the boat.",
+                        "furigana": "<ruby>大波<rp>(</rp><rt>おおなみ</rt><rp>)</rp></ruby>がボートを<ruby>覆<rp>(</rp><rt>くつがえ</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Том давалгаа завийг хөмрөв."
+                    },
                     "phonetic": "复",
                     "phoneticReading": "フク",
                     "enMn": "хөмрөх",
@@ -30288,7 +31552,12 @@ const WORD_LEVELS = [
                         "passage",
                         "progress"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "プロジェクトの経過は下記の通りです。",
+                        "en": "The status of the project is as follows.",
+                        "furigana": "プロジェクトの<ruby>経過<rp>(</rp><rt>けいか</rt><rp>)</rp></ruby>は<ruby>下記<rp>(</rp><rt>かき</rt><rp>)</rp></ruby>の<ruby>通<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>りです。",
+                        "enMn": "Төслийн явц доорх байдалтай байна."
+                    },
                     "phonetic": "圣",
                     "phoneticReading": "ケイ",
                     "enMn": "явц",
@@ -30305,7 +31574,12 @@ const WORD_LEVELS = [
                         "to float",
                         "to hang in air"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "そのボートは大海を漂っていた。",
+                        "en": "The boat was drifting in the ocean.",
+                        "furigana": "そのボートは<ruby>大海<rp>(</rp><rt>たいかい</rt><rp>)</rp></ruby>を<ruby>漂<rp>(</rp><rt>ただよ</rt><rp>)</rp></ruby>っていた。",
+                        "enMn": "Тэр завь далайд хөвж байв."
+                    },
                     "phonetic": "票",
                     "phoneticReading": "ヒョウ",
                     "enMn": "хөвөх",
@@ -30321,7 +31595,12 @@ const WORD_LEVELS = [
                         "to mend",
                         "to repair"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "母にこのセーターを繕ってもらった。",
+                        "en": "I had my mother mend this sweater.",
+                        "furigana": "<ruby>母<rp>(</rp><rt>はは</rt><rp>)</rp></ruby>にこのセーターを<ruby>繕<rp>(</rp><rt>つくろ</rt><rp>)</rp></ruby>ってもらった。",
+                        "enMn": "Би энэ ноосон цамцаа ээжээрээ нөхүүлсэн."
+                    },
                     "phonetic": "善",
                     "phoneticReading": "ゼン",
                     "enMn": "нөхөх",
@@ -30332,13 +31611,18 @@ const WORD_LEVELS = [
                 {
                     "jp": "連ねる",
                     "reading": "つらねる",
-                    "en": "to link",
+                    "en": "to line up, to link",
                     "meanings": [
                         "to link",
                         "to join",
                         "to put together"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "通りに店が軒を連ねている。",
+                        "en": "Shops line the street.",
+                        "furigana": "<ruby>通<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>りに<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>が<ruby>軒<rp>(</rp><rt>のき</rt><rp>)</rp></ruby>を<ruby>連<rp>(</rp><rt>つら</rt><rp>)</rp></ruby>ねている。",
+                        "enMn": "Гудамжинд дэлгүүрүүд эгнэн зогсож байна."
+                    },
                     "phonetic": "連",
                     "phoneticReading": "レン",
                     "enMn": "эгнүүлэх",
@@ -30613,7 +31897,12 @@ const WORD_LEVELS = [
                         "public appeal",
                         "public contribution"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "市は新しい公園の名前を公募した。",
+                        "en": "The city publicly invited names for the new park.",
+                        "furigana": "<ruby>市<rp>(</rp><rt>し</rt><rp>)</rp></ruby>は<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby>しい<ruby>公園<rp>(</rp><rt>こうえん</rt><rp>)</rp></ruby>の<ruby>名前<rp>(</rp><rt>なまえ</rt><rp>)</rp></ruby>を<ruby>公募<rp>(</rp><rt>こうぼ</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Хот шинэ цэцэрлэгт хүрээлэнгийнхээ нэрийг олон нийтээс уриалан авав."
+                    },
                     "phonetic": null,
                     "phoneticReading": null,
                     "enMn": "олон нийтийн уриалга",
@@ -30883,7 +32172,12 @@ const WORD_LEVELS = [
                     "meanings": [
                         "orbit; track"
                     ],
-                    "example": null,
+                    "example": {
+                        "jp": "その衛星は地球の軌道を１０周した。",
+                        "en": "The satellite made 10 orbits of the earth.",
+                        "furigana": "その<ruby>衛星<rp>(</rp><rt>えいせい</rt><rp>)</rp></ruby>は<ruby>地球<rp>(</rp><rt>ちきゅう</rt><rp>)</rp></ruby>の<ruby>軌道<rp>(</rp><rt>きどう</rt><rp>)</rp></ruby>を１０<ruby>周<rp>(</rp><rt>しゅう</rt><rp>)</rp></ruby>した。",
+                        "enMn": "Тэр хиймэл дагуул дэлхийн тойрог замаар арван удаа тойрсон."
+                    },
                     "phonetic": "几",
                     "phoneticReading": "キ",
                     "enMn": "тойрог зам",

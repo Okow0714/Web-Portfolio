@@ -2288,6 +2288,12 @@ reload, plus the reader suites). The phone layout is not done (owner: later).
   `tools/word-match-decisions.json`, and on two tiles of one level with the same Mongolian answer. After
   editing `game-words.js`, rerun `tools/audit-word-match.js` (arguments in its header) and settle what it
   reports: fix the tile, or write why it stands. Never write a decision just to pass.
+  **Round 2, same day, at the owner's word ("even the ones that i audited")**: every Word Match tile has an example now (258
+  added, from the Tatoeba sentence JMdict attaches to that sense where one exists); the Kango tab is **563** pairs (34
+  fixed for transitivity or for not being a word, 10 false pairs removed) and mnjp-data.js follows it (same 3,537
+  count); 7 Dokkai passages were brought down to their label; 5 owner dictionary rows and 2 owner kanji meanings
+  were corrected and the snapshot updated for those rows only; おまんこ and 犯る are gone (犯人 and 犯罪 keep 犯, now
+  1,551 kanji with 駆). Agents' scripts: the scratchpad's aud/.
 
 - **The owner asks for changes through `.vscode/edit-picker.html`** (2026-12-13, at their request).
   It opens in the browser whenever this folder is opened in VS Code (`.vscode/tasks.json`,

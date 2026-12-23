@@ -93,7 +93,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to love; to empathize, to sympathize, to pity; to spare (objects, animals); to be thrifty (with money); to give, to grant"
+        "glosses": "to love; to empathize, to sympathize, to pity; to spare (objects, animals); to be thrifty (with money); to give, to grant",
+        "example": {
+            "jp": "親は子を愛する。",
+            "en": "Parents love their children.",
+            "furigana": "<ruby>親<rp>(</rp><rt>おや</rt><rp>)</rp></ruby>は<ruby>子<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>を<ruby>愛<rp>(</rp><rt>あい</rt><rp>)</rp></ruby>する。",
+            "enMn": "Эцэг эх хүүхдээ хайрладаг."
+        }
     },
     {
         "jp": "間",
@@ -167,7 +173,13 @@ const MNJP_ENTRIES = [
         "mn": "хөх",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼はドアを青に塗った。",
+            "en": "He painted the door blue.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はドアを<ruby>青<rp>(</rp><rt>あお</rt><rp>)</rp></ruby>に<ruby>塗<rp>(</rp><rt>ぬ</rt><rp>)</rp></ruby>った。",
+            "enMn": "Тэр хаалгыг хөх өнгөөр будав."
+        }
     },
     {
         "jp": "青い",
@@ -175,7 +187,13 @@ const MNJP_ENTRIES = [
         "mn": "хөх",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "なぜ空が青いか知っているか。",
+            "en": "Do you know why the sky is blue?",
+            "furigana": "なぜ<ruby>空<rp>(</rp><rt>そら</rt><rp>)</rp></ruby>が<ruby>青<rp>(</rp><rt>あお</rt><rp>)</rp></ruby>いか<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>っているか。",
+            "enMn": "Тэнгэр яагаад хөх өнгөтэй байдгийг мэдэх үү?"
+        }
     },
     {
         "jp": "仰ぐ",
@@ -316,6 +334,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "断念する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は海外旅行を諦めた。",
+            "en": "He gave up going abroad.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>海外<rp>(</rp><rt>かいがい</rt><rp>)</rp></ruby><ruby>旅行<rp>(</rp><rt>りょこう</rt><rp>)</rp></ruby>を<ruby>諦<rp>(</rp><rt>あきら</rt><rp>)</rp></ruby>めた。",
+            "enMn": "Тэр гадаадад аялахаа орхив."
         }
     },
     {
@@ -518,7 +542,13 @@ const MNJP_ENTRIES = [
         "mn": "амт",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "このチーズはピリッとした味がする。",
+            "en": "This cheese has a sharp taste.",
+            "furigana": "このチーズはピリッとした<ruby>味<rp>(</rp><rt>あじ</rt><rp>)</rp></ruby>がする。",
+            "enMn": "Энэ бяслаг хурц амттай."
+        }
     },
     {
         "jp": "アジア",
@@ -562,6 +592,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "玩味する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼はそのチーズケーキを味わってみた。",
+            "en": "He tasted the cheesecake.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はそのチーズケーキを<ruby>味<rp>(</rp><rt>あじ</rt><rp>)</rp></ruby>わってみた。",
+            "enMn": "Тэр бяслагтай бялууг амталж үзэв."
         }
     },
     {
@@ -571,7 +607,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "perspiration; pay (wage); interest (price of credit)"
+        "glosses": "perspiration; pay (wage); interest (price of credit)",
+        "example": {
+            "jp": "額の汗をふきなさい。",
+            "en": "Wipe the sweat from your brow.",
+            "furigana": "<ruby>額<rp>(</rp><rt>ひたい</rt><rp>)</rp></ruby>の<ruby>汗<rp>(</rp><rt>あせ</rt><rp>)</rp></ruby>をふきなさい。",
+            "enMn": "Духныхаа хөлсийг арчаарай."
+        }
     },
     {
         "jp": "あそこ",
@@ -764,7 +806,7 @@ const MNJP_ENTRIES = [
         "example": {
             "jp": "今欲しいのは熱い一杯のコーヒーです。",
             "en": "What I want now is a hot cup of coffee.",
-            "furigana": "<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby><ruby>欲<rp>(</rp><rt>ほ</rt><rp>)</rp></ruby>しいのは<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>い<ruby>一<rp>(</rp><rt>いっ</rt><rp>)</rp></ruby><ruby>杯<rp>(</rp><rt>ぱい</rt><rp>)</rp></ruby>のコーヒーです。",
+            "furigana": "<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby><ruby>欲<rp>(</rp><rt>ほ</rt><rp>)</rp></ruby>しいのは<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>い<ruby>一<rp>(</rp><rt>いち</rt><rp>)</rp></ruby><ruby>杯<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>のコーヒーです。",
             "enMn": "Одоо миний хүсч байгаа зүйл бол нэг аяга халуун кофе."
         }
     },
@@ -776,7 +818,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "ひどくなる",
+            "text": "悪くなる",
             "role": "wago"
         }
     },
@@ -964,12 +1006,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "危なくない",
-        "reading": "あぶなくない",
+        "jp": "危なげない",
+        "reading": "あぶなげない",
         "mn": "аюулгүй",
         "sources": [
             "kangowago"
         ],
+        "glosses": "safe; certain",
         "kangowago": {
             "text": "安全な",
             "role": "kango"
@@ -1004,12 +1047,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "甘さ",
-        "reading": "あまさ",
-        "mn": "чихэрлэг чанар",
+        "jp": "甘み",
+        "reading": "あまみ",
+        "mn": "чихэрлэг амт",
         "sources": [
             "kangowago"
         ],
+        "glosses": "sweetness; sugary taste",
         "kangowago": {
             "text": "甘味",
             "role": "kango"
@@ -1036,7 +1080,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "net; jail; cage"
+        "glosses": "net; jail; cage",
+        "example": {
+            "jp": "クモは網を張る。",
+            "en": "Spiders spin webs.",
+            "furigana": "クモは<ruby>網<rp>(</rp><rt>あみ</rt><rp>)</rp></ruby>を<ruby>張<rp>(</rp><rt>は</rt><rp>)</rp></ruby>る。",
+            "enMn": "Аалз тор нэхдэг."
+        }
     },
     {
         "jp": "飴",
@@ -1090,6 +1140,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "操縦する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は上手に船を操る。",
+            "en": "He handles the boat skilfully.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>上手<rp>(</rp><rt>じょうず</rt><rp>)</rp></ruby>に<ruby>船<rp>(</rp><rt>ふね</rt><rp>)</rp></ruby>を<ruby>操<rp>(</rp><rt>あやつ</rt><rp>)</rp></ruby>る。",
+            "enMn": "Тэр усан онгоцыг чадварлаг жолооддог."
         }
     },
     {
@@ -1119,7 +1175,13 @@ const MNJP_ENTRIES = [
         "mn": "уучлал гуйх",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "私は彼女に謝らなければならない。",
+            "en": "I must make an apology to her.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>に<ruby>謝<rp>(</rp><rt>あやま</rt><rp>)</rp></ruby>らなければならない。",
+            "enMn": "Би түүнээс уучлал гуйх ёстой."
+        }
     },
     {
         "jp": "歩む",
@@ -1158,12 +1220,8 @@ const MNJP_ENTRIES = [
         "reading": "あらためる",
         "mn": "өөрчлөх, засах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "改心する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "荒っぽい",
@@ -1175,6 +1233,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "乱暴な",
             "role": "kango"
+        },
+        "example": {
+            "jp": "ボクシングは必ずしも荒っぽいスポーツではない。",
+            "en": "Boxing is not always a rough sport.",
+            "furigana": "ボクシングは<ruby>必<rp>(</rp><rt>かなら</rt><rp>)</rp></ruby>ずしも<ruby>荒<rp>(</rp><rt>あら</rt><rp>)</rp></ruby>っぽいスポーツではない。",
+            "enMn": "Бокс заавал ширүүн спорт байх албагүй."
         }
     },
     {
@@ -1187,6 +1251,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "表示する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "あなたのご親切に対し深く感謝の意を表します。",
+            "en": "I wish to express my deep appreciation for your kindness.",
+            "furigana": "あなたのご<ruby>親切<rp>(</rp><rt>しんせつ</rt><rp>)</rp></ruby>に<ruby>対<rp>(</rp><rt>たい</rt><rp>)</rp></ruby>し<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>く<ruby>感謝<rp>(</rp><rt>かんしゃ</rt><rp>)</rp></ruby>の<ruby>意<rp>(</rp><rt>い</rt><rp>)</rp></ruby>を<ruby>表<rp>(</rp><rt>あらわ</rt><rp>)</rp></ruby>します。",
+            "enMn": "Таны эелдэг сэтгэлд гүн талархал илэрхийлье."
         }
     },
     {
@@ -1253,18 +1323,13 @@ const MNJP_ENTRIES = [
         "reading": "ある",
         "mn": "байх",
         "sources": [
-            "gamewords",
-            "kangowago"
+            "gamewords"
         ],
         "example": {
             "jp": "机の上に本が有る。",
             "en": "There is a book on the desk.",
             "furigana": "<ruby>机<rp>(</rp><rt>つくえ</rt><rp>)</rp></ruby>の<ruby>上<rp>(</rp><rt>うえ</rt><rp>)</rp></ruby>に<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>が<ruby>有<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>る。",
             "enMn": "Ширээн дээр ном байна."
-        },
-        "kangowago": {
-            "text": "現有する",
-            "role": "kango"
         }
     },
     {
@@ -1334,24 +1399,16 @@ const MNJP_ENTRIES = [
         "reading": "あわす",
         "mn": "тааруулах, нийлүүлэх",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "合戦する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "合わせる",
         "reading": "あわせる",
         "mn": "тааруулах, нийлүүлэх",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "合戦する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "慌ただしい",
@@ -1360,7 +1417,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "busy"
+        "glosses": "busy",
+        "example": {
+            "jp": "年末はいつも慌ただしい。",
+            "en": "The end of the year is always busy.",
+            "furigana": "<ruby>年末<rp>(</rp><rt>ねんまつ</rt><rp>)</rp></ruby>はいつも<ruby>慌<rp>(</rp><rt>あわ</rt><rp>)</rp></ruby>ただしい。",
+            "enMn": "Оны эцэс үргэлж завгүй байдаг."
+        }
     },
     {
         "jp": "案じる",
@@ -1372,6 +1435,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "心配する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "母は私の将来を案じている。",
+            "en": "Mother is anxious about my future.",
+            "furigana": "<ruby>母<rp>(</rp><rt>はは</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>将来<rp>(</rp><rt>しょうらい</rt><rp>)</rp></ruby>を<ruby>案<rp>(</rp><rt>あん</rt><rp>)</rp></ruby>じている。",
+            "enMn": "Ээж миний ирээдүйд санаа зовж байна."
         }
     },
     {
@@ -1398,7 +1467,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "危なくない",
+            "text": "危なげない",
             "role": "wago"
         }
     },
@@ -1409,7 +1478,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "stability"
+        "glosses": "stability",
+        "example": {
+            "jp": "今日の政治状況はそれほど安定していない。",
+            "en": "The current political situation is not very stable.",
+            "furigana": "<ruby>今日<rp>(</rp><rt>こんにち</rt><rp>)</rp></ruby>の<ruby>政治<rp>(</rp><rt>せいじ</rt><rp>)</rp></ruby><ruby>状況<rp>(</rp><rt>じょうきょう</rt><rp>)</rp></ruby>はそれほど<ruby>安定<rp>(</rp><rt>あんてい</rt><rp>)</rp></ruby>していない。",
+            "enMn": "Өнөөгийн улс төрийн байдал тийм ч тогтвортой биш."
+        }
     },
     {
         "jp": "あんな",
@@ -1761,6 +1836,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "勇敢な",
             "role": "kango"
+        },
+        "example": {
+            "jp": "一人で原始林へ乗り込もうとは君はなんて勇ましいんだ。",
+            "en": "How brave of you to go alone into the primaeval forest!",
+            "furigana": "<ruby>一人<rp>(</rp><rt>ひとり</rt><rp>)</rp></ruby>で<ruby>原始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby><ruby>林<rp>(</rp><rt>りん</rt><rp>)</rp></ruby>へ<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>り<ruby>込<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>もうとは<ruby>君<rp>(</rp><rt>きみ</rt><rp>)</rp></ruby>はなんて<ruby>勇<rp>(</rp><rt>いさ</rt><rp>)</rp></ruby>ましいんだ。",
+            "enMn": "Ганцаараа онгон ой руу орох гэж, чи ямар зоригтой юм бэ!"
         }
     },
     {
@@ -1965,6 +2046,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "抱擁する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "その子供は母親の腕の中に抱かれて安心した。",
+            "en": "That child felt secure in his mother's arms.",
+            "furigana": "その<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>は<ruby>母親<rp>(</rp><rt>ははおや</rt><rp>)</rp></ruby>の<ruby>腕<rp>(</rp><rt>うで</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>に<ruby>抱<rp>(</rp><rt>いだ</rt><rp>)</rp></ruby>かれて<ruby>安心<rp>(</rp><rt>あんしん</rt><rp>)</rp></ruby>した。",
+            "enMn": "Тэр хүүхэд ээжийнхээ тэвэрт тайвширчээ."
         }
     },
     {
@@ -2030,24 +2117,16 @@ const MNJP_ENTRIES = [
         "reading": "いちする",
         "mn": "байрлах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "位置付ける",
-            "role": "wago"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "位置付ける",
         "reading": "いちづける",
         "mn": "байрлуулах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "位置する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "一度",
@@ -2091,7 +2170,13 @@ const MNJP_ENTRIES = [
         "mn": "цуврал",
         "sources": [
             "bridge"
-        ]
+        ],
+        "example": {
+            "jp": "彼らは一連の音楽会を開催した。",
+            "en": "They gave a series of concerts.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>一連<rp>(</rp><rt>いちれん</rt><rp>)</rp></ruby>の<ruby>音楽<rp>(</rp><rt>おんがく</rt><rp>)</rp></ruby><ruby>会<rp>(</rp><rt>かい</rt><rp>)</rp></ruby>を<ruby>開催<rp>(</rp><rt>かいさい</rt><rp>)</rp></ruby>した。",
+            "enMn": "Тэд цуврал тоглолт зохион байгуулав."
+        }
     },
     {
         "jp": "いつ",
@@ -2113,7 +2198,13 @@ const MNJP_ENTRIES = [
         "mn": "таван хоног; сарын тавны өдөр",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "休みは五日間です。",
+            "en": "The holiday is five days long.",
+            "furigana": "<ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>みは<ruby>五日<rp>(</rp><rt>いつか</rt><rp>)</rp></ruby><ruby>間<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>です。",
+            "enMn": "Амралт таван хоног үргэлжилнэ."
+        }
     },
     {
         "jp": "一緒",
@@ -2121,7 +2212,13 @@ const MNJP_ENTRIES = [
         "mn": "хамт",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "「ご一緒してもいいですか」「もちろんです」",
+            "en": "\"May I go with you?\" \"Of course.\"",
+            "furigana": "「ご<ruby>一緒<rp>(</rp><rt>いっしょ</rt><rp>)</rp></ruby>してもいいですか」「もちろんです」",
+            "enMn": "«Тантай хамт явж болох уу?» «Мэдээж.»"
+        }
     },
     {
         "jp": "一生",
@@ -2133,6 +2230,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "終生",
             "role": "kango"
+        },
+        "example": {
+            "jp": "あなたは、一生勉強しなければならない。",
+            "en": "You must study your whole life.",
+            "furigana": "あなたは、<ruby>一生<rp>(</rp><rt>いっしょう</rt><rp>)</rp></ruby><ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby>しなければならない。",
+            "enMn": "Та насан туршдаа суралцах ёстой."
         }
     },
     {
@@ -2187,7 +2290,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "general"
+        "glosses": "general",
+        "example": {
+            "jp": "子供は一般には菓子が好きだ。",
+            "en": "In general, children are fond of candy.",
+            "furigana": "<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>は<ruby>一般<rp>(</rp><rt>いっぱん</rt><rp>)</rp></ruby>には<ruby>菓子<rp>(</rp><rt>かし</rt><rp>)</rp></ruby>が<ruby>好<rp>(</rp><rt>す</rt><rp>)</rp></ruby>きだ。",
+            "enMn": "Хүүхдүүд ерөнхийдөө чихэрт дуртай."
+        }
     },
     {
         "jp": "いつも",
@@ -2295,6 +2404,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "着物",
             "role": "wago"
+        },
+        "example": {
+            "jp": "彼らは衣服をほとんど着用しない。",
+            "en": "They wear very little clothing.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>衣服<rp>(</rp><rt>いふく</rt><rp>)</rp></ruby>をほとんど<ruby>着用<rp>(</rp><rt>ちゃくよう</rt><rp>)</rp></ruby>しない。",
+            "enMn": "Тэд бараг хувцас өмсдөггүй."
         }
     },
     {
@@ -2520,11 +2635,11 @@ const MNJP_ENTRIES = [
     {
         "jp": "祝う",
         "reading": "いわう",
-        "mn": "баярлах",
+        "mn": "баяр тэмдэглэх",
         "sources": [
             "bridge"
         ],
-        "glosses": "to be glad, happy; to celebrate; to appreciate"
+        "glosses": "to celebrate; to congratulate; to observe (a festival)"
     },
     {
         "jp": "岩屋",
@@ -2840,6 +2955,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "懐疑する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "僕の言葉をまだ疑っているんですか。",
+            "en": "Are you still in doubt about what I have said?",
+            "furigana": "<ruby>僕<rp>(</rp><rt>ぼく</rt><rp>)</rp></ruby>の<ruby>言葉<rp>(</rp><rt>ことば</rt><rp>)</rp></ruby>をまだ<ruby>疑<rp>(</rp><rt>うたが</rt><rp>)</rp></ruby>っているんですか。",
+            "enMn": "Миний үгэнд одоо болтол эргэлзэж байна уу?"
         }
     },
     {
@@ -2880,6 +3001,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "告白する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "私は彼に心配事を打ち明けた。",
+            "en": "I confided my troubles to him.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>に<ruby>心配<rp>(</rp><rt>しんぱい</rt><rp>)</rp></ruby><ruby>事<rp>(</rp><rt>ごと</rt><rp>)</rp></ruby>を<ruby>打<rp>(</rp><rt>う</rt><rp>)</rp></ruby>ち<ruby>明<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>けた。",
+            "enMn": "Би түүнд санаа зовж буйгаа нээлттэй хэлсэн."
         }
     },
     {
@@ -2901,6 +3028,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "否定する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼はうわさを打ち消した。",
+            "en": "He denied the rumor.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はうわさを<ruby>打<rp>(</rp><rt>う</rt><rp>)</rp></ruby>ち<ruby>消<rp>(</rp><rt>け</rt><rp>)</rp></ruby>した。",
+            "enMn": "Тэр цуу яриаг үгүйсгэсэн."
         }
     },
     {
@@ -2963,7 +3096,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "転移する",
+            "text": "移転する",
             "role": "kango"
         }
     },
@@ -2974,7 +3107,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to understand (someone, something); causative voice in -лгох (-lgox) of ойх (ojx, “to bounce off, to rebound”); to reflect"
+        "glosses": "to understand (someone, something); causative voice in -лгох (-lgox) of ойх (ojx, “to bounce off, to rebound”); to reflect",
+        "example": {
+            "jp": "山が湖に影を映している。",
+            "en": "The mountains are reflected in the lake.",
+            "furigana": "<ruby>山<rp>(</rp><rt>やま</rt><rp>)</rp></ruby>が<ruby>湖<rp>(</rp><rt>みずうみ</rt><rp>)</rp></ruby>に<ruby>影<rp>(</rp><rt>かげ</rt><rp>)</rp></ruby>を<ruby>映<rp>(</rp><rt>うつ</rt><rp>)</rp></ruby>している。",
+            "enMn": "Уулс нуурын усанд сүүдрээ тусгаж байна."
+        }
     },
     {
         "jp": "写す",
@@ -3053,6 +3192,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "天分",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は生まれつき内気だ。",
+            "en": "He is reserved by nature.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>生<rp>(</rp><rt>う</rt><rp>)</rp></ruby>まれつき<ruby>内気<rp>(</rp><rt>うちき</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Тэр төрөлхийн ичимхий."
         }
     },
     {
@@ -3116,6 +3261,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "尊敬する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "私は年輩の人を敬う。",
+            "en": "I respect elderly people.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>年輩<rp>(</rp><rt>ねんぱい</rt><rp>)</rp></ruby>の<ruby>人<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby>を<ruby>敬<rp>(</rp><rt>うやま</rt><rp>)</rp></ruby>う。",
+            "enMn": "Би ахмад хүмүүсийг хүндэтгэдэг."
         }
     },
     {
@@ -3323,6 +3474,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "とこしえ",
             "role": "wago"
+        },
+        "example": {
+            "jp": "その画家は、いわば永遠の少年だ。",
+            "en": "The artist is eternally a boy.",
+            "furigana": "その<ruby>画家<rp>(</rp><rt>がか</rt><rp>)</rp></ruby>は、いわば<ruby>永遠<rp>(</rp><rt>えいえん</rt><rp>)</rp></ruby>の<ruby>少年<rp>(</rp><rt>しょうねん</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Тэр зураач нэг ёсондоо мөнхийн хүү юм."
         }
     },
     {
@@ -3346,7 +3503,13 @@ const MNJP_ENTRIES = [
         "mn": "кино театр",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "その映画館は人々でいっぱいだった。",
+            "en": "The cinema was filled with people.",
+            "furigana": "その<ruby>映画<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby><ruby>館<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>は<ruby>人々<rp>(</rp><rt>ひとびと</rt><rp>)</rp></ruby>でいっぱいだった。",
+            "enMn": "Тэр кино театр хүмүүсээр дүүрэн байв."
+        }
     },
     {
         "jp": "営業",
@@ -3540,7 +3703,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "coast"
+        "glosses": "coast",
+        "example": {
+            "jp": "天気予報によると、台風は沿岸に接近しそうだ。",
+            "en": "According to the weather forecast, the typhoon is likely to approach the coast.",
+            "furigana": "<ruby>天気<rp>(</rp><rt>てんき</rt><rp>)</rp></ruby><ruby>予報<rp>(</rp><rt>よほう</rt><rp>)</rp></ruby>によると、<ruby>台風<rp>(</rp><rt>たいふう</rt><rp>)</rp></ruby>は<ruby>沿岸<rp>(</rp><rt>えんがん</rt><rp>)</rp></ruby>に<ruby>接近<rp>(</rp><rt>せっきん</rt><rp>)</rp></ruby>しそうだ。",
+            "enMn": "Цаг агаарын мэдээгээр хар шуурга далайн хөвөөнд ойртох бололтой."
+        }
     },
     {
         "jp": "演じる",
@@ -3696,6 +3865,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "追跡する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "その警官は泥棒を追っていた。",
+            "en": "The policeman was after the thief.",
+            "furigana": "その<ruby>警官<rp>(</rp><rt>けいかん</rt><rp>)</rp></ruby>は<ruby>泥棒<rp>(</rp><rt>どろぼう</rt><rp>)</rp></ruby>を<ruby>追<rp>(</rp><rt>お</rt><rp>)</rp></ruby>っていた。",
+            "enMn": "Тэр цагдаа хулгайчийг хөөж байв."
         }
     },
     {
@@ -3974,7 +4149,7 @@ const MNJP_ENTRIES = [
         "example": {
             "jp": "彼は一箱のお菓子を友達全員と分け合った。",
             "en": "He shared his box of biscuits with all his friends.",
-            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>一<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby><ruby>箱<rp>(</rp><rt>はこ</rt><rp>)</rp></ruby>のお<ruby>菓子<rp>(</rp><rt>かし</rt><rp>)</rp></ruby>を<ruby>友達<rp>(</rp><rt>ともだち</rt><rp>)</rp></ruby><ruby>全員<rp>(</rp><rt>ぜんいん</rt><rp>)</rp></ruby>と<ruby>分<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>け<ruby>合<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>った。",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>一<rp>(</rp><rt>いち</rt><rp>)</rp></ruby><ruby>箱<rp>(</rp><rt>はこ</rt><rp>)</rp></ruby>のお<ruby>菓子<rp>(</rp><rt>かし</rt><rp>)</rp></ruby>を<ruby>友達<rp>(</rp><rt>ともだち</rt><rp>)</rp></ruby><ruby>全員<rp>(</rp><rt>ぜんいん</rt><rp>)</rp></ruby>と<ruby>分<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>け<ruby>合<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>った。",
             "enMn": "Тэр нэг хайрцаг чихэр боовоо бүх найзуудтайгаа хуваалцав."
         }
     },
@@ -4012,8 +4187,14 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "侵入する",
+            "text": "侵犯する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "敵が国境を侵した。",
+            "en": "The enemy invaded across the border.",
+            "furigana": "<ruby>敵<rp>(</rp><rt>てき</rt><rp>)</rp></ruby>が<ruby>国境<rp>(</rp><rt>こっきょう</rt><rp>)</rp></ruby>を<ruby>侵<rp>(</rp><rt>おか</rt><rp>)</rp></ruby>した。",
+            "enMn": "Дайсан хилээр түрэмгийлэн орж ирэв."
         }
     },
     {
@@ -4021,12 +4202,8 @@ const MNJP_ENTRIES = [
         "reading": "おかす",
         "mn": "эрсдэлд орох",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "冒険する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "おかず",
@@ -4052,6 +4229,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "金銭",
             "role": "kango"
+        },
+        "example": {
+            "jp": "どうやってそのお金を手に入れたんですか。",
+            "en": "How did you come by the money?",
+            "furigana": "どうやってそのお<ruby>金<rp>(</rp><rt>かね</rt><rp>)</rp></ruby>を<ruby>手<rp>(</rp><rt>て</rt><rp>)</rp></ruby>に<ruby>入<rp>(</rp><rt>い</rt><rp>)</rp></ruby>れたんですか。",
+            "enMn": "Та тэр мөнгийг яаж олсон бэ?"
         }
     },
     {
@@ -4216,7 +4399,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "cowardly"
+        "glosses": "cowardly",
+        "example": {
+            "jp": "彼がああ臆病だとは思わなかった。",
+            "en": "I did not think he was so timid.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>がああ<ruby>臆病<rp>(</rp><rt>おくびょう</rt><rp>)</rp></ruby>だとは<ruby>思<rp>(</rp><rt>おも</rt><rp>)</rp></ruby>わなかった。",
+            "enMn": "Түүнийг ийм хулчгар гэж бодоогүй."
+        }
     },
     {
         "jp": "臆病な",
@@ -4316,7 +4505,7 @@ const MNJP_ENTRIES = [
         "example": {
             "jp": "彼女の母親はエアロビクスを週に一回行う。",
             "en": "Her mother does aerobics once a week.",
-            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>の<ruby>母親<rp>(</rp><rt>ははおや</rt><rp>)</rp></ruby>はエアロビクスを<ruby>週<rp>(</rp><rt>しゅう</rt><rp>)</rp></ruby>に<ruby>一<rp>(</rp><rt>いっ</rt><rp>)</rp></ruby><ruby>回<rp>(</rp><rt>かい</rt><rp>)</rp></ruby><ruby>行<rp>(</rp><rt>おこな</rt><rp>)</rp></ruby>う。",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>の<ruby>母親<rp>(</rp><rt>ははおや</rt><rp>)</rp></ruby>はエアロビクスを<ruby>週<rp>(</rp><rt>しゅう</rt><rp>)</rp></ruby>に<ruby>一<rp>(</rp><rt>いち</rt><rp>)</rp></ruby><ruby>回<rp>(</rp><rt>かい</rt><rp>)</rp></ruby><ruby>行<rp>(</rp><rt>おこな</rt><rp>)</rp></ruby>う。",
             "enMn": "Түүний ээж долоо хоногт нэг удаа аэробик хийдэг."
         }
     },
@@ -4330,6 +4519,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "発生する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "東京で大地震が起こった。",
+            "en": "A big earthquake occurred in Tokyo.",
+            "furigana": "<ruby>東京<rp>(</rp><rt>とうきょう</rt><rp>)</rp></ruby>で<ruby>大<rp>(</rp><rt>だい</rt><rp>)</rp></ruby><ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>が<ruby>起<rp>(</rp><rt>お</rt><rp>)</rp></ruby>こった。",
+            "enMn": "Токиод хүчтэй газар хөдлөлт тохиолдов."
         }
     },
     {
@@ -4694,7 +4889,13 @@ const MNJP_ENTRIES = [
         "mn": "бие засах газар",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "お手洗いはどこですか。",
+            "en": "Where's the restroom?",
+            "furigana": "お<ruby>手洗<rp>(</rp><rt>てあら</rt><rp>)</rp></ruby>いはどこですか。",
+            "enMn": "Бие засах газар хаана байдаг вэ?"
+        }
     },
     {
         "jp": "お凸",
@@ -4790,13 +4991,8 @@ const MNJP_ENTRIES = [
         "reading": "おとす",
         "mn": "унагах",
         "sources": [
-            "bridge",
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "脱落する",
-            "role": "kango"
-        }
+            "bridge"
+        ]
     },
     {
         "jp": "訪れる",
@@ -4808,6 +5004,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "訪問する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "あなたは何回京都を訪れましたか。",
+            "en": "How often did you visit Kyoto?",
+            "furigana": "あなたは<ruby>何<rp>(</rp><rt>なん</rt><rp>)</rp></ruby><ruby>回<rp>(</rp><rt>かい</rt><rp>)</rp></ruby><ruby>京都<rp>(</rp><rt>きょうと</rt><rp>)</rp></ruby>を<ruby>訪<rp>(</rp><rt>おとず</rt><rp>)</rp></ruby>れましたか。",
+            "enMn": "Та Киотод хэдэн удаа зочилсон бэ?"
         }
     },
     {
@@ -4961,7 +5163,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "older brother"
+        "glosses": "older brother",
+        "example": {
+            "jp": "彼のお兄さんは有名なサッカーの選手です。",
+            "en": "His brother is a famous soccer player.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>のお<ruby>兄<rp>(</rp><rt>にい</rt><rp>)</rp></ruby>さんは<ruby>有名<rp>(</rp><rt>ゆうめい</rt><rp>)</rp></ruby>なサッカーの<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>です。",
+            "enMn": "Түүний ах алдартай хөлбөмбөгчин."
+        }
     },
     {
         "jp": "お姉さん",
@@ -4969,7 +5177,13 @@ const MNJP_ENTRIES = [
         "mn": "эгч (хүндэтгэлийн)",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "あなたのお姉さんはどこに住んでいますか。",
+            "en": "Where does your sister live?",
+            "furigana": "あなたのお<ruby>姉<rp>(</rp><rt>ねえ</rt><rp>)</rp></ruby>さんはどこに<ruby>住<rp>(</rp><rt>す</rt><rp>)</rp></ruby>んでいますか。",
+            "enMn": "Таны эгч хаана амьдардаг вэ?"
+        }
     },
     {
         "jp": "おばあさん",
@@ -5013,7 +5227,13 @@ const MNJP_ENTRIES = [
         "mn": "халуун ус, ванн",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "私はほとんど毎日お風呂に入ります。",
+            "en": "I take a bath almost every day.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>はほとんど<ruby>毎日<rp>(</rp><rt>まいにち</rt><rp>)</rp></ruby>お<ruby>風呂<rp>(</rp><rt>ふろ</rt><rp>)</rp></ruby>に<ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>ります。",
+            "enMn": "Би бараг өдөр бүр халуун усанд ордог."
+        }
     },
     {
         "jp": "お弁当",
@@ -5071,15 +5291,6 @@ const MNJP_ENTRIES = [
             "furigana": "そのおまわりさんは<ruby>勤務<rp>(</rp><rt>きんむ</rt><rp>)</rp></ruby><ruby>中<rp>(</rp><rt>ちゅう</rt><rp>)</rp></ruby>です。",
             "enMn": "Тэр цагдаа ах ажлын цагтаа байна."
         }
-    },
-    {
-        "jp": "おまんこ",
-        "reading": "おまんこ",
-        "mn": "эм бэлэг эрхтэн",
-        "sources": [
-            "bridge"
-        ],
-        "glosses": "vagina"
     },
     {
         "jp": "お見舞い",
@@ -5336,20 +5547,21 @@ const MNJP_ENTRIES = [
         "reading": "おれる",
         "mn": "хугарах",
         "sources": [
-            "core"
-        ]
+            "core",
+            "kangowago"
+        ],
+        "kangowago": {
+            "text": "妥協する",
+            "role": "kango"
+        }
     },
     {
         "jp": "下ろす",
         "reading": "おろす",
         "mn": "буулгах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "下降する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "終わり",
@@ -5535,7 +5747,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "coast; beach"
+        "glosses": "coast; beach",
+        "example": {
+            "jp": "このバスは、海岸に行きますか。",
+            "en": "Does this bus go to the beach?",
+            "furigana": "このバスは、<ruby>海岸<rp>(</rp><rt>かいがん</rt><rp>)</rp></ruby>に<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>きますか。",
+            "enMn": "Энэ автобус далайн эрэг рүү явах уу?"
+        }
     },
     {
         "jp": "会議",
@@ -5608,7 +5826,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "meeting; interview"
+        "glosses": "meeting; interview",
+        "example": {
+            "jp": "首相は報道陣と会見した。",
+            "en": "The Prime Minister met with the press.",
+            "furigana": "<ruby>首相<rp>(</rp><rt>しゅしょう</rt><rp>)</rp></ruby>は<ruby>報道陣<rp>(</rp><rt>ほうどうじん</rt><rp>)</rp></ruby>と<ruby>会見<rp>(</rp><rt>かいけん</rt><rp>)</rp></ruby>した。",
+            "enMn": "Ерөнхий сайд хэвлэлийнхэнтэй уулзалт хийв."
+        }
     },
     {
         "jp": "外国",
@@ -5685,7 +5909,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "改める",
+            "text": "心を入れ替える",
             "role": "wago"
         }
     },
@@ -5820,6 +6044,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "海",
             "role": "wago"
+        },
+        "example": {
+            "jp": "最近変わった海洋生物が発見された。",
+            "en": "A strange marine creature was found recently.",
+            "furigana": "<ruby>最近<rp>(</rp><rt>さいきん</rt><rp>)</rp></ruby><ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わった<ruby>海洋<rp>(</rp><rt>かいよう</rt><rp>)</rp></ruby><ruby>生物<rp>(</rp><rt>せいぶつ</rt><rp>)</rp></ruby>が<ruby>発見<rp>(</rp><rt>はっけん</rt><rp>)</rp></ruby>された。",
+            "enMn": "Саяхан сонин хачин далайн амьтан олджээ."
         }
     },
     {
@@ -5828,7 +6058,13 @@ const MNJP_ENTRIES = [
         "mn": "яриа",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "会話に加われば？",
+            "en": "Why don't you join in the conversation?",
+            "furigana": "<ruby>会話<rp>(</rp><rt>かいわ</rt><rp>)</rp></ruby>に<ruby>加<rp>(</rp><rt>くわ</rt><rp>)</rp></ruby>われば？",
+            "enMn": "Ярианд нэгдэхгүй юу?"
+        }
     },
     {
         "jp": "会話する",
@@ -5849,7 +6085,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to eat, to have a meal; to feed"
+        "glosses": "to eat, to have a meal; to feed",
+        "example": {
+            "jp": "彼は農場で牛を飼っている。",
+            "en": "He is breeding cattle on his farm.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>農場<rp>(</rp><rt>のうじょう</rt><rp>)</rp></ruby>で<ruby>牛<rp>(</rp><rt>うし</rt><rp>)</rp></ruby>を<ruby>飼<rp>(</rp><rt>か</rt><rp>)</rp></ruby>っている。",
+            "enMn": "Тэр фермдээ үхэр тэжээдэг."
+        }
     },
     {
         "jp": "買う",
@@ -5954,6 +6196,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "家",
             "role": "wago"
+        },
+        "example": {
+            "jp": "この前の嵐で数軒の家屋が被害を受けた。",
+            "en": "Several houses were damaged in the last storm.",
+            "furigana": "この<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>の<ruby>嵐<rp>(</rp><rt>あらし</rt><rp>)</rp></ruby>で<ruby>数<rp>(</rp><rt>すう</rt><rp>)</rp></ruby><ruby>軒<rp>(</rp><rt>けん</rt><rp>)</rp></ruby>の<ruby>家屋<rp>(</rp><rt>かおく</rt><rp>)</rp></ruby>が<ruby>被害<rp>(</rp><rt>ひがい</rt><rp>)</rp></ruby>を<ruby>受<rp>(</rp><rt>う</rt><rp>)</rp></ruby>けた。",
+            "enMn": "Өнгөрсөн шуурганд хэдэн байшин хохирол амссан."
         }
     },
     {
@@ -5980,6 +6228,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "香気",
             "role": "kango"
+        },
+        "example": {
+            "jp": "ゆりは甘い香りがする。",
+            "en": "Lilies smell sweet.",
+            "furigana": "ゆりは<ruby>甘<rp>(</rp><rt>あま</rt><rp>)</rp></ruby>い<ruby>香<rp>(</rp><rt>かお</rt><rp>)</rp></ruby>りがする。",
+            "enMn": "Сараана цэцэг амтат анхилам үнэртэй."
         }
     },
     {
@@ -5992,6 +6246,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "値段",
             "role": "wago"
+        },
+        "example": {
+            "jp": "価格は需要を反映する。",
+            "en": "The price reflects the demand.",
+            "furigana": "<ruby>価格<rp>(</rp><rt>かかく</rt><rp>)</rp></ruby>は<ruby>需要<rp>(</rp><rt>じゅよう</rt><rp>)</rp></ruby>を<ruby>反映<rp>(</rp><rt>はんえい</rt><rp>)</rp></ruby>する。",
+            "enMn": "Үнэ эрэлтийг тусгадаг."
         }
     },
     {
@@ -6001,7 +6261,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "chemistry"
+        "glosses": "chemistry",
+        "example": {
+            "jp": "貴方は、化学を勉強しますか。",
+            "en": "Do you study chemistry?",
+            "furigana": "<ruby>貴方<rp>(</rp><rt>あなた</rt><rp>)</rp></ruby>は、<ruby>化学<rp>(</rp><rt>かがく</rt><rp>)</rp></ruby>を<ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby>しますか。",
+            "enMn": "Та хими судалдаг уу?"
+        }
     },
     {
         "jp": "科学",
@@ -6038,7 +6304,13 @@ const MNJP_ENTRIES = [
         "mn": "толь",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "鏡は光を反射する。",
+            "en": "A mirror reflects light.",
+            "furigana": "<ruby>鏡<rp>(</rp><rt>かがみ</rt><rp>)</rp></ruby>は<ruby>光<rp>(</rp><rt>ひかり</rt><rp>)</rp></ruby>を<ruby>反射<rp>(</rp><rt>はんしゃ</rt><rp>)</rp></ruby>する。",
+            "enMn": "Толь гэрлийг ойлгодог."
+        }
     },
     {
         "jp": "かかる",
@@ -6144,7 +6416,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "furniture"
+        "glosses": "furniture",
+        "example": {
+            "jp": "部屋には家具がない。",
+            "en": "The room was bare of furniture.",
+            "furigana": "<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>には<ruby>家具<rp>(</rp><rt>かぐ</rt><rp>)</rp></ruby>がない。",
+            "enMn": "Өрөөнд тавилга байхгүй."
+        }
     },
     {
         "jp": "嗅ぐ",
@@ -6240,7 +6518,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "覚ます",
+            "text": "目が覚める",
             "role": "wago"
         }
     },
@@ -6275,7 +6553,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "decision"
+        "glosses": "decision",
+        "example": {
+            "jp": "彼がアメリカに行くのは、確定している。",
+            "en": "It is definite that he will go to America.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>がアメリカに<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>くのは、<ruby>確定<rp>(</rp><rt>かくてい</rt><rp>)</rp></ruby>している。",
+            "enMn": "Түүнийг Америк явах нь баталгаажсан."
+        }
     },
     {
         "jp": "確認",
@@ -6357,6 +6641,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "昔",
             "role": "wago"
+        },
+        "example": {
+            "jp": "過去のことをくよくよするな。",
+            "en": "Don't worry about the past.",
+            "furigana": "<ruby>過去<rp>(</rp><rt>かこ</rt><rp>)</rp></ruby>のことをくよくよするな。",
+            "enMn": "Өнгөрсөн үеийн талаар битгий шаналж бай."
         }
     },
     {
@@ -6436,7 +6726,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "volcano"
+        "glosses": "volcano",
+        "example": {
+            "jp": "火山が再び活動を始めた。",
+            "en": "The volcano has become active again.",
+            "furigana": "<ruby>火山<rp>(</rp><rt>かざん</rt><rp>)</rp></ruby>が<ruby>再<rp>(</rp><rt>ふたた</rt><rp>)</rp></ruby>び<ruby>活動<rp>(</rp><rt>かつどう</rt><rp>)</rp></ruby>を<ruby>始<rp>(</rp><rt>はじ</rt><rp>)</rp></ruby>めた。",
+            "enMn": "Галт уул дахин идэвхжиж эхлэв."
+        }
     },
     {
         "jp": "火事",
@@ -6451,12 +6747,8 @@ const MNJP_ENTRIES = [
         "reading": "かしげる",
         "mn": "хазайлгах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "傾斜する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "貸し出す",
@@ -6536,7 +6828,13 @@ const MNJP_ENTRIES = [
         "mn": "ханиад",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "ただの風邪でしょう。",
+            "en": "You probably just have a cold.",
+            "furigana": "ただの<ruby>風邪<rp>(</rp><rt>かぜ</rt><rp>)</rp></ruby>でしょう。",
+            "enMn": "Зүгээр л ханиад байх."
+        }
     },
     {
         "jp": "河川",
@@ -6548,6 +6846,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "川",
             "role": "wago"
+        },
+        "example": {
+            "jp": "河川は豪雨で氾濫しました。",
+            "en": "The rivers were flooded by the heavy rain.",
+            "furigana": "<ruby>河川<rp>(</rp><rt>かせん</rt><rp>)</rp></ruby>は<ruby>豪雨<rp>(</rp><rt>ごうう</rt><rp>)</rp></ruby>で<ruby>氾濫<rp>(</rp><rt>はんらん</rt><rp>)</rp></ruby>しました。",
+            "enMn": "Аадар борооноос болж голууд үерлэсэн."
         }
     },
     {
@@ -6620,7 +6924,13 @@ const MNJP_ENTRIES = [
         "mn": "хүн (хүндэтгэлийн); арга",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "あの方は私たちの先生です。",
+            "en": "She's our teacher.",
+            "furigana": "あの<ruby>方<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちの<ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>です。",
+            "enMn": "Тэр хүн манай багш."
+        }
     },
     {
         "jp": "堅い",
@@ -6628,7 +6938,13 @@ const MNJP_ENTRIES = [
         "mn": "хатуу",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "このステーキは堅すぎる。",
+            "en": "This steak is too tough.",
+            "furigana": "このステーキは<ruby>堅<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>すぎる。",
+            "enMn": "Энэ шарсан мах хэтэрхий хатуу байна."
+        }
     },
     {
         "jp": "片仮名",
@@ -6679,6 +6995,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "整理する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "部屋を片付けてください。",
+            "en": "Please tidy up your room.",
+            "furigana": "<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>を<ruby>片付<rp>(</rp><rt>かたづ</rt><rp>)</rp></ruby>けてください。",
+            "enMn": "Өрөөгөө цэгцэлнэ үү."
         }
     },
     {
@@ -6695,11 +7017,13 @@ const MNJP_ENTRIES = [
         "reading": "かたむける",
         "mn": "хазайлгах",
         "sources": [
-            "kangowago"
+            "jmdict"
         ],
-        "kangowago": {
-            "text": "傾斜する",
-            "role": "kango"
+        "example": {
+            "jp": "体を少し右に傾けてください。",
+            "en": "Please lean your body a little to the right.",
+            "furigana": "<ruby>体<rp>(</rp><rt>からだ</rt><rp>)</rp></ruby>を<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>し<ruby>右<rp>(</rp><rt>みぎ</rt><rp>)</rp></ruby>に<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>けてください。",
+            "enMn": "Биеэ бага зэрэг баруун тийш хазайлгана уу."
         }
     },
     {
@@ -6709,7 +7033,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "To freeze"
+        "glosses": "To freeze",
+        "example": {
+            "jp": "彼は粘土を火に入れて固めた。",
+            "en": "He hardened clay by putting it into a fire.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>粘土<rp>(</rp><rt>ねんど</rt><rp>)</rp></ruby>を<ruby>火<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>に<ruby>入<rp>(</rp><rt>い</rt><rp>)</rp></ruby>れて<ruby>固<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>めた。",
+            "enMn": "Тэр шаврыг гал руу хийж хатууруулав."
+        }
     },
     {
         "jp": "かち合う",
@@ -6853,7 +7183,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "喉の渇き",
+            "text": "渇き",
             "role": "wago"
         }
     },
@@ -7028,6 +7358,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "被覆する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は車にカバーを被せた。",
+            "en": "He put a cover over his car.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby>にカバーを<ruby>被<rp>(</rp><rt>かぶ</rt><rp>)</rp></ruby>せた。",
+            "enMn": "Тэр машинаа бүрээсээр бүрхэв."
         }
     },
     {
@@ -7086,6 +7422,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "構想する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は大通りに店を構えている。",
+            "en": "He has a store on the main road.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>大通<rp>(</rp><rt>おおどお</rt><rp>)</rp></ruby>りに<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>を<ruby>構<rp>(</rp><rt>かま</rt><rp>)</rp></ruby>えている。",
+            "enMn": "Тэр гол гудамжинд дэлгүүрээ байгуулжээ."
         }
     },
     {
@@ -7117,7 +7459,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "god; Buddha"
+        "glosses": "god; Buddha",
+        "example": {
+            "jp": "危険が過ぎると神様は忘れられる。",
+            "en": "The danger past and God forgotten.",
+            "furigana": "<ruby>危険<rp>(</rp><rt>きけん</rt><rp>)</rp></ruby>が<ruby>過<rp>(</rp><rt>す</rt><rp>)</rp></ruby>ぎると<ruby>神様<rp>(</rp><rt>かみさま</rt><rp>)</rp></ruby>は<ruby>忘<rp>(</rp><rt>わす</rt><rp>)</rp></ruby>れられる。",
+            "enMn": "Аюул өнгөрөхөд бурханыг мартдаг."
+        }
     },
     {
         "jp": "噛む",
@@ -7410,7 +7758,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "skin, hide, leather"
+        "glosses": "skin, hide, leather",
+        "example": {
+            "jp": "動物の皮は毛でおおわれている。",
+            "en": "The skin of animals is covered with hair.",
+            "furigana": "<ruby>動物<rp>(</rp><rt>どうぶつ</rt><rp>)</rp></ruby>の<ruby>皮<rp>(</rp><rt>かわ</rt><rp>)</rp></ruby>は<ruby>毛<rp>(</rp><rt>け</rt><rp>)</rp></ruby>でおおわれている。",
+            "enMn": "Амьтны арьс үсээр бүрхэгдсэн байдаг."
+        }
     },
     {
         "jp": "可愛い",
@@ -7432,9 +7786,14 @@ const MNJP_ENTRIES = [
         "reading": "かわき",
         "mn": "цангаа",
         "sources": [
-            "bridge"
+            "bridge",
+            "kangowago"
         ],
-        "glosses": "thirst"
+        "glosses": "thirst",
+        "kangowago": {
+            "text": "渇望",
+            "role": "kango"
+        }
     },
     {
         "jp": "乾く",
@@ -7514,6 +7873,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "心地",
             "role": "wago"
+        },
+        "example": {
+            "jp": "私は指に感覚が無かった。",
+            "en": "I had no feeling in my fingers.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>指<rp>(</rp><rt>ゆび</rt><rp>)</rp></ruby>に<ruby>感覚<rp>(</rp><rt>かんかく</rt><rp>)</rp></ruby>が<ruby>無<rp>(</rp><rt>な</rt><rp>)</rp></ruby>かった。",
+            "enMn": "Хуруунд минь мэдрэмж байсангүй."
         }
     },
     {
@@ -7555,7 +7920,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "summary; succinct"
+        "glosses": "summary; succinct",
+        "example": {
+            "jp": "言い分を簡潔に述べよ。",
+            "en": "State your case briefly.",
+            "furigana": "<ruby>言<rp>(</rp><rt>い</rt><rp>)</rp></ruby>い<ruby>分<rp>(</rp><rt>ぶん</rt><rp>)</rp></ruby>を<ruby>簡潔<rp>(</rp><rt>かんけつ</rt><rp>)</rp></ruby>に<ruby>述<rp>(</rp><rt>の</rt><rp>)</rp></ruby>べよ。",
+            "enMn": "Байр сууриа товч хэл."
+        }
     },
     {
         "jp": "頑固な",
@@ -7638,6 +8009,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "気持ち",
             "role": "wago"
+        },
+        "example": {
+            "jp": "彼女は自分の感情を隠そうとした。",
+            "en": "She tried to hide her feelings.",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>の<ruby>感情<rp>(</rp><rt>かんじょう</rt><rp>)</rp></ruby>を<ruby>隠<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>そうとした。",
+            "enMn": "Тэр сэтгэл хөдлөлөө нуухыг оролдов."
         }
     },
     {
@@ -7650,6 +8027,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "感覚する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "肩に激痛を感じた。",
+            "en": "I felt a severe pain in the shoulder.",
+            "furigana": "<ruby>肩<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>に<ruby>激痛<rp>(</rp><rt>げきつう</rt><rp>)</rp></ruby>を<ruby>感<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>じた。",
+            "enMn": "Мөрөндөө хүчтэй өвдөлт мэдэрлээ."
         }
     },
     {
@@ -7659,7 +8042,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "amazement, surprise, astonishment; admiration"
+        "glosses": "amazement, surprise, astonishment; admiration",
+        "example": {
+            "jp": "私は君の仕事に非常に感心しています。",
+            "en": "I'm very impressed by your work.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>君<rp>(</rp><rt>きみ</rt><rp>)</rp></ruby>の<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>に<ruby>非常<rp>(</rp><rt>ひじょう</rt><rp>)</rp></ruby>に<ruby>感心<rp>(</rp><rt>かんしん</rt><rp>)</rp></ruby>しています。",
+            "enMn": "Би чиний ажлыг маш их гайхан бишрэж байна."
+        }
     },
     {
         "jp": "感ずる",
@@ -7671,6 +8060,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "感覚する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "人生から非常な喜びを感ずる。",
+            "en": "I get a kick out of life.",
+            "furigana": "<ruby>人生<rp>(</rp><rt>じんせい</rt><rp>)</rp></ruby>から<ruby>非常<rp>(</rp><rt>ひじょう</rt><rp>)</rp></ruby>な<ruby>喜<rp>(</rp><rt>よろこ</rt><rp>)</rp></ruby>びを<ruby>感<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>ずる。",
+            "enMn": "Би амьдралаас асар их баяр баясгалан мэдэрдэг."
         }
     },
     {
@@ -7806,7 +8201,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "甘さ",
+            "text": "甘み",
             "role": "wago"
         }
     },
@@ -7924,6 +8319,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "消滅する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "列車が視界から消えた。",
+            "en": "The train disappeared from view.",
+            "furigana": "<ruby>列車<rp>(</rp><rt>れっしゃ</rt><rp>)</rp></ruby>が<ruby>視界<rp>(</rp><rt>しかい</rt><rp>)</rp></ruby>から<ruby>消<rp>(</rp><rt>き</rt><rp>)</rp></ruby>えた。",
+            "enMn": "Галт тэрэг нүднээс алга болов."
         }
     },
     {
@@ -8044,7 +8445,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "climate"
+        "glosses": "climate",
+        "example": {
+            "jp": "その国は気候が温和だ。",
+            "en": "That country has a mild climate.",
+            "furigana": "その<ruby>国<rp>(</rp><rt>くに</rt><rp>)</rp></ruby>は<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>が<ruby>温和<rp>(</rp><rt>おんわ</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Тэр орны уур амьсгал зөөлөн."
+        }
     },
     {
         "jp": "聞こえる",
@@ -8086,7 +8493,13 @@ const MNJP_ENTRIES = [
         "mn": "технологи, ур чадвар",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "アメリカは宇宙技術において進んでいる。",
+            "en": "America is ahead in space technology.",
+            "furigana": "アメリカは<ruby>宇宙<rp>(</rp><rt>うちゅう</rt><rp>)</rp></ruby><ruby>技術<rp>(</rp><rt>ぎじゅつ</rt><rp>)</rp></ruby>において<ruby>進<rp>(</rp><rt>すす</rt><rp>)</rp></ruby>んでいる。",
+            "enMn": "Америк сансрын технологиор тэргүүлдэг."
+        }
     },
     {
         "jp": "起床する",
@@ -8343,7 +8756,13 @@ const MNJP_ENTRIES = [
         "mn": "тойрог зам",
         "sources": [
             "bridge"
-        ]
+        ],
+        "example": {
+            "jp": "その衛星は地球の軌道を１０周した。",
+            "en": "The satellite made 10 orbits of the earth.",
+            "furigana": "その<ruby>衛星<rp>(</rp><rt>えいせい</rt><rp>)</rp></ruby>は<ruby>地球<rp>(</rp><rt>ちきゅう</rt><rp>)</rp></ruby>の<ruby>軌道<rp>(</rp><rt>きどう</rt><rp>)</rp></ruby>を１０<ruby>周<rp>(</rp><rt>しゅう</rt><rp>)</rp></ruby>した。",
+            "enMn": "Тэр хиймэл дагуул дэлхийн тойрог замаар арван удаа тойрсон."
+        }
     },
     {
         "jp": "企図する",
@@ -8464,6 +8883,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "望み",
             "role": "wago"
+        },
+        "example": {
+            "jp": "これが彼のたった一つの希望であった。",
+            "en": "This was his one and only hope.",
+            "furigana": "これが<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>のたった<ruby>一<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby>つの<ruby>希望<rp>(</rp><rt>きぼう</rt><rp>)</rp></ruby>であった。",
+            "enMn": "Энэ түүний цорын ганц найдвар байв."
         }
     },
     {
@@ -8488,6 +8913,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "規則",
             "role": "kango"
+        },
+        "example": {
+            "jp": "学校の決まりは守らないといけないぞ。",
+            "en": "You must follow school rules.",
+            "furigana": "<ruby>学校<rp>(</rp><rt>がっこう</rt><rp>)</rp></ruby>の<ruby>決<rp>(</rp><rt>き</rt><rp>)</rp></ruby>まりは<ruby>守<rp>(</rp><rt>まも</rt><rp>)</rp></ruby>らないといけないぞ。",
+            "enMn": "Сургуулийн дүрмийг заавал сахих ёстой шүү."
         }
     },
     {
@@ -8520,7 +8951,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "responsibility"
+        "glosses": "responsibility",
+        "example": {
+            "jp": "このような義務があるなんて知らなかった。",
+            "en": "I never knew about such a duty.",
+            "furigana": "このような<ruby>義務<rp>(</rp><rt>ぎむ</rt><rp>)</rp></ruby>があるなんて<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>らなかった。",
+            "enMn": "Ийм үүрэг байдгийг мэдээгүй байлаа."
+        }
     },
     {
         "jp": "決める",
@@ -8552,6 +8989,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "感情",
             "role": "kango"
+        },
+        "example": {
+            "jp": "私は気持ちを隠せない。",
+            "en": "I can't hide my feelings.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>気持<rp>(</rp><rt>きも</rt><rp>)</rp></ruby>ちを<ruby>隠<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>せない。",
+            "enMn": "Би мэдрэмжээ нууж чадахгүй."
         }
     },
     {
@@ -8789,6 +9232,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "境",
             "role": "wago"
+        },
+        "example": {
+            "jp": "彼らは境界を越えてスペインに入った。",
+            "en": "They crossed the border into Spain.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>境界<rp>(</rp><rt>きょうかい</rt><rp>)</rp></ruby>を<ruby>越<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>えてスペインに<ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>った。",
+            "enMn": "Тэд хил давж Испанид орсон."
         }
     },
     {
@@ -8797,7 +9246,13 @@ const MNJP_ENTRIES = [
         "mn": "сүм",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "わが家の近くに教会がある。",
+            "en": "There is a church near my house.",
+            "furigana": "わが<ruby>家<rp>(</rp><rt>や</rt><rp>)</rp></ruby>の<ruby>近<rp>(</rp><rt>ちか</rt><rp>)</rp></ruby>くに<ruby>教会<rp>(</rp><rt>きょうかい</rt><rp>)</rp></ruby>がある。",
+            "enMn": "Манай гэрийн ойролцоо сүм бий."
+        }
     },
     {
         "jp": "驚愕",
@@ -8868,7 +9323,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "coercion; a coercive action"
+        "glosses": "coercion; a coercive action",
+        "example": {
+            "jp": "参加は強制ではありません。",
+            "en": "Participation is not compulsory.",
+            "furigana": "<ruby>参加<rp>(</rp><rt>さんか</rt><rp>)</rp></ruby>は<ruby>強制<rp>(</rp><rt>きょうせい</rt><rp>)</rp></ruby>ではありません。",
+            "enMn": "Оролцох албадлага байхгүй."
+        }
     },
     {
         "jp": "行政",
@@ -8876,7 +9337,13 @@ const MNJP_ENTRIES = [
         "mn": "захиргаа",
         "sources": [
             "bridge"
-        ]
+        ],
+        "example": {
+            "jp": "首相は行政改革を提案した。",
+            "en": "The Prime Minister proposed administrative reforms.",
+            "furigana": "<ruby>首相<rp>(</rp><rt>しゅしょう</rt><rp>)</rp></ruby>は<ruby>行政<rp>(</rp><rt>ぎょうせい</rt><rp>)</rp></ruby><ruby>改革<rp>(</rp><rt>かいかく</rt><rp>)</rp></ruby>を<ruby>提案<rp>(</rp><rt>ていあん</rt><rp>)</rp></ruby>した。",
+            "enMn": "Ерөнхий сайд төрийн захиргааны шинэчлэл санал болгов."
+        }
     },
     {
         "jp": "矯正する",
@@ -8935,6 +9402,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "恐れ",
             "role": "wago"
+        },
+        "example": {
+            "jp": "彼は恐怖で青ざめた。",
+            "en": "He turned pale with fear.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>恐怖<rp>(</rp><rt>きょうふ</rt><rp>)</rp></ruby>で<ruby>青<rp>(</rp><rt>あお</rt><rp>)</rp></ruby>ざめた。",
+            "enMn": "Тэр айдсандаа цонхийв."
         }
     },
     {
@@ -8945,7 +9418,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "強い風",
+            "text": "大風",
             "role": "wago"
         }
     },
@@ -8967,7 +9440,13 @@ const MNJP_ENTRIES = [
         "mn": "сонирхол",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "あなたは花に興味がありますか。",
+            "en": "Are you interested in flowers?",
+            "furigana": "あなたは<ruby>花<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>に<ruby>興味<rp>(</rp><rt>きょうみ</rt><rp>)</rp></ruby>がありますか。",
+            "enMn": "Та цэцэг сонирхдог уу?"
+        }
     },
     {
         "jp": "恐竜",
@@ -9095,6 +9574,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "嫌悪する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼女は人前で話をするのを嫌う。",
+            "en": "She detests speaking in public.",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>人前<rp>(</rp><rt>ひとまえ</rt><rp>)</rp></ruby>で<ruby>話<rp>(</rp><rt>はなし</rt><rp>)</rp></ruby>をするのを<ruby>嫌<rp>(</rp><rt>きら</rt><rp>)</rp></ruby>う。",
+            "enMn": "Тэр олны өмнө үг хэлэхийг үзэн яддаг."
         }
     },
     {
@@ -9196,7 +9681,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to break"
+        "glosses": "to break",
+        "example": {
+            "jp": "二人の子供は綱が切れるまで引っ張りあった。",
+            "en": "The two children pulled at the rope until it broke.",
+            "furigana": "<ruby>二人<rp>(</rp><rt>ふたり</rt><rp>)</rp></ruby>の<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>は<ruby>綱<rp>(</rp><rt>つな</rt><rp>)</rp></ruby>が<ruby>切<rp>(</rp><rt>き</rt><rp>)</rp></ruby>れるまで<ruby>引<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>っ<ruby>張<rp>(</rp><rt>ぱ</rt><rp>)</rp></ruby>りあった。",
+            "enMn": "Хоёр хүүхэд олсыг тасартал нь татацгаав."
+        }
     },
     {
         "jp": "キロ",
@@ -9279,6 +9770,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "お金",
             "role": "wago"
+        },
+        "example": {
+            "jp": "金銭のことで彼と争いになった。",
+            "en": "I had a quarrel with him over money.",
+            "furigana": "<ruby>金銭<rp>(</rp><rt>きんせん</rt><rp>)</rp></ruby>のことで<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>と<ruby>争<rp>(</rp><rt>あらそ</rt><rp>)</rp></ruby>いになった。",
+            "enMn": "Мөнгөний асуудлаар түүнтэй маргалдсан."
         }
     },
     {
@@ -9351,7 +9848,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "air; atmosphere"
+        "glosses": "air; atmosphere",
+        "example": {
+            "jp": "朝は空気が新鮮だ。",
+            "en": "The air is fresh in the morning.",
+            "furigana": "<ruby>朝<rp>(</rp><rt>あさ</rt><rp>)</rp></ruby>は<ruby>空気<rp>(</rp><rt>くうき</rt><rp>)</rp></ruby>が<ruby>新鮮<rp>(</rp><rt>しんせん</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Өглөө агаар цэвэр байдаг."
+        }
     },
     {
         "jp": "空港",
@@ -9360,7 +9863,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "airport"
+        "glosses": "airport",
+        "example": {
+            "jp": "どの空港から出発しますか。",
+            "en": "Which airport do I leave from?",
+            "furigana": "どの<ruby>空港<rp>(</rp><rt>くうこう</rt><rp>)</rp></ruby>から<ruby>出発<rp>(</rp><rt>しゅっぱつ</rt><rp>)</rp></ruby>しますか。",
+            "enMn": "Би аль нисэх буудлаас гарах вэ?"
+        }
     },
     {
         "jp": "空腹",
@@ -9370,8 +9879,14 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "腹減り",
+            "text": "空きっ腹",
             "role": "wago"
+        },
+        "example": {
+            "jp": "空腹で眠れない。",
+            "en": "I am too hungry to sleep.",
+            "furigana": "<ruby>空腹<rp>(</rp><rt>くうふく</rt><rp>)</rp></ruby>で<ruby>眠<rp>(</rp><rt>ねむ</rt><rp>)</rp></ruby>れない。",
+            "enMn": "Өлөн байгаа болохоор унтаж чадахгүй байна."
         }
     },
     {
@@ -9402,6 +9917,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "腐食する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "これらのオレンジは腐っている。",
+            "en": "These oranges have gone bad.",
+            "furigana": "これらのオレンジは<ruby>腐<rp>(</rp><rt>くさ</rt><rp>)</rp></ruby>っている。",
+            "enMn": "Эдгээр жүрж ялзарчээ."
         }
     },
     {
@@ -9411,7 +9932,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "comb"
+        "glosses": "comb",
+        "example": {
+            "jp": "外出する前に髪を櫛でときなさい。",
+            "en": "Comb your hair before you go out.",
+            "furigana": "<ruby>外出<rp>(</rp><rt>がいしゅつ</rt><rp>)</rp></ruby>する<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>髪<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby>を<ruby>櫛<rp>(</rp><rt>くし</rt><rp>)</rp></ruby>でときなさい。",
+            "enMn": "Гадагш гарахаасаа өмнө үсээ самаар самнаарай."
+        }
     },
     {
         "jp": "苦渋する",
@@ -9421,7 +9948,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "苦しめる",
+            "text": "苦しむ",
             "role": "wago"
         }
     },
@@ -9449,6 +9976,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "崩壊する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "壁が地震で崩れた。",
+            "en": "The wall gave way in the earthquake.",
+            "furigana": "<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>で<ruby>崩<rp>(</rp><rt>くず</rt><rp>)</rp></ruby>れた。",
+            "enMn": "Газар хөдлөлтөөр хана нурсан."
         }
     },
     {
@@ -9461,6 +9994,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "粉砕する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "ハンマーで石を砕いた。",
+            "en": "I broke the stone with a hammer.",
+            "furigana": "ハンマーで<ruby>石<rp>(</rp><rt>いし</rt><rp>)</rp></ruby>を<ruby>砕<rp>(</rp><rt>くだ</rt><rp>)</rp></ruby>いた。",
+            "enMn": "Алхаар чулууг хэмхлэв."
         }
     },
     {
@@ -9538,7 +10077,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "lip"
+        "glosses": "lip",
+        "example": {
+            "jp": "冬は唇があれます。",
+            "en": "In winter, our lips get chapped.",
+            "furigana": "<ruby>冬<rp>(</rp><rt>ふゆ</rt><rp>)</rp></ruby>は<ruby>唇<rp>(</rp><rt>くちびる</rt><rp>)</rp></ruby>があれます。",
+            "enMn": "Өвөл уруул хагардаг."
+        }
     },
     {
         "jp": "靴",
@@ -9577,6 +10122,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "転覆する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "大波がボートを覆した。",
+            "en": "A big wave overturned the boat.",
+            "furigana": "<ruby>大波<rp>(</rp><rt>おおなみ</rt><rp>)</rp></ruby>がボートを<ruby>覆<rp>(</rp><rt>くつがえ</rt><rp>)</rp></ruby>した。",
+            "enMn": "Том давалгаа завийг хөмрөв."
         }
     },
     {
@@ -9630,6 +10181,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "配布する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "先生はテスト用紙を配った。",
+            "en": "The teacher handed out the tests.",
+            "furigana": "<ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>はテスト<ruby>用紙<rp>(</rp><rt>ようし</rt><rp>)</rp></ruby>を<ruby>配<rp>(</rp><rt>くば</rt><rp>)</rp></ruby>った。",
+            "enMn": "Багш шалгалтын хуудсыг тараав."
         }
     },
     {
@@ -9705,6 +10262,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "後悔する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は自分のばかげた行為を悔やんでいる。",
+            "en": "He regrets his stupid acts.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>のばかげた<ruby>行為<rp>(</rp><rt>こうい</rt><rp>)</rp></ruby>を<ruby>悔<rp>(</rp><rt>く</rt><rp>)</rp></ruby>やんでいる。",
+            "enMn": "Тэр өөрийн тэнэг үйлдэлдээ харамсаж байна."
         }
     },
     {
@@ -9811,12 +10374,8 @@ const MNJP_ENTRIES = [
         "reading": "くるしめる",
         "mn": "зовоох",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "苦渋する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "車",
@@ -9867,7 +10426,13 @@ const MNJP_ENTRIES = [
         "mn": "харанхуйлах",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "日が暮れた。",
+            "en": "It got dark.",
+            "furigana": "<ruby>日<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>が<ruby>暮<rp>(</rp><rt>く</rt><rp>)</rp></ruby>れた。",
+            "enMn": "Нар шингэж, харанхуйлав."
+        }
     },
     {
         "jp": "黒",
@@ -9907,6 +10472,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "追加する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "３を４に加えると７になる。",
+            "en": "If you add three to four, you get seven.",
+            "furigana": "３を４に<ruby>加<rp>(</rp><rt>くわ</rt><rp>)</rp></ruby>えると７になる。",
+            "enMn": "Дөрөв дээр гурвыг нэмбэл долоо болно."
         }
     },
     {
@@ -9931,6 +10502,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "参加する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "私はその討論に加わった。",
+            "en": "I participated in the discussion.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>はその<ruby>討論<rp>(</rp><rt>とうろん</rt><rp>)</rp></ruby>に<ruby>加<rp>(</rp><rt>くわ</rt><rp>)</rp></ruby>わった。",
+            "enMn": "Би тэр хэлэлцүүлэгт оролцсон."
         }
     },
     {
@@ -9990,6 +10567,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "成り行き",
             "role": "wago"
+        },
+        "example": {
+            "jp": "プロジェクトの経過は下記の通りです。",
+            "en": "The status of the project is as follows.",
+            "furigana": "プロジェクトの<ruby>経過<rp>(</rp><rt>けいか</rt><rp>)</rp></ruby>は<ruby>下記<rp>(</rp><rt>かき</rt><rp>)</rp></ruby>の<ruby>通<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>りです。",
+            "enMn": "Төслийн явц доорх байдалтай байна."
         }
     },
     {
@@ -10029,7 +10612,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "honorific"
+        "glosses": "honorific",
+        "example": {
+            "jp": "日本語には敬語があります。",
+            "en": "The Japanese language has honorific expressions.",
+            "furigana": "<ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby>には<ruby>敬語<rp>(</rp><rt>けいご</rt><rp>)</rp></ruby>があります。",
+            "enMn": "Япон хэлэнд хүндэтгэлийн үг байдаг."
+        }
     },
     {
         "jp": "経済",
@@ -10076,7 +10665,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "傾ける",
+            "text": "傾く",
             "role": "wago"
         }
     },
@@ -10179,7 +10768,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "adjective"
+        "glosses": "adjective",
+        "example": {
+            "jp": "「赤い」は形容詞です。",
+            "en": "\"Akai\" (red) is an adjective.",
+            "furigana": "「<ruby>赤<rp>(</rp><rt>あか</rt><rp>)</rp></ruby>い」は<ruby>形容詞<rp>(</rp><rt>けいようし</rt><rp>)</rp></ruby>です。",
+            "enMn": "«Улаан» гэдэг нь тэмдэг нэр."
+        }
     },
     {
         "jp": "掲揚する",
@@ -10339,7 +10934,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "eraser"
+        "glosses": "eraser",
+        "example": {
+            "jp": "ちょっと消しゴムをかしてくれませんか。",
+            "en": "Can I borrow your eraser for a moment?",
+            "furigana": "ちょっと<ruby>消<rp>(</rp><rt>け</rt><rp>)</rp></ruby>しゴムをかしてくれませんか。",
+            "enMn": "Баллуураа түр зээлүүлэхгүй юу?"
+        }
     },
     {
         "jp": "消し止める",
@@ -10368,7 +10969,13 @@ const MNJP_ENTRIES = [
         "mn": "түрээсийн байр",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "私は下宿を探していました。",
+            "en": "I was on the hunt for lodgings.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>下宿<rp>(</rp><rt>げしゅく</rt><rp>)</rp></ruby>を<ruby>探<rp>(</rp><rt>さが</rt><rp>)</rp></ruby>していました。",
+            "enMn": "Би түрээсийн байр хайж байсан."
+        }
     },
     {
         "jp": "消す",
@@ -10410,7 +11017,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "beam, girder"
+        "glosses": "beam, girder",
+        "example": {
+            "jp": "医者なら６桁の収入は珍しくない。",
+            "en": "A six-figure income is not uncommon for physicians.",
+            "furigana": "<ruby>医者<rp>(</rp><rt>いしゃ</rt><rp>)</rp></ruby>なら６<ruby>桁<rp>(</rp><rt>けた</rt><rp>)</rp></ruby>の<ruby>収入<rp>(</rp><rt>しゅうにゅう</rt><rp>)</rp></ruby>は<ruby>珍<rp>(</rp><rt>めずら</rt><rp>)</rp></ruby>しくない。",
+            "enMn": "Эмчийн хувьд зургаан оронтой орлого ховор биш."
+        }
     },
     {
         "jp": "獣",
@@ -10462,7 +11075,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "心に決める",
+            "text": "心を決める",
             "role": "wago"
         }
     },
@@ -10476,6 +11089,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "成り行き",
             "role": "wago"
+        },
+        "example": {
+            "jp": "結果は気にするな。",
+            "en": "Don't worry about the results.",
+            "furigana": "<ruby>結果<rp>(</rp><rt>けっか</rt><rp>)</rp></ruby>は<ruby>気<rp>(</rp><rt>き</rt><rp>)</rp></ruby>にするな。",
+            "enMn": "Үр дүнд битгий санаа зов."
         }
     },
     {
@@ -10911,7 +11530,13 @@ const MNJP_ENTRIES = [
         "mn": "шалтгаан",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "火事の原因は不明である。",
+            "en": "The cause of the fire is not known.",
+            "furigana": "<ruby>火事<rp>(</rp><rt>かじ</rt><rp>)</rp></ruby>の<ruby>原因<rp>(</rp><rt>げんいん</rt><rp>)</rp></ruby>は<ruby>不明<rp>(</rp><rt>ふめい</rt><rp>)</rp></ruby>である。",
+            "enMn": "Галын шалтгаан тодорхойгүй байна."
+        }
     },
     {
         "jp": "牽引する",
@@ -11037,6 +11662,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "言葉",
             "role": "wago"
+        },
+        "example": {
+            "jp": "ドイツ語はやさしい言語ではありません。",
+            "en": "German is not an easy language.",
+            "furigana": "ドイツ<ruby>語<rp>(</rp><rt>ご</rt><rp>)</rp></ruby>はやさしい<ruby>言語<rp>(</rp><rt>げんご</rt><rp>)</rp></ruby>ではありません。",
+            "enMn": "Герман хэл амархан хэл биш."
         }
     },
     {
@@ -11440,12 +12071,8 @@ const MNJP_ENTRIES = [
         "reading": "げんゆうする",
         "mn": "одоо эзэмшиж байх",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "有る",
-            "role": "wago"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "兼用",
@@ -11700,7 +12327,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "値段が高い",
+            "text": "高い",
             "role": "wago"
         }
     },
@@ -11887,7 +12514,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "friendship"
+        "glosses": "friendship",
+        "example": {
+            "jp": "彼との交際で得るところが多かった。",
+            "en": "I benefited much from my association with him.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>との<ruby>交際<rp>(</rp><rt>こうさい</rt><rp>)</rp></ruby>で<ruby>得<rp>(</rp><rt>え</rt><rp>)</rp></ruby>るところが<ruby>多<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>かった。",
+            "enMn": "Түүнтэй нөхөрлөснөөр би их зүйл олж авсан."
+        }
     },
     {
         "jp": "工作",
@@ -12362,7 +12995,13 @@ const MNJP_ENTRIES = [
         "mn": "сургуулийн захирал",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "私たちの校長先生は授業はしません。",
+            "en": "Our principal does no teaching.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちの<ruby>校長<rp>(</rp><rt>こうちょう</rt><rp>)</rp></ruby><ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>は<ruby>授業<rp>(</rp><rt>じゅぎょう</rt><rp>)</rp></ruby>はしません。",
+            "enMn": "Манай сургуулийн захирал хичээл заадаггүй."
+        }
     },
     {
         "jp": "交通",
@@ -12484,7 +13123,13 @@ const MNJP_ENTRIES = [
         "mn": "коммунал төлбөр",
         "sources": [
             "gamewords"
-        ]
+        ],
+        "example": {
+            "jp": "今月は光熱費が高かった。",
+            "en": "The utility bills were high this month.",
+            "furigana": "<ruby>今月<rp>(</rp><rt>こんげつ</rt><rp>)</rp></ruby>は<ruby>光熱費<rp>(</rp><rt>こうねつひ</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>かった。",
+            "enMn": "Энэ сард коммунал төлбөр өндөр байлаа."
+        }
     },
     {
         "jp": "購買",
@@ -12551,7 +13196,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "gamewords"
         ],
-        "glosses": "олон нийтийн уриалга, олон нийтийн хандив"
+        "glosses": "олон нийтийн уриалга, олон нийтийн хандив",
+        "example": {
+            "jp": "市は新しい公園の名前を公募した。",
+            "en": "The city publicly invited names for the new park.",
+            "furigana": "<ruby>市<rp>(</rp><rt>し</rt><rp>)</rp></ruby>は<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby>しい<ruby>公園<rp>(</rp><rt>こうえん</rt><rp>)</rp></ruby>の<ruby>名前<rp>(</rp><rt>なまえ</rt><rp>)</rp></ruby>を<ruby>公募<rp>(</rp><rt>こうぼ</rt><rp>)</rp></ruby>した。",
+            "enMn": "Хот шинэ цэцэрлэгт хүрээлэнгийнхээ нэрийг олон нийтээс уриалан авав."
+        }
     },
     {
         "jp": "巧妙",
@@ -12647,7 +13298,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "交える",
+            "text": "交わる",
             "role": "wago"
         }
     },
@@ -12827,7 +13478,13 @@ const MNJP_ENTRIES = [
         "mn": "олон улсын",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "英語は国際言語である。",
+            "en": "English is an international language.",
+            "furigana": "<ruby>英語<rp>(</rp><rt>えいご</rt><rp>)</rp></ruby>は<ruby>国際<rp>(</rp><rt>こくさい</rt><rp>)</rp></ruby><ruby>言語<rp>(</rp><rt>げんご</rt><rp>)</rp></ruby>である。",
+            "enMn": "Англи хэл олон улсын хэл юм."
+        }
     },
     {
         "jp": "国産",
@@ -12850,7 +13507,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "gamewords"
         ],
-        "glosses": "төрөөс дэмжсэн, үндэсний"
+        "glosses": "төрөөс дэмжсэн, үндэсний",
+        "example": {
+            "jp": "昔は国定の教科書が使われていた。",
+            "en": "In the past, state-sponsored textbooks were used.",
+            "furigana": "<ruby>昔<rp>(</rp><rt>むかし</rt><rp>)</rp></ruby>は<ruby>国定<rp>(</rp><rt>こくてい</rt><rp>)</rp></ruby>の<ruby>教科書<rp>(</rp><rt>きょうかしょ</rt><rp>)</rp></ruby>が<ruby>使<rp>(</rp><rt>つか</rt><rp>)</rp></ruby>われていた。",
+            "enMn": "Эрт дээр үед төрөөс тогтоосон сурах бичиг хэрэглэдэг байв."
+        }
     },
     {
         "jp": "告白",
@@ -12900,7 +13563,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "genitive singular of үндэс (ündes, “nation”); national"
+        "glosses": "genitive singular of үндэс (ündes, “nation”); national",
+        "example": {
+            "jp": "全国民が平和を望んでいる。",
+            "en": "The whole nation wants peace.",
+            "furigana": "<ruby>全<rp>(</rp><rt>ぜん</rt><rp>)</rp></ruby><ruby>国民<rp>(</rp><rt>こくみん</rt><rp>)</rp></ruby>が<ruby>平和<rp>(</rp><rt>へいわ</rt><rp>)</rp></ruby>を<ruby>望<rp>(</rp><rt>のぞ</rt><rp>)</rp></ruby>んでいる。",
+            "enMn": "Бүх ард түмэн энх тайвныг хүсэж байна."
+        }
     },
     {
         "jp": "国有",
@@ -13034,7 +13703,13 @@ const MNJP_ENTRIES = [
         "mn": "есөн хоног; сарын есний өдөр",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "旅行は九日間でした。",
+            "en": "The trip lasted nine days.",
+            "furigana": "<ruby>旅行<rp>(</rp><rt>りょこう</rt><rp>)</rp></ruby>は<ruby>九日<rp>(</rp><rt>ここのか</rt><rp>)</rp></ruby><ruby>間<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>でした。",
+            "enMn": "Аялал есөн хоног үргэлжилсэн."
+        }
     },
     {
         "jp": "九つ",
@@ -13140,12 +13815,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "心に決める",
-        "reading": "こころにきめる",
+        "jp": "心を決める",
+        "reading": "こころをきめる",
         "mn": "эрс шийдэх",
         "sources": [
             "kangowago"
         ],
+        "glosses": "to resolve to do; to make up one's mind to do; to set one's heart on",
         "kangowago": {
             "text": "決意する",
             "role": "kango"
@@ -13279,6 +13955,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "製作する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "２人の兄弟は協力して食事をこしらえた。",
+            "en": "The two boys cooked their meal between them.",
+            "furigana": "<ruby>２人<rp>(</rp><rt>ふたり</rt><rp>)</rp></ruby>の<ruby>兄弟<rp>(</rp><rt>きょうだい</rt><rp>)</rp></ruby>は<ruby>協力<rp>(</rp><rt>きょうりょく</rt><rp>)</rp></ruby>して<ruby>食事<rp>(</rp><rt>しょくじ</rt><rp>)</rp></ruby>をこしらえた。",
+            "enMn": "Хоёр ах дүү хамтдаа хоол хийв."
         }
     },
     {
@@ -13293,6 +13975,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "摩擦する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼女は目を擦った。",
+            "en": "She rubbed her eyes.",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>を<ruby>擦<rp>(</rp><rt>こす</rt><rp>)</rp></ruby>った。",
+            "enMn": "Тэр нүдээ үрэв."
         }
     },
     {
@@ -13479,7 +14167,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "nation"
+        "glosses": "nation",
+        "example": {
+            "jp": "同じ事が国家についても当てはまる。",
+            "en": "The same is true of the nation.",
+            "furigana": "<ruby>同<rp>(</rp><rt>おな</rt><rp>)</rp></ruby>じ<ruby>事<rp>(</rp><rt>こと</rt><rp>)</rp></ruby>が<ruby>国家<rp>(</rp><rt>こっか</rt><rp>)</rp></ruby>についても<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>てはまる。",
+            "enMn": "Энэ нь улс оронд ч мөн адил хамаатай."
+        }
     },
     {
         "jp": "滑稽",
@@ -13768,7 +14462,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "flour; noodles, pasta"
+        "glosses": "flour; noodles, pasta",
+        "example": {
+            "jp": "この小麦は粉にされる。",
+            "en": "This wheat is made into flour.",
+            "furigana": "この<ruby>小麦<rp>(</rp><rt>こむぎ</rt><rp>)</rp></ruby>は<ruby>粉<rp>(</rp><rt>こな</rt><rp>)</rp></ruby>にされる。",
+            "enMn": "Энэ улаан буудайг гурил болгоно."
+        }
     },
     {
         "jp": "粉々",
@@ -13893,7 +14593,13 @@ const MNJP_ENTRIES = [
         "mn": "го тоглоомын хөлөг",
         "sources": [
             "gamewords"
-        ]
+        ],
+        "example": {
+            "jp": "祖父は碁盤の前に座った。",
+            "en": "My grandfather sat down in front of the Go board.",
+            "furigana": "<ruby>祖父<rp>(</rp><rt>そふ</rt><rp>)</rp></ruby>は<ruby>碁盤<rp>(</rp><rt>ごばん</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>座<rp>(</rp><rt>すわ</rt><rp>)</rp></ruby>った。",
+            "enMn": "Өвөө го тоглоомын хөлгийн өмнө суув."
+        }
     },
     {
         "jp": "コピーする",
@@ -14599,7 +15305,13 @@ const MNJP_ENTRIES = [
         "mn": "өнөө орой",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "今夜、パーティーを開きます。",
+            "en": "We're giving a party tonight.",
+            "furigana": "<ruby>今夜<rp>(</rp><rt>こんや</rt><rp>)</rp></ruby>、パーティーを<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>きます。",
+            "enMn": "Өнөө орой бид үдэшлэг хийнэ."
+        }
     },
     {
         "jp": "差",
@@ -14874,7 +15586,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "property"
+        "glosses": "property",
+        "example": {
+            "jp": "ミスで財産を失った。",
+            "en": "My mistake cost me my fortune.",
+            "furigana": "ミスで<ruby>財産<rp>(</rp><rt>ざいさん</rt><rp>)</rp></ruby>を<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>った。",
+            "enMn": "Алдаанаасаа болж хөрөнгөө алдсан."
+        }
     },
     {
         "jp": "彩色する",
@@ -15185,6 +15903,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "捜索する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "警察は行方不明の少年を捜した。",
+            "en": "The police searched for the lost boy.",
+            "furigana": "<ruby>警察<rp>(</rp><rt>けいさつ</rt><rp>)</rp></ruby>は<ruby>行方<rp>(</rp><rt>ゆくえ</rt><rp>)</rp></ruby><ruby>不明<rp>(</rp><rt>ふめい</rt><rp>)</rp></ruby>の<ruby>少年<rp>(</rp><rt>しょうねん</rt><rp>)</rp></ruby>を<ruby>捜<rp>(</rp><rt>さが</rt><rp>)</rp></ruby>した。",
+            "enMn": "Цагдаа сураггүй болсон хүүг хайсан."
         }
     },
     {
@@ -15511,7 +16235,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to whisper; to hoarsen"
+        "glosses": "to whisper; to hoarsen",
+        "example": {
+            "jp": "彼は私の耳元でその答えを囁いた。",
+            "en": "He whispered the answer in my ear.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>耳元<rp>(</rp><rt>みみもと</rt><rp>)</rp></ruby>でその<ruby>答<rp>(</rp><rt>こた</rt><rp>)</rp></ruby>えを<ruby>囁<rp>(</rp><rt>ささや</rt><rp>)</rp></ruby>いた。",
+            "enMn": "Тэр хариултыг миний чихэнд шивнэв."
+        }
     },
     {
         "jp": "差し上げる",
@@ -15519,7 +16249,13 @@ const MNJP_ENTRIES = [
         "mn": "өгөх (даруу хэлбэр)",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "飲み物を差し上げましょうか。",
+            "en": "May I offer you a drink?",
+            "furigana": "<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>み<ruby>物<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>を<ruby>差<rp>(</rp><rt>さ</rt><rp>)</rp></ruby>し<ruby>上<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>げましょうか。",
+            "enMn": "Танд уух юм өгөх үү?"
+        }
     },
     {
         "jp": "指図",
@@ -15849,7 +16585,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to rust"
+        "glosses": "to rust",
+        "example": {
+            "jp": "雨の中に放置しておくと自転車は錆びるでしょう。",
+            "en": "A bicycle will rust if you leave it in the rain.",
+            "furigana": "<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>に<ruby>放置<rp>(</rp><rt>ほうち</rt><rp>)</rp></ruby>しておくと<ruby>自転車<rp>(</rp><rt>じてんしゃ</rt><rp>)</rp></ruby>は<ruby>錆<rp>(</rp><rt>さ</rt><rp>)</rp></ruby>びるでしょう。",
+            "enMn": "Борооны дор орхивол унадаг дугуй зэвэрнэ."
+        }
     },
     {
         "jp": "作法",
@@ -15927,18 +16669,13 @@ const MNJP_ENTRIES = [
         "reading": "さます",
         "mn": "сэрээх",
         "sources": [
-            "gamewords",
-            "kangowago"
+            "gamewords"
         ],
         "example": {
             "jp": "目を覚ますと、家族が来ていた。",
             "en": "When she awoke, the family was there.",
             "furigana": "<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>を<ruby>覚<rp>(</rp><rt>さ</rt><rp>)</rp></ruby>ますと、<ruby>家族<rp>(</rp><rt>かぞく</rt><rp>)</rp></ruby>が<ruby>来<rp>(</rp><rt>き</rt><rp>)</rp></ruby>ていた。",
             "enMn": "Нүдээ нээхэд гэр бүлийнхэн нь ирсэн байлаа."
-        },
-        "kangowago": {
-            "text": "覚醒する",
-            "role": "kango"
         }
     },
     {
@@ -16202,6 +16939,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "喧噪な",
             "role": "kango"
+        },
+        "example": {
+            "jp": "その通りは昼間は大変騒がしかった。",
+            "en": "That street was very noisy during the day.",
+            "furigana": "その<ruby>通<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>りは<ruby>昼間<rp>(</rp><rt>ひるま</rt><rp>)</rp></ruby>は<ruby>大変<rp>(</rp><rt>たいへん</rt><rp>)</rp></ruby><ruby>騒<rp>(</rp><rt>さわ</rt><rp>)</rp></ruby>がしかった。",
+            "enMn": "Тэр гудамж өдөртөө их чимээ шуугиантай байв."
         }
     },
     {
@@ -16271,7 +17014,7 @@ const MNJP_ENTRIES = [
         "example": {
             "jp": "授業は八時三十分から始まるから。",
             "en": "Class doesn't begin until eight-thirty.",
-            "furigana": "<ruby>授業<rp>(</rp><rt>じゅぎょう</rt><rp>)</rp></ruby>は<ruby>八<rp>(</rp><rt>はち</rt><rp>)</rp></ruby><ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby><ruby>三<rp>(</rp><rt>さん</rt><rp>)</rp></ruby><ruby>十<rp>(</rp><rt>じゅっ</rt><rp>)</rp></ruby><ruby>分<rp>(</rp><rt>ぷん</rt><rp>)</rp></ruby>から<ruby>始<rp>(</rp><rt>はじ</rt><rp>)</rp></ruby>まるから。",
+            "furigana": "<ruby>授業<rp>(</rp><rt>じゅぎょう</rt><rp>)</rp></ruby>は<ruby>八<rp>(</rp><rt>はち</rt><rp>)</rp></ruby><ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby><ruby>三<rp>(</rp><rt>さん</rt><rp>)</rp></ruby><ruby>十<rp>(</rp><rt>じゅう</rt><rp>)</rp></ruby><ruby>分<rp>(</rp><rt>ふん</rt><rp>)</rp></ruby>から<ruby>始<rp>(</rp><rt>はじ</rt><rp>)</rp></ruby>まるから。",
             "enMn": "Хичээл найман цаг гучин минутаас эхэлнэ шүү дээ."
         }
     },
@@ -16718,7 +17461,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "酸っぱさ",
+            "text": "酸っぱみ",
             "role": "wago"
         }
     },
@@ -16853,6 +17596,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "完成する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "それは１日か２日で仕上がる。",
+            "en": "It will be finished in a day or two.",
+            "furigana": "それは<ruby>１日<rp>(</rp><rt>いちにち</rt><rp>)</rp></ruby>か<ruby>２日<rp>(</rp><rt>ふつか</rt><rp>)</rp></ruby>で<ruby>仕上<rp>(</rp><rt>しあ</rt><rp>)</rp></ruby>がる。",
+            "enMn": "Энэ нэг хоёр өдөрт дуусна."
         }
     },
     {
@@ -16955,6 +17704,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "購入する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "私達は原料をマレーシアから仕入れている。",
+            "en": "We get the materials from Malaysia.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby><ruby>達<rp>(</rp><rt>たち</rt><rp>)</rp></ruby>は<ruby>原料<rp>(</rp><rt>げんりょう</rt><rp>)</rp></ruby>をマレーシアから<ruby>仕入<rp>(</rp><rt>しい</rt><rp>)</rp></ruby>れている。",
+            "enMn": "Бид түүхий эдээ Малайзаас татдаг."
         }
     },
     {
@@ -17055,7 +17810,13 @@ const MNJP_ENTRIES = [
         "mn": "хөтлөгч",
         "sources": [
             "bridge"
-        ]
+        ],
+        "example": {
+            "jp": "結婚式の司会を頼まれた。",
+            "en": "I was asked to be the host at a wedding.",
+            "furigana": "<ruby>結婚式<rp>(</rp><rt>けっこんしき</rt><rp>)</rp></ruby>の<ruby>司会<rp>(</rp><rt>しかい</rt><rp>)</rp></ruby>を<ruby>頼<rp>(</rp><rt>たの</rt><rp>)</rp></ruby>まれた。",
+            "enMn": "Хуримын хөтлөгч болохыг надаас хүсэв."
+        }
     },
     {
         "jp": "四角",
@@ -17409,7 +18170,13 @@ const MNJP_ENTRIES = [
         "mn": "шалгалт",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "試験はどうだった？",
+            "en": "How did you do on your exam?",
+            "furigana": "<ruby>試験<rp>(</rp><rt>しけん</rt><rp>)</rp></ruby>はどうだった？",
+            "enMn": "Шалгалт чинь ямар болсон бэ?"
+        }
     },
     {
         "jp": "資源",
@@ -17498,7 +18265,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "hell"
+        "glosses": "hell",
+        "example": {
+            "jp": "そこはこの世の地獄となった。",
+            "en": "The place became a hell on earth.",
+            "furigana": "そこはこの<ruby>世<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>の<ruby>地獄<rp>(</rp><rt>じごく</rt><rp>)</rp></ruby>となった。",
+            "enMn": "Тэр газар энэ хорвоогийн там болжээ."
+        }
     },
     {
         "jp": "時刻表",
@@ -17754,6 +18527,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "鎮静する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "海をじっと眺めていると私は気が静まる感じがする。",
+            "en": "When I contemplate the sea, I feel calm.",
+            "furigana": "<ruby>海<rp>(</rp><rt>うみ</rt><rp>)</rp></ruby>をじっと<ruby>眺<rp>(</rp><rt>なが</rt><rp>)</rp></ruby>めていると<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>気<rp>(</rp><rt>き</rt><rp>)</rp></ruby>が<ruby>静<rp>(</rp><rt>しず</rt><rp>)</rp></ruby>まる<ruby>感<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>じがする。",
+            "enMn": "Далайг ширтэж байхад сэтгэл минь тайвширдаг."
         }
     },
     {
@@ -18687,7 +19466,13 @@ const MNJP_ENTRIES = [
         "mn": "өөрөө",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "あまり自分を責めないで。",
+            "en": "Don't be too hard on yourself.",
+            "furigana": "あまり<ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>を<ruby>責<rp>(</rp><rt>せ</rt><rp>)</rp></ruby>めないで。",
+            "enMn": "Өөрийгөө хэт битгий буруутгаарай."
+        }
     },
     {
         "jp": "死亡",
@@ -18895,7 +19680,13 @@ const MNJP_ENTRIES = [
         "mn": "чангалах, боох",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "靴のひもをしっかり締めた。",
+            "en": "I tied my shoelaces tightly.",
+            "furigana": "<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>のひもをしっかり<ruby>締<rp>(</rp><rt>し</rt><rp>)</rp></ruby>めた。",
+            "enMn": "Би гутлынхаа үдээсийг сайтар чангалав."
+        }
     },
     {
         "jp": "閉める",
@@ -18986,10 +19777,11 @@ const MNJP_ENTRIES = [
     {
         "jp": "麝香腺",
         "reading": "じゃこうせん",
-        "mn": "заар",
+        "mn": "заарын булчирхай",
         "sources": [
             "bridge"
-        ]
+        ],
+        "glosses": "musk gland"
     },
     {
         "jp": "謝罪する",
@@ -19010,7 +19802,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "photograph"
+        "glosses": "photograph",
+        "example": {
+            "jp": "あなたに何枚かの写真を見せましょう。",
+            "en": "I will show you some pictures.",
+            "furigana": "あなたに<ruby>何<rp>(</rp><rt>なん</rt><rp>)</rp></ruby><ruby>枚<rp>(</rp><rt>まい</rt><rp>)</rp></ruby>かの<ruby>写真<rp>(</rp><rt>しゃしん</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>せましょう。",
+            "enMn": "Би танд хэдэн гэрэл зураг үзүүлье."
+        }
     },
     {
         "jp": "瀉する",
@@ -19090,7 +19888,13 @@ const MNJP_ENTRIES = [
         "mn": "саад",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "それらの椅子は邪魔になっています。",
+            "en": "Those chairs are in the way.",
+            "furigana": "それらの<ruby>椅子<rp>(</rp><rt>いす</rt><rp>)</rp></ruby>は<ruby>邪魔<rp>(</rp><rt>じゃま</rt><rp>)</rp></ruby>になっています。",
+            "enMn": "Тэдгээр сандал саад болж байна."
+        }
     },
     {
         "jp": "ジャム",
@@ -19291,6 +20095,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "働き手",
             "role": "wago"
+        },
+        "example": {
+            "jp": "従業員は制服を着用しなければならない。",
+            "en": "Employees are required to wear uniforms.",
+            "furigana": "<ruby>従業員<rp>(</rp><rt>じゅうぎょういん</rt><rp>)</rp></ruby>は<ruby>制服<rp>(</rp><rt>せいふく</rt><rp>)</rp></ruby>を<ruby>着用<rp>(</rp><rt>ちゃくよう</rt><rp>)</rp></ruby>しなければならない。",
+            "enMn": "Ажилтнууд дүрэмт хувцас өмсөх ёстой."
         }
     },
     {
@@ -19554,6 +20364,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "終わり",
             "role": "wago"
+        },
+        "example": {
+            "jp": "この線の終点はどこですか。",
+            "en": "Where is the end of this line?",
+            "furigana": "この<ruby>線<rp>(</rp><rt>せん</rt><rp>)</rp></ruby>の<ruby>終点<rp>(</rp><rt>しゅうてん</rt><rp>)</rp></ruby>はどこですか。",
+            "enMn": "Энэ шугамын төгсгөлийн цэг хаана вэ?"
         }
     },
     {
@@ -19862,7 +20678,13 @@ const MNJP_ENTRIES = [
         "mn": "хичээл",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "今日は英語の授業がある。",
+            "en": "We have an English class today.",
+            "furigana": "<ruby>今日<rp>(</rp><rt>きょう</rt><rp>)</rp></ruby>は<ruby>英語<rp>(</rp><rt>えいご</rt><rp>)</rp></ruby>の<ruby>授業<rp>(</rp><rt>じゅぎょう</rt><rp>)</rp></ruby>がある。",
+            "enMn": "Өнөөдөр англи хэлний хичээл байна."
+        }
     },
     {
         "jp": "熟語",
@@ -19925,7 +20747,13 @@ const MNJP_ENTRIES = [
         "mn": "гэрийн даалгавар",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "今日は宿題が無い。",
+            "en": "I have no homework today.",
+            "furigana": "<ruby>今日<rp>(</rp><rt>きょう</rt><rp>)</rp></ruby>は<ruby>宿題<rp>(</rp><rt>しゅくだい</rt><rp>)</rp></ruby>が<ruby>無<rp>(</rp><rt>な</rt><rp>)</rp></ruby>い。",
+            "enMn": "Өнөөдөр гэрийн даалгавар байхгүй."
+        }
     },
     {
         "jp": "宿泊",
@@ -20555,6 +21383,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "準拠する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "日本に住む外国人も、日本の法律に準じて裁かれる。",
+            "en": "Foreigners who live in Japan are judged according to Japanese laws.",
+            "furigana": "<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>に<ruby>住<rp>(</rp><rt>す</rt><rp>)</rp></ruby>む<ruby>外国<rp>(</rp><rt>がいこく</rt><rp>)</rp></ruby><ruby>人<rp>(</rp><rt>じん</rt><rp>)</rp></ruby>も、<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>の<ruby>法律<rp>(</rp><rt>ほうりつ</rt><rp>)</rp></ruby>に<ruby>準<rp>(</rp><rt>じゅん</rt><rp>)</rp></ruby>じて<ruby>裁<rp>(</rp><rt>さば</rt><rp>)</rp></ruby>かれる。",
+            "enMn": "Японд амьдардаг гадаадынхан ч Японы хуулийг дагаж шүүгддэг."
         }
     },
     {
@@ -20660,7 +21494,7 @@ const MNJP_ENTRIES = [
         "example": {
             "jp": "第一章から始めましょう。",
             "en": "Let's begin with the first chapter.",
-            "furigana": "<ruby>第<rp>(</rp><rt>だい</rt><rp>)</rp></ruby><ruby>一<rp>(</rp><rt>いっ</rt><rp>)</rp></ruby><ruby>章<rp>(</rp><rt>しょう</rt><rp>)</rp></ruby>から<ruby>始<rp>(</rp><rt>はじ</rt><rp>)</rp></ruby>めましょう。",
+            "furigana": "<ruby>第<rp>(</rp><rt>だい</rt><rp>)</rp></ruby><ruby>一<rp>(</rp><rt>いち</rt><rp>)</rp></ruby><ruby>章<rp>(</rp><rt>しょう</rt><rp>)</rp></ruby>から<ruby>始<rp>(</rp><rt>はじ</rt><rp>)</rp></ruby>めましょう。",
             "enMn": "Эхний бүлгээс эхэлье."
         }
     },
@@ -21526,7 +22360,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "servant"
+        "glosses": "servant",
+        "example": {
+            "jp": "私は使用人の一人を首にした。",
+            "en": "I discharged one of my servants.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>使用人<rp>(</rp><rt>しようにん</rt><rp>)</rp></ruby>の<ruby>一人<rp>(</rp><rt>ひとり</rt><rp>)</rp></ruby>を<ruby>首<rp>(</rp><rt>くび</rt><rp>)</rp></ruby>にした。",
+            "enMn": "Би нэг зарцаа ажлаас халсан."
+        }
     },
     {
         "jp": "承認する",
@@ -21700,7 +22540,13 @@ const MNJP_ENTRIES = [
         "mn": "бөх бат (зүйлийн); эрүүл, чийрэг (хүний)",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "この生地は丈夫です。",
+            "en": "This cloth wears well.",
+            "furigana": "この<ruby>生地<rp>(</rp><rt>きじ</rt><rp>)</rp></ruby>は<ruby>丈夫<rp>(</rp><rt>じょうぶ</rt><rp>)</rp></ruby>です。",
+            "enMn": "Энэ даавуу бат бөх."
+        }
     },
     {
         "jp": "小便",
@@ -21853,7 +22699,13 @@ const MNJP_ENTRIES = [
         "mn": "шар буурцагны соус",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "醤油を取ってください。",
+            "en": "Please pass me the soy sauce.",
+            "furigana": "<ruby>醤油<rp>(</rp><rt>しょうゆ</rt><rp>)</rp></ruby>を<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>ってください。",
+            "enMn": "Шар буурцагны соусыг өгнө үү."
+        }
     },
     {
         "jp": "将来",
@@ -21993,12 +22845,8 @@ const MNJP_ENTRIES = [
         "reading": "しょくじする",
         "mn": "идэх",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "食べる",
-            "role": "wago"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "食卓",
@@ -22225,7 +23073,13 @@ const MNJP_ENTRIES = [
         "mn": "эмэгтэй хүн",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "その女性はメモを取っている。",
+            "en": "The woman is taking notes.",
+            "furigana": "その<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>はメモを<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>っている。",
+            "enMn": "Тэр эмэгтэй тэмдэглэл хөтөлж байна."
+        }
     },
     {
         "jp": "書籍",
@@ -22598,6 +23452,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "認識する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は秘密を知っている。",
+            "en": "He knows the secret.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>秘密<rp>(</rp><rt>ひみつ</rt><rp>)</rp></ruby>を<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>っている。",
+            "enMn": "Тэр нууцыг мэдэж байгаа."
         }
     },
     {
@@ -22624,6 +23484,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "標記する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "後学のために、この出来事を記しておきます。",
+            "en": "For future reference, I'm going to record this event.",
+            "furigana": "<ruby>後学<rp>(</rp><rt>こうがく</rt><rp>)</rp></ruby>のために、この<ruby>出来事<rp>(</rp><rt>できごと</rt><rp>)</rp></ruby>を<ruby>記<rp>(</rp><rt>しる</rt><rp>)</rp></ruby>しておきます。",
+            "enMn": "Ирээдүйд хэрэг болгох үүднээс энэ үйл явдлыг тэмдэглэж үлдээе."
         }
     },
     {
@@ -22655,7 +23521,13 @@ const MNJP_ENTRIES = [
         "mn": "цагаан",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "白は私の好きな色です。",
+            "en": "White is my favorite color.",
+            "furigana": "<ruby>白<rp>(</rp><rt>しろ</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>好<rp>(</rp><rt>す</rt><rp>)</rp></ruby>きな<ruby>色<rp>(</rp><rt>いろ</rt><rp>)</rp></ruby>です。",
+            "enMn": "Би цагаан өнгөнд дуртай."
+        }
     },
     {
         "jp": "白い",
@@ -22664,7 +23536,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "white"
+        "glosses": "white",
+        "example": {
+            "jp": "白い雲が空を流れていた。",
+            "en": "There were white clouds sailing in the sky.",
+            "furigana": "<ruby>白<rp>(</rp><rt>しろ</rt><rp>)</rp></ruby>い<ruby>雲<rp>(</rp><rt>くも</rt><rp>)</rp></ruby>が<ruby>空<rp>(</rp><rt>そら</rt><rp>)</rp></ruby>を<ruby>流<rp>(</rp><rt>なが</rt><rp>)</rp></ruby>れていた。",
+            "enMn": "Тэнгэрт цагаан үүл хөвж байлаа."
+        }
     },
     {
         "jp": "素人",
@@ -22773,7 +23651,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "nerve"
+        "glosses": "nerve",
+        "example": {
+            "jp": "私の夫は首の神経を痛めた。",
+            "en": "My husband damaged a nerve in his neck.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>夫<rp>(</rp><rt>おっと</rt><rp>)</rp></ruby>は<ruby>首<rp>(</rp><rt>くび</rt><rp>)</rp></ruby>の<ruby>神経<rp>(</rp><rt>しんけい</rt><rp>)</rp></ruby>を<ruby>痛<rp>(</rp><rt>いた</rt><rp>)</rp></ruby>めた。",
+            "enMn": "Нөхөр маань хүзүүнийхээ мэдрэлийг гэмтээсэн."
+        }
     },
     {
         "jp": "真剣",
@@ -22899,6 +23783,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "まこと",
             "role": "wago"
+        },
+        "example": {
+            "jp": "彼は真実を話した。",
+            "en": "He told the truth.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>真実<rp>(</rp><rt>しんじつ</rt><rp>)</rp></ruby>を<ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>した。",
+            "enMn": "Тэр үнэнийг хэлсэн."
         }
     },
     {
@@ -22931,7 +23821,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "進める",
+            "text": "進む",
             "role": "wago"
         }
     },
@@ -23226,7 +24116,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "振り回す",
+            "text": "揺れる",
             "role": "wago"
         }
     },
@@ -23250,12 +24140,8 @@ const MNJP_ENTRIES = [
         "reading": "しんにゅうする",
         "mn": "түрэмгийлэх, довтлох",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "侵す",
-            "role": "wago"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "心配",
@@ -23512,7 +24398,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "gamewords"
         ],
-        "glosses": "чиглэл, удирдлага"
+        "glosses": "чиглэл, удирдлага",
+        "example": {
+            "jp": "船は針路を北に変えた。",
+            "en": "The ship changed its course to the north.",
+            "furigana": "<ruby>船<rp>(</rp><rt>ふね</rt><rp>)</rp></ruby>は<ruby>針路<rp>(</rp><rt>しんろ</rt><rp>)</rp></ruby>を<ruby>北<rp>(</rp><rt>きた</rt><rp>)</rp></ruby>に<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>えた。",
+            "enMn": "Усан онгоц чиглэлээ хойд зүг рүү өөрчилсөн."
+        }
     },
     {
         "jp": "神話",
@@ -23587,7 +24479,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "gamewords"
         ],
-        "glosses": "далайн бүтээгдэхүүн, загас агнуур"
+        "glosses": "далайн бүтээгдэхүүн, загас агнуур",
+        "example": {
+            "jp": "この店では水産加工品を売っています。",
+            "en": "This shop sells processed marine products.",
+            "furigana": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>では<ruby>水産<rp>(</rp><rt>すいさん</rt><rp>)</rp></ruby><ruby>加工<rp>(</rp><rt>かこう</rt><rp>)</rp></ruby><ruby>品<rp>(</rp><rt>ひん</rt><rp>)</rp></ruby>を<ruby>売<rp>(</rp><rt>う</rt><rp>)</rp></ruby>っています。",
+            "enMn": "Энэ дэлгүүр боловсруулсан далайн бүтээгдэхүүн зардаг."
+        }
     },
     {
         "jp": "炊事",
@@ -23913,7 +24811,13 @@ const MNJP_ENTRIES = [
         "mn": "лхагва гараг",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "次の水曜日は休みです。",
+            "en": "Next Wednesday is a day off.",
+            "furigana": "<ruby>次<rp>(</rp><rt>つぎ</rt><rp>)</rp></ruby>の<ruby>水曜日<rp>(</rp><rt>すいようび</rt><rp>)</rp></ruby>は<ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>みです。",
+            "enMn": "Ирэх лхагва гарагт амарна."
+        }
     },
     {
         "jp": "吸う",
@@ -23921,7 +24825,13 @@ const MNJP_ENTRIES = [
         "mn": "татах, амьсгалах",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "息を深く吸いなさい。",
+            "en": "Take a deep breath.",
+            "furigana": "<ruby>息<rp>(</rp><rt>いき</rt><rp>)</rp></ruby>を<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>く<ruby>吸<rp>(</rp><rt>す</rt><rp>)</rp></ruby>いなさい。",
+            "enMn": "Амьсгалаа гүнзгий татаарай."
+        }
     },
     {
         "jp": "数",
@@ -24248,6 +25158,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "希少な",
             "role": "kango"
+        },
+        "example": {
+            "jp": "この地区には書店が少ない。",
+            "en": "There are few bookstores in this area.",
+            "furigana": "この<ruby>地区<rp>(</rp><rt>ちく</rt><rp>)</rp></ruby>には<ruby>書店<rp>(</rp><rt>しょてん</rt><rp>)</rp></ruby>が<ruby>少<rp>(</rp><rt>すく</rt><rp>)</rp></ruby>ない。",
+            "enMn": "Энэ хороололд номын дэлгүүр цөөн."
         }
     },
     {
@@ -24346,7 +25262,13 @@ const MNJP_ENTRIES = [
         "mn": "гайхалтай",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "この映画は本当に凄い。",
+            "en": "This movie is really amazing.",
+            "furigana": "この<ruby>映画<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby>は<ruby>本当<rp>(</rp><rt>ほんとう</rt><rp>)</rp></ruby>に<ruby>凄<rp>(</rp><rt>すご</rt><rp>)</rp></ruby>い。",
+            "enMn": "Энэ кино үнэхээр гайхалтай."
+        }
     },
     {
         "jp": "少し",
@@ -24354,7 +25276,13 @@ const MNJP_ENTRIES = [
         "mn": "бага зэрэг",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼女は時折ワインを少し飲む。",
+            "en": "She drinks a little wine at times.",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>時折<rp>(</rp><rt>ときおり</rt><rp>)</rp></ruby>ワインを<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>し<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>む。",
+            "enMn": "Тэр хааяа бага зэрэг дарс уудаг."
+        }
     },
     {
         "jp": "筋",
@@ -24390,7 +25318,13 @@ const MNJP_ENTRIES = [
         "mn": "сэрүүн",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "木陰は涼しかった。",
+            "en": "It was cool in the shade of the trees.",
+            "furigana": "<ruby>木陰<rp>(</rp><rt>こかげ</rt><rp>)</rp></ruby>は<ruby>涼<rp>(</rp><rt>すず</rt><rp>)</rp></ruby>しかった。",
+            "enMn": "Модны сүүдэрт сэрүүн байлаа."
+        }
     },
     {
         "jp": "進む",
@@ -24448,7 +25382,7 @@ const MNJP_ENTRIES = [
             "enMn": "Тэр баг удахгүй төлөвлөгөөгөө урагшлуулах байх."
         },
         "kangowago": {
-            "text": "進出する",
+            "text": "推進する",
             "role": "kango"
         }
     },
@@ -24587,12 +25521,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "酸っぱさ",
-        "reading": "すっぱさ",
+        "jp": "酸っぱみ",
+        "reading": "すっぱみ",
         "mn": "хүчиллэг",
         "sources": [
             "kangowago"
         ],
+        "glosses": "sourness (in taste); acidity",
         "kangowago": {
             "text": "酸味",
             "role": "kango"
@@ -25150,6 +26085,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "着席する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は私の前に座った。",
+            "en": "He sat in front of me.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>座<rp>(</rp><rt>すわ</rt><rp>)</rp></ruby>った。",
+            "enMn": "Тэр миний урд суув."
         }
     },
     {
@@ -25350,7 +26291,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "成し遂げる",
+            "text": "うまくいく",
             "role": "wago"
         }
     },
@@ -25439,6 +26380,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "たち",
             "role": "wago"
+        },
+        "example": {
+            "jp": "彼は性質が頑固だ。",
+            "en": "He is obstinate in disposition.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>性質<rp>(</rp><rt>せいしつ</rt><rp>)</rp></ruby>が<ruby>頑固<rp>(</rp><rt>がんこ</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Тэр зан чанарын хувьд зөрүүд."
         }
     },
     {
@@ -25535,7 +26482,13 @@ const MNJP_ENTRIES = [
         "mn": "бүхэл тоо",
         "sources": [
             "gamewords"
-        ]
+        ],
+        "example": {
+            "jp": "答えは整数で書いてください。",
+            "en": "Please write the answer as an integer.",
+            "furigana": "<ruby>答<rp>(</rp><rt>こた</rt><rp>)</rp></ruby>えは<ruby>整数<rp>(</rp><rt>せいすう</rt><rp>)</rp></ruby>で<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いてください。",
+            "enMn": "Хариугаа бүхэл тоогоор бичнэ үү."
+        }
     },
     {
         "jp": "清掃",
@@ -25605,7 +26558,13 @@ const MNJP_ENTRIES = [
         "mn": "сурагч",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "あなたは何と賢い生徒なのでしょう。",
+            "en": "What a clever student you are!",
+            "furigana": "あなたは<ruby>何<rp>(</rp><rt>なん</rt><rp>)</rp></ruby>と<ruby>賢<rp>(</rp><rt>かしこ</rt><rp>)</rp></ruby>い<ruby>生徒<rp>(</rp><rt>せいと</rt><rp>)</rp></ruby>なのでしょう。",
+            "enMn": "Чи ямар ухаантай сурагч вэ!"
+        }
     },
     {
         "jp": "政党",
@@ -25670,7 +26629,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "ministry"
+        "glosses": "ministry",
+        "example": {
+            "jp": "政府は倒された。",
+            "en": "The government was overthrown.",
+            "furigana": "<ruby>政府<rp>(</rp><rt>せいふ</rt><rp>)</rp></ruby>は<ruby>倒<rp>(</rp><rt>たお</rt><rp>)</rp></ruby>された。",
+            "enMn": "Засгийн газрыг түлхэн унагасан."
+        }
     },
     {
         "jp": "征服する",
@@ -25691,7 +26656,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "creature; animal"
+        "glosses": "creature; animal",
+        "example": {
+            "jp": "地球以外の天体に生物はいますか。",
+            "en": "Is there life on other worlds?",
+            "furigana": "<ruby>地球<rp>(</rp><rt>ちきゅう</rt><rp>)</rp></ruby><ruby>以外<rp>(</rp><rt>いがい</rt><rp>)</rp></ruby>の<ruby>天体<rp>(</rp><rt>てんたい</rt><rp>)</rp></ruby>に<ruby>生物<rp>(</rp><rt>せいぶつ</rt><rp>)</rp></ruby>はいますか。",
+            "enMn": "Дэлхийгээс өөр гариг дээр амьд биет бий юу?"
+        }
     },
     {
         "jp": "成分",
@@ -25843,12 +26814,8 @@ const MNJP_ENTRIES = [
         "reading": "せかす",
         "mn": "яаруулах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "急行する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "咳",
@@ -26113,7 +27080,13 @@ const MNJP_ENTRIES = [
         "mn": "костюм",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "私は新しい背広を買った。",
+            "en": "I bought a new suit of clothes.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby>しい<ruby>背広<rp>(</rp><rt>せびろ</rt><rp>)</rp></ruby>を<ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby>った。",
+            "enMn": "Би шинэ костюм авлаа."
+        }
     },
     {
         "jp": "狭い",
@@ -26121,7 +27094,13 @@ const MNJP_ENTRIES = [
         "mn": "нарийхан, багтаамжгүй",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "ホテルに続く道は狭い。",
+            "en": "The road which leads to the hotel is narrow.",
+            "furigana": "ホテルに<ruby>続<rp>(</rp><rt>つづ</rt><rp>)</rp></ruby>く<ruby>道<rp>(</rp><rt>みち</rt><rp>)</rp></ruby>は<ruby>狭<rp>(</rp><rt>せま</rt><rp>)</rp></ruby>い。",
+            "enMn": "Зочид буудал руу явдаг зам нарийхан."
+        }
     },
     {
         "jp": "迫る",
@@ -26250,7 +27229,13 @@ const MNJP_ENTRIES = [
         "mn": "шугам",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼は鉛筆で真っ直ぐな線を描いた。",
+            "en": "He drew a straight line with his pencil.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>鉛筆<rp>(</rp><rt>えんぴつ</rt><rp>)</rp></ruby>で<ruby>真<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>っ<ruby>直<rp>(</rp><rt>す</rt><rp>)</rp></ruby>ぐな<ruby>線<rp>(</rp><rt>せん</rt><rp>)</rp></ruby>を<ruby>描<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いた。",
+            "enMn": "Тэр харандаагаар шулуун шугам татав."
+        }
     },
     {
         "jp": "腺",
@@ -26276,7 +27261,13 @@ const MNJP_ENTRIES = [
         "mn": "өнгөрсөн сар",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "先月は、ほとんど雨が降らなかった。",
+            "en": "We had little rain last month.",
+            "furigana": "<ruby>先月<rp>(</rp><rt>せんげつ</rt><rp>)</rp></ruby>は、ほとんど<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>らなかった。",
+            "enMn": "Өнгөрсөн сард бараг бороо ороогүй."
+        }
     },
     {
         "jp": "前後",
@@ -26298,7 +27289,13 @@ const MNJP_ENTRIES = [
         "mn": "өнгөрсөн долоо хоног",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "この本は先週一番売れた。",
+            "en": "This was the best-selling book last week.",
+            "furigana": "この<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>は<ruby>先週<rp>(</rp><rt>せんしゅう</rt><rp>)</rp></ruby><ruby>一番<rp>(</rp><rt>いちばん</rt><rp>)</rp></ruby><ruby>売<rp>(</rp><rt>う</rt><rp>)</rp></ruby>れた。",
+            "enMn": "Энэ ном өнгөрсөн долоо хоногт хамгийн их зарагдсан."
+        }
     },
     {
         "jp": "全集",
@@ -26355,7 +27352,13 @@ const MNJP_ENTRIES = [
         "mn": "багш",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "その先生は生徒に厳しい。",
+            "en": "The teacher is strict with his students.",
+            "furigana": "その<ruby>先生<rp>(</rp><rt>せんせい</rt><rp>)</rp></ruby>は<ruby>生徒<rp>(</rp><rt>せいと</rt><rp>)</rp></ruby>に<ruby>厳<rp>(</rp><rt>きび</rt><rp>)</rp></ruby>しい。",
+            "enMn": "Тэр багш сурагчиддаа хатуу."
+        }
     },
     {
         "jp": "専制",
@@ -26413,7 +27416,13 @@ const MNJP_ENTRIES = [
         "mn": "угаалга",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "日曜日には洗濯をする。",
+            "en": "I do the laundry on Sundays.",
+            "furigana": "<ruby>日曜日<rp>(</rp><rt>にちようび</rt><rp>)</rp></ruby>には<ruby>洗濯<rp>(</rp><rt>せんたく</rt><rp>)</rp></ruby>をする。",
+            "enMn": "Ням гарагт угаалга хийдэг."
+        }
     },
     {
         "jp": "選択",
@@ -26771,7 +27780,13 @@ const MNJP_ENTRIES = [
         "mn": "цэвэрлэгээ",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "あなたの部屋を掃除しましたか。",
+            "en": "Did you clean your room?",
+            "furigana": "あなたの<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>を<ruby>掃除<rp>(</rp><rt>そうじ</rt><rp>)</rp></ruby>しましたか。",
+            "enMn": "Та өрөөгөө цэвэрлэсэн үү?"
+        }
     },
     {
         "jp": "葬式",
@@ -27019,12 +28034,8 @@ const MNJP_ENTRIES = [
         "reading": "そえる",
         "mn": "хавсаргах, дагалдуулах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "添乗する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "属する",
@@ -27310,6 +28321,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "おじいさん",
             "role": "wago"
+        },
+        "example": {
+            "jp": "私の祖父は長生きだった。",
+            "en": "My grandfather lived a long life.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>の<ruby>祖父<rp>(</rp><rt>そふ</rt><rp>)</rp></ruby>は<ruby>長生<rp>(</rp><rt>ながい</rt><rp>)</rp></ruby>きだった。",
+            "enMn": "Миний өвөө урт насалсан."
         }
     },
     {
@@ -27644,6 +28661,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "体つき",
             "role": "wago"
+        },
+        "example": {
+            "jp": "そのスポーツ選手はがっしりした体格をしていた。",
+            "en": "The athlete had a strong build.",
+            "furigana": "そのスポーツ<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>はがっしりした<ruby>体格<rp>(</rp><rt>たいかく</rt><rp>)</rp></ruby>をしていた。",
+            "enMn": "Тэр тамирчин бат бөх биеийн бүтэцтэй байв."
         }
     },
     {
@@ -27780,7 +28803,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "embassy"
+        "glosses": "embassy",
+        "example": {
+            "jp": "大使館でビザをもらいました。",
+            "en": "I got a visa at the embassy.",
+            "furigana": "<ruby>大使館<rp>(</rp><rt>たいしかん</rt><rp>)</rp></ruby>でビザをもらいました。",
+            "enMn": "Би элчин сайдын яамнаас виз авсан."
+        }
     },
     {
         "jp": "大して",
@@ -27861,7 +28890,13 @@ const MNJP_ENTRIES = [
         "mn": "болно, зүгээр",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "この水は飲んでも大丈夫だ。",
+            "en": "This water is safe to drink.",
+            "furigana": "この<ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby>は<ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby>んでも<ruby>大丈夫<rp>(</rp><rt>だいじょうぶ</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Энэ усыг уусан ч зүгээр."
+        }
     },
     {
         "jp": "大好き",
@@ -27896,7 +28931,7 @@ const MNJP_ENTRIES = [
             "jp": "体積を計算するなら、縦と横と深さを掛ければよい。",
             "en": "To calculate the volume, multiply the length by the width by the depth.",
             "furigana": "<ruby>体積<rp>(</rp><rt>たいせき</rt><rp>)</rp></ruby>を<ruby>計算<rp>(</rp><rt>けいさん</rt><rp>)</rp></ruby>するなら、<ruby>縦<rp>(</rp><rt>たて</rt><rp>)</rp></ruby>と<ruby>横<rp>(</rp><rt>よこ</rt><rp>)</rp></ruby>と<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>さを<ruby>掛<rp>(</rp><rt>か</rt><rp>)</rp></ruby>ければよい。",
-            "enMn": "Эзэлхүүнийг тооцоолохын тулд урт, өргөн, гүнийг үржүүлбэл болно."
+            "enMn": "Эзлэхүүнийг тооцоолохын тулд урт, өргөн, гүнийг үржүүлбэл болно."
         }
     },
     {
@@ -27905,7 +28940,13 @@ const MNJP_ENTRIES = [
         "mn": "чухал",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "柔道では力より技のほうが大切である。",
+            "en": "In judo, technique is more important than strength.",
+            "furigana": "<ruby>柔道<rp>(</rp><rt>じゅうどう</rt><rp>)</rp></ruby>では<ruby>力<rp>(</rp><rt>ちから</rt><rp>)</rp></ruby>より<ruby>技<rp>(</rp><rt>わざ</rt><rp>)</rp></ruby>のほうが<ruby>大切<rp>(</rp><rt>たいせつ</rt><rp>)</rp></ruby>である。",
+            "enMn": "Жүдод хүчнээс илүү ур чадвар чухал."
+        }
     },
     {
         "jp": "体操",
@@ -27981,7 +29022,13 @@ const MNJP_ENTRIES = [
         "mn": "гал тогоо",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "台所に猫がいる。",
+            "en": "There is a cat in the kitchen.",
+            "furigana": "<ruby>台所<rp>(</rp><rt>だいどころ</rt><rp>)</rp></ruby>に<ruby>猫<rp>(</rp><rt>ねこ</rt><rp>)</rp></ruby>がいる。",
+            "enMn": "Гал тогоонд муур байна."
+        }
     },
     {
         "jp": "第七",
@@ -28252,8 +29299,19 @@ const MNJP_ENTRIES = [
         "reading": "たかい",
         "mn": "өндөр; үнэтэй",
         "sources": [
-            "core"
-        ]
+            "core",
+            "kangowago"
+        ],
+        "kangowago": {
+            "text": "高価な",
+            "role": "kango"
+        },
+        "example": {
+            "jp": "富士山は日本で一番高い山です。",
+            "en": "Mt. Fuji is the highest mountain in Japan.",
+            "furigana": "<ruby>富士山<rp>(</rp><rt>ふじさん</rt><rp>)</rp></ruby>は<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>で<ruby>一番<rp>(</rp><rt>いちばん</rt><rp>)</rp></ruby><ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>い<ruby>山<rp>(</rp><rt>やま</rt><rp>)</rp></ruby>です。",
+            "enMn": "Фүжи уул Японы хамгийн өндөр уул."
+        }
     },
     {
         "jp": "高跳び",
@@ -28321,7 +29379,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "譲る",
+            "text": "折れる",
             "role": "wago"
         }
     },
@@ -28343,7 +29401,13 @@ const MNJP_ENTRIES = [
         "mn": "их олон",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "りんごを沢山買いました。",
+            "en": "I bought a lot of apples.",
+            "furigana": "りんごを<ruby>沢山<rp>(</rp><rt>たくさん</rt><rp>)</rp></ruby><ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いました。",
+            "enMn": "Би их олон алим авлаа."
+        }
     },
     {
         "jp": "タクシー",
@@ -28600,6 +29664,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "漂流する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "そのボートは大海を漂っていた。",
+            "en": "The boat was drifting in the ocean.",
+            "furigana": "そのボートは<ruby>大海<rp>(</rp><rt>たいかい</rt><rp>)</rp></ruby>を<ruby>漂<rp>(</rp><rt>ただよ</rt><rp>)</rp></ruby>っていた。",
+            "enMn": "Тэр завь далайд хөвж байв."
         }
     },
     {
@@ -28676,6 +29746,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "起立する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "立って下さい。",
+            "en": "Stand up, please.",
+            "furigana": "<ruby>立<rp>(</rp><rt>た</rt><rp>)</rp></ruby>って<ruby>下<rp>(</rp><rt>くだ</rt><rp>)</rp></ruby>さい。",
+            "enMn": "Босоод зогсоно уу."
         }
     },
     {
@@ -28721,7 +29797,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "落とす",
+            "text": "抜け落ちる",
             "role": "wago"
         }
     },
@@ -28748,7 +29824,13 @@ const MNJP_ENTRIES = [
         "mn": "барилга",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "地震で建物が揺れた。",
+            "en": "The buildings shook in the earthquake.",
+            "furigana": "<ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>で<ruby>建物<rp>(</rp><rt>たてもの</rt><rp>)</rp></ruby>が<ruby>揺<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>れた。",
+            "enMn": "Газар хөдлөлтөөр барилгууд доргив."
+        }
     },
     {
         "jp": "建てる",
@@ -28977,7 +30059,13 @@ const MNJP_ENTRIES = [
         "mn": "магадгүй",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼は多分失敗するだろう。",
+            "en": "He will probably fail.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>多分<rp>(</rp><rt>たぶん</rt><rp>)</rp></ruby><ruby>失敗<rp>(</rp><rt>しっぱい</rt><rp>)</rp></ruby>するだろう。",
+            "enMn": "Тэр магадгүй бүтэлгүйтэх байх."
+        }
     },
     {
         "jp": "食べ放題",
@@ -29008,7 +30096,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "食事する",
+            "text": "食する",
             "role": "kango"
         }
     },
@@ -29270,7 +30358,13 @@ const MNJP_ENTRIES = [
         "mn": "төрсөн өдөр",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "今日は、妹の誕生日です。",
+            "en": "Today is my sister's birthday.",
+            "furigana": "<ruby>今日<rp>(</rp><rt>きょう</rt><rp>)</rp></ruby>は、<ruby>妹<rp>(</rp><rt>いもうと</rt><rp>)</rp></ruby>の<ruby>誕生<rp>(</rp><rt>たんじょう</rt><rp>)</rp></ruby><ruby>日<rp>(</rp><rt>び</rt><rp>)</rp></ruby>です。",
+            "enMn": "Өнөөдөр миний охин дүүгийн төрсөн өдөр."
+        }
     },
     {
         "jp": "男性",
@@ -29278,7 +30372,13 @@ const MNJP_ENTRIES = [
         "mn": "эрэгтэй хүн",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "男性は女性よりも筋力がある。",
+            "en": "Men are physically stronger than women.",
+            "furigana": "<ruby>男性<rp>(</rp><rt>だんせい</rt><rp>)</rp></ruby>は<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>よりも<ruby>筋力<rp>(</rp><rt>きんりょく</rt><rp>)</rp></ruby>がある。",
+            "enMn": "Эрэгтэйчүүд эмэгтэйчүүдээс илүү хүчтэй."
+        }
     },
     {
         "jp": "淡青色",
@@ -29417,6 +30517,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "誓約する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は禁煙を心に誓った。",
+            "en": "He vowed to give up smoking.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>禁煙<rp>(</rp><rt>きんえん</rt><rp>)</rp></ruby>を<ruby>心<rp>(</rp><rt>こころ</rt><rp>)</rp></ruby>に<ruby>誓<rp>(</rp><rt>ちか</rt><rp>)</rp></ruby>った。",
+            "enMn": "Тэр тамхинаас гарна гэж дотроо тангараглав."
         }
     },
     {
@@ -29425,7 +30531,13 @@ const MNJP_ENTRIES = [
         "mn": "өөр, буруу",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "野球はクリケットとは違うよ。",
+            "en": "Baseball is different from cricket.",
+            "furigana": "<ruby>野球<rp>(</rp><rt>やきゅう</rt><rp>)</rp></ruby>はクリケットとは<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>うよ。",
+            "enMn": "Бейсбол крикетээс өөр шүү."
+        }
     },
     {
         "jp": "近く",
@@ -29461,7 +30573,13 @@ const MNJP_ENTRIES = [
         "mn": "метро",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "地下鉄で行きたいのです。",
+            "en": "I want to get there by subway.",
+            "furigana": "<ruby>地下鉄<rp>(</rp><rt>ちかてつ</rt><rp>)</rp></ruby>で<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>きたいのです。",
+            "enMn": "Би метрогоор явмаар байна."
+        }
     },
     {
         "jp": "力",
@@ -29511,7 +30629,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "belt; zone"
+        "glosses": "belt; zone",
+        "example": {
+            "jp": "ツンドラ地帯の気候は厳しい。",
+            "en": "The tundra has a harsh climate.",
+            "furigana": "ツンドラ<ruby>地帯<rp>(</rp><rt>ちたい</rt><rp>)</rp></ruby>の<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>は<ruby>厳<rp>(</rp><rt>きび</rt><rp>)</rp></ruby>しい。",
+            "enMn": "Тундрын бүсийн уур амьсгал хатуу ширүүн."
+        }
     },
     {
         "jp": "父",
@@ -29543,6 +30667,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "縮小する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "セーターが洗濯で縮んだ。",
+            "en": "My sweater shrank in the wash.",
+            "furigana": "セーターが<ruby>洗濯<rp>(</rp><rt>せんたく</rt><rp>)</rp></ruby>で<ruby>縮<rp>(</rp><rt>ちぢ</rt><rp>)</rp></ruby>んだ。",
+            "enMn": "Ноосон цамц угаахад агшчихлаа."
         }
     },
     {
@@ -29555,6 +30685,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "短縮する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "この文を少し縮めてください。",
+            "en": "Please shorten this sentence a little.",
+            "furigana": "この<ruby>文<rp>(</rp><rt>ぶん</rt><rp>)</rp></ruby>を<ruby>少<rp>(</rp><rt>すこ</rt><rp>)</rp></ruby>し<ruby>縮<rp>(</rp><rt>ちぢ</rt><rp>)</rp></ruby>めてください。",
+            "enMn": "Энэ өгүүлбэрийг жаахан богиносгоно уу."
         }
     },
     {
@@ -29703,7 +30839,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "centre, center; focus, hub; main; nucleus; pivot"
+        "glosses": "centre, center; focus, hub; main; nucleus; pivot",
+        "example": {
+            "jp": "東京は今や世界経済の中枢だ。",
+            "en": "Tokyo is now a center of the world economy.",
+            "furigana": "<ruby>東京<rp>(</rp><rt>とうきょう</rt><rp>)</rp></ruby>は<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>や<ruby>世界<rp>(</rp><rt>せかい</rt><rp>)</rp></ruby><ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>の<ruby>中枢<rp>(</rp><rt>ちゅうすう</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Токио одоо дэлхийн эдийн засгийн төв болжээ."
+        }
     },
     {
         "jp": "鋳造する",
@@ -30053,7 +31195,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "通す",
+            "text": "通る",
             "role": "wago"
         }
     },
@@ -30265,6 +31407,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "修繕する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "母にこのセーターを繕ってもらった。",
+            "en": "I had my mother mend this sweater.",
+            "furigana": "<ruby>母<rp>(</rp><rt>はは</rt><rp>)</rp></ruby>にこのセーターを<ruby>繕<rp>(</rp><rt>つくろ</rt><rp>)</rp></ruby>ってもらった。",
+            "enMn": "Би энэ ноосон цамцаа ээжээрээ нөхүүлсэн."
         }
     },
     {
@@ -30307,7 +31455,13 @@ const MNJP_ENTRIES = [
         "mn": "нөхцөл байдал",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "家庭の都合で会社を辞めました。",
+            "en": "I left the company for family reasons.",
+            "furigana": "<ruby>家庭<rp>(</rp><rt>かてい</rt><rp>)</rp></ruby>の<ruby>都合<rp>(</rp><rt>つごう</rt><rp>)</rp></ruby>で<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>を<ruby>辞<rp>(</rp><rt>や</rt><rp>)</rp></ruby>めました。",
+            "enMn": "Гэр бүлийн нөхцөл байдлын улмаас компаниасаа гарсан."
+        }
     },
     {
         "jp": "伝える",
@@ -30379,6 +31533,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "努力する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "その会社は常に顧客を満足させるように努めている。",
+            "en": "The company always strives to satisfy its customers.",
+            "furigana": "その<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>は<ruby>常<rp>(</rp><rt>つね</rt><rp>)</rp></ruby>に<ruby>顧客<rp>(</rp><rt>こきゃく</rt><rp>)</rp></ruby>を<ruby>満足<rp>(</rp><rt>まんぞく</rt><rp>)</rp></ruby>させるように<ruby>努<rp>(</rp><rt>つと</rt><rp>)</rp></ruby>めている。",
+            "enMn": "Тэр компани үйлчлүүлэгчдээ сэтгэл ханамжтай байлгахыг үргэлж хичээдэг."
         }
     },
     {
@@ -30492,12 +31652,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "強い風",
-        "reading": "つよいかぜ",
+        "jp": "大風",
+        "reading": "おおかぜ",
         "mn": "хүчтэй салхи",
         "sources": [
             "kangowago"
         ],
+        "glosses": "gale; strong wind; high wind",
         "kangowago": {
             "text": "強風",
             "role": "kango"
@@ -30517,11 +31678,13 @@ const MNJP_ENTRIES = [
         "reading": "つらねる",
         "mn": "эгнүүлэх, хэлхэх",
         "sources": [
-            "kangowago"
+            "jmdict"
         ],
-        "kangowago": {
-            "text": "連係する",
-            "role": "kango"
+        "example": {
+            "jp": "通りに店が軒を連ねている。",
+            "en": "Shops line the street.",
+            "furigana": "<ruby>通<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>りに<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>が<ruby>軒<rp>(</rp><rt>のき</rt><rp>)</rp></ruby>を<ruby>連<rp>(</rp><rt>つら</rt><rp>)</rp></ruby>ねている。",
+            "enMn": "Гудамжинд дэлгүүрүүд эгнэн зогсож байна."
         }
     },
     {
@@ -30556,7 +31719,13 @@ const MNJP_ENTRIES = [
         "mn": "дагуулах",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼女は犬を連れて出かけた。",
+            "en": "She went out with her dog.",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>を<ruby>連<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>れて<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>かけた。",
+            "enMn": "Тэр нохойгоо дагуулаад гарав."
+        }
     },
     {
         "jp": "手",
@@ -30884,7 +32053,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "glove"
+        "glosses": "glove",
+        "example": {
+            "jp": "彼は手袋をはめている。",
+            "en": "He is wearing gloves.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>手袋<rp>(</rp><rt>てぶくろ</rt><rp>)</rp></ruby>をはめている。",
+            "enMn": "Тэр бээлий өмссөн байна."
+        }
     },
     {
         "jp": "でも",
@@ -30955,7 +32130,13 @@ const MNJP_ENTRIES = [
         "mn": "худалдагч",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "店員はその荷物にラベルをつけた。",
+            "en": "The clerk labeled the baggage.",
+            "furigana": "<ruby>店員<rp>(</rp><rt>てんいん</rt><rp>)</rp></ruby>はその<ruby>荷物<rp>(</rp><rt>にもつ</rt><rp>)</rp></ruby>にラベルをつけた。",
+            "enMn": "Худалдагч тэр ачаанд шошго наав."
+        }
     },
     {
         "jp": "天気",
@@ -31048,7 +32229,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "添える",
+            "text": "付き添う",
             "role": "wago"
         }
     },
@@ -31405,6 +32586,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "尊敬する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "我々は時間を守ることを尊ぶ。",
+            "en": "We value punctuality.",
+            "furigana": "<ruby>我々<rp>(</rp><rt>われわれ</rt><rp>)</rp></ruby>は<ruby>時間<rp>(</rp><rt>じかん</rt><rp>)</rp></ruby>を<ruby>守<rp>(</rp><rt>まも</rt><rp>)</rp></ruby>ることを<ruby>尊<rp>(</rp><rt>とうと</rt><rp>)</rp></ruby>ぶ。",
+            "enMn": "Бид цаг баримтлахыг эрхэмлэдэг."
         }
     },
     {
@@ -31470,7 +32657,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "transparent"
+        "glosses": "transparent",
+        "example": {
+            "jp": "この透明な液体には毒が含まれている。",
+            "en": "This transparent liquid contains poison.",
+            "furigana": "この<ruby>透明<rp>(</rp><rt>とうめい</rt><rp>)</rp></ruby>な<ruby>液体<rp>(</rp><rt>えきたい</rt><rp>)</rp></ruby>には<ruby>毒<rp>(</rp><rt>どく</rt><rp>)</rp></ruby>が<ruby>含<rp>(</rp><rt>ふく</rt><rp>)</rp></ruby>まれている。",
+            "enMn": "Энэ тунгалаг шингэнд хор агуулагдаж байна."
+        }
     },
     {
         "jp": "どうも",
@@ -31562,12 +32755,8 @@ const MNJP_ENTRIES = [
         "reading": "とおす",
         "mn": "нэвтрүүлэх",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "通用する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "通り",
@@ -31616,6 +32805,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "溶解する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "太陽が雪を溶かした。",
+            "en": "The sun melted the snow.",
+            "furigana": "<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>が<ruby>雪<rp>(</rp><rt>ゆき</rt><rp>)</rp></ruby>を<ruby>溶<rp>(</rp><rt>と</rt><rp>)</rp></ruby>かした。",
+            "enMn": "Нар цасыг хайлуулав."
         }
     },
     {
@@ -31917,6 +33112,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "整頓する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は毎朝自分でベッドを整えます。",
+            "en": "He makes his own bed every morning.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>毎朝<rp>(</rp><rt>まいあさ</rt><rp>)</rp></ruby><ruby>自分<rp>(</rp><rt>じぶん</rt><rp>)</rp></ruby>でベッドを<ruby>整<rp>(</rp><rt>ととの</rt><rp>)</rp></ruby>えます。",
+            "enMn": "Тэр өглөө бүр ороо өөрөө цэгцэлдэг."
         }
     },
     {
@@ -31936,12 +33137,13 @@ const MNJP_ENTRIES = [
         ]
     },
     {
-        "jp": "隣の人",
-        "reading": "となりのひと",
+        "jp": "お隣さん",
+        "reading": "おとなりさん",
         "mn": "хөрш",
         "sources": [
             "kangowago"
         ],
+        "glosses": "(next-door) neighbour; neighbor",
         "kangowago": {
             "text": "隣人",
             "role": "kango"
@@ -31983,7 +33185,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "door; gate"
+        "glosses": "door; gate",
+        "example": {
+            "jp": "その扉は永久に閉ざされた。",
+            "en": "The door was closed for good.",
+            "furigana": "その<ruby>扉<rp>(</rp><rt>とびら</rt><rp>)</rp></ruby>は<ruby>永久<rp>(</rp><rt>えいきゅう</rt><rp>)</rp></ruby>に<ruby>閉<rp>(</rp><rt>と</rt><rp>)</rp></ruby>ざされた。",
+            "enMn": "Тэр хаалга үүрд хаагдав."
+        }
     },
     {
         "jp": "飛ぶ",
@@ -32017,7 +33225,13 @@ const MNJP_ENTRIES = [
         "mn": "хонох",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼女はホテルに泊まった。",
+            "en": "She stayed at a hotel.",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>はホテルに<ruby>泊<rp>(</rp><rt>と</rt><rp>)</rp></ruby>まった。",
+            "enMn": "Тэр зочид буудалд хонов."
+        }
     },
     {
         "jp": "止める",
@@ -32069,6 +33283,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "同伴する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "権力には責任が伴う。",
+            "en": "Power carries responsibility with it.",
+            "furigana": "<ruby>権力<rp>(</rp><rt>けんりょく</rt><rp>)</rp></ruby>には<ruby>責任<rp>(</rp><rt>せきにん</rt><rp>)</rp></ruby>が<ruby>伴<rp>(</rp><rt>ともな</rt><rp>)</rp></ruby>う。",
+            "enMn": "Эрх мэдэлд хариуцлага дагалддаг."
         }
     },
     {
@@ -32127,7 +33347,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to use"
+        "glosses": "to use",
+        "example": {
+            "jp": "彼女は子供のように取り扱われることには我慢ならない。",
+            "en": "She can't stand being treated like a child.",
+            "furigana": "<ruby>彼女<rp>(</rp><rt>かのじょ</rt><rp>)</rp></ruby>は<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>のように<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>り<ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>われることには<ruby>我慢<rp>(</rp><rt>がまん</rt><rp>)</rp></ruby>ならない。",
+            "enMn": "Түүнтэй хүүхэд шиг харьцахыг тэр тэвчдэггүй."
+        }
     },
     {
         "jp": "取り入れる",
@@ -32139,6 +33365,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "収穫する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "秋になると、農家は稲を取り入れる。",
+            "en": "In autumn, farmers harvest the rice.",
+            "furigana": "<ruby>秋<rp>(</rp><rt>あき</rt><rp>)</rp></ruby>になると、<ruby>農家<rp>(</rp><rt>のうか</rt><rp>)</rp></ruby>は<ruby>稲<rp>(</rp><rt>いね</rt><rp>)</rp></ruby>を<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>り<ruby>入<rp>(</rp><rt>い</rt><rp>)</rp></ruby>れる。",
+            "enMn": "Намар болоход тариаланчид будаагаа хураадаг."
         }
     },
     {
@@ -32167,6 +33399,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "撤去する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "靴から泥を取り除いてください。",
+            "en": "Please remove the mud from your shoes.",
+            "furigana": "<ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby>から<ruby>泥<rp>(</rp><rt>どろ</rt><rp>)</rp></ruby>を<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>り<ruby>除<rp>(</rp><rt>のぞ</rt><rp>)</rp></ruby>いてください。",
+            "enMn": "Гутлынхаа шаврыг зайлуулна уу."
         }
     },
     {
@@ -32458,7 +33696,13 @@ const MNJP_ENTRIES = [
         "mn": "нас барах",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "父は２年前に亡くなった。",
+            "en": "My father passed away two years ago.",
+            "furigana": "<ruby>父<rp>(</rp><rt>ちち</rt><rp>)</rp></ruby>は２<ruby>年<rp>(</rp><rt>ねん</rt><rp>)</rp></ruby><ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に<ruby>亡<rp>(</rp><rt>な</rt><rp>)</rp></ruby>くなった。",
+            "enMn": "Аав маань хоёр жилийн өмнө нас барсан."
+        }
     },
     {
         "jp": "無くなる",
@@ -32513,12 +33757,8 @@ const MNJP_ENTRIES = [
         "reading": "なしとげる",
         "mn": "гүйцэлдүүлэх, биелүүлэх",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "成功する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "脳",
@@ -32617,12 +33857,13 @@ const MNJP_ENTRIES = [
         "glosses": "tear; mucus"
     },
     {
-        "jp": "並外れた",
-        "reading": "なみはずれた",
-        "mn": "ер бусын",
+        "jp": "並々ならぬ",
+        "reading": "なみなみならぬ",
+        "mn": "онцгой",
         "sources": [
             "kangowago"
         ],
+        "glosses": "extraordinary; uncommon",
         "kangowago": {
             "text": "非凡な",
             "role": "kango"
@@ -32823,7 +34064,13 @@ const MNJP_ENTRIES = [
         "mn": "суллах",
         "sources": [
             "bridge"
-        ]
+        ],
+        "example": {
+            "jp": "少年は、鳥を逃がしてやった。",
+            "en": "The boy set a bird free.",
+            "furigana": "<ruby>少年<rp>(</rp><rt>しょうねん</rt><rp>)</rp></ruby>は、<ruby>鳥<rp>(</rp><rt>とり</rt><rp>)</rp></ruby>を<ruby>逃<rp>(</rp><rt>に</rt><rp>)</rp></ruby>がしてやった。",
+            "enMn": "Хүү шувууг суллаж тавив."
+        }
     },
     {
         "jp": "面皰",
@@ -32881,6 +34128,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "逃亡する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼らは刑務所から逃げ出した。",
+            "en": "They escaped from prison.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>刑務所<rp>(</rp><rt>けいむしょ</rt><rp>)</rp></ruby>から<ruby>逃<rp>(</rp><rt>に</rt><rp>)</rp></ruby>げ<ruby>出<rp>(</rp><rt>だ</rt><rp>)</rp></ruby>した。",
+            "enMn": "Тэд шоронгоос зугтсан."
         }
     },
     {
@@ -32962,11 +34215,11 @@ const MNJP_ENTRIES = [
     {
         "jp": "日記",
         "reading": "にっき",
-        "mn": "журнал",
+        "mn": "өдрийн тэмдэглэл",
         "sources": [
             "bridge"
         ],
-        "glosses": "magazine, periodical, journal; diary; log, logbook"
+        "glosses": "diary; journal"
     },
     {
         "jp": "日食",
@@ -32987,6 +34240,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "負担する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "我々は、日常生活の中に多くの義務や責任を担っている。",
+            "en": "In everyday life we have many obligations and responsibilities.",
+            "furigana": "<ruby>我々<rp>(</rp><rt>われわれ</rt><rp>)</rp></ruby>は、<ruby>日常<rp>(</rp><rt>にちじょう</rt><rp>)</rp></ruby><ruby>生活<rp>(</rp><rt>せいかつ</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>に<ruby>多<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>くの<ruby>義務<rp>(</rp><rt>ぎむ</rt><rp>)</rp></ruby>や<ruby>責任<rp>(</rp><rt>せきにん</rt><rp>)</rp></ruby>を<ruby>担<rp>(</rp><rt>にな</rt><rp>)</rp></ruby>っている。",
+            "enMn": "Бид өдөр тутмын амьдралдаа олон үүрэг хариуцлага үүрдэг."
         }
     },
     {
@@ -33072,11 +34331,11 @@ const MNJP_ENTRIES = [
     {
         "jp": "二連",
         "reading": "にれん",
-        "mn": "давхар",
+        "mn": "хос",
         "sources": [
             "bridge"
         ],
-        "glosses": "storey; floor; double"
+        "glosses": "double; in two parts"
     },
     {
         "jp": "庭",
@@ -33241,18 +34500,6 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "値段が高い",
-        "reading": "ねだんがたかい",
-        "mn": "үнэтэй",
-        "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "高価な",
-            "role": "kango"
-        }
-    },
-    {
         "jp": "熱",
         "reading": "ねつ",
         "mn": "халуун; халуурал",
@@ -33363,6 +34610,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "練習する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "パンの生地をよく練る。",
+            "en": "Knead the bread dough well.",
+            "furigana": "パンの<ruby>生地<rp>(</rp><rt>きじ</rt><rp>)</rp></ruby>をよく<ruby>練<rp>(</rp><rt>ね</rt><rp>)</rp></ruby>る。",
+            "enMn": "Талхны зуурмагийг сайн зуурна."
         }
     },
     {
@@ -33494,7 +34747,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "to occupy; to occupy by force"
+        "glosses": "to occupy; to occupy by force",
+        "example": {
+            "jp": "軍が政府を乗っ取った。",
+            "en": "The army took over the government.",
+            "furigana": "<ruby>軍<rp>(</rp><rt>ぐん</rt><rp>)</rp></ruby>が<ruby>政府<rp>(</rp><rt>せいふ</rt><rp>)</rp></ruby>を<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>っ<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>った。",
+            "enMn": "Арми засгийн газрыг булаан авав."
+        }
     },
     {
         "jp": "喉",
@@ -33503,18 +34762,6 @@ const MNJP_ENTRIES = [
         "sources": [
             "core"
         ]
-    },
-    {
-        "jp": "喉の渇き",
-        "reading": "のどのかわき",
-        "mn": "цангалт",
-        "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "渇望",
-            "role": "kango"
-        }
     },
     {
         "jp": "伸ばす",
@@ -33612,6 +34859,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "乗車する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "私たちは車に乗り込んだ。",
+            "en": "We got into a car.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>たちは<ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby>に<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>り<ruby>込<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>んだ。",
+            "enMn": "Бид машинд суув."
         }
     },
     {
@@ -33620,7 +34873,13 @@ const MNJP_ENTRIES = [
         "mn": "тээврийн хэрэгсэл",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "車やバスやトラックはすべて乗り物である。",
+            "en": "Cars, buses, and trucks are all vehicles.",
+            "furigana": "<ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby>やバスやトラックはすべて<ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby>り<ruby>物<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>である。",
+            "enMn": "Машин, автобус, ачааны машин бүгд тээврийн хэрэгсэл юм."
+        }
     },
     {
         "jp": "乗る",
@@ -34300,7 +35559,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "honey; ballpoint pen"
+        "glosses": "honey; ballpoint pen",
+        "example": {
+            "jp": "彼は砂糖の代わりに蜂蜜を使う。",
+            "en": "He uses honey instead of sugar.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>砂糖<rp>(</rp><rt>さとう</rt><rp>)</rp></ruby>の<ruby>代<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わりに<ruby>蜂蜜<rp>(</rp><rt>はちみつ</rt><rp>)</rp></ruby>を<ruby>使<rp>(</rp><rt>つか</rt><rp>)</rp></ruby>う。",
+            "enMn": "Тэр элсэн чихрийн оронд зөгийн бал хэрэглэдэг."
+        }
     },
     {
         "jp": "爬虫",
@@ -34356,12 +35621,13 @@ const MNJP_ENTRIES = [
         ]
     },
     {
-        "jp": "はっきりした",
-        "reading": "はっきりした",
+        "jp": "明らかな",
+        "reading": "あきらかな",
         "mn": "тодорхой",
         "sources": [
             "kangowago"
         ],
+        "glosses": "clear; obvious; evident",
         "kangowago": {
             "text": "明瞭な",
             "role": "kango"
@@ -34605,6 +35871,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "跳躍する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "犬が跳ねるのをごらん。",
+            "en": "Look at the dog jump.",
+            "furigana": "<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>が<ruby>跳<rp>(</rp><rt>は</rt><rp>)</rp></ruby>ねるのをごらん。",
+            "enMn": "Нохой үсэрч байгааг хараарай."
         }
     },
     {
@@ -34693,7 +35965,13 @@ const MNJP_ENTRIES = [
         "mn": "төгөл, ой",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "林の中を散歩しました。",
+            "en": "I took a walk in the woods.",
+            "furigana": "<ruby>林<rp>(</rp><rt>はやし</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>を<ruby>散歩<rp>(</rp><rt>さんぽ</rt><rp>)</rp></ruby>しました。",
+            "enMn": "Би төгөл дундуур зугаалсан."
+        }
     },
     {
         "jp": "早め",
@@ -34717,12 +35995,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "腹減り",
-        "reading": "はらへり",
-        "mn": "өлсөх",
+        "jp": "空きっ腹",
+        "reading": "すきっぱら",
+        "mn": "өлөн гэдэс",
         "sources": [
             "kangowago"
         ],
+        "glosses": "empty stomach; hunger",
         "kangowago": {
             "text": "空腹",
             "role": "kango"
@@ -34868,7 +36147,13 @@ const MNJP_ENTRIES = [
         "mn": "эсрэг, эсэргүүцэх",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼はその計画に反対した。",
+            "en": "He opposed the plan.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>はその<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>に<ruby>反対<rp>(</rp><rt>はんたい</rt><rp>)</rp></ruby>した。",
+            "enMn": "Тэр уг төлөвлөгөөний эсрэг байв."
+        }
     },
     {
         "jp": "反対する",
@@ -35351,12 +36636,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "ひどくなる",
-        "reading": "ひどくなる",
+        "jp": "悪くなる",
+        "reading": "わるくなる",
         "mn": "дордох",
         "sources": [
             "kangowago"
         ],
+        "glosses": "to get worse; to deteriorate; to go from bad to worse",
         "kangowago": {
             "text": "悪化する",
             "role": "kango"
@@ -35396,6 +36682,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "捻挫する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "体を捻ってから下までしゃがみます。",
+            "en": "After twisting your body, squat down.",
+            "furigana": "<ruby>体<rp>(</rp><rt>からだ</rt><rp>)</rp></ruby>を<ruby>捻<rp>(</rp><rt>ひね</rt><rp>)</rp></ruby>ってから<ruby>下<rp>(</rp><rt>した</rt><rp>)</rp></ruby>までしゃがみます。",
+            "enMn": "Биеэ мушгисны дараа доош тонгойж суугаарай."
         }
     },
     {
@@ -35427,7 +36719,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "並外れた",
+            "text": "並々ならぬ",
             "role": "wago"
         }
     },
@@ -35436,14 +36728,7 @@ const MNJP_ENTRIES = [
         "reading": "ひま",
         "mn": "чөлөөт цаг",
         "sources": [
-            "core"
-        ]
-    },
-    {
-        "jp": "暇な時間",
-        "reading": "ひまなじかん",
-        "mn": "амралтын цаг",
-        "sources": [
+            "core",
             "kangowago"
         ],
         "kangowago": {
@@ -35655,7 +36940,13 @@ const MNJP_ENTRIES = [
         "mn": "өдрийн цагт",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "太陽は昼間輝く。",
+            "en": "The sun shines during the day.",
+            "furigana": "<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>は<ruby>昼間<rp>(</rp><rt>ひるま</rt><rp>)</rp></ruby><ruby>輝<rp>(</rp><rt>かがや</rt><rp>)</rp></ruby>く。",
+            "enMn": "Нар өдрийн цагт гэрэлтдэг."
+        }
     },
     {
         "jp": "昼休み",
@@ -35759,6 +37050,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "面積",
             "role": "kango"
+        },
+        "example": {
+            "jp": "この家の広さはどのくらいありますか。",
+            "en": "What is the area of this house?",
+            "furigana": "この<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>の<ruby>広<rp>(</rp><rt>ひろ</rt><rp>)</rp></ruby>さはどのくらいありますか。",
+            "enMn": "Энэ байшингийн талбайн хэмжээ ямар вэ?"
         }
     },
     {
@@ -35777,7 +37074,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "writing paper"
+        "glosses": "writing paper",
+        "example": {
+            "jp": "便箋に手紙を書いた。",
+            "en": "I wrote a letter on writing paper.",
+            "furigana": "<ruby>便箋<rp>(</rp><rt>びんせん</rt><rp>)</rp></ruby>に<ruby>手紙<rp>(</rp><rt>てがみ</rt><rp>)</rp></ruby>を<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いた。",
+            "enMn": "Бичгийн цаасан дээр захидал бичлээ."
+        }
     },
     {
         "jp": "ＦＡＸ",
@@ -35993,7 +37296,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "adverb"
+        "glosses": "adverb",
+        "example": {
+            "jp": "英語の副詞の中には形容詞の役目をするものがある。",
+            "en": "Some English adverbs function as adjectives.",
+            "furigana": "<ruby>英語<rp>(</rp><rt>えいご</rt><rp>)</rp></ruby>の<ruby>副詞<rp>(</rp><rt>ふくし</rt><rp>)</rp></ruby>の<ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby>には<ruby>形容詞<rp>(</rp><rt>けいようし</rt><rp>)</rp></ruby>の<ruby>役目<rp>(</rp><rt>やくめ</rt><rp>)</rp></ruby>をするものがある。",
+            "enMn": "Англи хэлний зарим дайвар үг тэмдэг нэрийн үүргийг гүйцэтгэдэг."
+        }
     },
     {
         "jp": "複写する",
@@ -36090,12 +37399,13 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "ふさわしくない",
-        "reading": "ふさわしくない",
+        "jp": "そぐわない",
+        "reading": "そぐわない",
         "mn": "тохиромжгүй",
         "sources": [
             "kangowago"
         ],
+        "glosses": "unsuitable; not matching; out of character",
         "kangowago": {
             "text": "不適切な",
             "role": "kango"
@@ -36139,12 +37449,8 @@ const MNJP_ENTRIES = [
         "reading": "ふせいかくな",
         "mn": "нарийн бус, буруу",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "間違った",
-            "role": "wago"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "不誠実な",
@@ -36233,7 +37539,13 @@ const MNJP_ENTRIES = [
         "mn": "хэлтсийн дарга",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "部長は今、会議中です。",
+            "en": "The department head is in a meeting now.",
+            "furigana": "<ruby>部長<rp>(</rp><rt>ぶちょう</rt><rp>)</rp></ruby>は<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>、<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby><ruby>中<rp>(</rp><rt>ちゅう</rt><rp>)</rp></ruby>です。",
+            "enMn": "Хэлтсийн дарга одоо хуралтай байна."
+        }
     },
     {
         "jp": "普通",
@@ -36322,7 +37634,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "ふさわしくない",
+            "text": "そぐわない",
             "role": "wago"
         }
     },
@@ -36338,7 +37650,7 @@ const MNJP_ENTRIES = [
     {
         "jp": "太い",
         "reading": "ふとい",
-        "mn": "зузаан",
+        "mn": "бүдүүн",
         "sources": [
             "bridge"
         ],
@@ -36465,12 +37777,8 @@ const MNJP_ENTRIES = [
         "reading": "ふりまわす",
         "mn": "савлуулах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "振動する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "降る",
@@ -36485,12 +37793,8 @@ const MNJP_ENTRIES = [
         "reading": "ふる",
         "mn": "даллах, савлах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "振動する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "古い",
@@ -36568,7 +37872,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "割れる",
+            "text": "分ける",
             "role": "wago"
         }
     },
@@ -36942,7 +38246,13 @@ const MNJP_ENTRIES = [
         "mn": "гадаад худалдаа",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "日本は貿易に頼っている。",
+            "en": "Japan depends on foreign trade.",
+            "furigana": "<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>は<ruby>貿易<rp>(</rp><rt>ぼうえき</rt><rp>)</rp></ruby>に<ruby>頼<rp>(</rp><rt>たよ</rt><rp>)</rp></ruby>っている。",
+            "enMn": "Япон гадаад худалдаанаас хамааралтай."
+        }
     },
     {
         "jp": "崩壊する",
@@ -36985,12 +38295,8 @@ const MNJP_ENTRIES = [
         "reading": "ぼうけんする",
         "mn": "адал явдалд орох",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "冒す",
-            "role": "wago"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "報告",
@@ -37110,7 +38416,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "child; son"
+        "glosses": "child; son",
+        "example": {
+            "jp": "坊や、おかあさんはどこだい？",
+            "en": "Where is your mother, boy?",
+            "furigana": "<ruby>坊<rp>(</rp><rt>ぼう</rt><rp>)</rp></ruby>や、おかあさんはどこだい？",
+            "enMn": "Хүү минь, ээж чинь хаана байна?"
+        }
     },
     {
         "jp": "抱擁する",
@@ -37142,6 +38454,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "放置する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "犬にボールを放る。",
+            "en": "I throw the ball to the dog.",
+            "furigana": "<ruby>犬<rp>(</rp><rt>いぬ</rt><rp>)</rp></ruby>にボールを<ruby>放<rp>(</rp><rt>ほう</rt><rp>)</rp></ruby>る。",
+            "enMn": "Нохой руу бөмбөг шиднэ."
         }
     },
     {
@@ -37434,6 +38752,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "発掘する",
             "role": "kango"
+        },
+        "example": {
+            "jp": "彼は庭に穴を掘った。",
+            "en": "He dug a hole in the garden.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>庭<rp>(</rp><rt>にわ</rt><rp>)</rp></ruby>に<ruby>穴<rp>(</rp><rt>あな</rt><rp>)</rp></ruby>を<ruby>掘<rp>(</rp><rt>ほ</rt><rp>)</rp></ruby>った。",
+            "enMn": "Тэр цэцэрлэгт нүх малтав."
         }
     },
     {
@@ -37648,12 +38972,8 @@ const MNJP_ENTRIES = [
         "reading": "まげる",
         "mn": "нугалах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "湾曲する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "まこと",
@@ -37693,12 +39013,8 @@ const MNJP_ENTRIES = [
         "reading": "まじえる",
         "mn": "холих, солилцох",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "交流する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "真面目",
@@ -37706,7 +39022,13 @@ const MNJP_ENTRIES = [
         "mn": "хичээнгүй, ноцтой",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "ここの学生は大半が真面目である。",
+            "en": "The students are for the most part diligent.",
+            "furigana": "ここの<ruby>学生<rp>(</rp><rt>がくせい</rt><rp>)</rp></ruby>は<ruby>大半<rp>(</rp><rt>たいはん</rt><rp>)</rp></ruby>が<ruby>真面目<rp>(</rp><rt>まじめ</rt><rp>)</rp></ruby>である。",
+            "enMn": "Энд байгаа оюутнуудын ихэнх нь хичээнгүй."
+        }
     },
     {
         "jp": "まじめな",
@@ -37819,18 +39141,6 @@ const MNJP_ENTRIES = [
             "en": "I'm sure he mistook me for my sister.",
             "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>を<ruby>姉<rp>(</rp><rt>あね</rt><rp>)</rp></ruby>と<ruby>間違<rp>(</rp><rt>まちが</rt><rp>)</rp></ruby>えたに<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>いない。",
             "enMn": "Тэр намайг эгчтэй минь андуурсан нь лавтай."
-        }
-    },
-    {
-        "jp": "間違った",
-        "reading": "まちがった",
-        "mn": "буруу",
-        "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "不正確な",
-            "role": "kango"
         }
     },
     {
@@ -37999,14 +39309,9 @@ const MNJP_ENTRIES = [
         "reading": "まわす",
         "mn": "эргүүлэх",
         "sources": [
-            "bridge",
-            "kangowago"
+            "bridge"
         ],
-        "glosses": "to twist",
-        "kangowago": {
-            "text": "回転する",
-            "role": "kango"
-        }
+        "glosses": "to twist"
     },
     {
         "jp": "周り",
@@ -38052,7 +39357,13 @@ const MNJP_ENTRIES = [
         "mn": "манга, зурагт үлгэр",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "僕の趣味は漫画を読む事です。",
+            "en": "My hobby is reading comics.",
+            "furigana": "<ruby>僕<rp>(</rp><rt>ぼく</rt><rp>)</rp></ruby>の<ruby>趣味<rp>(</rp><rt>しゅみ</rt><rp>)</rp></ruby>は<ruby>漫画<rp>(</rp><rt>まんが</rt><rp>)</rp></ruby>を<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>む<ruby>事<rp>(</rp><rt>こと</rt><rp>)</rp></ruby>です。",
+            "enMn": "Миний сонирхол манга унших."
+        }
     },
     {
         "jp": "満席",
@@ -38244,7 +39555,13 @@ const MNJP_ENTRIES = [
         "mn": "мисо",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "味噌、納豆などの発酵食品は健康にいい。",
+            "en": "Fermented foods like miso and natto are good for your health.",
+            "furigana": "<ruby>味噌<rp>(</rp><rt>みそ</rt><rp>)</rp></ruby>、<ruby>納豆<rp>(</rp><rt>なっとう</rt><rp>)</rp></ruby>などの<ruby>発酵<rp>(</rp><rt>はっこう</rt><rp>)</rp></ruby><ruby>食品<rp>(</rp><rt>しょくひん</rt><rp>)</rp></ruby>は<ruby>健康<rp>(</rp><rt>けんこう</rt><rp>)</rp></ruby>にいい。",
+            "enMn": "Мисо, натто зэрэг исгэсэн хүнс эрүүл мэндэд тустай."
+        }
     },
     {
         "jp": "味噌汁",
@@ -38354,7 +39671,13 @@ const MNJP_ENTRIES = [
         "mn": "бүгд",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "その生徒たちは皆手をたたいた。",
+            "en": "All the students clapped their hands.",
+            "furigana": "その<ruby>生徒<rp>(</rp><rt>せいと</rt><rp>)</rp></ruby>たちは<ruby>皆<rp>(</rp><rt>みな</rt><rp>)</rp></ruby><ruby>手<rp>(</rp><rt>て</rt><rp>)</rp></ruby>をたたいた。",
+            "enMn": "Тэр сурагчид бүгд алга ташив."
+        }
     },
     {
         "jp": "皆さん",
@@ -38370,7 +39693,13 @@ const MNJP_ENTRIES = [
         "mn": "боомт",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "その船はいま港にある。",
+            "en": "The ship is now in the harbor.",
+            "furigana": "その<ruby>船<rp>(</rp><rt>ふね</rt><rp>)</rp></ruby>はいま<ruby>港<rp>(</rp><rt>みなと</rt><rp>)</rp></ruby>にある。",
+            "enMn": "Тэр усан онгоц одоо боомтод байна."
+        }
     },
     {
         "jp": "南",
@@ -38718,7 +40047,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "はっきりした",
+            "text": "明らかな",
             "role": "wago"
         }
     },
@@ -38839,6 +40168,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "広さ",
             "role": "wago"
+        },
+        "example": {
+            "jp": "この都市の面積はどれくらいか。",
+            "en": "What is the area of this city?",
+            "furigana": "この<ruby>都市<rp>(</rp><rt>とし</rt><rp>)</rp></ruby>の<ruby>面積<rp>(</rp><rt>めんせき</rt><rp>)</rp></ruby>はどれくらいか。",
+            "enMn": "Энэ хотын талбай хэр вэ?"
         }
     },
     {
@@ -38954,7 +40289,13 @@ const MNJP_ENTRIES = [
         "mn": "хэлэх (даруу хэлбэр)",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "私は決してうそは申しません。",
+            "en": "I never say what is not true.",
+            "furigana": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby>は<ruby>決<rp>(</rp><rt>けっ</rt><rp>)</rp></ruby>してうそは<ruby>申<rp>(</rp><rt>もう</rt><rp>)</rp></ruby>しません。",
+            "enMn": "Би хэзээ ч худлаа хэлдэггүй."
+        }
     },
     {
         "jp": "もうすぐ",
@@ -39559,15 +40900,6 @@ const MNJP_ENTRIES = [
         }
     },
     {
-        "jp": "犯る",
-        "reading": "やる",
-        "mn": "хүчиндэх",
-        "sources": [
-            "bridge"
-        ],
-        "glosses": "to rape"
-    },
-    {
         "jp": "柔らかい",
         "reading": "やわらかい",
         "mn": "зөөлөн",
@@ -39796,12 +41128,8 @@ const MNJP_ENTRIES = [
         "reading": "ゆずる",
         "mn": "тавьж өгөх, шилжүүлэх",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "妥協する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "豊か",
@@ -39882,7 +41210,8 @@ const MNJP_ENTRIES = [
         "reading": "ゆれる",
         "mn": "савлах, найгах",
         "sources": [
-            "gamewords"
+            "gamewords",
+            "kangowago"
         ],
         "glosses": "чичрэх, чичрэх",
         "example": {
@@ -39890,6 +41219,10 @@ const MNJP_ENTRIES = [
             "en": "The bus jolted over the rough road.",
             "furigana": "<ruby>道<rp>(</rp><rt>みち</rt><rp>)</rp></ruby>が<ruby>悪<rp>(</rp><rt>わる</rt><rp>)</rp></ruby>くてバスがガタガタ<ruby>揺<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>れた。",
             "enMn": "Автобус муу замаар доргилон явав."
+        },
+        "kangowago": {
+            "text": "振動する",
+            "role": "kango"
         }
     },
     {
@@ -40036,7 +41369,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "暇な時間",
+            "text": "暇",
             "role": "wago"
         }
     },
@@ -40239,7 +41572,13 @@ const MNJP_ENTRIES = [
         "mn": "захиалга",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "「ホテルの予約はしてありますか」「すみませんが、まだなんです」",
+            "en": "\"Have you reserved a hotel room?\" \"Sorry, not yet.\"",
+            "furigana": "「ホテルの<ruby>予約<rp>(</rp><rt>よやく</rt><rp>)</rp></ruby>はしてありますか」「すみませんが、まだなんです」",
+            "enMn": "«Зочид буудлын захиалга хийсэн үү?» «Уучлаарай, хараахан хийгээгүй.»"
+        }
     },
     {
         "jp": "寄りかかる",
@@ -40302,7 +41641,13 @@ const MNJP_ENTRIES = [
         "mn": "баярлах",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "彼らは良い知らせを聞いて喜んだ。",
+            "en": "They were delighted at the good news.",
+            "furigana": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>らは<ruby>良<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>い<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>らせを<ruby>聞<rp>(</rp><rt>き</rt><rp>)</rp></ruby>いて<ruby>喜<rp>(</rp><rt>よろこ</rt><rp>)</rp></ruby>んだ。",
+            "enMn": "Тэд сайн мэдээ сонсоод баярлав."
+        }
     },
     {
         "jp": "よろしい",
@@ -40464,6 +41809,12 @@ const MNJP_ENTRIES = [
         "kangowago": {
             "text": "わけ",
             "role": "wago"
+        },
+        "example": {
+            "jp": "健康上の理由で仕事を辞めます。",
+            "en": "I'll quit my job for the sake of my health.",
+            "furigana": "<ruby>健康<rp>(</rp><rt>けんこう</rt><rp>)</rp></ruby><ruby>上<rp>(</rp><rt>じょう</rt><rp>)</rp></ruby>の<ruby>理由<rp>(</rp><rt>りゆう</rt><rp>)</rp></ruby>で<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>を<ruby>辞<rp>(</rp><rt>や</rt><rp>)</rp></ruby>めます。",
+            "enMn": "Би эрүүл мэндийн шалтгаанаар ажлаасаа гарна."
         }
     },
     {
@@ -40591,7 +41942,13 @@ const MNJP_ENTRIES = [
         "mn": "япон маягийн зочид буудал",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "この旅館は客の扱いがよい。",
+            "en": "This inn gives good service.",
+            "furigana": "この<ruby>旅館<rp>(</rp><rt>りょかん</rt><rp>)</rp></ruby>は<ruby>客<rp>(</rp><rt>きゃく</rt><rp>)</rp></ruby>の<ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いがよい。",
+            "enMn": "Энэ япон маягийн зочид буудал үйлчилгээ сайтай."
+        }
     },
     {
         "jp": "旅行",
@@ -40620,7 +41977,7 @@ const MNJP_ENTRIES = [
         ],
         "glosses": "neighbour; neighbouring",
         "kangowago": {
-            "text": "隣の人",
+            "text": "お隣さん",
             "role": "wago"
         }
     },
@@ -40725,7 +42082,13 @@ const MNJP_ENTRIES = [
         "mn": "агааржуулалт, хөргөлт",
         "sources": [
             "core"
-        ]
+        ],
+        "example": {
+            "jp": "その部屋は冷房がついていますか。",
+            "en": "Does the room have air conditioning?",
+            "furigana": "その<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>は<ruby>冷房<rp>(</rp><rt>れいぼう</rt><rp>)</rp></ruby>がついていますか。",
+            "enMn": "Тэр өрөө агааржуулалттай юу?"
+        }
     },
     {
         "jp": "礼を言う",
@@ -40820,7 +42183,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "連ねる",
+            "text": "つながる",
             "role": "wago"
         }
     },
@@ -41054,7 +42417,13 @@ const MNJP_ENTRIES = [
         "sources": [
             "bridge"
         ],
-        "glosses": "planet; day of the week; planetary"
+        "glosses": "planet; day of the week; planetary",
+        "example": {
+            "jp": "他の惑星には生命が存在するのですか。",
+            "en": "Is there life on other planets?",
+            "furigana": "<ruby>他<rp>(</rp><rt>ほか</rt><rp>)</rp></ruby>の<ruby>惑星<rp>(</rp><rt>わくせい</rt><rp>)</rp></ruby>には<ruby>生命<rp>(</rp><rt>せいめい</rt><rp>)</rp></ruby>が<ruby>存在<rp>(</rp><rt>そんざい</rt><rp>)</rp></ruby>するのですか。",
+            "enMn": "Бусад гараг дээр амьдрал байдаг уу?"
+        }
     },
     {
         "jp": "わけ",
@@ -41249,12 +42618,8 @@ const MNJP_ENTRIES = [
         "reading": "われる",
         "mn": "хагарах; хуваагдах",
         "sources": [
-            "kangowago"
-        ],
-        "kangowago": {
-            "text": "分割する",
-            "role": "kango"
-        }
+            "jmdict"
+        ]
     },
     {
         "jp": "湾曲する",
@@ -41264,7 +42629,7 @@ const MNJP_ENTRIES = [
             "kangowago"
         ],
         "kangowago": {
-            "text": "曲げる",
+            "text": "曲がる",
             "role": "wago"
         }
     },
@@ -41303,6 +42668,88 @@ const MNJP_ENTRIES = [
             "en": "Our policy is to satisfy our customers.",
             "furigana": "<ruby>当店<rp>(</rp><rt>とうてん</rt><rp>)</rp></ruby>の<ruby>方針<rp>(</rp><rt>ほうしん</rt><rp>)</rp></ruby>はお<ruby>客様<rp>(</rp><rt>きゃくさま</rt><rp>)</rp></ruby>に<ruby>御<rp>(</rp><rt>ご</rt><rp>)</rp></ruby><ruby>満足<rp>(</rp><rt>まんぞく</rt><rp>)</rp></ruby>いただくことです。",
             "enMn": "Манай дэлгүүрийн бодлого бол үйлчлүүлэгчээ сэтгэл ханамжтай байлгах явдал."
+        }
+    },
+    {
+        "jp": "犯人",
+        "reading": "はんにん",
+        "mn": "гэмт хэрэгтэн",
+        "sources": [
+            "everyday"
+        ],
+        "glosses": "offender; criminal; culprit",
+        "example": {
+            "jp": "その犯人はまだつかまっていない。",
+            "en": "The criminal is still at large.",
+            "furigana": "その<ruby>犯人<rp>(</rp><rt>はんにん</rt><rp>)</rp></ruby>はまだつかまっていない。",
+            "enMn": "Тэр гэмт хэрэгтэн одоо хүртэл баригдаагүй байна."
+        }
+    },
+    {
+        "jp": "犯罪",
+        "reading": "はんざい",
+        "mn": "гэмт хэрэг",
+        "sources": [
+            "everyday"
+        ],
+        "glosses": "crime; offence",
+        "example": {
+            "jp": "戦争は人類に対する犯罪だ。",
+            "en": "War is a crime against humanity.",
+            "furigana": "<ruby>戦争<rp>(</rp><rt>せんそう</rt><rp>)</rp></ruby>は<ruby>人類<rp>(</rp><rt>じんるい</rt><rp>)</rp></ruby>に<ruby>対<rp>(</rp><rt>たい</rt><rp>)</rp></ruby>する<ruby>犯罪<rp>(</rp><rt>はんざい</rt><rp>)</rp></ruby>だ。",
+            "enMn": "Дайн хүн төрөлхтний эсрэг гэмт хэрэг юм."
+        }
+    },
+    {
+        "jp": "傾く",
+        "reading": "かたむく",
+        "mn": "хазайх",
+        "sources": [
+            "kangowago"
+        ],
+        "glosses": "to incline toward; to slant; to lurch",
+        "kangowago": {
+            "text": "傾斜する",
+            "role": "kango"
+        }
+    },
+    {
+        "jp": "苦しむ",
+        "reading": "くるしむ",
+        "mn": "зовох",
+        "sources": [
+            "kangowago"
+        ],
+        "glosses": "to suffer; to groan; to be worried",
+        "kangowago": {
+            "text": "苦渋する",
+            "role": "kango"
+        }
+    },
+    {
+        "jp": "つながる",
+        "reading": "つながる",
+        "mn": "холбогдох",
+        "sources": [
+            "kangowago"
+        ],
+        "glosses": "to be connected (to); to be joined together; to be linked",
+        "kangowago": {
+            "text": "連係する",
+            "role": "kango"
+        }
+    },
+    {
+        "jp": "付き添う",
+        "reading": "つきそう",
+        "mn": "дагалдах",
+        "sources": [
+            "kangowago"
+        ],
+        "glosses": "to attend on; to wait on; to accompany",
+        "kangowago": {
+            "text": "添乗する",
+            "role": "kango"
         }
     }
 ];

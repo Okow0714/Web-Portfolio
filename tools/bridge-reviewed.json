@@ -269,7 +269,8 @@
       "jp": "二連",
       "reading": "にれん",
       "was": "давхар",
-      "kept": true
+      "corrected": "хос",
+      "recheck": "2026-12-23, at the owner's word: checked against JMdict (was kept)"
     },
     {
       "jp": "保護者",
@@ -317,7 +318,8 @@
       "jp": "太い",
       "reading": "ふとい",
       "was": "зузаан",
-      "kept": true
+      "corrected": "бүдүүн",
+      "recheck": "2026-12-23, at the owner's word: checked against JMdict (was kept)"
     },
     {
       "jp": "太陽",
@@ -365,7 +367,8 @@
       "jp": "日記",
       "reading": "にっき",
       "was": "журнал",
-      "kept": true
+      "corrected": "өдрийн тэмдэглэл",
+      "recheck": "2026-12-23, at the owner's word: checked against JMdict (was kept)"
     },
     {
       "jp": "月間",
@@ -383,7 +386,8 @@
       "jp": "祝う",
       "reading": "いわう",
       "was": "баярлах",
-      "kept": true
+      "corrected": "баяр тэмдэглэх",
+      "recheck": "2026-12-23, at the owner's word: checked against JMdict (was kept)"
     },
     {
       "jp": "称する",
@@ -437,7 +441,8 @@
       "jp": "麝香腺",
       "reading": "じゃこうせん",
       "was": "заарь",
-      "corrected": "заар"
+      "corrected": "заарын булчирхай",
+      "recheck": "2026-12-23, at the owner's word: checked against JMdict (was corrected to «заар»)"
     }
   ]
 }
