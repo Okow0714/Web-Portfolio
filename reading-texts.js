@@ -117,7 +117,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "週末",
                                 "reading": "しゅうまつ",
-                                "en": null
+                                "en": "weekend",
+                                "enMn": "амралтын өдөр"
                             },
                             {
                                 "surface": "は",
@@ -255,8 +256,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "楽しみ",
                                 "reading": "たのしみ",
-                                "en": "pleasure",
-                                "enMn": "таашаал"
+                                "en": "pleasure (楽しみにする: to look forward to)",
+                                "enMn": "таашаал (тэсэн ядан хүлээх)"
                             },
                             {
                                 "surface": "に",
@@ -568,8 +569,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "今度",
                                 "reading": "こんど",
-                                "en": "now",
-                                "enMn": "энэ удаа"
+                                "en": "next time",
+                                "enMn": "дараагийн удаа"
                             },
                             {
                                 "surface": "も",
@@ -689,8 +690,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "元気",
                                 "reading": "げんき",
-                                "en": "health(y)",
-                                "enMn": "эрүүл (энх)"
+                                "en": "lively; energetic",
+                                "enMn": "эрч хүчтэй"
                             },
                             {
                                 "surface": "で",
@@ -1087,8 +1088,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "外",
                                 "reading": "そと",
-                                "en": "other",
-                                "enMn": "бусад"
+                                "en": "outside",
+                                "enMn": "гадаа"
                             },
                             {
                                 "surface": "に",
@@ -1098,14 +1099,13 @@ const READING_TRACKS = [
                             {
                                 "surface": "出る",
                                 "reading": "でる",
-                                "en": "to appear",
-                                "enMn": "гарч ирэх"
+                                "en": "to go out",
+                                "enMn": "гарах"
                             },
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "が",
@@ -1115,8 +1115,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "大変",
                                 "reading": "たいへん",
-                                "en": "very",
-                                "enMn": "маш"
+                                "en": "hard; tough",
+                                "enMn": "хэцүү"
                             },
                             {
                                 "surface": "です",
@@ -1143,7 +1143,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "雪景色",
                                 "reading": "ゆきげしき",
-                                "en": null
+                                "en": "snowy scenery",
+                                "enMn": "цастай байгалийн үзэмж"
                             },
                             {
                                 "surface": "は",
@@ -1192,7 +1193,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "雪だるま",
                                 "reading": "ゆきだるま",
-                                "en": null
+                                "en": "snowman",
+                                "enMn": "цасан хүн"
                             },
                             {
                                 "surface": "を",
@@ -1381,7 +1383,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "降って",
                                 "reading": "ふって",
-                                "en": "to precipitate",
+                                "en": "to fall (rain, snow)",
                                 "enMn": "хур тунадас орох"
                             },
                             {
@@ -1458,8 +1460,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "は",
@@ -1469,8 +1470,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "大変",
                                 "reading": "たいへん",
-                                "en": "very",
-                                "enMn": "маш"
+                                "en": "hard; tough",
+                                "enMn": "хэцүү"
                             },
                             {
                                 "surface": "でした",
@@ -1536,7 +1537,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "雪だるま",
                                 "reading": "ゆきだるま",
-                                "en": null
+                                "en": "snowman",
+                                "enMn": "цасан хүн"
                             },
                             {
                                 "surface": "を",
@@ -1602,7 +1604,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "降る",
                                 "reading": "ふる",
-                                "en": "to precipitate",
+                                "en": "to fall (rain, snow)",
                                 "enMn": "хур тунадас орох"
                             },
                             {
@@ -1911,7 +1913,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "すぐ",
                                 "reading": "すぐ",
-                                "en": null
+                                "en": "right away",
+                                "enMn": "шууд"
                             },
                             {
                                 "surface": "に",
@@ -1949,7 +1952,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "寝顔",
                                 "reading": "ねがお",
-                                "en": null
+                                "en": "sleeping face",
+                                "enMn": "унтаж буй царай"
                             },
                             {
                                 "surface": "でした",
@@ -2121,7 +2125,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "遅れ",
                                 "reading": "おくれ",
-                                "en": "to (be) become late",
+                                "en": "to be late",
                                 "enMn": "хоцрох"
                             },
                             {
@@ -2663,7 +2667,7 @@ const READING_TRACKS = [
                                 "surface": "あなた",
                                 "reading": "あなた",
                                 "en": "you",
-                                "enMn": "чи"
+                                "enMn": "та"
                             },
                             {
                                 "surface": "の",
@@ -2690,12 +2694,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "よろしく",
                                 "reading": "よろしく",
-                                "en": null
+                                "en": "please treat me well (よろしくお願いします)",
+                                "enMn": "(танилцсандаа баяртай байна)"
                             },
                             {
                                 "surface": "お願い",
                                 "reading": "おねがい",
-                                "en": null
+                                "en": "request; please",
+                                "enMn": "гуйлт"
                             },
                             {
                                 "surface": "し",
@@ -2728,7 +2734,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "日本語",
                                 "reading": "にほんご",
-                                "en": null
+                                "en": "Japanese (language)",
+                                "enMn": "япон хэл"
                             },
                             {
                                 "surface": "を",
@@ -2978,8 +2985,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "最初",
                                 "reading": "さいしょ",
-                                "en": "beginning",
-                                "enMn": "эхлэл"
+                                "en": "at first",
+                                "enMn": "эхэндээ"
                             },
                             {
                                 "surface": "は",
@@ -3000,7 +3007,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "卵焼き",
                                 "reading": "たまごやき",
-                                "en": null
+                                "en": "rolled omelette",
+                                "enMn": "өндөгний хуурга"
                             },
                             {
                                 "surface": "しか",
@@ -3010,7 +3018,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "作れ",
                                 "reading": "つくれ",
-                                "en": null
+                                "en": "can make",
+                                "enMn": "хийж чадах"
                             },
                             {
                                 "surface": "ません",
@@ -3076,7 +3085,7 @@ const READING_TRACKS = [
                                 "surface": "今",
                                 "reading": "いま",
                                 "en": "now",
-                                "enMn": "энэ удаа"
+                                "enMn": "одоо"
                             },
                             {
                                 "surface": "で",
@@ -3108,8 +3117,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "料理",
                                 "reading": "りょうり",
-                                "en": "cooking",
-                                "enMn": "хоол хийх"
+                                "en": "dish; food",
+                                "enMn": "хоол"
                             },
                             {
                                 "surface": "を",
@@ -3164,8 +3173,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "得意",
                                 "reading": "とくい",
-                                "en": "pride",
-                                "enMn": "бахархал"
+                                "en": "one's strong point; good at",
+                                "enMn": "сайн чаддаг"
                             },
                             {
                                 "surface": "です",
@@ -3187,7 +3196,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "和食",
                                 "reading": "わしょく",
-                                "en": null
+                                "en": "Japanese food",
+                                "enMn": "япон хоол"
                             },
                             {
                                 "surface": "が",
@@ -3236,8 +3246,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "呼ん",
                                 "reading": "よん",
-                                "en": "to call (one's name)",
-                                "enMn": "дуудах"
+                                "en": "to invite",
+                                "enMn": "урих"
                             },
                             {
                                 "surface": "で",
@@ -3253,7 +3263,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "手作り",
                                 "reading": "てづくり",
-                                "en": null
+                                "en": "homemade",
+                                "enMn": "гараар хийсэн"
                             },
                             {
                                 "surface": "の",
@@ -3263,8 +3274,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "料理",
                                 "reading": "りょうり",
-                                "en": "cooking",
-                                "enMn": "хоол хийх"
+                                "en": "dish; food",
+                                "enMn": "хоол"
                             },
                             {
                                 "surface": "を",
@@ -3274,14 +3285,13 @@ const READING_TRACKS = [
                             {
                                 "surface": "出す",
                                 "reading": "だす",
-                                "en": "to take (something) out",
-                                "enMn": "гаргах"
+                                "en": "to serve (food)",
+                                "enMn": "(хоол) гаргах"
                             },
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "が",
@@ -3336,14 +3346,13 @@ const READING_TRACKS = [
                             {
                                 "surface": "持つ",
                                 "reading": "もつ",
-                                "en": "to hold",
-                                "enMn": "барих"
+                                "en": "to own; to have",
+                                "enMn": "эзэмших"
                             },
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "が",
@@ -3476,7 +3485,7 @@ const READING_TRACKS = [
                                 "surface": "コート",
                                 "reading": "こーと",
                                 "en": "coat",
-                                "enMn": "куртка"
+                                "enMn": "пальто"
                             },
                             {
                                 "surface": "を",
@@ -3700,7 +3709,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "週末",
                                 "reading": "しゅうまつ",
-                                "en": null
+                                "en": "weekend",
+                                "enMn": "амралтын өдөр"
                             },
                             {
                                 "surface": "に",
@@ -3794,8 +3804,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "見つけ",
                                 "reading": "みつけ",
-                                "en": "to discover",
-                                "enMn": "олж илрүүлэх"
+                                "en": "to find",
+                                "enMn": "олох"
                             },
                             {
                                 "surface": "ました",
@@ -3833,8 +3843,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "高",
                                 "reading": "たか",
-                                "en": "tall",
-                                "enMn": "өндөр"
+                                "en": "expensive",
+                                "enMn": "үнэтэй"
                             },
                             {
                                 "surface": "すぎる",
@@ -3885,8 +3895,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "代わり",
                                 "reading": "かわり",
-                                "en": "substitute",
-                                "enMn": "орлогч"
+                                "en": "instead (代わりに)",
+                                "enMn": "оронд нь"
                             },
                             {
                                 "surface": "に",
@@ -3953,8 +3963,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "残念",
                                 "reading": "ざんねん",
-                                "en": "regret",
-                                "enMn": "харамсал"
+                                "en": "a pity; disappointing",
+                                "enMn": "харамсалтай"
                             },
                             {
                                 "surface": "でした",
@@ -4195,7 +4205,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "帰れ",
                                 "reading": "かえれ",
-                                "en": null
+                                "en": "can go home",
+                                "enMn": "харьж чадах"
                             },
                             {
                                 "surface": "ます",
@@ -4317,8 +4328,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "彼女",
                                 "reading": "かのじょ",
-                                "en": "girlfriend",
-                                "enMn": "найз охин"
+                                "en": "she",
+                                "enMn": "тэр (эмэгтэй)"
                             },
                             {
                                 "surface": "は",
@@ -4397,8 +4408,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "生徒",
                                 "reading": "せいと",
-                                "en": "student",
-                                "enMn": "оюутан"
+                                "en": "pupil; student",
+                                "enMn": "сурагч"
                             },
                             {
                                 "surface": "たち",
@@ -4529,8 +4540,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "大変",
                                 "reading": "たいへん",
-                                "en": "very",
-                                "enMn": "маш"
+                                "en": "hard; tough",
+                                "enMn": "хэцүү"
                             },
                             {
                                 "surface": "そう",
@@ -4618,8 +4629,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "な",
@@ -4878,7 +4889,7 @@ const READING_TRACKS = [
                                 "surface": "今",
                                 "reading": "いま",
                                 "en": "now",
-                                "enMn": "энэ удаа"
+                                "enMn": "одоо"
                             },
                             {
                                 "surface": "でも",
@@ -4922,7 +4933,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "わくわく",
                                 "reading": "わくわく",
-                                "en": null
+                                "en": "excited",
+                                "enMn": "догдлох"
                             },
                             {
                                 "surface": "し",
@@ -5007,7 +5019,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "週末",
                                 "reading": "しゅうまつ",
-                                "en": null
+                                "en": "weekend",
+                                "enMn": "амралтын өдөр"
                             },
                             {
                                 "surface": "に",
@@ -5017,7 +5030,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "本屋",
                                 "reading": "ほんや",
-                                "en": null
+                                "en": "bookshop",
+                                "enMn": "номын дэлгүүр"
                             },
                             {
                                 "surface": "へ",
@@ -5173,8 +5187,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "さん",
                                 "reading": "さん",
-                                "en": "acid",
-                                "enMn": "хүчил"
+                                "en": "Mr./Ms. (polite suffix)",
+                                "enMn": "(хүндэтгэлийн дагавар)"
                             },
                             {
                                 "surface": "に",
@@ -5184,8 +5198,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "聞い",
                                 "reading": "きい",
-                                "en": "to hear",
-                                "enMn": "сонсох"
+                                "en": "to ask",
+                                "enMn": "асуух"
                             },
                             {
                                 "surface": "て",
@@ -5218,8 +5232,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "見つけ",
                                 "reading": "みつけ",
-                                "en": "to discover",
-                                "enMn": "олж илрүүлэх"
+                                "en": "to find",
+                                "enMn": "олох"
                             },
                             {
                                 "surface": "ました",
@@ -5258,7 +5272,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "すぐ",
                                 "reading": "すぐ",
-                                "en": null
+                                "en": "right away",
+                                "enMn": "шууд"
                             },
                             {
                                 "surface": "に",
@@ -5303,8 +5318,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "話",
                                 "reading": "はなし",
-                                "en": "talk (chat)",
-                                "enMn": "яриа"
+                                "en": "story",
+                                "enMn": "түүх"
                             },
                             {
                                 "surface": "でした",
@@ -5421,8 +5436,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "取り",
                                 "reading": "とり",
-                                "en": "to grow older",
-                                "enMn": "нас ахих"
+                                "en": "to take (年を取る: to grow older)",
+                                "enMn": "авах (нас ахих)"
                             },
                             {
                                 "surface": "まし",
@@ -5444,7 +5459,7 @@ const READING_TRACKS = [
                                 "surface": "今",
                                 "reading": "いま",
                                 "en": "now",
-                                "enMn": "энэ удаа"
+                                "enMn": "одоо"
                             },
                             {
                                 "surface": "は",
@@ -5465,8 +5480,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "辞め",
                                 "reading": "やめ",
-                                "en": "to retire",
-                                "enMn": "тэтгэвэрт гарах"
+                                "en": "to quit (a job)",
+                                "enMn": "(ажлаасаа) гарах"
                             },
                             {
                                 "surface": "て",
@@ -5493,13 +5508,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "ゆっくり",
                                 "reading": "ゆっくり",
-                                "en": null
+                                "en": "unhurriedly; at ease",
+                                "enMn": "тайван"
                             },
                             {
                                 "surface": "過ごし",
                                 "reading": "すごし",
-                                "en": "to pass",
-                                "enMn": "өнгөрөх"
+                                "en": "to spend (time)",
+                                "enMn": "өнгөрөөх"
                             },
                             {
                                 "surface": "て",
@@ -5570,8 +5586,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "やって",
                                 "reading": "やって",
-                                "en": "to do",
-                                "enMn": "хийх"
+                                "en": "to give (water to plants)",
+                                "enMn": "(ус) өгөх"
                             },
                             {
                                 "surface": "い",
@@ -5721,8 +5737,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "時計",
                                 "reading": "とけい",
-                                "en": "a watch",
-                                "enMn": "бугуйн цаг"
+                                "en": "clock",
+                                "enMn": "цаг"
                             },
                             {
                                 "surface": "が",
@@ -6015,8 +6031,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "許し",
                                 "reading": "ゆるし",
-                                "en": "to permit",
-                                "enMn": "зөвшөөрөх"
+                                "en": "to forgive",
+                                "enMn": "уучлах"
                             },
                             {
                                 "surface": "て",
@@ -6411,7 +6427,7 @@ const READING_TRACKS = [
                                 "surface": "きっと",
                                 "reading": "きっと",
                                 "en": "surely",
-                                "enMn": "заавал"
+                                "enMn": "лавтай"
                             },
                             {
                                 "surface": "いい",
@@ -6518,8 +6534,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "時代",
                                 "reading": "じだい",
-                                "en": "age",
-                                "enMn": "эрин үе"
+                                "en": "days; period (大学時代: university days)",
+                                "enMn": "үе"
                             },
                             {
                                 "surface": "の",
@@ -6759,8 +6775,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "たび",
                                 "reading": "たび",
-                                "en": "travel",
-                                "enMn": "аялал"
+                                "en": "each time (〜たびに)",
+                                "enMn": "болгонд"
                             },
                             {
                                 "surface": "に",
@@ -6923,7 +6939,7 @@ const READING_TRACKS = [
                                 "surface": "同僚",
                                 "reading": "どうりょう",
                                 "en": "colleague",
-                                "enMn": "хамт олон"
+                                "enMn": "хамт ажиллагч"
                             },
                             {
                                 "surface": "が",
@@ -6967,7 +6983,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -7018,8 +7034,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "丁寧",
                                 "reading": "ていねい",
-                                "en": "polite",
-                                "enMn": "эелдэг"
+                                "en": "careful; thorough",
+                                "enMn": "нямбай"
                             },
                             {
                                 "surface": "です",
@@ -7057,8 +7073,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ある",
                                 "reading": "ある",
-                                "en": "a certain...",
-                                "enMn": "тодорхой нэг..."
+                                "en": "to be; to exist (things)",
+                                "enMn": "байх"
                             },
                             {
                                 "surface": "と",
@@ -7074,7 +7090,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "すぐ",
                                 "reading": "すぐ",
-                                "en": null
+                                "en": "right away",
+                                "enMn": "шууд"
                             },
                             {
                                 "surface": "に",
@@ -7253,8 +7270,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "出し",
                                 "reading": "だし",
-                                "en": "to take (something) out",
-                                "enMn": "гаргах"
+                                "en": "to send (a letter)",
+                                "enMn": "илгээх"
                             },
                             {
                                 "surface": "に",
@@ -7327,8 +7344,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "さん",
                                 "reading": "さん",
-                                "en": "acid",
-                                "enMn": "хүчил"
+                                "en": "Mr./Ms. (polite suffix)",
+                                "enMn": "(хүндэтгэлийн дагавар)"
                             },
                             {
                                 "surface": "に",
@@ -7361,8 +7378,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "さん",
                                 "reading": "さん",
-                                "en": "acid",
-                                "enMn": "хүчил"
+                                "en": "Mr./Ms. (polite suffix)",
+                                "enMn": "(хүндэтгэлийн дагавар)"
                             },
                             {
                                 "surface": "は",
@@ -7372,8 +7389,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "親切",
                                 "reading": "しんせつ",
-                                "en": "kindness",
-                                "enMn": "эелдэг байдал"
+                                "en": "kind(ly)",
+                                "enMn": "эелдэг"
                             },
                             {
                                 "surface": "に",
@@ -7440,8 +7457,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "出し",
                                 "reading": "だし",
-                                "en": "to take (something) out",
-                                "enMn": "гаргах"
+                                "en": "to send (a letter)",
+                                "enMn": "илгээх"
                             },
                             {
                                 "surface": "ました",
@@ -7546,8 +7563,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "宇宙",
                                 "reading": "うちゅう",
-                                "en": "universe",
-                                "enMn": "орчлон"
+                                "en": "space",
+                                "enMn": "сансар"
                             },
                             {
                                 "surface": "飛行",
@@ -7608,7 +7625,7 @@ const READING_TRACKS = [
                                 "surface": "今",
                                 "reading": "いま",
                                 "en": "now",
-                                "enMn": "энэ удаа"
+                                "enMn": "одоо"
                             },
                             {
                                 "surface": "は",
@@ -7691,7 +7708,7 @@ const READING_TRACKS = [
                                 "surface": "心",
                                 "reading": "こころ",
                                 "en": "heart",
-                                "enMn": "зүрх"
+                                "enMn": "зүрх сэтгэл"
                             },
                             {
                                 "surface": "の",
@@ -7921,7 +7938,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "近づく",
                                 "reading": "ちかづく",
-                                "en": null
+                                "en": "to draw near",
+                                "enMn": "ойртох"
                             },
                             {
                                 "surface": "努力",
@@ -8090,8 +8108,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "気",
                                 "reading": "き",
-                                "en": "spirit",
-                                "enMn": "сүнс (сэтгэл)"
+                                "en": "mind (気にする: to mind, to worry about)",
+                                "enMn": "сэтгэл (санаа зовох)"
                             },
                             {
                                 "surface": "に",
@@ -8128,7 +8146,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -8162,14 +8180,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "持って",
                                 "reading": "もって",
-                                "en": "to hold",
-                                "enMn": "барих"
+                                "en": "to have",
+                                "enMn": "тээх"
                             },
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "と",
@@ -8297,8 +8315,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "間",
                                 "reading": "ま",
-                                "en": "space",
-                                "enMn": "зай"
+                                "en": "period (長い間: for a long time)",
+                                "enMn": "хугацаа"
                             },
                             {
                                 "surface": "タバコ",
@@ -8314,8 +8332,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "吸って",
                                 "reading": "すって",
-                                "en": "to breathe in",
-                                "enMn": "амьсгалах"
+                                "en": "to smoke",
+                                "enMn": "татах"
                             },
                             {
                                 "surface": "い",
@@ -8409,8 +8427,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "最初",
                                 "reading": "さいしょ",
-                                "en": "beginning",
-                                "enMn": "эхлэл"
+                                "en": "at first",
+                                "enMn": "эхэндээ"
                             },
                             {
                                 "surface": "は",
@@ -8459,7 +8477,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "体調",
                                 "reading": "たいちょう",
-                                "en": null
+                                "en": "physical condition",
+                                "enMn": "биеийн байдал"
                             },
                             {
                                 "surface": "が",
@@ -8469,8 +8488,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よく",
                                 "reading": "よく",
-                                "en": "frequently",
-                                "enMn": "байнга"
+                                "en": "well; better",
+                                "enMn": "сайн"
                             },
                             {
                                 "surface": "なって",
@@ -8498,7 +8517,7 @@ const READING_TRACKS = [
                                 "surface": "今",
                                 "reading": "いま",
                                 "en": "now",
-                                "enMn": "энэ удаа"
+                                "enMn": "одоо"
                             },
                             {
                                 "surface": "で",
@@ -8530,8 +8549,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ずっと",
                                 "reading": "ずっと",
-                                "en": "for a long time",
-                                "enMn": "удаан хугацаанд"
+                                "en": "much (more)",
+                                "enMn": "хамаагүй"
                             },
                             {
                                 "surface": "元気",
@@ -8627,7 +8646,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "部署",
                                 "reading": "ぶしょ",
-                                "en": null
+                                "en": "department (of a company)",
+                                "enMn": "хэлтэс"
                             },
                             {
                                 "surface": "に",
@@ -8660,7 +8680,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -8687,8 +8707,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "彼女",
                                 "reading": "かのじょ",
-                                "en": "girlfriend",
-                                "enMn": "найз охин"
+                                "en": "she",
+                                "enMn": "тэр (эмэгтэй)"
                             },
                             {
                                 "surface": "は",
@@ -8716,7 +8736,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "残業",
                                 "reading": "ざんぎょう",
-                                "en": null
+                                "en": "overtime",
+                                "enMn": "илүү цагийн ажил"
                             },
                             {
                                 "surface": "も",
@@ -8777,7 +8798,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -8842,8 +8863,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "彼女",
                                 "reading": "かのじょ",
-                                "en": "girlfriend",
-                                "enMn": "найз охин"
+                                "en": "she",
+                                "enMn": "тэр (эмэгтэй)"
                             },
                             {
                                 "surface": "を",
@@ -8902,7 +8923,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "働け",
                                 "reading": "はたらけ",
-                                "en": null
+                                "en": "can work",
+                                "enMn": "ажиллаж чадах"
                             },
                             {
                                 "surface": "て",
@@ -8912,7 +8934,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "嬉しい",
                                 "reading": "うれしい",
-                                "en": null
+                                "en": "glad",
+                                "enMn": "баяртай"
                             },
                             {
                                 "surface": "です",
@@ -8940,8 +8963,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "遅く",
                                 "reading": "おそく",
-                                "en": "slow",
-                                "enMn": "удаан"
+                                "en": "late",
+                                "enMn": "орой"
                             },
                             {
                                 "surface": "まで",
@@ -8973,7 +8996,7 @@ const READING_TRACKS = [
                                 "surface": "同僚",
                                 "reading": "どうりょう",
                                 "en": "colleague",
-                                "enMn": "хамт олон"
+                                "enMn": "хамт ажиллагч"
                             },
                             {
                                 "surface": "が",
@@ -9017,8 +9040,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "に",
@@ -9411,8 +9434,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "大変",
                                 "reading": "たいへん",
-                                "en": "very",
-                                "enMn": "маш"
+                                "en": "hard; tough",
+                                "enMn": "хэцүү"
                             },
                             {
                                 "surface": "な",
@@ -9433,14 +9456,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "ある",
                                 "reading": "ある",
-                                "en": "a certain...",
-                                "enMn": "тодорхой нэг..."
+                                "en": "to be; to exist (things)",
+                                "enMn": "байх"
                             },
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "です",
@@ -9461,8 +9484,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "彼女",
                                 "reading": "かのじょ",
-                                "en": "girlfriend",
-                                "enMn": "найз охин"
+                                "en": "she",
+                                "enMn": "тэр (эмэгтэй)"
                             },
                             {
                                 "surface": "は",
@@ -9495,8 +9518,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "たび",
                                 "reading": "たび",
-                                "en": "travel",
-                                "enMn": "аялал"
+                                "en": "each time (〜たびに)",
+                                "enMn": "болгонд"
                             },
                             {
                                 "surface": "に",
@@ -9602,7 +9625,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "楽しん",
                                 "reading": "たのしん",
-                                "en": null
+                                "en": "to enjoy",
+                                "enMn": "таашаах"
                             },
                             {
                                 "surface": "で",
@@ -9612,14 +9636,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "です",
@@ -9731,7 +9755,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "スーパー",
                                 "reading": "すーぱー",
-                                "en": null
+                                "en": "supermarket",
+                                "enMn": "супермаркет"
                             },
                             {
                                 "surface": "で",
@@ -9874,8 +9899,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "高く",
                                 "reading": "たかく",
-                                "en": "tall",
-                                "enMn": "өндөр"
+                                "en": "expensive",
+                                "enMn": "үнэтэй"
                             },
                             {
                                 "surface": "なり",
@@ -9983,8 +10008,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "心がけ",
                                 "reading": "こころがけ",
-                                "en": "readiness",
-                                "enMn": "бэлэн байдал"
+                                "en": "to make a point of; to try to",
+                                "enMn": "анхаарах"
                             },
                             {
                                 "surface": "ながら",
@@ -10011,8 +10036,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "工夫",
                                 "reading": "くふう",
-                                "en": "device",
-                                "enMn": "арга технологи"
+                                "en": "to devise; to find ways",
+                                "enMn": "сэдэх"
                             },
                             {
                                 "surface": "し",
@@ -10073,8 +10098,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "先輩",
                                 "reading": "せんぱい",
-                                "en": "senior members of a group",
-                                "enMn": "ахлах гишүүд"
+                                "en": "senior (colleague or schoolmate)",
+                                "enMn": "ахмад хүн (ажил, сургуульд)"
                             },
                             {
                                 "surface": "から",
@@ -10084,8 +10109,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "急",
                                 "reading": "きゅう",
-                                "en": "urgent",
-                                "enMn": "яаралтай"
+                                "en": "sudden(ly)",
+                                "enMn": "гэнэт"
                             },
                             {
                                 "surface": "に",
@@ -10106,8 +10131,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "受け",
                                 "reading": "うけ",
-                                "en": "to take (an examination, interview, etc.)",
-                                "enMn": "өгөх (шалгалт)"
+                                "en": "to receive",
+                                "enMn": "хүлээж авах"
                             },
                             {
                                 "surface": "ました",
@@ -10174,8 +10199,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "真剣",
                                 "reading": "しんけん",
-                                "en": "seriousness",
-                                "enMn": "ноцтой байдал"
+                                "en": "serious; earnest",
+                                "enMn": "нухацтай"
                             },
                             {
                                 "surface": "な",
@@ -10289,8 +10314,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "だ",
@@ -10346,7 +10370,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "距離",
                                 "reading": "きょり",
-                                "en": null
+                                "en": "distance",
+                                "enMn": "зай"
                             },
                             {
                                 "surface": "を",
@@ -10362,8 +10387,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "に",
@@ -10462,8 +10487,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "付き合い",
                                 "reading": "つきあい",
-                                "en": "socialization",
-                                "enMn": "нийгэмшлийн харилцаа"
+                                "en": "association; friendship",
+                                "enMn": "харилцаа; нөхөрлөл"
                             },
                             {
                                 "surface": "の",
@@ -10545,8 +10570,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "どんなに",
                                 "reading": "どんなに",
-                                "en": "how",
-                                "enMn": "хэрхэн"
+                                "en": "no matter how",
+                                "enMn": "хичнээн ч"
                             },
                             {
                                 "surface": "忙しく",
@@ -10607,8 +10632,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "実行",
                                 "reading": "じっこう",
-                                "en": "practice",
-                                "enMn": "хэрэгжүүлэлт"
+                                "en": "carrying out",
+                                "enMn": "хэрэгжүүлэх"
                             },
                             {
                                 "surface": "し",
@@ -10652,7 +10677,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -10734,8 +10759,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "に",
@@ -11662,7 +11687,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "まだ",
                                 "reading": "まだ",
-                                "en": null
+                                "en": "still; (not) yet",
+                                "enMn": "хараахан"
                             },
                             {
                                 "surface": "何",
@@ -11835,8 +11861,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "おじさん",
                                 "reading": "おじさん",
-                                "en": "the man",
-                                "enMn": "авгай"
+                                "en": "man; mister (middle-aged)",
+                                "enMn": "ах (дунд насны эр)"
                             },
                             {
                                 "surface": "は",
@@ -11946,7 +11972,7 @@ const READING_TRACKS = [
                                 "surface": "スーパー",
                                 "reading": "スーパー",
                                 "en": "supermarket",
-                                "enMn": "дэлгүүр"
+                                "enMn": "супермаркет"
                             },
                             {
                                 "surface": "の",
@@ -12746,7 +12772,7 @@ const READING_TRACKS = [
                                 "surface": "字",
                                 "reading": "じ",
                                 "en": "handwriting",
-                                "enMn": "бичиг"
+                                "enMn": "бичсэн үсэг"
                             },
                             {
                                 "surface": "は",
@@ -14059,7 +14085,7 @@ const READING_TRACKS = [
                                 "surface": "目覚まし時計",
                                 "reading": "めざましどけい",
                                 "en": "alarm clock",
-                                "enMn": "сэрүүлэгт цаг"
+                                "enMn": "сэрүүлэгтэй цаг"
                             },
                             {
                                 "surface": "が",
@@ -14134,7 +14160,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "もう",
                                 "reading": "もう",
-                                "en": null
+                                "en": "already",
+                                "enMn": "аль хэдийн"
                             },
                             {
                                 "surface": "七時半",
@@ -14769,7 +14796,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "たび",
                                 "reading": "たび",
-                                "en": null
+                                "en": "each time (〜たびに)",
+                                "enMn": "болгонд"
                             },
                             {
                                 "surface": "に",
@@ -14877,7 +14905,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いい",
                                 "reading": "いい",
-                                "en": null
+                                "en": "good",
+                                "enMn": "сайн"
                             },
                             {
                                 "surface": "な",
@@ -14977,8 +15006,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "崩す",
                                 "reading": "くずす",
-                                "en": "to fall ill",
-                                "enMn": "өвдөх"
+                                "en": "to break down (体調を崩す: to fall ill)",
+                                "enMn": "нураах (бие муудах)"
                             },
                             {
                                 "surface": "人",
@@ -15246,7 +15275,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いい",
                                 "reading": "いい",
-                                "en": null
+                                "en": "good",
+                                "enMn": "сайн"
                             },
                             {
                                 "surface": "。",
@@ -15302,7 +15332,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "あまり",
                                 "reading": "あまり",
-                                "en": null
+                                "en": "(not) very",
+                                "enMn": "тийм ч"
                             },
                             {
                                 "surface": "調子",
@@ -15318,7 +15349,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よく",
                                 "reading": "よく",
-                                "en": null
+                                "en": "good; well (よくない: not good)",
+                                "enMn": "сайн"
                             },
                             {
                                 "surface": "ない",
@@ -15351,8 +15383,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "休む",
                                 "reading": "やすむ",
-                                "en": "to take off",
-                                "enMn": "амрах"
+                                "en": "to take a day off",
+                                "enMn": "чөлөө авах"
                             },
                             {
                                 "surface": "わけ",
@@ -15388,8 +15420,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "無理",
                                 "reading": "むり",
-                                "en": "overexertion",
-                                "enMn": "хүчээр"
+                                "en": "overdoing it (無理をする: to push oneself)",
+                                "enMn": "хүч хэтрүүлэх"
                             },
                             {
                                 "surface": "を",
@@ -15763,7 +15795,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いい",
                                 "reading": "いい",
-                                "en": null
+                                "en": "good",
+                                "enMn": "сайн"
                             },
                             {
                                 "surface": "思い出",
@@ -15824,8 +15857,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "飛行士",
                                 "reading": "ひこうし",
-                                "en": "pilot",
-                                "enMn": "нисгэгч"
+                                "en": "aviator (宇宙飛行士: astronaut)",
+                                "enMn": "нисгэгч (сансрын нисгэгч)"
                             },
                             {
                                 "surface": "に",
@@ -16139,7 +16172,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "なれ",
                                 "reading": "なれ",
-                                "en": null
+                                "en": "can become (なる)",
+                                "enMn": "болж чадах"
                             },
                             {
                                 "surface": "ない",
@@ -16390,8 +16424,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "持っ",
                                 "reading": "もっ",
-                                "en": "to hold",
-                                "enMn": "барих"
+                                "en": "to have",
+                                "enMn": "тээх"
                             },
                             {
                                 "surface": "て",
@@ -16602,7 +16636,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "休み",
                                 "reading": "やすみ",
-                                "en": "closed",
+                                "en": "day off; holiday",
                                 "enMn": "амралт"
                             },
                             {
@@ -17234,7 +17268,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ほか",
                                 "reading": "ほか",
-                                "en": null
+                                "en": "other way (〜ほかない: there is nothing to do but)",
+                                "enMn": "өөр (〜ほかない: өөр аргагүй)"
                             },
                             {
                                 "surface": "ない",
@@ -17256,8 +17291,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "かつて",
                                 "reading": "かつて",
-                                "en": "once",
-                                "enMn": "нэг удаа"
+                                "en": "former; once (in the past)",
+                                "enMn": "урьдын"
                             },
                             {
                                 "surface": "の",
@@ -17306,8 +17341,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "複雑",
                                 "reading": "ふくざつ",
-                                "en": "complexity",
-                                "enMn": "нарийн төвөгтэй байдал"
+                                "en": "complicated",
+                                "enMn": "ээдрээтэй"
                             },
                             {
                                 "surface": "な",
@@ -17547,8 +17582,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "あの",
                                 "reading": "あの",
-                                "en": "that over there",
-                                "enMn": "тэнд байгаа тэр"
+                                "en": "that (あのとき: back then)",
+                                "enMn": "тэр"
                             },
                             {
                                 "surface": "とき",
@@ -17615,7 +17650,7 @@ const READING_TRACKS = [
                                 "surface": "今",
                                 "reading": "いま",
                                 "en": "now",
-                                "enMn": "энэ удаа"
+                                "enMn": "одоо"
                             },
                             {
                                 "surface": "でも",
@@ -17898,7 +17933,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "まだ",
                                 "reading": "まだ",
-                                "en": null
+                                "en": "still; (not) yet",
+                                "enMn": "хараахан"
                             },
                             {
                                 "surface": "分かっ",
@@ -17951,8 +17987,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "早い",
                                 "reading": "はやい",
-                                "en": "early",
-                                "enMn": "эрт"
+                                "en": "quick; soon",
+                                "enMn": "хурдан"
                             },
                             {
                                 "surface": "復旧",
@@ -18569,8 +18605,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "大変",
                                 "reading": "たいへん",
-                                "en": "very",
-                                "enMn": "маш"
+                                "en": "hard; tough",
+                                "enMn": "хэцүү"
                             },
                             {
                                 "surface": "な",
@@ -18591,14 +18627,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "ある",
                                 "reading": "ある",
-                                "en": "a certain...",
-                                "enMn": "тодорхой нэг..."
+                                "en": "to be; to exist (things)",
+                                "enMn": "байх"
                             },
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "です",
@@ -18619,8 +18655,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "彼女",
                                 "reading": "かのじょ",
-                                "en": "girlfriend",
-                                "enMn": "найз охин"
+                                "en": "she",
+                                "enMn": "тэр (эмэгтэй)"
                             },
                             {
                                 "surface": "は",
@@ -18653,8 +18689,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "たび",
                                 "reading": "たび",
-                                "en": "travel",
-                                "enMn": "аялал"
+                                "en": "each time (〜たびに)",
+                                "enMn": "болгонд"
                             },
                             {
                                 "surface": "に",
@@ -18760,7 +18796,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "楽しん",
                                 "reading": "たのしん",
-                                "en": null
+                                "en": "to enjoy",
+                                "enMn": "таашаах"
                             },
                             {
                                 "surface": "で",
@@ -18770,14 +18807,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "です",
@@ -18877,8 +18914,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "先輩",
                                 "reading": "せんぱい",
-                                "en": "senior colleague",
-                                "enMn": "ахмад хамт олон"
+                                "en": "senior (colleague or schoolmate)",
+                                "enMn": "ахмад хүн (ажил, сургуульд)"
                             },
                             {
                                 "surface": "から",
@@ -18989,7 +19026,7 @@ const READING_TRACKS = [
                                 "surface": "困っ",
                                 "reading": "こまっ",
                                 "en": "to be in difficulty",
-                                "enMn": "гачигдах"
+                                "enMn": "бэрхшээлд орох"
                             },
                             {
                                 "surface": "て",
@@ -19091,8 +19128,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "乗る",
                                 "reading": "のる",
-                                "en": "to give advice",
-                                "enMn": "зөвлөх"
+                                "en": "to ride; to join in (相談に乗る: to give advice)",
+                                "enMn": "суух (зөвлөгөө өгөх)"
                             },
                             {
                                 "surface": "くらい",
@@ -19139,8 +19176,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "力",
                                 "reading": "ちから",
-                                "en": "help",
-                                "enMn": "тус"
+                                "en": "strength (力になる: to be of help)",
+                                "enMn": "хүч (тус болох)"
                             },
                             {
                                 "surface": "に",
@@ -19150,7 +19187,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "なれれ",
                                 "reading": "なれれ",
-                                "en": null
+                                "en": "can become (なる)",
+                                "enMn": "болж чадах"
                             },
                             {
                                 "surface": "ば",
@@ -19464,7 +19502,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "すぐ",
                                 "reading": "すぐ",
-                                "en": null
+                                "en": "right away",
+                                "enMn": "шууд"
                             },
                             {
                                 "surface": "に",
@@ -19540,7 +19579,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "おら",
                                 "reading": "おら",
-                                "en": null
+                                "en": "to be (people) (おる, formal いる)",
+                                "enMn": "байх"
                             },
                             {
                                 "surface": "ず",
@@ -19618,8 +19658,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "重ねる",
                                 "reading": "かさねる",
-                                "en": "to grow older",
-                                "enMn": "нэмэгдэх"
+                                "en": "to pile up (年齢を重ねる: to grow older)",
+                                "enMn": "давхарлах (нас ахих)"
                             },
                             {
                                 "surface": "に",
@@ -19721,7 +19761,7 @@ const READING_TRACKS = [
                                 "surface": "困っ",
                                 "reading": "こまっ",
                                 "en": "to be in trouble",
-                                "enMn": "гачигдах"
+                                "enMn": "бэрхшээлд орох"
                             },
                             {
                                 "surface": "た",
@@ -19852,7 +19892,7 @@ const READING_TRACKS = [
                                 "surface": "スーパー",
                                 "reading": "スーパー",
                                 "en": "supermarket",
-                                "enMn": "дэлгүүр"
+                                "enMn": "супермаркет"
                             },
                             {
                                 "surface": "で",
@@ -19878,7 +19918,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "たび",
                                 "reading": "たび",
-                                "en": null
+                                "en": "each time (〜たびに)",
+                                "enMn": "болгонд"
                             },
                             {
                                 "surface": "に",
@@ -20008,8 +20049,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "高さ",
                                 "reading": "たかさ",
-                                "en": "highness",
-                                "enMn": "өндөр байдал"
+                                "en": "height (here: high prices)",
+                                "enMn": "өндөр (үнэ өндөр байх)"
                             },
                             {
                                 "surface": "が",
@@ -20161,7 +20202,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ほか",
                                 "reading": "ほか",
-                                "en": null
+                                "en": "other way (〜ほかない: there is nothing to do but)",
+                                "enMn": "өөр (〜ほかない: өөр аргагүй)"
                             },
                             {
                                 "surface": "なさ",
@@ -20199,8 +20241,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "先輩",
                                 "reading": "せんぱい",
-                                "en": "senior colleague",
-                                "enMn": "ахмад хамт олон"
+                                "en": "senior (colleague or schoolmate)",
+                                "enMn": "ахмад хүн (ажил, сургуульд)"
                             },
                             {
                                 "surface": "から",
@@ -20439,8 +20481,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "違い",
                                 "reading": "ちがい",
-                                "en": "doubt",
-                                "enMn": "эргэлзээ"
+                                "en": "difference (〜に違いない: must be)",
+                                "enMn": "ялгаа (〜に違いない: гарцаагүй)"
                             },
                             {
                                 "surface": "ない",
@@ -20723,8 +20765,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "崩し",
                                 "reading": "くずし",
-                                "en": "to ruin",
-                                "enMn": "муутгах"
+                                "en": "to break down (体調を崩す: to fall ill)",
+                                "enMn": "нураах (бие муудах)"
                             },
                             {
                                 "surface": "かけ",
@@ -21249,8 +21291,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "打っ",
                                 "reading": "うっ",
-                                "en": "to take (a step)",
-                                "enMn": "арга хэмжээ авах"
+                                "en": "to strike (手を打つ: to take measures)",
+                                "enMn": "цохих (арга хэмжээ авах)"
                             },
                             {
                                 "surface": "て",
@@ -21395,7 +21437,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いい",
                                 "reading": "いい",
-                                "en": null
+                                "en": "good",
+                                "enMn": "сайн"
                             },
                             {
                                 "surface": "一日",
@@ -21948,8 +21991,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "運び",
                                 "reading": "はこび",
-                                "en": "to make one's way",
-                                "enMn": "очих"
+                                "en": "to carry (足を運ぶ: to go, to visit)",
+                                "enMn": "зөөх (очих)"
                             },
                             {
                                 "surface": "、",
@@ -22381,8 +22424,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "過ぎ",
                                 "reading": "すぎ",
-                                "en": "to exceed",
-                                "enMn": "хэтрэх"
+                                "en": "to pass (of time)",
+                                "enMn": "өнгөрөх"
                             },
                             {
                                 "surface": "て",
@@ -22404,7 +22447,7 @@ const READING_TRACKS = [
                                 "surface": "議長",
                                 "reading": "ぎちょう",
                                 "en": "chairman",
-                                "enMn": "дарга"
+                                "enMn": "хурлын дарга"
                             },
                             {
                                 "surface": "は",
@@ -22420,7 +22463,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "本日",
                                 "reading": "ほんじつ",
-                                "en": null
+                                "en": "today (formal)",
+                                "enMn": "өнөөдөр"
                             },
                             {
                                 "surface": "は",
@@ -22549,8 +22593,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ところ",
                                 "reading": "ところ",
-                                "en": "place",
-                                "enMn": "газар"
+                                "en": "point (結局のところ: in the end)",
+                                "enMn": "(結局のところ: эцсийн эцэст)"
                             },
                             {
                                 "surface": "、",
@@ -22561,8 +22605,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "複雑",
                                 "reading": "ふくざつ",
-                                "en": "complexity",
-                                "enMn": "нарийн төвөгтэй байдал"
+                                "en": "complicated",
+                                "enMn": "ээдрээтэй"
                             },
                             {
                                 "surface": "な",
@@ -22606,8 +22650,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "議論",
                                 "reading": "ぎろん",
-                                "en": "argument",
-                                "enMn": "маргаан"
+                                "en": "discussion; debate",
+                                "enMn": "хэлэлцүүлэг"
                             },
                             {
                                 "surface": "で",
@@ -22651,8 +22695,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "だ",
@@ -22729,8 +22772,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "付き合い",
                                 "reading": "つきあい",
-                                "en": "acquaintance",
-                                "enMn": "танилцсан"
+                                "en": "association; friendship",
+                                "enMn": "харилцаа; нөхөрлөл"
                             },
                             {
                                 "surface": "の",
@@ -23101,7 +23144,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "長年",
                                 "reading": "ながねん",
-                                "en": null
+                                "en": "for many years",
+                                "enMn": "олон жил"
                             },
                             {
                                 "surface": "一緒",
@@ -23139,7 +23183,7 @@ const READING_TRACKS = [
                                 "surface": "同僚",
                                 "reading": "どうりょう",
                                 "en": "colleague",
-                                "enMn": "хамт олон"
+                                "enMn": "хамт ажиллагч"
                             },
                             {
                                 "surface": "について",
@@ -23155,8 +23199,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "改めて",
                                 "reading": "あらためて",
-                                "en": "another time",
-                                "enMn": "дахин нэг удаа"
+                                "en": "anew; once more",
+                                "enMn": "дахин"
                             },
                             {
                                 "surface": "考える",
@@ -23178,8 +23222,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ある",
                                 "reading": "ある",
-                                "en": "a certain...",
-                                "enMn": "тодорхой нэг..."
+                                "en": "to be; to exist (things)",
+                                "enMn": "байх"
                             },
                             {
                                 "surface": "。",
@@ -23201,8 +23245,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "勤勉",
                                 "reading": "きんべん",
-                                "en": "industry",
-                                "enMn": "хичээнгүй байдал"
+                                "en": "diligent; hard-working",
+                                "enMn": "хичээнгүй"
                             },
                             {
                                 "surface": "な",
@@ -23212,7 +23256,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -23285,8 +23329,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "遅く",
                                 "reading": "おそく",
-                                "en": "slow",
-                                "enMn": "удаан"
+                                "en": "late",
+                                "enMn": "орой"
                             },
                             {
                                 "surface": "まで",
@@ -23307,8 +23351,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "取り組む",
                                 "reading": "とりくむ",
-                                "en": "to tackle",
-                                "enMn": "шийдвэрлэхээр орох"
+                                "en": "to work hard on; to tackle",
+                                "enMn": "зүтгэх"
                             },
                             {
                                 "surface": "。",
@@ -23342,8 +23386,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "たび",
                                 "reading": "たび",
-                                "en": "travel",
-                                "enMn": "аялал"
+                                "en": "each time (〜たびに)",
+                                "enMn": "болгонд"
                             },
                             {
                                 "surface": "に",
@@ -23376,14 +23420,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "甘",
                                 "reading": "あま",
-                                "en": "generous",
-                                "enMn": "өгөөмөр"
+                                "en": "soft; lax (甘さ: laxness with oneself)",
+                                "enMn": "зөөлөн (өөртөө зөөлөн хандах)"
                             },
                             {
                                 "surface": "さ",
                                 "reading": "さ",
-                                "en": "difference",
-                                "enMn": "ялгаа"
+                                "en": "-ness (makes a noun)",
+                                "enMn": "(нэр үг үүсгэх дагавар)"
                             },
                             {
                                 "surface": "を",
@@ -23432,8 +23476,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "な",
@@ -23443,7 +23487,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "生き方",
                                 "reading": "いきかた",
-                                "en": null
+                                "en": "way of life",
+                                "enMn": "амьдралын хэв маяг"
                             },
                             {
                                 "surface": "を",
@@ -23750,7 +23795,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "まだ",
                                 "reading": "まだ",
-                                "en": null
+                                "en": "still; (not) yet",
+                                "enMn": "хараахан"
                             },
                             {
                                 "surface": "調査中",
@@ -23956,8 +24002,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "利用者",
                                 "reading": "りようしゃ",
-                                "en": "passengers",
-                                "enMn": "зорчигчид"
+                                "en": "users (here: passengers)",
+                                "enMn": "хэрэглэгчид (зорчигчид)"
                             },
                             {
                                 "surface": "が",
@@ -23968,7 +24014,7 @@ const READING_TRACKS = [
                                 "surface": "困っ",
                                 "reading": "こまっ",
                                 "en": "to be troubled",
-                                "enMn": "гачигдах"
+                                "enMn": "бэрхшээлд орох"
                             },
                             {
                                 "surface": "た",
@@ -24133,8 +24179,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "飛び込ん",
                                 "reading": "とびこん",
-                                "en": "to burst in",
-                                "enMn": "дэлбэрэх"
+                                "en": "to come flying in",
+                                "enMn": "гэнэт орж ирэх"
                             },
                             {
                                 "surface": "で",
@@ -24341,7 +24387,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "みえ",
                                 "reading": "みえ",
-                                "en": null
+                                "en": "to seem (〜とみえる)",
+                                "enMn": "бололтой"
                             },
                             {
                                 "surface": "、",
@@ -24489,13 +24536,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "体調",
                                 "reading": "たいちょう",
-                                "en": null
+                                "en": "physical condition",
+                                "enMn": "биеийн байдал"
                             },
                             {
                                 "surface": "管理",
                                 "reading": "かんり",
-                                "en": "control",
-                                "enMn": "удирдлага"
+                                "en": "management",
+                                "enMn": "хяналт"
                             },
                             {
                                 "surface": "の",
@@ -24511,8 +24559,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "性",
                                 "reading": "せい",
-                                "en": "sex",
-                                "enMn": "хүйс"
+                                "en": "-ity; nature (suffix)",
+                                "enMn": "(шинж чанар заах дагавар)"
                             },
                             {
                                 "surface": "は",
@@ -24577,8 +24625,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "はず",
@@ -24638,8 +24686,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "壊し",
                                 "reading": "こわし",
-                                "en": "to break",
-                                "enMn": "эвдэх"
+                                "en": "to break (体を壊す: to ruin one's health)",
+                                "enMn": "эвдэх (бие муудах)"
                             },
                             {
                                 "surface": "て",
@@ -24678,8 +24726,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "さ",
                                 "reading": "さ",
-                                "en": "difference",
-                                "enMn": "ялгаа"
+                                "en": "-ness (makes a noun)",
+                                "enMn": "(нэр үг үүсгэх дагавар)"
                             },
                             {
                                 "surface": "を",
@@ -24701,8 +24749,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "もの",
                                 "reading": "もの",
-                                "en": "person (same as 人 (ひと))",
-                                "enMn": "хүн (人(ひと)-тэй адил)"
+                                "en": "thing (〜ものだ: that is how it goes)",
+                                "enMn": "(〜ものだ: ер нь тийм байдаг)"
                             },
                             {
                                 "surface": "だ",
@@ -24719,7 +24767,7 @@ const READING_TRACKS = [
                                 "surface": "先日",
                                 "reading": "せんじつ",
                                 "en": "the other day",
-                                "enMn": "нөгөөдөр"
+                                "enMn": "хэдэн өдрийн өмнө"
                             },
                             {
                                 "surface": "、",
@@ -24758,8 +24806,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "見舞わ",
                                 "reading": "みまわ",
-                                "en": "to ask after (health)",
-                                "enMn": "эрүүл мэндийг нь асуух"
+                                "en": "to be struck by (見舞われる)",
+                                "enMn": "нэрвэгдэх"
                             },
                             {
                                 "surface": "れ",
@@ -24820,7 +24868,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "気づい",
                                 "reading": "きづい",
-                                "en": null
+                                "en": "to notice",
+                                "enMn": "анзаарах"
                             },
                             {
                                 "surface": "た",
@@ -24868,7 +24917,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "支障",
                                 "reading": "ししょう",
-                                "en": null
+                                "en": "hindrance",
+                                "enMn": "саад"
                             },
                             {
                                 "surface": "を",
@@ -24878,7 +24928,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "きたす",
                                 "reading": "きたす",
-                                "en": null
+                                "en": "to cause (支障をきたす: to get in the way)",
+                                "enMn": "учруулах"
                             },
                             {
                                 "surface": "ほど",
@@ -24926,8 +24977,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "振り返れ",
                                 "reading": "ふりかえれ",
-                                "en": "to turn head",
-                                "enMn": "толгойгоо эргүүлэх"
+                                "en": "to look back (on)",
+                                "enMn": "эргэн харах"
                             },
                             {
                                 "surface": "ば",
@@ -24993,8 +25044,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "だろう",
@@ -25089,7 +25139,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "まさに",
                                 "reading": "まさに",
-                                "en": "correctly",
+                                "en": "exactly; precisely",
                                 "enMn": "яг л"
                             },
                             {
@@ -25101,8 +25151,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "通り",
                                 "reading": "とおり",
-                                "en": "~ Street",
-                                "enMn": "~ гудамж"
+                                "en": "way (その通り: exactly so)",
+                                "enMn": "ёсоор (яг тийм)"
                             },
                             {
                                 "surface": "だ",
@@ -25184,8 +25234,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "習慣",
                                 "reading": "しゅうかん",
-                                "en": "custom (in reference to culture)",
-                                "enMn": "заншил"
+                                "en": "habit",
+                                "enMn": "зуршил"
                             },
                             {
                                 "surface": "を",
@@ -25267,7 +25317,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -25278,8 +25328,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be; to exist (people, animals)",
+                                "enMn": "байх (амьд биет)"
                             },
                             {
                                 "surface": "が",
@@ -25402,8 +25452,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "流さ",
                                 "reading": "ながさ",
-                                "en": "to drain",
-                                "enMn": "урсгах"
+                                "en": "to be swept along (流される: to be swayed)",
+                                "enMn": "урсгалд автах"
                             },
                             {
                                 "surface": "れる",
@@ -25436,13 +25486,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "時に",
                                 "reading": "ときに",
-                                "en": null
+                                "en": "sometimes",
+                                "enMn": "заримдаа"
                             },
                             {
                                 "surface": "ぶつかる",
                                 "reading": "ぶつかる",
-                                "en": "to strike",
-                                "enMn": "мөргөх"
+                                "en": "to clash",
+                                "enMn": "зөрчилдөх"
                             },
                             {
                                 "surface": "こと",
@@ -25458,8 +25509,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ある",
                                 "reading": "ある",
-                                "en": "a certain...",
-                                "enMn": "тодорхой нэг..."
+                                "en": "to be; to exist (things)",
+                                "enMn": "байх"
                             },
                             {
                                 "surface": "が",
@@ -25486,8 +25537,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "な",
@@ -25508,8 +25559,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be; to exist (people, animals)",
+                                "enMn": "байх (амьд биет)"
                             },
                             {
                                 "surface": "から",
@@ -25530,8 +25581,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "議論",
                                 "reading": "ぎろん",
-                                "en": "argument",
-                                "enMn": "маргаан"
+                                "en": "discussion; debate",
+                                "enMn": "хэлэлцүүлэг"
                             },
                             {
                                 "surface": "が",
@@ -25541,8 +25592,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "活発",
                                 "reading": "かっぱつ",
-                                "en": "vigor",
-                                "enMn": "эрч хүч"
+                                "en": "lively; active",
+                                "enMn": "идэвхтэй"
                             },
                             {
                                 "surface": "に",
@@ -25593,8 +25644,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "だ",
@@ -25631,8 +25681,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "。",
@@ -25693,13 +25743,13 @@ const READING_TRACKS = [
                             {
                                 "surface": "持つ",
                                 "reading": "もつ",
-                                "en": "to hold",
-                                "enMn": "барих"
+                                "en": "to have",
+                                "enMn": "эзэмших"
                             },
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -25710,8 +25760,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be; to exist (people, animals)",
+                                "enMn": "байх (амьд биет)"
                             },
                             {
                                 "surface": "。",
@@ -25723,7 +25773,7 @@ const READING_TRACKS = [
                                 "surface": "同僚",
                                 "reading": "どうりょう",
                                 "en": "colleague",
-                                "enMn": "хамт олон"
+                                "enMn": "хамт ажиллагч"
                             },
                             {
                                 "surface": "の",
@@ -25795,8 +25845,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "切れる",
                                 "reading": "きれる",
-                                "en": "to cut well",
-                                "enMn": "сайн зүсэгдэх"
+                                "en": "to be sharp (頭が切れる: to be quick-witted)",
+                                "enMn": "хурц (ухаан хурц)"
                             },
                             {
                                 "surface": "。",
@@ -25829,8 +25879,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "認め",
                                 "reading": "みとめ",
-                                "en": "to recognize",
-                                "enMn": "таних"
+                                "en": "to acknowledge",
+                                "enMn": "хүлээн зөвшөөрөх"
                             },
                             {
                                 "surface": "て",
@@ -25840,8 +25890,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "が",
@@ -25873,7 +25923,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "人望",
                                 "reading": "じんぼう",
-                                "en": null
+                                "en": "the respect of others",
+                                "enMn": "олны хүндэтгэл"
                             },
                             {
                                 "surface": "を",
@@ -25894,8 +25945,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "わけ",
@@ -25960,8 +26011,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "さ",
                                 "reading": "さ",
-                                "en": "difference",
-                                "enMn": "ялгаа"
+                                "en": "-ness (makes a noun)",
+                                "enMn": "(нэр үг үүсгэх дагавар)"
                             },
                             {
                                 "surface": "が",
@@ -25989,7 +26040,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "真に",
                                 "reading": "しんに",
-                                "en": null
+                                "en": "truly",
+                                "enMn": "үнэхээр"
                             },
                             {
                                 "surface": "信頼",
@@ -26011,8 +26063,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "人物",
                                 "reading": "じんぶつ",
-                                "en": "character",
-                                "enMn": "дүр (хүн)"
+                                "en": "person",
+                                "enMn": "хүн"
                             },
                             {
                                 "surface": "に",
@@ -26022,14 +26074,13 @@ const READING_TRACKS = [
                             {
                                 "surface": "なれる",
                                 "reading": "なれる",
-                                "en": "to become domesticated",
-                                "enMn": "гэршүүлэгдэх"
+                                "en": "can become (なる)",
+                                "enMn": "болж чадах"
                             },
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "だ",
@@ -26123,8 +26174,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "か",
@@ -26178,8 +26228,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "か",
@@ -26212,7 +26261,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "古く",
                                 "reading": "ふるく",
-                                "en": null
+                                "en": "long ago (古くから: since long ago)",
+                                "enMn": "эртнээс"
                             },
                             {
                                 "surface": "から",
@@ -26222,8 +26272,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "議論",
                                 "reading": "ぎろん",
-                                "en": "argument",
-                                "enMn": "маргаан"
+                                "en": "discussion; debate",
+                                "enMn": "хэлэлцүүлэг"
                             },
                             {
                                 "surface": "さ",
@@ -26265,7 +26315,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いまだに",
                                 "reading": "いまだに",
-                                "en": null
+                                "en": "still; even now",
+                                "enMn": "одоо ч"
                             },
                             {
                                 "surface": "明確",
@@ -26337,7 +26388,7 @@ const READING_TRACKS = [
                                 "surface": "観点",
                                 "reading": "かんてん",
                                 "en": "point of view",
-                                "enMn": "үзэл бодол"
+                                "enMn": "өнцөг"
                             },
                             {
                                 "surface": "から",
@@ -26460,7 +26511,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "多く",
                                 "reading": "おおく",
-                                "en": null
+                                "en": "many",
+                                "enMn": "олон"
                             },
                             {
                                 "surface": "の",
@@ -26470,7 +26522,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "人",
                                 "reading": "ひと",
-                                "en": "man",
+                                "en": "person",
                                 "enMn": "хүн"
                             },
                             {
@@ -26481,8 +26533,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "不思議",
                                 "reading": "ふしぎ",
-                                "en": "mystery",
-                                "enMn": "нууц"
+                                "en": "strange; mysterious",
+                                "enMn": "хачирхалтай"
                             },
                             {
                                 "surface": "な",
@@ -26519,8 +26571,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "証言",
                                 "reading": "しょうげん",
-                                "en": "evidence",
-                                "enMn": "нотолгоо"
+                                "en": "testimony",
+                                "enMn": "мэдүүлэг"
                             },
                             {
                                 "surface": "し",
@@ -26536,8 +26588,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "こと",
@@ -26622,7 +26674,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "人々",
                                 "reading": "ひとびと",
-                                "en": null
+                                "en": "people",
+                                "enMn": "хүмүүс"
                             },
                             {
                                 "surface": "にとって",
@@ -26655,13 +26708,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "疑い",
                                 "reading": "うたがい",
-                                "en": null
+                                "en": "doubt",
+                                "enMn": "эргэлзээ"
                             },
                             {
                                 "surface": "よう",
                                 "reading": "よう",
-                                "en": "to get drunk",
-                                "enMn": "согтох"
+                                "en": "like; as if; way (〜よう)",
+                                "enMn": "шиг; мэт"
                             },
                             {
                                 "surface": "の",
@@ -26688,8 +26742,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "だろう",
@@ -26748,7 +26801,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "錯覚",
                                 "reading": "さっかく",
-                                "en": null
+                                "en": "illusion",
+                                "enMn": "хуурмаг мэдрэмж"
                             },
                             {
                                 "surface": "や",
@@ -26809,14 +26863,14 @@ const READING_TRACKS = [
                             {
                                 "surface": "研究",
                                 "reading": "けんきゅう",
-                                "en": "study",
-                                "enMn": "хичээл"
+                                "en": "research",
+                                "enMn": "судалгаа"
                             },
                             {
                                 "surface": "者",
                                 "reading": "しゃ",
-                                "en": "person (same as 人 (ひと))",
-                                "enMn": "хүн (人(ひと)-тэй адил)"
+                                "en": "person (suffix: -er)",
+                                "enMn": "хүн (-ч)"
                             },
                             {
                                 "surface": "も",
@@ -26826,8 +26880,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "少なく",
                                 "reading": "すくなく",
-                                "en": "a little",
-                                "enMn": "багахан"
+                                "en": "few (少なくない: not a few)",
+                                "enMn": "цөөн"
                             },
                             {
                                 "surface": "ない",
@@ -26854,8 +26908,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ところ",
                                 "reading": "ところ",
-                                "en": "place",
-                                "enMn": "газар"
+                                "en": "point (結局のところ: in the end)",
+                                "enMn": "(結局のところ: эцсийн эцэст)"
                             },
                             {
                                 "surface": "、",
@@ -26945,8 +26999,7 @@ const READING_TRACKS = [
                             {
                                 "surface": "の",
                                 "reading": "の",
-                                "en": "field",
-                                "enMn": "талбай"
+                                "en": null
                             },
                             {
                                 "surface": "かも",
@@ -26990,7 +27043,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "隣国",
                                 "reading": "りんごく",
-                                "en": null
+                                "en": "neighbouring country",
+                                "enMn": "хөрш улс"
                             },
                             {
                                 "surface": "の",
@@ -27027,8 +27081,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "暴動",
                                 "reading": "ぼうどう",
-                                "en": "insurrection",
-                                "enMn": "бослого"
+                                "en": "riot",
+                                "enMn": "үймээн"
                             },
                             {
                                 "surface": "が",
@@ -27056,7 +27110,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "世界中",
                                 "reading": "せかいじゅう",
-                                "en": null
+                                "en": "all over the world",
+                                "enMn": "дэлхий даяар"
                             },
                             {
                                 "surface": "の",
@@ -27133,7 +27188,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "引き金",
                                 "reading": "ひきがね",
-                                "en": null
+                                "en": "trigger",
+                                "enMn": "гох (шалтгаан)"
                             },
                             {
                                 "surface": "と",
@@ -27195,7 +27251,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "暴徒",
                                 "reading": "ぼうと",
-                                "en": null
+                                "en": "rioters",
+                                "enMn": "үймээн дэгдээгчид"
                             },
                             {
                                 "surface": "化",
@@ -27238,8 +27295,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "。",
@@ -27341,8 +27398,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "暴動",
                                 "reading": "ぼうどう",
-                                "en": "insurrection",
-                                "enMn": "бослого"
+                                "en": "riot",
+                                "enMn": "үймээн"
                             },
                             {
                                 "surface": "が",
@@ -27397,8 +27454,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "完全",
                                 "reading": "かんぜん",
-                                "en": "perfection",
-                                "enMn": "төгс байдал"
+                                "en": "complete(ly)",
+                                "enMn": "бүрэн"
                             },
                             {
                                 "surface": "に",
@@ -27408,7 +27465,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "収束",
                                 "reading": "しゅうそく",
-                                "en": null
+                                "en": "settling down; coming to an end",
+                                "enMn": "намжих"
                             },
                             {
                                 "surface": "し",
@@ -27479,7 +27537,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "依然として",
                                 "reading": "いぜんとして",
-                                "en": null
+                                "en": "still; as before",
+                                "enMn": "хэвээрээ"
                             },
                             {
                                 "surface": "解決",
@@ -27562,8 +27621,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "図ら",
                                 "reading": "はから",
-                                "en": "to plot",
-                                "enMn": "төлөвлөх"
+                                "en": "to seek; to strive for",
+                                "enMn": "эрэлхийлэх"
                             },
                             {
                                 "surface": "なけれ",
@@ -27584,8 +27643,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "同様",
                                 "reading": "どうよう",
-                                "en": "identical",
-                                "enMn": "адилхан"
+                                "en": "similar; the same kind of",
+                                "enMn": "ижил төстэй"
                             },
                             {
                                 "surface": "の",
@@ -27624,8 +27683,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "性",
                                 "reading": "せい",
-                                "en": "sex",
-                                "enMn": "хүйс"
+                                "en": "-ity; nature (suffix)",
+                                "enMn": "(шинж чанар заах дагавар)"
                             },
                             {
                                 "surface": "が",
@@ -27635,8 +27694,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ある",
                                 "reading": "ある",
-                                "en": "a certain...",
-                                "enMn": "тодорхой нэг..."
+                                "en": "to be; to exist (things)",
+                                "enMn": "байх"
                             },
                             {
                                 "surface": "と",
@@ -27663,8 +27722,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "いる",
                                 "reading": "いる",
-                                "en": "to parch",
-                                "enMn": "шарах"
+                                "en": "to be (doing) (〜ている)",
+                                "enMn": "-ж байх"
                             },
                             {
                                 "surface": "。",
@@ -28302,7 +28361,7 @@ const READING_TRACKS = [
                                 "surface": "職人",
                                 "reading": "しょくにん",
                                 "en": "craftsman",
-                                "enMn": "урчууд"
+                                "enMn": "урч"
                             },
                             {
                                 "surface": "の",
@@ -29035,7 +29094,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "たび",
                                 "reading": "たび",
-                                "en": null
+                                "en": "each time (〜たびに)",
+                                "enMn": "болгонд"
                             },
                             {
                                 "surface": "、",
@@ -29300,8 +29360,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "ひそめる",
                                 "reading": "ひそめる",
-                                "en": "to frown",
-                                "enMn": "үрчийлгэх"
+                                "en": "to knit (眉をひそめる: to frown)",
+                                "enMn": "зангидах (хөмсөг зангидах)"
                             },
                             {
                                 "surface": "大人",
@@ -30051,8 +30111,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "移動",
                                 "reading": "いどう",
-                                "en": "travel",
-                                "enMn": "аялах"
+                                "en": "to travel; to move",
+                                "enMn": "зорчих"
                             },
                             {
                                 "surface": "できる",
@@ -30466,7 +30526,8 @@ const READING_TRACKS = [
                             {
                                 "surface": "つか",
                                 "reading": "つか",
-                                "en": null
+                                "en": "to be settled (取り返しがつかない: cannot be undone)",
+                                "enMn": "(нөхөж болшгүй)"
                             },
                             {
                                 "surface": "ない",
