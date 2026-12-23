@@ -1408,3 +1408,23 @@ html[data-contrast="darker"] .site-footer {
 @media (min-width: 901px) {
     .reading-rail.has-pane-w { flex: 0 0 var(--mod-pane-w); max-width: none; min-width: 0; }
 }
+
+/* ---------------------------------------------------------------------
+   PHONE AUDIT (2026-12-23, 390x844 / 360x740 / 412x915)
+   --------------------------------------------------------------------- */
+@media (max-width: 860px) {
+    /* While a passage is open the reader's bar is fixed above the tab bar, and the rail runs on
+       under the stage: scrolled to the end, the bar sat over the skipped words and the microphone
+       line (rail-foot 718-750 under a bar at 670-768). The rail ends with room for the bar. */
+    .reading-main:has(#reader-section:not(.hidden)) .reading-rail { padding-bottom: 150px; }
+
+    /* The rail's customise button was 40px. */
+    .mod-toggle { width: 44px; height: 44px; }
+}
+
+@media (max-width: 560px) {
+    /* Two volumes and the note were capped at 290/260px, so on a 390px phone each stood in a
+       350px column with 60-90px of empty page beside it. Stacked, they take the column. */
+    .track-card,
+    .track-notes { flex-basis: 100%; max-width: none; }
+}

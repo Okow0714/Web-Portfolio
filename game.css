@@ -1406,3 +1406,31 @@ body:has(.game-main) {
     --mod-page: light-dark(#f6f1e3, #15131c);
 }
 .board-side.is-mod-editing { display: flex; flex-direction: column; gap: 16px; }
+
+/* Phone (2026-12-23 audit, 390x844). The two pop-ups' buttons were inline boxes of their own
+   widths, wrapping onto ragged rows with no gap between them (296 over 360px on the mode card,
+   three widths stacked edge to edge on the result card, the note above touching the first).
+   They stack full width now, as Grammar Connect's do. The board's back button was 33px tall,
+   the speakers 42px and Start 42px. The customise button floats over the last 70px of the
+   play screen, where the rules' last lines sat under it at the bottom of the scroll. The last
+   pair's example was 12px with 7.2px furigana in a column that is the full width here. */
+@media (max-width: 860px) {
+    #mode-modal .result-actions,
+    #result-modal .result-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 18px;
+    }
+    #mode-modal .result-actions .auth-btn,
+    #result-modal .result-actions .auth-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .ghost-btn { min-height: 44px; }
+    .sound-toggle { width: 44px; height: 44px; }
+    .go-btn { min-height: 44px; }
+    body.game-playing .game-main { padding-bottom: 96px; }
+    .last-pair-ex { font-size: var(--fs-16); line-height: 2; }
+}

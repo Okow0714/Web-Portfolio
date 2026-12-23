@@ -208,3 +208,15 @@ label.set-btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); out
     .set-vol input[type="range"] { width: 34vw; }
     .set-vol { gap: 6px; }
 }
+
+/* Phone (2026-12-23 audit, 390x844): the three tabs measured 514px in a 358px strip, so the third
+   ("Бүртгэл ба холбоо барих") was cut off at the edge with nothing to say the strip scrolls. On a
+   phone they share the row and their names take two lines; the slant follows the taller height.
+   The choice buttons were 40px and the action buttons 42px tall. */
+@media (max-width: 560px) {
+    .set-tabs { overflow-x: visible; padding: 0 8px; gap: 0; }
+    .set-tab { --sth: 54px; flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; padding: 0 9px; }
+    .set-tab:hover { --sth: 56px; }
+    .set-tab[aria-selected="true"] { --sth: 60px; }
+    .settings-main button:not(.set-tab), .settings-main select { min-height: 44px; }
+}

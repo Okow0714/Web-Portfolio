@@ -282,6 +282,10 @@ html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
 body:has(.modal-overlay:not(.hidden)) .mod-fab,
 body:has(.account-menu.open) .mod-fab,
 body.nav-drawer-open .mod-fab { display: none; }
+/* On a phone the button floats over the last lines of the page: leave room to scroll them clear. */
+@media (max-width: 860px) {
+    body:has(> .mod-fab:not([hidden])) { padding-bottom: calc(var(--tabbar-h, 0px) + 72px); }
+}
 /* While the floating bar and button are up, the page can scroll its last block clear of them:
    they are fixed over the bottom corner, where the last block keeps its resize handle. */
 /* With removed blocks listed under the hint, the pill becomes a rounded card. */

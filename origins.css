@@ -347,3 +347,36 @@ html[data-contrast="darker"] .site-footer {
     --header-bg: #083f4c;
     --header-bg-elevated: #0e6c83;
 }
+
+/* Phone (2026-12-23 audit, 390x844): eleven kana columns left each tile 30x30 with its reading
+   hidden, so on a narrow screen the table stands upright as it is printed -- a consonant row per
+   line, the five vowels across (the header becomes the left-hand column) -- and the tiles are
+   ~60px with their reading back. The DOM order is untouched; only grid placement changes.
+   The letter page's buttons were 40px and the model's replay button 32px. */
+@media (max-width: 560px) {
+    .ko-kana { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: 4px; max-width: 420px; }
+    .ko-kana .row { display: contents; }
+    .ko-kana .row.hd span { align-self: center; padding-right: 2px; }
+    .ko-kana .row:nth-child(1) > * { grid-column: 1; }
+    .ko-kana .row:nth-child(2) > * { grid-column: 2; }
+    .ko-kana .row:nth-child(3) > * { grid-column: 3; }
+    .ko-kana .row:nth-child(4) > * { grid-column: 4; }
+    .ko-kana .row:nth-child(5) > * { grid-column: 5; }
+    .ko-kana .row:nth-child(6) > * { grid-column: 6; }
+    .ko-kana .row > :nth-child(1) { grid-row: 1; }
+    .ko-kana .row > :nth-child(2) { grid-row: 2; }
+    .ko-kana .row > :nth-child(3) { grid-row: 3; }
+    .ko-kana .row > :nth-child(4) { grid-row: 4; }
+    .ko-kana .row > :nth-child(5) { grid-row: 5; }
+    .ko-kana .row > :nth-child(6) { grid-row: 6; }
+    .ko-kana .row > :nth-child(7) { grid-row: 7; }
+    .ko-kana .row > :nth-child(8) { grid-row: 8; }
+    .ko-kana .row > :nth-child(9) { grid-row: 9; }
+    .ko-kana .row > :nth-child(10) { grid-row: 10; }
+    .ko-kana .row > :nth-child(11) { grid-row: 11; }
+    .ko-kana .ko-t { aspect-ratio: auto; min-height: 56px; }
+    .ko-kana .ko-t .g { font-size: var(--fs-26); }
+    .ko-kana .ko-t small { display: block; }
+    .ko-btn { min-height: 44px; }
+    .ko-replay { width: 44px; height: 44px; right: -52px; }
+}

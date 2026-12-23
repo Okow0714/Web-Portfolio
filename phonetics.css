@@ -1295,3 +1295,30 @@ html[data-contrast="darker"] .site-footer {
     .tree-view:has(> .node-detail.has-mod-size + .tree-room) { grid-template-columns: auto minmax(0, 1fr); }
 }
 .tree-view.is-mod-editing > .node-detail { padding-top: calc(var(--mod-chip-h) + 8px); }
+
+/* ---------------------------------------------------------------------
+   PHONE AUDIT (2026-12-23, 390x844 / 360x740 / 412x915)
+   --------------------------------------------------------------------- */
+@media (max-width: 620px) {
+    /* The gate held two invisible lines (the empty hint and the hidden "All levels" button) between
+       its heading and the list, to keep the desktop dial still through the burst. The phone runs no
+       burst (gateStill), so the reservation was only a 100px hole, and the heading jumped 115px
+       between the levels and a level's stages. */
+    .phon-gate-p:empty { min-height: 0; margin: 0; }
+    .phon-gate-back[hidden] { display: none; }
+
+    /* The board's top row: the speaker wrapped onto a row of its own. Level chip and speaker share
+       the first row, the explainer button takes the second; every one of them a 44px target. */
+    .app-top { row-gap: 8px; }
+    .phon-chip { order: 1; margin-left: 0; min-height: 44px; }
+    .sound-toggle { order: 2; margin-left: auto; width: 44px; height: 44px; }
+    .phon-info-btn { order: 3; flex: 1 1 100%; justify-content: center; min-height: 44px; }
+
+    /* The round's own speaker and exit, and the tree's way back, were 34px, 23px and 29px tall. */
+    .d-exit { min-height: 44px; padding: 6px 14px; }
+    .back { min-height: 44px; }
+
+    /* A member's labels sit on the spoke that runs to the chip above them (the top member's gloss
+       was struck through by the vertical line); a patch of the page ground lifts them off it. */
+    .tmn, .ton { background: var(--bg-page); padding: 0 4px; border-radius: 3px; }
+}

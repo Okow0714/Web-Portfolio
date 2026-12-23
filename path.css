@@ -720,3 +720,35 @@ html[data-contrast="darker"] .path-stage-main {
     line-height: 1.2;
     font-weight: 700;
 }
+
+/* Phone audit (2026-12-23, 390x844), the phone only:
+   - the spine began at top: 86px, 8px above the first disc, so a stub of line poked out over
+     the first stop; it now starts at that disc's centre, hidden behind it, as it already ends;
+   - a stage page's tool names (.path-tool) are links 19px tall; a transparent ::before gives
+     them a 45px tap area without moving any of the layout;
+   - the N1 disc touched the hours note under it;
+   - the essay's summary set the hint beside the title, so in 342px both wrapped to two lines;
+     the hint goes under the title and the chevron stays on the right. */
+@media (max-width: 760px) {
+    .path-chart::before { top: 121px; }
+    /* The last disc sat flush on the hours note under it (0px apart, measured). */
+    .path-chart + .path-hours-note { margin-top: 24px; }
+}
+@media (max-width: 860px) {
+    a.path-tool { position: relative; }
+    a.path-tool::before {
+        content: "";
+        position: absolute;
+        inset: -13px -6px;
+    }
+
+    .path-essay > summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 12px;
+        row-gap: 2px;
+    }
+    .path-essay > summary > * { grid-column: 1; }
+    .path-essay > summary > .path-essay-hint { grid-row: 2; }
+    .path-essay > summary::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}

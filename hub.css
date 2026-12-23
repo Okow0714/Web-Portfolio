@@ -809,3 +809,12 @@ body:has(.hub-main)::before {
     }
     body:has(.hub-main) .theme-switch .im-moon .im-ring { fill: none; stroke: #15100f; }
 }
+
+/* Phone audit (2026-12-23): the launcher's brand seal, the only way to the drawer here, was a
+   42x44 target; it is 44 wide now, the seal itself unchanged and centred in it. */
+@media (max-width: 860px) {
+    body:has(.hub-main) .site-brand {
+        min-width: 44px;
+        justify-content: center;
+    }
+}

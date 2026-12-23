@@ -1775,3 +1775,27 @@ body:has(.grammar-main) {
     .gc-match-body:has(> .gc-match-side.is-mod-hidden) { grid-template-columns: 1fr; }
 }
 .gc-match-side.is-mod-folded { max-height: none; }
+
+/* Phone (2026-12-23 audit, 390x844). THE FOURTH ANSWER WAS UNDER THE TAB BAR: the bank ended
+   at 828px against a bar starting at 780, so tile D sat behind it on arrival and a player saw
+   three options for a four-option question. Tighter spacing above and inside the board buys
+   back ~90px, so all four answers are on the first screen. The band's levels sat three to a row
+   flush left with a 60px hole on the right, because the section's 20px gutters came on top of
+   the page's own; with them trimmed, four fit (4 x 78 + 3 x 8 = 336) and the row is centred.
+   The cleared list's translation toggles were 20px tall. */
+@media (max-width: 620px) {
+    .grammar-main { padding-top: 72px; }
+    #gc-select-section { padding-inline: 8px; }
+    .gc-level-grid { column-gap: 8px; justify-content: center; margin-inline: auto; }
+
+    .gc-topbar { padding-bottom: 12px; margin-bottom: 14px; }
+    .gc-progress-dots { margin-bottom: 14px; }
+    .gc-sentence-card { padding: 14px 18px; }
+    .gc-sentence-jp { line-height: 2.1; }
+    .gc-tile-hint { margin: 14px 0 10px; }
+    .gc-tile-bank { gap: 8px; }
+    .gc-tile { min-height: 52px; padding: 8px 20px; }
+
+    .gc-cleared-item .en { min-height: 44px; padding-block: 10px; margin: 0; }
+    .gc-cleared-item .en::before { top: calc(10px + 0.5em); }
+}

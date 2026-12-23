@@ -607,3 +607,21 @@ main[tabindex="-1"]:focus {
 
 /* seal marks (2026-11-16): 境 is a drawn shimenawa now */
 .about-rail-seal .seal-mark { width: 28px; height: 28px; }
+
+/* Phone (2026-12-23 audit, 390x844): the rail's foot squeezed the theme switch, the back link and
+   Account into one row, so "← Khan Japanese — one of my projects" broke over three lines between
+   them; and its controls were 24-29px tall. The back link takes its own line, the other two share
+   the next, and every standalone control is 44px. */
+@media (max-width: 560px) {
+    .about-rail-foot { width: 100%; margin-left: 0; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
+    .about-back-link { flex-basis: 100%; order: -1; margin: 0; }
+    .about-theme-switch { width: auto; padding: 0; min-height: 44px; min-width: 44px; }
+    .about-account-trigger { width: auto; min-height: 44px; }
+    .bookmark-btn { min-width: 44px; justify-content: center; }
+    .about-account-trigger,
+    .bookmark-btn,
+    .download-btn,
+    .about-footer-links a,
+    .about-back-link a { display: inline-flex; align-items: center; min-height: 44px; }
+    .about-contact-chip { min-height: 44px; }
+}

@@ -1080,6 +1080,7 @@ body:has(.dictionary-main) {
     padding: 12px 22px;
     border-top: 1px solid var(--card-edge);
     background: #f4f0e5;
+    background: light-dark(#f4f0e5, #191710); /* was the light value in both themes: 1.09:1 for the terms at night */
 }
 
 .dict-hon-chip {
@@ -1597,3 +1598,15 @@ body:has(.dictionary-main) {
 /* While the column is arranged it does not scroll itself: its blocks' controls sit outside it. */
 .dict-aside.is-mod-editing { overflow: visible; max-height: none; padding-top: 4px; }
 .dict-aside > [data-mod].has-mod-size { overflow-y: auto; }
+
+/* Phone (2026-12-23 audit, 390x844): the filter chips were 38px tall, the search button 40x40,
+   the stroke drawing's five buttons 29px and the Kango tab's phonetic-family links 34px. */
+@media (max-width: 860px) {
+    .dict-search-btn { min-width: 44px; min-height: 44px; }
+    .dict-filter,
+    .kj-draw-btn,
+    .gr-practise,
+    .phonetic-chip { min-height: 44px; }
+    .phonetic-chip { align-items: center; }
+    .gr-practise { display: inline-flex; align-items: center; }
+}
