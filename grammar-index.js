@@ -632,9 +632,9 @@ const GRAMMAR_INDEX = [
     "m": "Ирэх сард Осака руу шилжин ажиллах болсон."
    },
    {
-    "j": "<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby>は<ruby>来週<rp>(</rp><rt>らいしゅう</rt><rp>)</rp></ruby>になることになりました。",
-    "e": "The meeting has been moved to next week.",
-    "m": "Хурал ирэх долоо хоногт болох болсон."
+    "j": "<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby>は<ruby>来週<rp>(</rp><rt>らいしゅう</rt><rp>)</rp></ruby>に<ruby>延<rp>(</rp><rt>の</rt><rp>)</rp></ruby>びることになりました。",
+    "e": "The meeting has been put off until next week.",
+    "m": "Хурал ирэх долоо хоног руу хойшлогдох болсон."
    }
   ],
   "a": []
@@ -700,7 +700,7 @@ const GRAMMAR_INDEX = [
   "g": "られる",
   "j": "N4",
   "e": "One ending, three jobs: passive, potential and honorific. Context separates them, and for ichidan verbs all three look identical -- 食べられる is 'can eat', 'is eaten' or a polite 'eats' depending on the sentence around it.",
-  "m": "Нэг нөхцөл, гурван үүрэг: идэвхгүй хэлбэр, чадварын хэлбэр, хүндэтгэлийн хэлбэр. Аль нь болохыг зөвхөн нөхцөл байдлаас л мэднэ, учир нь ichidan үйл үгийн хувьд гурвуулаа яг адилхан харагдана -- 食べられる нь 'идэж чадна', 'идэгдэнэ', эсвэл эелдэг 'иднэ' гэсэн гурван утгатай. Япончууд өөрсдөө энэ ойлгомжгүй байдлаас зайлсхийхийн тулд ярианд 食べれる гэж товчилж чадварын утгыг тусгаарладаг.",
+  "m": "Нэг нөхцөл, гурван үүрэг: идэвхгүй хэлбэр, чадварын хэлбэр, хүндэтгэлийн хэлбэр. Аль нь болохыг зөвхөн нөхцөл байдлаас л мэднэ, учир нь る-гээр төгсдөг 2-р бүлгийн үйл үгийн (食べる, 見る) хувьд гурвуулаа яг адилхан харагдана -- 食べられる нь 'идэж чадна', 'идэгдэнэ', эсвэл эелдэг 'иднэ' гэсэн гурван утгатай. Япончууд өөрсдөө энэ ойлгомжгүй байдлаас зайлсхийхийн тулд ярианд 食べれる гэж товчилж чадварын утгыг тусгаарладаг.",
   "v": [
    {
     "j": "<ruby>朝<rp>(</rp><rt>あさ</rt><rp>)</rp></ruby><ruby>早<rp>(</rp><rt>はや</rt><rp>)</rp></ruby>く<ruby>起<rp>(</rp><rt>お</rt><rp>)</rp></ruby>きられますか。",
@@ -722,7 +722,7 @@ const GRAMMAR_INDEX = [
   "m": "'-дуу/-дүү', '-втар/-втэр' гэсэн утга: ямар нэг зүйлийн шинжтэй боловч тэр нь биш гэдгийг заана. Ихэнхдээ бага зэрэг шүүмжилсэн өнгөтэй -- 子供っぽい гэвэл 'хүүхэд шиг цэвэр' биш, харин 'хүүхэд шиг зан ааштай' гэсэн сөрөг утгатай. Өнгөний тухайд ч хэрэглэнэ: 赤っぽい = улаавтар.",
   "v": [
    {
-    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の<ruby>話<rp>(</rp><rt>はなし</rt><rp>)</rp></ruby>し<ruby>方<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>は<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>っぽいです。",
+    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の<ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>し<ruby>方<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>は<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>っぽいです。",
     "e": "The way he talks is childish.",
     "m": "Түүний ярих байдал хүүхэд шиг."
    },
@@ -1138,7 +1138,7 @@ const GRAMMAR_INDEX = [
   "g": "つつも",
   "t": "advanced",
   "l": 1,
-  "j": "N1",
+  "j": "N2",
   "e": "つつも and ながら both mean \"while/even though doing X, Y happens in contradiction,\" with つつも being the more literary, written-register form.",
   "m": "つつも болон ながら хоёулаа \"X хийж байхад/хийсэн ч гэсэн Y эсрэгээрээ болдог\" гэсэн утгатай бөгөөд つつも нь илүү утга зохиолын, бичгийн хэв маягийн хэлбэр юм.",
   "v": [
@@ -1247,13 +1247,13 @@ const GRAMMAR_INDEX = [
    },
    {
     "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の<ruby>功績<rp>(</rp><rt>こうせき</rt><rp>)</rp></ruby>を<ruby>抜<rp>(</rp><rt>ぬ</rt><rp>)</rp></ruby>きにしては、この<ruby>分野<rp>(</rp><rt>ぶんや</rt><rp>)</rp></ruby>の<ruby>発展<rp>(</rp><rt>はってん</rt><rp>)</rp></ruby>は<ruby>語<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>れない。",
-    "e": "Setting his achievements aside, one cannot speak of this field's progress.",
-    "m": "Түүний амжилтыг хойш тавиад энэ салбарын хөгжлийн тухай ярих боломжгүй."
+    "e": "One cannot talk about this field's progress without his achievements.",
+    "m": "Түүний амжилтыг дурдахгүйгээр энэ салбарын хөгжлийн тухай ярих боломжгүй."
    },
    {
     "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の<ruby>功績<rp>(</rp><rt>こうせき</rt><rp>)</rp></ruby>を<ruby>抜<rp>(</rp><rt>ぬ</rt><rp>)</rp></ruby>きにして、この<ruby>分野<rp>(</rp><rt>ぶんや</rt><rp>)</rp></ruby>の<ruby>発展<rp>(</rp><rt>はってん</rt><rp>)</rp></ruby>は<ruby>語<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>れない。",
-    "e": "Setting his achievements aside, one cannot speak of this field's progress.",
-    "m": "Түүний амжилтыг хойш тавиад энэ салбарын хөгжлийн тухай ярих боломжгүй."
+    "e": "One cannot talk about this field's progress without his achievements.",
+    "m": "Түүний амжилтыг дурдахгүйгээр энэ салбарын хөгжлийн тухай ярих боломжгүй."
    }
   ],
   "a": [
@@ -1300,14 +1300,14 @@ const GRAMMAR_INDEX = [
   "g": "にくらべて",
   "t": "advanced",
   "l": 2,
-  "j": "N2",
+  "j": "N3",
   "e": "にひきかえ and にくらべて both set up a contrast between two things, but にひきかえ emphasizes a sharper, more surprising opposite, while にくらべて is a neutral comparison.",
   "m": "にひきかえ болон にくらべて хоёулаа хоёр зүйлийн хооронд эсрэг байдлыг тавьдаг ч にひきかえ нь илүү хурц, гайхмаар эсрэг байдлыг онцолдог бол にくらべて нь төвийг сахисан харьцуулалт юм.",
   "v": [
    {
     "j": "<ruby>兄<rp>(</rp><rt>あに</rt><rp>)</rp></ruby>が<ruby>無口<rp>(</rp><rt>むくち</rt><rp>)</rp></ruby>なのにくらべて、<ruby>弟<rp>(</rp><rt>おとうと</rt><rp>)</rp></ruby>はよく<ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>す。",
     "e": "In contrast to my quiet older brother, my younger brother talks a lot.",
-    "m": "Дуугүй ах маань бол, дүү маань харин их ярьдаг."
+    "m": "Ах маань дуугүй байдгаас ялгаатай нь дүү маань их ярьдаг."
    },
    {
     "j": "<ruby>昨年<rp>(</rp><rt>さくねん</rt><rp>)</rp></ruby>の<ruby>赤字<rp>(</rp><rt>あかじ</rt><rp>)</rp></ruby>にくらべて、<ruby>今年<rp>(</rp><rt>ことし</rt><rp>)</rp></ruby>は<ruby>大幅<rp>(</rp><rt>おおはば</rt><rp>)</rp></ruby>な<ruby>黒字<rp>(</rp><rt>くろじ</rt><rp>)</rp></ruby>を<ruby>記録<rp>(</rp><rt>きろく</rt><rp>)</rp></ruby>した。",
@@ -1330,7 +1330,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "<ruby>兄<rp>(</rp><rt>あに</rt><rp>)</rp></ruby>が<ruby>無口<rp>(</rp><rt>むくち</rt><rp>)</rp></ruby>なのにひきかえ、<ruby>弟<rp>(</rp><rt>おとうと</rt><rp>)</rp></ruby>はよく<ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>す。",
     "e": "In contrast to my quiet older brother, my younger brother talks a lot.",
-    "m": "Дуугүй ах маань бол, дүү маань харин их ярьдаг."
+    "m": "Ах маань дуугүй байдгаас ялгаатай нь дүү маань их ярьдаг."
    },
    {
     "j": "<ruby>昨年<rp>(</rp><rt>さくねん</rt><rp>)</rp></ruby>の<ruby>赤字<rp>(</rp><rt>あかじ</rt><rp>)</rp></ruby>にひきかえ、<ruby>今年<rp>(</rp><rt>ことし</rt><rp>)</rp></ruby>は<ruby>大幅<rp>(</rp><rt>おおはば</rt><rp>)</rp></ruby>な<ruby>黒字<rp>(</rp><rt>くろじ</rt><rp>)</rp></ruby>を<ruby>記録<rp>(</rp><rt>きろく</rt><rp>)</rp></ruby>した。",
@@ -1397,12 +1397,18 @@ const GRAMMAR_INDEX = [
     "m": "Энэ эм зөвхөн үр дүнтэй төдийгүй гаж нөлөө бараг байдаггүй."
    },
    {
+    "j": "この<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>は<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>しないばかりでなく、<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きな<ruby>損失<rp>(</rp><rt>そんしつ</rt><rp>)</rp></ruby>を<ruby>生<rp>(</rp><rt>う</rt><rp>)</rp></ruby>んだ。",
+    "e": "Far from succeeding, this plan produced a huge loss.",
+    "m": "Амжилт олохгүй байтугай энэ төлөвлөгөө асар их алдагдал үүсгэсэн."
+   },
+   {
     "j": "この<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>の<ruby>業績<rp>(</rp><rt>ぎょうせき</rt><rp>)</rp></ruby>は<ruby>好調<rp>(</rp><rt>こうちょう</rt><rp>)</rp></ruby>なばかりでなく、<ruby>従業員<rp>(</rp><rt>じゅうぎょういん</rt><rp>)</rp></ruby>の<ruby>満足度<rp>(</rp><rt>まんぞくど</rt><rp>)</rp></ruby>も<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>い。",
     "e": "This company's performance is not only strong — employee satisfaction is high too.",
     "m": "Энэ компанийн гүйцэтгэл сайн төдийгүй ажилтнуудын сэтгэл ханамж ч өндөр байна."
    }
   ],
   "a": [
+   "どころか",
    "のみならず"
   ]
  },
@@ -1421,8 +1427,8 @@ const GRAMMAR_INDEX = [
    },
    {
     "j": "<ruby>被害<rp>(</rp><rt>ひがい</rt><rp>)</rp></ruby>は<ruby>国内<rp>(</rp><rt>こくない</rt><rp>)</rp></ruby>のみならず、<ruby>海外<rp>(</rp><rt>かいがい</rt><rp>)</rp></ruby>にも<ruby>広<rp>(</rp><rt>ひろ</rt><rp>)</rp></ruby>がった。",
-    "e": "The damage was not limited to Japan and spread overseas as well.",
-    "m": "Хохирол зөвхөн Японоор хязгаарлагдаагүй гадаад руу ч тархсан."
+    "e": "The damage was not limited to within the country; it spread overseas as well.",
+    "m": "Хохирол зөвхөн дотоодод хязгаарлагдалгүй, гадаадад ч тархсан."
    },
    {
     "j": "この<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>の<ruby>業績<rp>(</rp><rt>ぎょうせき</rt><rp>)</rp></ruby>は<ruby>好調<rp>(</rp><rt>こうちょう</rt><rp>)</rp></ruby>なのみならず、<ruby>従業員<rp>(</rp><rt>じゅうぎょういん</rt><rp>)</rp></ruby>の<ruby>満足度<rp>(</rp><rt>まんぞくど</rt><rp>)</rp></ruby>も<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>い。",
@@ -1445,8 +1451,8 @@ const GRAMMAR_INDEX = [
   "v": [
    {
     "j": "<ruby>被害<rp>(</rp><rt>ひがい</rt><rp>)</rp></ruby>は<ruby>国内<rp>(</rp><rt>こくない</rt><rp>)</rp></ruby>にとどまらず、<ruby>海外<rp>(</rp><rt>かいがい</rt><rp>)</rp></ruby>にも<ruby>広<rp>(</rp><rt>ひろ</rt><rp>)</rp></ruby>がった。",
-    "e": "The damage was not limited to Japan and spread overseas as well.",
-    "m": "Хохирол зөвхөн Японоор хязгаарлагдаагүй гадаад руу ч тархсан."
+    "e": "The damage was not limited to within the country; it spread overseas as well.",
+    "m": "Хохирол зөвхөн дотоодод хязгаарлагдалгүй, гадаадад ч тархсан."
    },
    {
     "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>は<ruby>個人<rp>(</rp><rt>こじん</rt><rp>)</rp></ruby>の<ruby>努力<rp>(</rp><rt>どりょく</rt><rp>)</rp></ruby>にとどまらず、<ruby>社会全体<rp>(</rp><rt>しゃかいぜんたい</rt><rp>)</rp></ruby>の<ruby>課題<rp>(</rp><rt>かだい</rt><rp>)</rp></ruby>だ。",
@@ -1471,11 +1477,6 @@ const GRAMMAR_INDEX = [
     "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>英語<rp>(</rp><rt>えいご</rt><rp>)</rp></ruby>はおろか、<ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby>もまともに<ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>せない。",
     "e": "Far from English, he can't even speak Japanese properly.",
     "m": "Англи хэл битгий хэл тэр япон хэлээр ч зүгээр ярьж чаддаггүй."
-   },
-   {
-    "j": "この<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>は<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>するはおろか、<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きな<ruby>損失<rp>(</rp><rt>そんしつ</rt><rp>)</rp></ruby>を<ruby>生<rp>(</rp><rt>う</rt><rp>)</rp></ruby>んだ。",
-    "e": "Far from succeeding, this plan produced a huge loss.",
-    "m": "Амжилт олохгүй байтугай энэ төлөвлөгөө асар их алдагдал үүсгэсэн."
    }
   ],
   "a": [
@@ -1502,7 +1503,8 @@ const GRAMMAR_INDEX = [
    }
   ],
   "a": [
-   "はおろか"
+   "はおろか",
+   "ばかりでなく"
   ]
  },
  {
@@ -1680,7 +1682,7 @@ const GRAMMAR_INDEX = [
   "g": "ないではいられない",
   "t": "advanced",
   "l": 3,
-  "j": "N1",
+  "j": "N2",
   "e": "ないではいられない and ずにはいられない both express an impulse too strong to resist, and are fully interchangeable, with ずにはいられない being the slightly more common written form.",
   "m": "ないではいられない болон ずにはいられない хоёулаа эсэргүүцэхэд хэтэрхий хүчтэй түлхэц илэрхийлдэг бөгөөд бүрэн сольж хэрэглэгддэг, ずにはいられない нь бага зэрэг илүү түгээмэл бичгийн хэлбэр юм.",
   "v": [
@@ -1695,7 +1697,7 @@ const GRAMMAR_INDEX = [
     "m": "Элсэлтийн мэдээг сонсоод тэр баярлахгүй байж чадсангүй."
    },
    {
-    "j": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにして、<ruby>涙<rp>(</rp><rt>なみだ</rt><rp>)</rp></ruby>せずにはいられなかった。",
+    "j": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにして、<ruby>涙<rp>(</rp><rt>なみだ</rt><rp>)</rp></ruby>せずにはいられなかった。",
     "e": "Witnessing this devastation firsthand, I couldn't help but shed tears.",
     "m": "Энэ сүйрлийг өөрийн нүдээр харснаа нулимс дуслуулахгүй байж чадсангүй."
    }
@@ -1842,7 +1844,7 @@ const GRAMMAR_INDEX = [
     "m": "Энэ статистик бодит байдлыг бага үнэлэх хандлагатай."
    },
    {
-    "j": "その<ruby>理論<rp>(</rp><rt>りろん</rt><rp>)</rp></ruby>は、<ruby>学界<rp>(</rp><rt>がっかい</rt><rp>)</rp></ruby>において<ruby>異端<rp>(</rp><rt>いたん</rt><rp>)</rp></ruby><ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いされてきた{きらいがある}。",
+    "j": "その<ruby>理論<rp>(</rp><rt>りろん</rt><rp>)</rp></ruby>は、<ruby>学界<rp>(</rp><rt>がっかい</rt><rp>)</rp></ruby>において<ruby>異端<rp>(</rp><rt>いたん</rt><rp>)</rp></ruby><ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いされてきたきらいがある。",
     "e": "That theory has tended to be treated as heretical within academia.",
     "m": "Тэр онолыг эрдэм шинжилгээний хүрээнд тэрс үзэл гэж үзэх хандлагатай байсан."
    }
@@ -2128,10 +2130,10 @@ const GRAMMAR_INDEX = [
    {
     "j": "<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby>しい<ruby>税制<rp>(</rp><rt>ぜいせい</rt><rp>)</rp></ruby>について、<ruby>国会<rp>(</rp><rt>こっかい</rt><rp>)</rp></ruby>で<ruby>激<rp>(</rp><rt>はげ</rt><rp>)</rp></ruby>しい<ruby>議論<rp>(</rp><rt>ぎろん</rt><rp>)</rp></ruby>が<ruby>続<rp>(</rp><rt>つづ</rt><rp>)</rp></ruby>いている。",
     "e": "Fierce debate continues in the Diet over the new tax system.",
-    "m": "Шинэ татварын систем эргэн тойронд парламентад ширүүн маргаан үргэлжилж байна."
+    "m": "Шинэ татварын системийн талаар парламентад ширүүн маргаан үргэлжилж байна."
    },
    {
-    "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>をについては、<ruby>専門家<rp>(</rp><rt>せんもんか</rt><rp>)</rp></ruby>の<ruby>間<rp>(</rp><rt>あいだ</rt><rp>)</rp></ruby>でも<ruby>意見<rp>(</rp><rt>いけん</rt><rp>)</rp></ruby>が<ruby>分<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>かれている。",
+    "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>については、<ruby>専門家<rp>(</rp><rt>せんもんか</rt><rp>)</rp></ruby>の<ruby>間<rp>(</rp><rt>あいだ</rt><rp>)</rp></ruby>でも<ruby>意見<rp>(</rp><rt>いけん</rt><rp>)</rp></ruby>が<ruby>分<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>かれている。",
     "e": "Regarding this issue, opinions are divided even among experts.",
     "m": "Энэ асуудлын талаар мэргэжилтнүүдийн дунд ч санал зөрж байна."
    }
@@ -2151,7 +2153,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby>しい<ruby>税制<rp>(</rp><rt>ぜいせい</rt><rp>)</rp></ruby>をめぐって、<ruby>国会<rp>(</rp><rt>こっかい</rt><rp>)</rp></ruby>で<ruby>激<rp>(</rp><rt>はげ</rt><rp>)</rp></ruby>しい<ruby>議論<rp>(</rp><rt>ぎろん</rt><rp>)</rp></ruby>が<ruby>続<rp>(</rp><rt>つづ</rt><rp>)</rp></ruby>いている。",
     "e": "Fierce debate continues in the Diet over the new tax system.",
-    "m": "Шинэ татварын систем эргэн тойронд парламентад ширүүн маргаан үргэлжилж байна."
+    "m": "Шинэ татварын системийн талаар парламентад ширүүн маргаан үргэлжилж байна."
    },
    {
     "j": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>をめぐって、<ruby>専門家<rp>(</rp><rt>せんもんか</rt><rp>)</rp></ruby>の<ruby>間<rp>(</rp><rt>あいだ</rt><rp>)</rp></ruby>でも<ruby>意見<rp>(</rp><rt>いけん</rt><rp>)</rp></ruby>が<ruby>分<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>かれている。",
@@ -2177,7 +2179,7 @@ const GRAMMAR_INDEX = [
     "m": "Баримт нотолгоонд үндэслэн тайланг бэлдэнэ үү."
    },
    {
-    "j": "この<ruby>報告書<rp>(</rp><rt>ほうこくしょ</rt><rp>)</rp></ruby>は<ruby>事実<rp>(</rp><rt>じじつ</rt><rp>)</rp></ruby>を<ruby>基<rp>(</rp><rt>もと</rt><rp>)</rp></ruby>づいて<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かれている。",
+    "j": "この<ruby>報告書<rp>(</rp><rt>ほうこくしょ</rt><rp>)</rp></ruby>は<ruby>事実<rp>(</rp><rt>じじつ</rt><rp>)</rp></ruby>に<ruby>基<rp>(</rp><rt>もと</rt><rp>)</rp></ruby>づいて<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かれている。",
     "e": "This report is written based on the facts.",
     "m": "Энэ тайланг баримт нотолгоонд үндэслэн бичсэн байна."
    }
@@ -2337,13 +2339,13 @@ const GRAMMAR_INDEX = [
   "t": "advanced",
   "l": 5,
   "j": "N2",
-  "e": "たとたんに and かとおもうと both describe two events happening in near-immediate succession, with かとおもうと adding a touch of surprise at the abruptness.",
-  "m": "たとたんに болон かとおもうと хоёулаа бараг зэрэг дараалан болсон хоёр үйл явдлыг тодорхойлдог ч かとおもうと нь гэнэтийн байдалд бага зэрэг гайхшралыг нэмдэг.",
+  "e": "たとたんに and かとおもうと both describe two events happening in near-immediate succession, with かとおもうと adding a touch of surprise at the abruptness. かとおもうと is not used of the speaker's own action, which is why the subject here is 彼.",
+  "m": "たとたんに болон かとおもうと хоёулаа бараг зэрэг дараалан болсон хоёр үйл явдлыг тодорхойлдог ч かとおもうと нь гэнэтийн байдалд бага зэрэг гайхшралыг нэмдэг. かとおもうと-г ярьж буй хүний өөрийн үйлдэлд хэрэглэдэггүй тул энд үйлдэгч нь 彼.",
   "v": [
    {
-    "j": "<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>を<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>たかとおもうと、<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>り<ruby>出<rp>(</rp><rt>だ</rt><rp>)</rp></ruby>した。",
-    "e": "The moment I stepped out of the house, it started to rain.",
-    "m": "Гэрээсээ гарсан даруйдаа бороо орж эхэлсэн."
+    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>が<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>を<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>たかとおもうと、<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>り<ruby>出<rp>(</rp><rt>だ</rt><rp>)</rp></ruby>した。",
+    "e": "The moment he stepped out of the house, it started to rain.",
+    "m": "Тэр гэрээсээ гарсан даруйд бороо орж эхэлсэн."
    }
   ],
   "a": [
@@ -2354,14 +2356,14 @@ const GRAMMAR_INDEX = [
   "g": "たとたん",
   "t": "advanced",
   "l": 5,
-  "j": "N2",
-  "e": "たとたんに and かとおもうと both describe two events happening in near-immediate succession, with かとおもうと adding a touch of surprise at the abruptness.",
-  "m": "たとたんに болон かとおもうと хоёулаа бараг зэрэг дараалан болсон хоёр үйл явдлыг тодорхойлдог ч かとおもうと нь гэнэтийн байдалд бага зэрэг гайхшралыг нэмдэг.",
+  "j": "N3",
+  "e": "たとたんに and かとおもうと both describe two events happening in near-immediate succession, with かとおもうと adding a touch of surprise at the abruptness. かとおもうと is not used of the speaker's own action, which is why the subject here is 彼.",
+  "m": "たとたんに болон かとおもうと хоёулаа бараг зэрэг дараалан болсон хоёр үйл явдлыг тодорхойлдог ч かとおもうと нь гэнэтийн байдалд бага зэрэг гайхшралыг нэмдэг. かとおもうと-г ярьж буй хүний өөрийн үйлдэлд хэрэглэдэггүй тул энд үйлдэгч нь 彼.",
   "v": [
    {
-    "j": "<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>を<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>たとたんに、<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>り<ruby>出<rp>(</rp><rt>だ</rt><rp>)</rp></ruby>した。",
-    "e": "The moment I stepped out of the house, it started to rain.",
-    "m": "Гэрээсээ гарсан даруйдаа бороо орж эхэлсэн."
+    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>が<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>を<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>たとたんに、<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>り<ruby>出<rp>(</rp><rt>だ</rt><rp>)</rp></ruby>した。",
+    "e": "The moment he stepped out of the house, it started to rain.",
+    "m": "Тэр гэрээсээ гарсан даруйд бороо орж эхэлсэн."
    },
    {
     "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>は<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby>に<ruby>入<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>ったとたんに、<ruby>大声<rp>(</rp><rt>おおごえ</rt><rp>)</rp></ruby>で<ruby>叫<rp>(</rp><rt>さけ</rt><rp>)</rp></ruby>んだ。",
@@ -2421,7 +2423,7 @@ const GRAMMAR_INDEX = [
     "m": "Энэ дууг сонсох бүрдээ сургуулийн үеэ санадаг."
    },
    {
-    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の{そばから}<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れようとしない<ruby>様子<rp>(</rp><rt>ようす</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るたびに、その<ruby>絆<rp>(</rp><rt>きずな</rt><rp>)</rp></ruby>の<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>さがうかがえる。",
+    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>のそばから<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れようとしない<ruby>様子<rp>(</rp><rt>ようす</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るたびに、その<ruby>絆<rp>(</rp><rt>きずな</rt><rp>)</rp></ruby>の<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>さがうかがえる。",
     "e": "Seeing them stick close by his side every time, one can sense the depth of that bond.",
     "m": "Тэднийг үргэлж хажууд нь байхыг харахад тэр холбооны гүн гүнзгий байдлыг мэдэрч болно."
    }
@@ -2463,7 +2465,7 @@ const GRAMMAR_INDEX = [
     "m": "Энэ дууг сонсох бүрдээ сургуулийн үеэ санадаг."
    },
    {
-    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の{そばから}<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れようとしない<ruby>様子<rp>(</rp><rt>ようす</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るにつけ、その<ruby>絆<rp>(</rp><rt>きずな</rt><rp>)</rp></ruby>の<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>さがうかがえる。",
+    "j": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>のそばから<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れようとしない<ruby>様子<rp>(</rp><rt>ようす</rt><rp>)</rp></ruby>を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るにつけ、その<ruby>絆<rp>(</rp><rt>きずな</rt><rp>)</rp></ruby>の<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>さがうかがえる。",
     "e": "Seeing them stick close by his side every time, one can sense the depth of that bond.",
     "m": "Тэднийг үргэлж хажууд нь байхыг харахад тэр холбооны гүн гүнзгий байдлыг мэдэрч болно."
    }
@@ -2842,7 +2844,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "その<ruby>批判<rp>(</rp><rt>ひはん</rt><rp>)</rp></ruby>は<ruby>的外<rp>(</rp><rt>まとはず</rt><rp>)</rp></ruby>れというしかない。",
     "e": "That criticism can only be called off the mark.",
-    "m": "Тэр шүүмжлэлийг зорилгогүй гэж л хэлж болно."
+    "m": "Тэр шүүмжлэлийг оносонгүй гэж л хэлж болно."
    }
   ],
   "a": [
@@ -3354,7 +3356,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "その<ruby>批判<rp>(</rp><rt>ひはん</rt><rp>)</rp></ruby>は<ruby>的外<rp>(</rp><rt>まとはず</rt><rp>)</rp></ruby>れというほかない。",
     "e": "That criticism can only be called off the mark.",
-    "m": "Тэр шүүмжлэлийг зорилгогүй гэж л хэлж болно."
+    "m": "Тэр шүүмжлэлийг оносонгүй гэж л хэлж болно."
    },
    {
     "j": "その<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>の<ruby>活躍<rp>(</rp><rt>かつやく</rt><rp>)</rp></ruby>ぶりは、まさに<ruby>驚異<rp>(</rp><rt>きょうい</rt><rp>)</rp></ruby>というほかない。",
@@ -3381,12 +3383,12 @@ const GRAMMAR_INDEX = [
     "m": "Элсэлтийн мэдээг сонсоод тэр баярлахгүй байж чадсангүй."
    },
    {
-    "j": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにして、<ruby>涙<rp>(</rp><rt>なみだ</rt><rp>)</rp></ruby>せずにはおれなかった。",
+    "j": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにして、<ruby>涙<rp>(</rp><rt>なみだ</rt><rp>)</rp></ruby>せずにはおれなかった。",
     "e": "Witnessing this devastation firsthand, I couldn't help but shed tears.",
     "m": "Энэ сүйрлийг өөрийн нүдээр харснаа нулимс дуслуулахгүй байж чадсангүй."
    },
    {
-    "j": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>にして、<ruby>言葉<rp>(</rp><rt>ことば</rt><rp>)</rp></ruby>を<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>わずには{おれなかった}。",
+    "j": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>にして、<ruby>言葉<rp>(</rp><rt>ことば</rt><rp>)</rp></ruby>を<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>わずにはおれなかった。",
     "e": "Faced with this devastation, I couldn't help but be left speechless.",
     "m": "Энэ сүйрлийн өмнө хэлэх үггүй болохгүй байж чадсангүй."
    }
@@ -3643,7 +3645,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "その<ruby>態度<rp>(</rp><rt>たいど</rt><rp>)</rp></ruby>は、あまりにも<ruby>自己中心的<rp>(</rp><rt>じこちゅうしんてき</rt><rp>)</rp></ruby>としか<ruby>言<rp>(</rp><rt>い</rt><rp>)</rp></ruby>いようがない。",
     "e": "That attitude can only be described as far too selfish.",
-    "m": "Тэр хандлагыг хэтэрхий бардам гэж л дүгнэж болно."
+    "m": "Тэр хандлагыг хэтэрхий хувиа хичээсэн гэж л дүгнэж болно."
    }
   ],
   "a": [
@@ -3654,7 +3656,7 @@ const GRAMMAR_INDEX = [
   "g": "を通して",
   "t": "advanced",
   "l": 16,
-  "j": "N2",
+  "j": "N3",
   "e": "を通じて and を通して both mean 'through/by means of X' — they're standard, interchangeable ways to frame the channel through which something was learned.",
   "m": "を通じて болон を通して хоёулаа \"X-ээр дамжуулан/аргаар\" гэсэн утгатай — эдгээр нь ямар нэг зүйлийг сурсан суваг руу заах стандарт, сольж хэрэглэгддэг арга юм.",
   "v": [
@@ -3728,7 +3730,7 @@ const GRAMMAR_INDEX = [
     "m": "Энэ бодлогын алдаа хүмүүсийн амьдралд ноцтой нөлөө үзүүлэх нь гарцаагүй."
    },
    {
-    "j": "その<ruby>判決<rp>(</rp><rt>はんけつ</rt><rp>)</rp></ruby>は、<ruby>世論<rp>(</rp><rt>よろん</rt><rp>)</rp></ruby>の<ruby>反発<rp>(</rp><rt>はんぱつ</rt><rp>)</rp></ruby>を<ruby>招<rp>(</rp><rt>まね</rt><rp>)</rp></ruby>かずには{すまなかった}。",
+    "j": "その<ruby>判決<rp>(</rp><rt>はんけつ</rt><rp>)</rp></ruby>は、<ruby>世論<rp>(</rp><rt>よろん</rt><rp>)</rp></ruby>の<ruby>反発<rp>(</rp><rt>はんぱつ</rt><rp>)</rp></ruby>を<ruby>招<rp>(</rp><rt>まね</rt><rp>)</rp></ruby>かずにはすまなかった。",
     "e": "That ruling was bound to provoke public backlash.",
     "m": "Тэр шийдвэр олон нийтийн эсэргүүцлийг өдөөх нь гарцаагүй байсан."
    }
@@ -4155,8 +4157,8 @@ const GRAMMAR_INDEX = [
    },
    {
     "j": "<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>だけで<ruby>川<rp>(</rp><rt>かわ</rt><rp>)</rp></ruby>に<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>かないでください。",
-    "e": "Please don't go to the river with just the kids.",
-    "m": "Зөвхөн хүүхдүүдээ дагуулаад голд бүү яв."
+    "e": "Children mustn't go to the river on their own.",
+    "m": "Хүүхдүүд дангаараа гол руу явж болохгүй."
    }
   ],
   "a": [
@@ -4183,8 +4185,8 @@ const GRAMMAR_INDEX = [
    },
    {
     "j": "<ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby>だけで<ruby>川<rp>(</rp><rt>かわ</rt><rp>)</rp></ruby>に<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>ってはいけません。",
-    "e": "Please don't go to the river with just the kids.",
-    "m": "Зөвхөн хүүхдүүдээ дагуулаад голд бүү яв."
+    "e": "Children mustn't go to the river on their own.",
+    "m": "Хүүхдүүд дангаараа гол руу явж болохгүй."
    }
   ],
   "a": [
@@ -4383,7 +4385,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "パスポートを<ruby>持<rp>(</rp><rt>も</rt><rp>)</rp></ruby>っていかなくてはなりません。",
     "e": "I have to bring my passport.",
-    "m": "Би паспортоо авч ирэх ёстой."
+    "m": "Би паспортоо авч явах ёстой."
    },
    {
     "j": "この<ruby>資料<rp>(</rp><rt>しりょう</rt><rp>)</rp></ruby>を<ruby>今日中<rp>(</rp><rt>きょうじゅう</rt><rp>)</rp></ruby>に<ruby>仕上<rp>(</rp><rt>しあ</rt><rp>)</rp></ruby>げなくてはなりません。",
@@ -4485,22 +4487,22 @@ const GRAMMAR_INDEX = [
   "a": []
  },
  {
-  "g": "ておく",
+  "g": "てもらえますか",
   "t": "foundation",
   "l": 3,
   "j": "N4",
-  "e": "ておく and casual spoken ている can both point at finishing a preparatory action ahead of time, though ておく is the clearer, more standard way to say it.",
-  "m": "ておく болон ярианы ている хоёулаа урьдчилан бэлтгэх үйлдлийг дуусгасныг заах боломжтой ч ておく нь илүү тодорхой, стандарт хэллэг юм.",
+  "e": "てください and てもらえますか are both ways to make a request — てもらえますか just softens it into a question, which reads more polite than a direct てください. (The ておく before them, \"do it beforehand\", stays the same in both.)",
+  "m": "てください болон てもらえますか хоёулаа хүсэлт гаргах арга юм — てもらえますか нь асуулт болгон зөөлрүүлж, шууд てください-ээс илүү эелдэг сонстог. (Өмнөх ておく буюу \"урьдчилан хийх\" нь хоёуланд нь ижил.)",
   "v": [
    {
-    "j": "<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に、この<ruby>資料<rp>(</rp><rt>しりょう</rt><rp>)</rp></ruby>を<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>んでおいてください。",
-    "e": "Please have read this document before the meeting.",
-    "m": "Хурлын өмнө энэ баримт бичгийг уншиж байгаарай."
+    "j": "<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に、この<ruby>資料<rp>(</rp><rt>しりょう</rt><rp>)</rp></ruby>を<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>んでおいてもらえますか。",
+    "e": "Please read this document before the meeting.",
+    "m": "Хурлын өмнө энэ баримт бичгийг уншчихаарай."
    },
    {
-    "j": "<ruby>旅行<rp>(</rp><rt>りょこう</rt><rp>)</rp></ruby>の<ruby>間<rp>(</rp><rt>あいだ</rt><rp>)</rp></ruby>に、たくさん<ruby>写真<rp>(</rp><rt>しゃしん</rt><rp>)</rp></ruby>を<ruby>撮<rp>(</rp><rt>と</rt><rp>)</rp></ruby>っておきました。",
-    "e": "During the trip, I took a lot of photos.",
-    "m": "Аялалын үеэр би маш олон зураг авсан."
+    "j": "この<ruby>紙<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby>に<ruby>名前<rp>(</rp><rt>なまえ</rt><rp>)</rp></ruby>を<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いておいてもらえますか。",
+    "e": "Please write your name on this paper in advance.",
+    "m": "Энэ цаасан дээр нэрээ урьдчилан бичээрэй."
    }
   ],
   "a": []
@@ -5057,22 +5059,6 @@ const GRAMMAR_INDEX = [
   ]
  },
  {
-  "g": "てもらえますか",
-  "t": "foundation",
-  "l": 6,
-  "j": "N4",
-  "e": "てください and てもらえますか are both ways to make a request — てもらえますか just softens it into a question, which reads more polite than a direct てください.",
-  "m": "てください болон てもらえますか хоёулаа хүсэлт гаргах арга юм — てもらえますか нь асуулт болгон зөөлрүүлж, шууд てください-ээс илүү эелдэг сонстог.",
-  "v": [
-   {
-    "j": "この<ruby>紙<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby>に<ruby>名前<rp>(</rp><rt>なまえ</rt><rp>)</rp></ruby>を<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いておいてもらえますか。",
-    "e": "Please write your name on this paper in advance.",
-    "m": "Энэ цаасан дээр нэрээ урьдчилан бичээрэй."
-   }
-  ],
-  "a": []
- },
- {
   "g": "まま",
   "t": "foundation",
   "l": 6,
@@ -5081,9 +5067,9 @@ const GRAMMAR_INDEX = [
   "m": "まま болон 状態で хоёулаа дараагийн үйлдэл рүү дамжсан өөрчлөгдөөгүй байдлыг заадаг — 状態で нь まま-ийн дүрмээс дангаараа биш \"байдал\" гэдгийг шууд хэлдэг.",
   "v": [
    {
-    "j": "<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>を<ruby>消<rp>(</rp><rt>け</rt><rp>)</rp></ruby>したまま<ruby>寝<rp>(</rp><rt>ね</rt><rp>)</rp></ruby>てしまった。",
-    "e": "I ended up falling asleep with the light left off.",
-    "m": "Гэрлээ унтраасан хэвээр нойрсчихлоо."
+    "j": "<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>をつけたまま<ruby>寝<rp>(</rp><rt>ね</rt><rp>)</rp></ruby>てしまった。",
+    "e": "I ended up falling asleep with the light left on.",
+    "m": "Гэрлээ асаалттай орхисон чигтээ унтчихлаа."
    },
    {
     "j": "<ruby>年<rp>(</rp><rt>とし</rt><rp>)</rp></ruby>を<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>っても、あの<ruby>人<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby>の<ruby>元気<rp>(</rp><rt>げんき</rt><rp>)</rp></ruby>さは<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わらないままだ。",
@@ -5105,13 +5091,13 @@ const GRAMMAR_INDEX = [
   "t": "foundation",
   "l": 6,
   "j": "N3",
-  "e": "たばかり and たところ both mark an action as having just finished — they're close enough here to swap freely for 'only just happened.'",
-  "m": "たばかり болон たところ хоёулаа саяхан дуусгасан үйлдлийг заадаг — эдгээрийг \"дөнгөж болсон\" гэсэн утгаар чөлөөтэй солиж хэрэглэж болно.",
+  "e": "たばかり and たところ both mark an action as having just finished — with さっき (\"a moment ago\") either works, but with a longer span such as 先月 (\"last month\") only ばかり would.",
+  "m": "たばかり болон たところ хоёулаа дөнгөж дууссан үйлдлийг заадаг — さっき (дөнгөж сая) гэсэн үгтэй аль нь ч болно, харин 先月 (өнгөрсөн сар) шиг урт хугацаатай бол зөвхөн ばかり тохирно.",
   "v": [
    {
-    "j": "その<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>先月<rp>(</rp><rt>せんげつ</rt><rp>)</rp></ruby><ruby>閉<rp>(</rp><rt>し</rt><rp>)</rp></ruby>まったところです。",
-    "e": "That shop only just closed last month.",
-    "m": "Тэр дэлгүүр дөнгөж сүүлийн сард хаагдсан."
+    "j": "その<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>はさっき<ruby>閉<rp>(</rp><rt>し</rt><rp>)</rp></ruby>まったところです。",
+    "e": "That shop closed just a moment ago.",
+    "m": "Тэр дэлгүүр дөнгөж сая хаагдлаа."
    },
    {
     "j": "<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>、<ruby>駅<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>に<ruby>着<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>いたところです。",
@@ -5133,13 +5119,13 @@ const GRAMMAR_INDEX = [
   "t": "foundation",
   "l": 6,
   "j": "N3",
-  "e": "たばかり and たところ both mark an action as having just finished — they're close enough here to swap freely for 'only just happened.'",
-  "m": "たばかり болон たところ хоёулаа саяхан дуусгасан үйлдлийг заадаг — эдгээрийг \"дөнгөж болсон\" гэсэн утгаар чөлөөтэй солиж хэрэглэж болно.",
+  "e": "たばかり and たところ both mark an action as having just finished — with さっき (\"a moment ago\") either works, but with a longer span such as 先月 (\"last month\") only ばかり would.",
+  "m": "たばかり болон たところ хоёулаа дөнгөж дууссан үйлдлийг заадаг — さっき (дөнгөж сая) гэсэн үгтэй аль нь ч болно, харин 先月 (өнгөрсөн сар) шиг урт хугацаатай бол зөвхөн ばかり тохирно.",
   "v": [
    {
-    "j": "その<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>先月<rp>(</rp><rt>せんげつ</rt><rp>)</rp></ruby><ruby>閉<rp>(</rp><rt>し</rt><rp>)</rp></ruby>まったばかりです。",
-    "e": "That shop only just closed last month.",
-    "m": "Тэр дэлгүүр дөнгөж сүүлийн сард хаагдсан."
+    "j": "その<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>はさっき<ruby>閉<rp>(</rp><rt>し</rt><rp>)</rp></ruby>まったばかりです。",
+    "e": "That shop closed just a moment ago.",
+    "m": "Тэр дэлгүүр дөнгөж сая хаагдлаа."
    },
    {
     "j": "<ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby>、<ruby>駅<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>に<ruby>着<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>いたばかりです。",
@@ -5173,6 +5159,22 @@ const GRAMMAR_INDEX = [
   "a": []
  },
  {
+  "g": "ておく",
+  "t": "foundation",
+  "l": 7,
+  "j": "N4",
+  "e": "ておく adds the nuance of doing something in advance for later use, and dropping it here still leaves basically the same simple report of what happened.",
+  "m": "ておく нь дараа ашиглах зорилгоор урьдчилан хийх нюансыг нэмдэг, үүнийг хассан ч болсон явдлын бараг ижил энгийн мэдээлэл хэвээр үлддэг.",
+  "v": [
+   {
+    "j": "<ruby>旅行<rp>(</rp><rt>りょこう</rt><rp>)</rp></ruby>の<ruby>間<rp>(</rp><rt>あいだ</rt><rp>)</rp></ruby>に、たくさん<ruby>写真<rp>(</rp><rt>しゃしん</rt><rp>)</rp></ruby>を<ruby>撮<rp>(</rp><rt>と</rt><rp>)</rp></ruby>っておきました。",
+    "e": "During the trip, I took a lot of photos.",
+    "m": "Аялалын үеэр би маш олон зураг авсан."
+   }
+  ],
+  "a": []
+ },
+ {
   "g": "だけに",
   "t": "foundation",
   "l": 9,
@@ -5188,7 +5190,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>のコンサートは<ruby>人気歌手<rp>(</rp><rt>にんきかしゅ</rt><rp>)</rp></ruby>が<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>るだけに、チケットがすぐ<ruby>売<rp>(</rp><rt>う</rt><rp>)</rp></ruby>り<ruby>切<rp>(</rp><rt>き</rt><rp>)</rp></ruby>れた。",
     "e": "Since a popular singer is performing at this concert, the tickets sold out right away, as you'd expect.",
-    "m": "Энэ концертод алдартай дуучин тоглох учраас тасалбар шууд дуусахад, төсөөлж байсанчлан гайхах зүйлгүй."
+    "m": "Энэ концертод алдартай дуучин тоглох болохоор тасалбар нь хүлээж байсанчлан шууд дууссан."
    },
    {
     "j": "この<ruby>作家<rp>(</rp><rt>さっか</rt><rp>)</rp></ruby>の<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>は<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しいことで<ruby>有名<rp>(</rp><rt>ゆうめい</rt><rp>)</rp></ruby>なだけに、なかなか<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>み<ruby>終<rp>(</rp><rt>お</rt><rp>)</rp></ruby>わらなかった。",
@@ -5216,7 +5218,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "<ruby>今度<rp>(</rp><rt>こんど</rt><rp>)</rp></ruby>のコンサートは<ruby>人気歌手<rp>(</rp><rt>にんきかしゅ</rt><rp>)</rp></ruby>が<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>るだけあって、チケットがすぐ<ruby>売<rp>(</rp><rt>う</rt><rp>)</rp></ruby>り<ruby>切<rp>(</rp><rt>き</rt><rp>)</rp></ruby>れた。",
     "e": "Since a popular singer is performing at this concert, the tickets sold out right away, as you'd expect.",
-    "m": "Энэ концертод алдартай дуучин тоглох учраас тасалбар шууд дуусахад, төсөөлж байсанчлан гайхах зүйлгүй."
+    "m": "Энэ концертод алдартай дуучин тоглох болохоор тасалбар нь хүлээж байсанчлан шууд дууссан."
    },
    {
     "j": "この<ruby>作家<rp>(</rp><rt>さっか</rt><rp>)</rp></ruby>の<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>は<ruby>難<rp>(</rp><rt>むずか</rt><rp>)</rp></ruby>しいことで<ruby>有名<rp>(</rp><rt>ゆうめい</rt><rp>)</rp></ruby>なだけあって、なかなか<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>み<ruby>終<rp>(</rp><rt>お</rt><rp>)</rp></ruby>わらなかった。",
@@ -5457,24 +5459,24 @@ const GRAMMAR_INDEX = [
   "g": "にしては",
   "t": "foundation",
   "l": 13,
-  "j": "N2",
+  "j": "N3",
   "e": "わりに and にしては both compare an outcome against what you'd expect from a given fact — here, being surprisingly good despite the low price, either connector reads the same way.",
   "m": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд хямд үнэтэй ч гэсэн гайхмаар сайн байгаа тохиолдолд аль холбогч ч ижилхэн уншигдана.",
   "v": [
    {
     "j": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>いにしては、とても<ruby>おいしいです<rp>(</rp><rt></rt><rp>)</rp></ruby>。",
     "e": "For how cheap it is, this shop is very delicious.",
-    "m": "Хямд байгаагаас нь харахад энэ дэлгүүр маш амттай."
+    "m": "Энэ дэлгүүр хямд атлаа маш амттай."
    },
    {
-    "j": "<ruby>初心者<rp>(</rp><rt>しょしんしゃ</rt><rp>)</rp></ruby>のにしては、とても<ruby>上手<rp>(</rp><rt>じょうず</rt><rp>)</rp></ruby>に<ruby>弾<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>けている。",
+    "j": "<ruby>初心者<rp>(</rp><rt>しょしんしゃ</rt><rp>)</rp></ruby>にしては、とても<ruby>上手<rp>(</rp><rt>じょうず</rt><rp>)</rp></ruby>に<ruby>弾<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>けている。",
     "e": "For a beginner, they're playing very skillfully.",
     "m": "Анхан шатны хүнд харьцуулбал тэр маш чадварлаг тоглож байна."
    },
    {
     "j": "この<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>は<ruby>若<rp>(</rp><rt>わか</rt><rp>)</rp></ruby>いにしては、<ruby>経験<rp>(</rp><rt>けいけん</rt><rp>)</rp></ruby>が<ruby>豊富<rp>(</rp><rt>ほうふ</rt><rp>)</rp></ruby>だ。",
     "e": "For how young this player is, they're very experienced.",
-    "m": "Залуу байгаагаас нь харахад энэ тоглогч маш их туршлагатай."
+    "m": "Энэ тоглогч залуу атлаа их туршлагатай."
    }
   ],
   "a": [
@@ -5485,14 +5487,14 @@ const GRAMMAR_INDEX = [
   "g": "わりに",
   "t": "foundation",
   "l": 13,
-  "j": "N2",
+  "j": "N3",
   "e": "わりに and にしては both compare an outcome against what you'd expect from a given fact — here, being surprisingly good despite the low price, either connector reads the same way.",
   "m": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд хямд үнэтэй ч гэсэн гайхмаар сайн байгаа тохиолдолд аль холбогч ч ижилхэн уншигдана.",
   "v": [
    {
     "j": "この<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby>いわりに、とても<ruby>おいしいです<rp>(</rp><rt></rt><rp>)</rp></ruby>。",
     "e": "For how cheap it is, this shop is very delicious.",
-    "m": "Хямд байгаагаас нь харахад энэ дэлгүүр маш амттай."
+    "m": "Энэ дэлгүүр хямд атлаа маш амттай."
    },
    {
     "j": "<ruby>初心者<rp>(</rp><rt>しょしんしゃ</rt><rp>)</rp></ruby>のわりに、とても<ruby>上手<rp>(</rp><rt>じょうず</rt><rp>)</rp></ruby>に<ruby>弾<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>けている。",
@@ -5502,7 +5504,7 @@ const GRAMMAR_INDEX = [
    {
     "j": "この<ruby>選手<rp>(</rp><rt>せんしゅ</rt><rp>)</rp></ruby>は<ruby>若<rp>(</rp><rt>わか</rt><rp>)</rp></ruby>いわりに、<ruby>経験<rp>(</rp><rt>けいけん</rt><rp>)</rp></ruby>が<ruby>豊富<rp>(</rp><rt>ほうふ</rt><rp>)</rp></ruby>だ。",
     "e": "For how young this player is, they're very experienced.",
-    "m": "Залуу байгаагаас нь харахад энэ тоглогч маш их туршлагатай."
+    "m": "Энэ тоглогч залуу атлаа их туршлагатай."
    }
   ],
   "a": [
@@ -5632,7 +5634,7 @@ const GRAMMAR_INDEX = [
     "m": "Энэ эмийг уусан ч гэсэн шууд эдгэрнэ гэсэн үг биш."
    },
    {
-    "j": "<ruby>値段<rp>(</rp><rt>ねだん</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>いからとしても、<ruby>質<rp>(</rp><rt>しつ</rt><rp>)</rp></ruby>がいいとはかぎらない。",
+    "j": "<ruby>値段<rp>(</rp><rt>ねだん</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>いとしても、<ruby>質<rp>(</rp><rt>しつ</rt><rp>)</rp></ruby>がいいとはかぎらない。",
     "e": "Even if it's expensive, that doesn't necessarily mean the quality is good.",
     "m": "Үнэтэй байсан ч чанар нь сайн гэсэн үг заавал биш."
    },

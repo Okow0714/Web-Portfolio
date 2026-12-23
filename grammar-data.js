@@ -493,14 +493,14 @@ const GRAMMAR_LEVELS = {
                 {
                     "prefix": "<ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby>の<ruby>前<rp>(</rp><rt>まえ</rt><rp>)</rp></ruby>に、この<ruby>資料<rp>(</rp><rt>しりょう</rt><rp>)</rp></ruby>を",
                     "old": "<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>んでおいてください",
-                    "new": "<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>んでいてください",
+                    "new": "<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>んでおいてもらえますか",
                     "suffix": "。",
-                    "translation": "Please have read this document before the meeting.",
-                    "explanation": "ておく and casual spoken ている can both point at finishing a preparatory action ahead of time, though ておく is the clearer, more standard way to say it.",
-                    "oldCore": "ておく",
-                    "newCore": "ている",
-                    "translationMn": "Хурлын өмнө энэ баримт бичгийг уншиж байгаарай.",
-                    "explanationMn": "ておく болон ярианы ている хоёулаа урьдчилан бэлтгэх үйлдлийг дуусгасныг заах боломжтой ч ておく нь илүү тодорхой, стандарт хэллэг юм."
+                    "translation": "Please read this document before the meeting.",
+                    "explanation": "てください and てもらえますか are both ways to make a request — てもらえますか just softens it into a question, which reads more polite than a direct てください. (The ておく before them, \"do it beforehand\", stays the same in both.)",
+                    "oldCore": null,
+                    "newCore": "てもらえますか",
+                    "translationMn": "Хурлын өмнө энэ баримт бичгийг уншчихаарай.",
+                    "explanationMn": "てください болон てもらえますか хоёулаа хүсэлт гаргах арга юм — てもらえますか нь асуулт болгон зөөлрүүлж, шууд てください-ээс илүү эелдэг сонстог. (Өмнөх ておく буюу \"урьдчилан хийх\" нь хоёуланд нь ижил.)"
                 },
                 {
                     "prefix": "この<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>を",
@@ -762,7 +762,7 @@ const GRAMMAR_LEVELS = {
                     "explanation": "なければならない and なくてはならない are both strict-obligation forms of the same construction, just built on slightly different negative bases.",
                     "oldCore": "なければならない",
                     "newCore": "なくてはならない",
-                    "translationMn": "Би паспортоо авч ирэх ёстой.",
+                    "translationMn": "Би паспортоо авч явах ёстой.",
                     "explanationMn": "なければならない болон なくてはならない хоёулаа адилхан хатуу үүргийн хэлбэр бөгөөд зөвхөн бага зэрэг өөр үгүйсгэх суурин дээр бүтдэг."
                 },
                 {
@@ -848,11 +848,11 @@ const GRAMMAR_LEVELS = {
                     "old": "<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>ってはいけません",
                     "new": "<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>かないでください",
                     "suffix": "。",
-                    "translation": "Please don't go to the river with just the kids.",
+                    "translation": "Children mustn't go to the river on their own.",
                     "explanation": "てはいけない and ないでください both forbid something — ないでください phrases it as a request instead of a flat rule.",
                     "oldCore": "てはいけない",
                     "newCore": "ないでください",
-                    "translationMn": "Зөвхөн хүүхдүүдээ дагуулаад голд бүү яв.",
+                    "translationMn": "Хүүхдүүд дангаараа гол руу явж болохгүй.",
                     "explanationMn": "てはいけない болон ないでください хоёулаа хориглодог — ないでください нь тодорхой дүрэм биш хүсэлт хэлбэрээр илэрхийлдэг."
                 },
                 {
@@ -880,15 +880,15 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "にくい болон づらい хоёулаа хийхэд хэцүү зүйлийг заадаг — づらい нь にくい-ийн ерөнхий \"хийхэд хэцүү\"-гээс арай илүү хувийн бэрхшээлд дөхдөг."
                 },
                 {
-                    "prefix": "<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>を<ruby>消<rp>(</rp><rt>け</rt><rp>)</rp></ruby>し",
+                    "prefix": "<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>をつけ",
                     "old": "たまま",
                     "new": "た<ruby>状態<rp>(</rp><rt>じょうたい</rt><rp>)</rp></ruby>で",
                     "suffix": "<ruby>寝<rp>(</rp><rt>ね</rt><rp>)</rp></ruby>てしまった。",
-                    "translation": "I ended up falling asleep with the light left off.",
+                    "translation": "I ended up falling asleep with the light left on.",
                     "explanation": "まま and 状態で both describe an unchanged state carried into the next action — 状態で just says 'state' outright instead of relying on まま's grammar alone.",
                     "oldCore": "まま",
                     "newCore": "状態で",
-                    "translationMn": "Гэрлээ унтраасан хэвээр нойрсчихлоо.",
+                    "translationMn": "Гэрлээ асаалттай орхисон чигтээ унтчихлаа.",
                     "explanationMn": "まま болон 状態で хоёулаа дараагийн үйлдэл рүү дамжсан өөрчлөгдөөгүй байдлыг заадаг — 状態で нь まま-ийн дүрмээс дангаараа биш \"байдал\" гэдгийг шууд хэлдэг."
                 },
                 {
@@ -916,16 +916,16 @@ const GRAMMAR_LEVELS = {
                     "newCore": "ないでください"
                 },
                 {
-                    "prefix": "その<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>は<ruby>先月<rp>(</rp><rt>せんげつ</rt><rp>)</rp></ruby><ruby>閉<rp>(</rp><rt>し</rt><rp>)</rp></ruby>まった",
+                    "prefix": "その<ruby>店<rp>(</rp><rt>みせ</rt><rp>)</rp></ruby>はさっき<ruby>閉<rp>(</rp><rt>し</rt><rp>)</rp></ruby>まった",
                     "old": "ばかりです",
                     "new": "ところです",
                     "suffix": "。",
-                    "translation": "That shop only just closed last month.",
-                    "explanation": "たばかり and たところ both mark an action as having just finished — they're close enough here to swap freely for 'only just happened.'",
+                    "translation": "That shop closed just a moment ago.",
+                    "explanation": "たばかり and たところ both mark an action as having just finished — with さっき (\"a moment ago\") either works, but with a longer span such as 先月 (\"last month\") only ばかり would.",
                     "oldCore": "ばかり",
                     "newCore": "ところ",
-                    "translationMn": "Тэр дэлгүүр дөнгөж сүүлийн сард хаагдсан.",
-                    "explanationMn": "たばかり болон たところ хоёулаа саяхан дуусгасан үйлдлийг заадаг — эдгээрийг \"дөнгөж болсон\" гэсэн утгаар чөлөөтэй солиж хэрэглэж болно."
+                    "translationMn": "Тэр дэлгүүр дөнгөж сая хаагдлаа.",
+                    "explanationMn": "たばかり болон たところ хоёулаа дөнгөж дууссан үйлдлийг заадаг — さっき (дөнгөж сая) гэсэн үгтэй аль нь ч болно, харин 先月 (өнгөрсөн сар) шиг урт хугацаатай бол зөвхөн ばかり тохирно."
                 }
             ]
         },
@@ -1341,7 +1341,7 @@ const GRAMMAR_LEVELS = {
                     "translation": "Since a popular singer is performing at this concert, the tickets sold out right away, as you'd expect.",
                     "explanation": "だけあって and だけに both draw a natural conclusion from a known fact — だけに just leans a little more toward a written or formal register.",
                     "oldCore": null,
-                    "translationMn": "Энэ концертод алдартай дуучин тоглох учраас тасалбар шууд дуусахад, төсөөлж байсанчлан гайхах зүйлгүй.",
+                    "translationMn": "Энэ концертод алдартай дуучин тоглох болохоор тасалбар нь хүлээж байсанчлан шууд дууссан.",
                     "explanationMn": "だけあって болон だけに хоёулаа мэдэгдэж буй баримтаас байгалийн дүгнэлт гаргадаг — だけに нь бичгийн, албан ёсны хэв маягт арай илүү дөхдөг.",
                     "newCore": "だけに"
                 },
@@ -1566,11 +1566,11 @@ const GRAMMAR_LEVELS = {
                     "old": "らしい",
                     "new": "そうだ",
                     "suffix": "。",
-                    "translation": "I heard he's going to quit the company soon.",
+                    "translation": "I've heard lately that he's going to quit the company.",
                     "explanation": "らしい and そうだ (hearsay) both relay something heard secondhand — らしい can also carry a bit of the speaker's own inference mixed in.",
                     "oldCore": "らしい",
                     "newCore": "そう",
-                    "translationMn": "Тэр удахгүй компаниасаа гарна гэж сонссон.",
+                    "translationMn": "Тэр компаниасаа гарах гэж байгаа гэж саяхан сонссон.",
                     "explanationMn": "らしい болон そうだ (сонсоод мэдсэн) хоёулаа хоёрдогч эх сурвалжаас сонссон зүйлийг дамжуулдаг — らしい нь мөн илэрхийлэгчийн өөрийн таамаглалыг бага зэрэг холино."
                 },
                 {
@@ -1791,7 +1791,7 @@ const GRAMMAR_LEVELS = {
                     "translation": "For how cheap it is, this shop is very delicious.",
                     "explanation": "わりに and にしては both compare an outcome against what you'd expect from a given fact — here, being surprisingly good despite the low price, either connector reads the same way.",
                     "oldCore": null,
-                    "translationMn": "Хямд байгаагаас нь харахад энэ дэлгүүр маш амттай.",
+                    "translationMn": "Энэ дэлгүүр хямд атлаа маш амттай.",
                     "explanationMn": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд хямд үнэтэй ч гэсэн гайхмаар сайн байгаа тохиолдолд аль холбогч ч ижилхэн уншигдана.",
                     "newCore": "にしては"
                 },
@@ -1898,13 +1898,13 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "たほうがいい болон べきだ хоёулаа зөвлөгөө өгдөг — べきだ нь санал бодлоос илүү үүрэгт ойрхон, арай хатуу сонсогддог."
                 },
                 {
-                    "prefix": "<ruby>初心者<rp>(</rp><rt>しょしんしゃ</rt><rp>)</rp></ruby>の",
-                    "old": "わりに",
+                    "prefix": "<ruby>初心者<rp>(</rp><rt>しょしんしゃ</rt><rp>)</rp></ruby>",
+                    "old": "のわりに",
                     "new": "にしては",
                     "suffix": "、とても<ruby>上手<rp>(</rp><rt>じょうず</rt><rp>)</rp></ruby>に<ruby>弾<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>けている。",
                     "translation": "For a beginner, they're playing very skillfully.",
                     "explanation": "わりに and にしては both compare an outcome against what you'd expect from a given fact — being unexpectedly good for a beginner reads the same either way.",
-                    "oldCore": null,
+                    "oldCore": "わりに",
                     "translationMn": "Анхан шатны хүнд харьцуулбал тэр маш чадварлаг тоглож байна.",
                     "explanationMn": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — эхлэгчийн хувьд санамсаргүй сайн байгаа нь аль ч тохиолдолд ижил уншигдана.",
                     "newCore": "にしては"
@@ -2031,7 +2031,7 @@ const GRAMMAR_LEVELS = {
                     "translation": "For how young this player is, they're very experienced.",
                     "explanation": "わりに and にしては both compare an outcome against what you'd expect from a given fact — either reads the same way here.",
                     "oldCore": null,
-                    "translationMn": "Залуу байгаагаас нь харахад энэ тоглогч маш их туршлагатай.",
+                    "translationMn": "Энэ тоглогч залуу атлаа их туршлагатай.",
                     "explanationMn": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд аль нь ч ижил уншигдана.",
                     "newCore": "にしては"
                 },
@@ -2216,8 +2216,8 @@ const GRAMMAR_LEVELS = {
                     "newCore": "したがって"
                 },
                 {
-                    "prefix": "<ruby>値段<rp>(</rp><rt>ねだん</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>いから",
-                    "old": "といって",
+                    "prefix": "<ruby>値段<rp>(</rp><rt>ねだん</rt><rp>)</rp></ruby>が<ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby>い",
+                    "old": "からといって",
                     "new": "としても",
                     "suffix": "、<ruby>質<rp>(</rp><rt>しつ</rt><rp>)</rp></ruby>がいいとはかぎらない。",
                     "translation": "Even if it's expensive, that doesn't necessarily mean the quality is good.",
@@ -2282,7 +2282,7 @@ const GRAMMAR_LEVELS = {
                     "translation": "For how old this building is, it's very sturdy.",
                     "explanation": "わりに and にしては both compare an outcome against what you'd expect from a given fact — either reads the same way here.",
                     "oldCore": null,
-                    "translationMn": "Хуучин байгаагаас нь харахад энэ байшин маш бат бөх байна.",
+                    "translationMn": "Энэ байшин хуучин атлаа бат бөх байна.",
                     "explanationMn": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд аль нь ч ижил уншигдана.",
                     "newCore": "にしては"
                 },
@@ -2527,13 +2527,13 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "なければならない болон ないといけない хоёулаа хатуу үүргийг илэрхийлдэг — ないといけない нь өдөр тутмын ярианы хэлбэр юм."
                 },
                 {
-                    "prefix": "この<ruby>俳優<rp>(</rp><rt>はいゆう</rt><rp>)</rp></ruby>は<ruby>年<rp>(</rp><rt>とし</rt><rp>)</rp></ruby>が",
-                    "old": "わりに",
+                    "prefix": "この<ruby>俳優<rp>(</rp><rt>はいゆう</rt><rp>)</rp></ruby>は<ruby>年<rp>(</rp><rt>とし</rt><rp>)</rp></ruby>",
+                    "old": "のわりに",
                     "new": "にしては",
                     "suffix": "、<ruby>若々<rp>(</rp><rt>わかわか</rt><rp>)</rp></ruby>しく<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>える。",
                     "translation": "For their age, this actor looks very youthful.",
                     "explanation": "わりに and にしては both compare an outcome against what you'd expect from a given fact — either reads the same way here.",
-                    "oldCore": null,
+                    "oldCore": "わりに",
                     "translationMn": "Насных нь хувьд энэ жүжигчин маш залуухан харагдаж байна.",
                     "explanationMn": "わりに болон にしては хоёулаа өгөгдсөн баримтаас хүлээгдэж буй зүйлтэй үр дүнг харьцуулдаг — энд аль нь ч ижил уншигдана.",
                     "newCore": "にしては"
@@ -2748,7 +2748,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "、<ruby>味<rp>(</rp><rt>あじ</rt><rp>)</rp></ruby>がいい。",
                     "translation": "This restaurant's food is good, considering how cheap it is.",
                     "explanation": "わりに and にしては both compare a result against what the stated standard would lead you to expect; にしては leans slightly more toward voicing surprise at the gap.",
-                    "translationMn": "Хямд байгаагаас нь харахад энэ рестораны хоол сайн байна.",
+                    "translationMn": "Энэ ресторан хямд атлаа хоол нь амттай.",
                     "explanationMn": "わりに болон にしては хоёулаа өгөгдсөн стандартаас хүлээгдэх зүйлтэй үр дүнг харьцуулдаг; にしては нь ялгааг гайхах өнгийг арай илүү илэрхийлдэг.",
                     "newCore": "にしては"
                 },
@@ -2877,7 +2877,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "、<ruby>弟<rp>(</rp><rt>おとうと</rt><rp>)</rp></ruby>はよく<ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>す。",
                     "translation": "In contrast to my quiet older brother, my younger brother talks a lot.",
                     "explanation": "にひきかえ and にくらべて both set up a contrast between two things, but にひきかえ emphasizes a sharper, more surprising opposite, while にくらべて is a neutral comparison.",
-                    "translationMn": "Дуугүй ах маань бол, дүү маань харин их ярьдаг.",
+                    "translationMn": "Ах маань дуугүй байдгаас ялгаатай нь дүү маань их ярьдаг.",
                     "explanationMn": "にひきかえ болон にくらべて хоёулаа хоёр зүйлийн хооронд эсрэг байдлыг тавьдаг ч にひきかえ нь илүү хурц, гайхмаар эсрэг байдлыг онцолдог бол にくらべて нь төвийг сахисан харьцуулалт юм.",
                     "newCore": "にくらべて"
                 },
@@ -2908,9 +2908,9 @@ const GRAMMAR_LEVELS = {
                     "old": "にとどまらず",
                     "new": "のみならず",
                     "suffix": "、<ruby>海外<rp>(</rp><rt>かいがい</rt><rp>)</rp></ruby>にも<ruby>広<rp>(</rp><rt>ひろ</rt><rp>)</rp></ruby>がった。",
-                    "translation": "The damage was not limited to Japan and spread overseas as well.",
+                    "translation": "The damage was not limited to within the country; it spread overseas as well.",
                     "explanation": "にとどまらず and のみならず both signal that something goes beyond a stated scope, and are close to interchangeable in this \"not limited to X\" pattern.",
-                    "translationMn": "Хохирол зөвхөн Японоор хязгаарлагдаагүй гадаад руу ч тархсан.",
+                    "translationMn": "Хохирол зөвхөн дотоодод хязгаарлагдалгүй, гадаадад ч тархсан.",
                     "explanationMn": "にとどまらず болон のみならず хоёулаа тодорхойлсон хүрээнээс давсныг заадаг бөгөөд энэ \"X-д хязгаарлагдахгүй\" загварт бараг сольж хэрэглэгддэг.",
                     "newCore": "のみならず"
                 },
@@ -3146,7 +3146,7 @@ const GRAMMAR_LEVELS = {
                     "suffix": "、<ruby>国会<rp>(</rp><rt>こっかい</rt><rp>)</rp></ruby>で<ruby>激<rp>(</rp><rt>はげ</rt><rp>)</rp></ruby>しい<ruby>議論<rp>(</rp><rt>ぎろん</rt><rp>)</rp></ruby>が<ruby>続<rp>(</rp><rt>つづ</rt><rp>)</rp></ruby>いている。",
                     "translation": "Fierce debate continues in the Diet over the new tax system.",
                     "explanation": "をめぐって and について both mark the topic under discussion, but をめぐって specifically highlights that opinions are clashing around it, matching the \"debate\" context here.",
-                    "translationMn": "Шинэ татварын систем эргэн тойронд парламентад ширүүн маргаан үргэлжилж байна.",
+                    "translationMn": "Шинэ татварын системийн талаар парламентад ширүүн маргаан үргэлжилж байна.",
                     "explanationMn": "をめぐって болон について хоёулаа хэлэлцэж буй сэдвийг заадаг ч をめぐって нь тухайлбал үзэл бодол мөргөлдөж буйг онцолдог бөгөөд энэ нь \"маргаан\"-ы контекстэд энд тохирдог.",
                     "newCore": "について"
                 },
@@ -3213,15 +3213,15 @@ const GRAMMAR_LEVELS = {
                     "newCore": "ても"
                 },
                 {
-                    "prefix": "<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>を<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>た",
+                    "prefix": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>が<ruby>家<rp>(</rp><rt>いえ</rt><rp>)</rp></ruby>を<ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby>た",
                     "old": "とたんに",
                     "new": "かとおもうと",
                     "suffix": "、<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>が<ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>り<ruby>出<rp>(</rp><rt>だ</rt><rp>)</rp></ruby>した。",
-                    "translation": "The moment I stepped out of the house, it started to rain.",
-                    "explanation": "たとたんに and かとおもうと both describe two events happening in near-immediate succession, with かとおもうと adding a touch of surprise at the abruptness.",
+                    "translation": "The moment he stepped out of the house, it started to rain.",
+                    "explanation": "たとたんに and かとおもうと both describe two events happening in near-immediate succession, with かとおもうと adding a touch of surprise at the abruptness. かとおもうと is not used of the speaker's own action, which is why the subject here is 彼.",
                     "oldCore": "たとたん",
-                    "translationMn": "Гэрээсээ гарсан даруйдаа бороо орж эхэлсэн.",
-                    "explanationMn": "たとたんに болон かとおもうと хоёулаа бараг зэрэг дараалан болсон хоёр үйл явдлыг тодорхойлдог ч かとおもうと нь гэнэтийн байдалд бага зэрэг гайхшралыг нэмдэг.",
+                    "translationMn": "Тэр гэрээсээ гарсан даруйд бороо орж эхэлсэн.",
+                    "explanationMn": "たとたんに болон かとおもうと хоёулаа бараг зэрэг дараалан болсон хоёр үйл явдлыг тодорхойлдог ч かとおもうと нь гэнэтийн байдалд бага зэрэг гайхшралыг нэмдэг. かとおもうと-г ярьж буй хүний өөрийн үйлдэлд хэрэглэдэггүй тул энд үйлдэгч нь 彼.",
                     "newCore": "かとおもうと"
                 },
                 {
@@ -3378,15 +3378,16 @@ const GRAMMAR_LEVELS = {
                     "newCore": "だけに"
                 },
                 {
-                    "prefix": "この<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>は<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>する",
-                    "old": "どころか",
-                    "new": "はおろか",
+                    "prefix": "この<ruby>計画<rp>(</rp><rt>けいかく</rt><rp>)</rp></ruby>は<ruby>成功<rp>(</rp><rt>せいこう</rt><rp>)</rp></ruby>",
+                    "old": "するどころか",
+                    "oldCore": "どころか",
+                    "new": "しないばかりでなく",
                     "suffix": "、<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きな<ruby>損失<rp>(</rp><rt>そんしつ</rt><rp>)</rp></ruby>を<ruby>生<rp>(</rp><rt>う</rt><rp>)</rp></ruby>んだ。",
                     "translation": "Far from succeeding, this plan produced a huge loss.",
-                    "explanation": "どころか and はおろか both reject a modest possibility to emphasize a far more extreme reality, restated here in a business context to show the pattern's range.",
+                    "explanation": "するどころか (\"far from X\") and しないばかりでなく (\"not only not X, but also\") both say the plan failed and then went further the wrong way — どころか stresses how far the result is from success. はおろか does not fit here: it follows a noun and wants も/さえ with a negative after it.",
                     "translationMn": "Амжилт олохгүй байтугай энэ төлөвлөгөө асар их алдагдал үүсгэсэн.",
-                    "explanationMn": "どころか болон はおろか хоёулаа бага боломжийг үгүйсгэн илүү туйлширсан бодит байдлыг онцолдог бөгөөд энд бизнесийн контекстэд загварын хамрах хүрээг харуулахын тулд дахин хэлэв.",
-                    "newCore": "はおろか"
+                    "explanationMn": "するどころか (X байтугай) болон しないばかりでなく (X-гүй төдийгүй) хоёулаа төлөвлөгөө бүтэлгүйтээд зогсохгүй улам дордсоныг хэлдэг — どころか нь үр дүн амжилтаас хэр хол байгааг онцолдог. はおろか энд тохирохгүй: нэр үгэнд залгагдаж, ардаа も/さえ болон үгүйсгэл шаарддаг.",
+                    "newCore": "ばかりでなく"
                 },
                 {
                     "prefix": "<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby>の<ruby>経営<rp>(</rp><rt>けいえい</rt><rp>)</rp></ruby>が<ruby>悪化<rp>(</rp><rt>あっか</rt><rp>)</rp></ruby>し、リストラを<ruby>進<rp>(</rp><rt>すす</rt><rp>)</rp></ruby>め",
@@ -3887,7 +3888,7 @@ const GRAMMAR_LEVELS = {
                     "translation": "I can't help but be deeply impressed by his effort.",
                     "explanation": "頭が下がる思いだ and 感服せざるを得ない both express being moved to deep admiration by someone's effort — 感服せざるを得ない is the more formal, written way of saying it.",
                     "oldCore": null,
-                    "translationMn": "Түүний хичээл зүтгэлд гүнээ бахархахгүй байж чадахгүй байна.",
+                    "translationMn": "Түүний хичээл зүтгэлийг биширэхгүй байхын аргагүй.",
                     "explanationMn": "頭が下がる思いだ болон 感服せざるを得ない хоёулаа хэн нэгний хичээл зүтгэлд гүн бишрэл төрснийг илэрхийлдэг — 感服せざるを得ない нь илэрхийлэх илүү албан ёсны, бичгийн арга юм.",
                     "newCore": "ざるをえない"
                 },
@@ -3947,7 +3948,7 @@ const GRAMMAR_LEVELS = {
                     "translation": "That criticism can only be called off the mark.",
                     "explanation": "ほかない and しかない both mean 'there's no choice but to conclude X' — they're genuinely interchangeable, with ほかない reading as slightly more formal.",
                     "oldCore": null,
-                    "translationMn": "Тэр шүүмжлэлийг зорилгогүй гэж л хэлж болно.",
+                    "translationMn": "Тэр шүүмжлэлийг оносонгүй гэж л хэлж болно.",
                     "explanationMn": "ほかない болон しかない хоёулаа \"X гэж дүгнэхээс өөр аргагүй\" гэсэн утгатай — эдгээрийг жинхэнэ сольж хэрэглэж болно, ほかない нь бага зэрэг илүү албан ёсны сонстог.",
                     "newCore": "しかない"
                 },
@@ -3956,10 +3957,10 @@ const GRAMMAR_LEVELS = {
                     "old": "<ruby>驚<rp>(</rp><rt>おどろ</rt><rp>)</rp></ruby>かされる",
                     "new": "<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>を<ruby>見張<rp>(</rp><rt>みは</rt><rp>)</rp></ruby>らされる",
                     "suffix": "。",
-                    "translation": "Her work's technical skill aside, its originality is what really takes you by surprise.",
+                    "translation": "Her work is impressive for its technical skill, but it is its originality that truly surprises.",
                     "explanation": "驚かされる and 目を見張らされる both describe being struck with astonishment — 目を見張らされる is simply the more vivid, literary way of expressing the same reaction.",
                     "oldCore": null,
-                    "translationMn": "Түүний бүтээлийн техникийн ур чадвар бол хойно тавиад, өвөрмөц байдал нь үнэхээр гайхшруулдаг.",
+                    "translationMn": "Түүний бүтээлийн техникийн ур чадвар ч гайхалтай, гэхдээ өвөрмөц байдал нь бүр ч их гайхшруулдаг.",
                     "explanationMn": "驚かされる болон 目を見張らされる хоёулаа гайхшралд автсаныг тодорхойлдог — 目を見張らされる нь зөвхөн ижил урвалыг илэрхийлэх илүү тод, утга зохиолын арга юм."
                 },
                 {
@@ -4016,9 +4017,9 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "をものともせず болон を気にすることなく хоёулаа саадыг үл харгалзан урагшлахыг тодорхойлдог — をものともせず нь тэр саадыг идэвхтэй даван туулах нэмэлт утгыг агуулдаг ч энэ үр дүнг тодорхойлоход хоёул ижилхэн уншигдана."
                 },
                 {
-                    "prefix": "この<ruby>報告書<rp>(</rp><rt>ほうこくしょ</rt><rp>)</rp></ruby>は<ruby>事実<rp>(</rp><rt>じじつ</rt><rp>)</rp></ruby>を",
-                    "old": "<ruby>踏<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>まえて<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かれている",
-                    "new": "<ruby>基<rp>(</rp><rt>もと</rt><rp>)</rp></ruby>づいて<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かれている",
+                    "prefix": "この<ruby>報告書<rp>(</rp><rt>ほうこくしょ</rt><rp>)</rp></ruby>は<ruby>事実<rp>(</rp><rt>じじつ</rt><rp>)</rp></ruby>",
+                    "old": "を<ruby>踏<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>まえて<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かれている",
+                    "new": "に<ruby>基<rp>(</rp><rt>もと</rt><rp>)</rp></ruby>づいて<ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かれている",
                     "suffix": "。",
                     "translation": "This report is written based on the facts.",
                     "explanation": "をふまえて and に基づいて both mean 'based on/taking into account X' — they're standard, interchangeable ways to say a piece of writing rests on given evidence.",
@@ -4028,8 +4029,8 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "をふまえて болон に基づいて хоёулаа \"X-д үндэслэн/харгалзан\" гэсэн утгатай — эдгээр нь бичвэр өгөгдсөн нотолгоон дээр тулгуурладаг гэдгийг хэлэх стандарт, сольж хэрэглэгддэг арга юм."
                 },
                 {
-                    "prefix": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>を",
-                    "old": "めぐって",
+                    "prefix": "この<ruby>問題<rp>(</rp><rt>もんだい</rt><rp>)</rp></ruby>",
+                    "old": "をめぐって",
                     "new": "については",
                     "suffix": "、<ruby>専門家<rp>(</rp><rt>せんもんか</rt><rp>)</rp></ruby>の<ruby>間<rp>(</rp><rt>あいだ</rt><rp>)</rp></ruby>でも<ruby>意見<rp>(</rp><rt>いけん</rt><rp>)</rp></ruby>が<ruby>分<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>かれている。",
                     "translation": "Regarding this issue, opinions are divided even among experts.",
@@ -4140,7 +4141,7 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "見るにたえない болон 直視できない хоёулаа үзэгдэл харахад хэтэрхий аймшигтай гэдгийг илэрхийлдэг — эдгээр нь тэвчихийн аргагүй сцен тодорхойлох ойролцоо, түгээмэл хосолдог арга юм."
                 },
                 {
-                    "prefix": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにして、<ruby>涙<rp>(</rp><rt>なみだ</rt><rp>)</rp></ruby>",
+                    "prefix": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにして、<ruby>涙<rp>(</rp><rt>なみだ</rt><rp>)</rp></ruby>",
                     "old": "せずにはいられなかった",
                     "new": "せずにはおれなかった",
                     "suffix": "。",
@@ -4737,8 +4738,8 @@ const GRAMMAR_LEVELS = {
             "sentences": [
                 {
                     "prefix": "この<ruby>惨状<rp>(</rp><rt>さんじょう</rt><rp>)</rp></ruby>を<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>にして、<ruby>言葉<rp>(</rp><rt>ことば</rt><rp>)</rp></ruby>を",
-                    "old": "<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>わずには{いられなかった}",
-                    "new": "<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>わずには{おれなかった}",
+                    "old": "<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>わずにはいられなかった",
+                    "new": "<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>わずにはおれなかった",
                     "suffix": "。",
                     "translation": "Faced with this devastation, I couldn't help but be left speechless.",
                     "explanation": "ずにはいられない and ずにはおれない both mean 'can't help but do X' — おれない is simply the more literary, formal-sounding version of いられない.",
@@ -4749,7 +4750,7 @@ const GRAMMAR_LEVELS = {
                 },
                 {
                     "prefix": "この<ruby>発言<rp>(</rp><rt>はつげん</rt><rp>)</rp></ruby>は、<ruby>差別的<rp>(</rp><rt>さべつてき</rt><rp>)</rp></ruby>な<ruby>意図<rp>(</rp><rt>いと</rt><rp>)</rp></ruby>があったと",
-                    "old": "<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>なされても{いたしかたない}",
+                    "old": "<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>なされてもいたしかたない",
                     "new": "<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>なされてもやむを<ruby>得<rp>(</rp><rt>え</rt><rp>)</rp></ruby>ない",
                     "suffix": "。",
                     "translation": "This remark can hardly avoid being seen as having discriminatory intent.",
@@ -4765,10 +4766,10 @@ const GRAMMAR_LEVELS = {
                     "new": "<ruby>振<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>り<ruby>返<rp>(</rp><rt>かえ</rt><rp>)</rp></ruby>ってみると、この<ruby>決断<rp>(</rp><rt>けつだん</rt><rp>)</rp></ruby>が<ruby>転機<rp>(</rp><rt>てんき</rt><rp>)</rp></ruby>となったことは",
                     "suffix": "<ruby>疑<rp>(</rp><rt>うたが</rt><rp>)</rp></ruby>いようがない。",
                     "translation": "Looking back on history, there's no denying that this decision became a turning point.",
-                    "explanation": "に振り返るに and 振り返ってみると both mean 'looking back on X' when introducing a retrospective judgment — 振り返るに is simply the more formal, literary phrasing of the same idea.",
+                    "explanation": "振り返るに and 振り返ってみると both mean 'looking back on X' when introducing a retrospective judgment — 振り返るに is simply the more formal, literary phrasing of the same idea.",
                     "oldCore": null,
                     "translationMn": "Түүхийг эргэн харахад энэ шийдвэр эргэлтийн цэг болсныг үгүйсгэх аргагүй.",
-                    "explanationMn": "に振り返るに болон 振り返ってみると хоёулаа эргэн харах дүгнэлтийг танилцуулахдаа \"X-ийг эргэн харахад\" гэсэн утгатай — 振り返るに нь зөвхөн ижил санааг илэрхийлэх илүү албан ёсны, утга зохиолын хэллэг юм.",
+                    "explanationMn": "振り返るに болон 振り返ってみると хоёулаа эргэн харах дүгнэлтийг танилцуулахдаа \"X-ийг эргэн харахад\" гэсэн утгатай — 振り返るに нь зөвхөн ижил санааг илэрхийлэх илүү албан ёсны, утга зохиолын хэллэг юм.",
                     "newCore": "てみると"
                 },
                 {
@@ -4795,7 +4796,7 @@ const GRAMMAR_LEVELS = {
                     "explanationMn": "一蹴した болон 却下した хоёулаа саналыг \"тэс татгалзсан\" гэсэн утгатай — эдгээр нь тэс үгүйсгэлийг тодорхойлох ойролцоо, стандарт сольж хэрэглэгддэг арга юм."
                 },
                 {
-                    "prefix": "この<ruby>発見<rp>(</rp><rt>はっけん</rt><rp>)</rp></ruby>が{もたらす}<ruby>恩恵<rp>(</rp><rt>おんけい</rt><rp>)</rp></ruby>は、",
+                    "prefix": "この<ruby>発見<rp>(</rp><rt>はっけん</rt><rp>)</rp></ruby>がもたらす<ruby>恩恵<rp>(</rp><rt>おんけい</rt><rp>)</rp></ruby>は、",
                     "old": "<ruby>計<rp>(</rp><rt>はか</rt><rp>)</rp></ruby>り<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>れない",
                     "new": "<ruby>計<rp>(</rp><rt>はか</rt><rp>)</rp></ruby>り<ruby>知<rp>(</rp><rt>し</rt><rp>)</rp></ruby>れないほど<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きい",
                     "suffix": "。",
@@ -4815,7 +4816,7 @@ const GRAMMAR_LEVELS = {
                     "explanation": "ざるを得ない and としか言いようがない both express there being no way around a conclusion — they're close, standard ways to state a judgment as unavoidable.",
                     "oldCore": "ざるをえない",
                     "newCore": "としか言いようがない",
-                    "translationMn": "Тэр хандлагыг хэтэрхий бардам гэж л дүгнэж болно.",
+                    "translationMn": "Тэр хандлагыг хэтэрхий хувиа хичээсэн гэж л дүгнэж болно.",
                     "explanationMn": "ざるを得ない болон としか言いようがない хоёулаа дүгнэлтийг тойрч гарах аргагүйг илэрхийлдэг — эдгээр нь шүүлтийг зайлшгүй гэж заах ойролцоо, стандарт арга юм."
                 },
                 {
@@ -4843,8 +4844,8 @@ const GRAMMAR_LEVELS = {
                 },
                 {
                     "prefix": "その<ruby>判決<rp>(</rp><rt>はんけつ</rt><rp>)</rp></ruby>は、",
-                    "old": "<ruby>世論<rp>(</rp><rt>よろん</rt><rp>)</rp></ruby>の<ruby>反発<rp>(</rp><rt>はんぱつ</rt><rp>)</rp></ruby>を<ruby>招<rp>(</rp><rt>まね</rt><rp>)</rp></ruby>かずには{おかなかった}",
-                    "new": "<ruby>世論<rp>(</rp><rt>よろん</rt><rp>)</rp></ruby>の<ruby>反発<rp>(</rp><rt>はんぱつ</rt><rp>)</rp></ruby>を<ruby>招<rp>(</rp><rt>まね</rt><rp>)</rp></ruby>かずには{すまなかった}",
+                    "old": "<ruby>世論<rp>(</rp><rt>よろん</rt><rp>)</rp></ruby>の<ruby>反発<rp>(</rp><rt>はんぱつ</rt><rp>)</rp></ruby>を<ruby>招<rp>(</rp><rt>まね</rt><rp>)</rp></ruby>かずにはおかなかった",
+                    "new": "<ruby>世論<rp>(</rp><rt>よろん</rt><rp>)</rp></ruby>の<ruby>反発<rp>(</rp><rt>はんぱつ</rt><rp>)</rp></ruby>を<ruby>招<rp>(</rp><rt>まね</rt><rp>)</rp></ruby>かずにはすまなかった",
                     "suffix": "。",
                     "translation": "That ruling was bound to provoke public backlash.",
                     "explanation": "ないではおかない and ずにはすまない both mean 'is bound to inevitably cause X' — they're close, standard interchangeable forms for an unavoidable consequence.",
@@ -4872,8 +4873,8 @@ const GRAMMAR_LEVELS = {
                 },
                 {
                     "prefix": "この<ruby>惨事<rp>(</rp><rt>さんじ</rt><rp>)</rp></ruby>を",
-                    "old": "<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにした<ruby>者<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>なら、その<ruby>恐怖<rp>(</rp><rt>きょうふ</rt><rp>)</rp></ruby>は<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>に<ruby>難<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>くない",
-                    "new": "<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにした<ruby>者<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>なら、その<ruby>恐怖<rp>(</rp><rt>きょうふ</rt><rp>)</rp></ruby>は<ruby>容易<rp>(</rp><rt>ようい</rt><rp>)</rp></ruby>に<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>できる",
+                    "old": "<ruby>目<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにした<ruby>者<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>なら、その<ruby>恐怖<rp>(</rp><rt>きょうふ</rt><rp>)</rp></ruby>は<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>に<ruby>難<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>くない",
+                    "new": "<ruby>目<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>の<ruby>当<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>たりにした<ruby>者<rp>(</rp><rt>もの</rt><rp>)</rp></ruby>なら、その<ruby>恐怖<rp>(</rp><rt>きょうふ</rt><rp>)</rp></ruby>は<ruby>容易<rp>(</rp><rt>ようい</rt><rp>)</rp></ruby>に<ruby>想像<rp>(</rp><rt>そうぞう</rt><rp>)</rp></ruby>できる",
                     "suffix": "だろう。",
                     "translation": "Anyone who witnessed this disaster firsthand could easily imagine the terror of it.",
                     "explanation": "想像に難くない and 容易に想像できる both mean 'easy to imagine' — にかたくない is simply the more literary, formal way of saying the same thing.",
@@ -4930,7 +4931,7 @@ const GRAMMAR_LEVELS = {
                 },
                 {
                     "prefix": "その<ruby>理論<rp>(</rp><rt>りろん</rt><rp>)</rp></ruby>は、",
-                    "old": "<ruby>学界<rp>(</rp><rt>がっかい</rt><rp>)</rp></ruby>において<ruby>異端<rp>(</rp><rt>いたん</rt><rp>)</rp></ruby><ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いされてきた{きらいがある}",
+                    "old": "<ruby>学界<rp>(</rp><rt>がっかい</rt><rp>)</rp></ruby>において<ruby>異端<rp>(</rp><rt>いたん</rt><rp>)</rp></ruby><ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いされてきたきらいがある",
                     "new": "<ruby>学界<rp>(</rp><rt>がっかい</rt><rp>)</rp></ruby>において<ruby>異端<rp>(</rp><rt>いたん</rt><rp>)</rp></ruby><ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いされる<ruby>傾向<rp>(</rp><rt>けいこう</rt><rp>)</rp></ruby>がある",
                     "suffix": "。",
                     "translation": "That theory has tended to be treated as heretical within academia.",
@@ -5009,11 +5010,11 @@ const GRAMMAR_LEVELS = {
                     "old": "<ruby>抜<rp>(</rp><rt>ぬ</rt><rp>)</rp></ruby>きにして、この<ruby>分野<rp>(</rp><rt>ぶんや</rt><rp>)</rp></ruby>の<ruby>発展<rp>(</rp><rt>はってん</rt><rp>)</rp></ruby>は<ruby>語<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>れない",
                     "new": "<ruby>抜<rp>(</rp><rt>ぬ</rt><rp>)</rp></ruby>きにしては、この<ruby>分野<rp>(</rp><rt>ぶんや</rt><rp>)</rp></ruby>の<ruby>発展<rp>(</rp><rt>はってん</rt><rp>)</rp></ruby>は<ruby>語<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>れない",
                     "suffix": "。",
-                    "translation": "Setting his achievements aside, one cannot speak of this field's progress.",
+                    "translation": "One cannot talk about this field's progress without his achievements.",
                     "explanation": "This keeps the same ぬきにして ('leaving X aside') pattern, just with or without the extra emphatic は — same grammar, same meaning.",
                     "oldCore": "ぬきで",
                     "newCore": "抜きにしては",
-                    "translationMn": "Түүний амжилтыг хойш тавиад энэ салбарын хөгжлийн тухай ярих боломжгүй.",
+                    "translationMn": "Түүний амжилтыг дурдахгүйгээр энэ салбарын хөгжлийн тухай ярих боломжгүй.",
                     "explanationMn": "Энэ нь ижил ぬきにして (\"X-ийг хойш тавих\") загварыг хадгалж, зөвхөн нэмэлт онцолсон は-тэй эсвэл үгүй — ижил дүрэм, ижил утга."
                 },
                 {
@@ -5035,12 +5036,12 @@ const GRAMMAR_LEVELS = {
                     "translation": "The factors behind this catastrophe aren't simple enough to be summed up in a single word.",
                     "explanation": "片付けられる and 説明できる both mean 'can be wrapped up/accounted for' when dismissing an oversimplified explanation — they're close, standard interchangeable ways to make the same point.",
                     "oldCore": null,
-                    "translationMn": "Энэ гамшгийн шалтгаанууд нэг үгээр илэрхийлэхэд хэтэрхий энгийн биш.",
+                    "translationMn": "Энэ гамшгийг үүсгэсэн шалтгаанууд нэг үгээр тайлбарлачихаар тийм энгийн биш.",
                     "explanationMn": "片付けられる болон 説明できる хоёулаа хэт хялбарчилсан тайлбарыг үгүйсгэхдээ \"дуусгаж болно/тайлбарлаж болно\" гэсэн утгатай — эдгээр нь ижил санааг хэлэх ойролцоо, стандарт сольж хэрэглэгддэг арга юм."
                 },
                 {
                     "prefix": "この<ruby>一連<rp>(</rp><rt>いちれん</rt><rp>)</rp></ruby>の<ruby>不祥事<rp>(</rp><rt>ふしょうじ</rt><rp>)</rp></ruby>は、<ruby>経営陣<rp>(</rp><rt>けいえいじん</rt><rp>)</rp></ruby>の",
-                    "old": "<ruby>驕<rp>(</rp><rt>おご</rt><rp>)</rp></ruby>りに{ほかならない}",
+                    "old": "<ruby>驕<rp>(</rp><rt>おご</rt><rp>)</rp></ruby>りにほかならない",
                     "new": "<ruby>慢心<rp>(</rp><rt>まんしん</rt><rp>)</rp></ruby>に<ruby>起因<rp>(</rp><rt>きいん</rt><rp>)</rp></ruby>する",
                     "suffix": "と<ruby>言<rp>(</rp><rt>い</rt><rp>)</rp></ruby>わざるを<ruby>得<rp>(</rp><rt>え</rt><rp>)</rp></ruby>ない。",
                     "translation": "This series of scandals must be said to stem from the arrogance of the management.",
@@ -5063,7 +5064,7 @@ const GRAMMAR_LEVELS = {
                     "newCore": "に従って"
                 },
                 {
-                    "prefix": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>の{そばから}<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れようとしない<ruby>様子<rp>(</rp><rt>ようす</rt><rp>)</rp></ruby>",
+                    "prefix": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby>のそばから<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れようとしない<ruby>様子<rp>(</rp><rt>ようす</rt><rp>)</rp></ruby>",
                     "old": "を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るにつけ、その<ruby>絆<rp>(</rp><rt>きずな</rt><rp>)</rp></ruby>の<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>さがうかがえる",
                     "new": "を<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>るたびに、その<ruby>絆<rp>(</rp><rt>きずな</rt><rp>)</rp></ruby>の<ruby>深<rp>(</rp><rt>ふか</rt><rp>)</rp></ruby>さがうかがえる",
                     "suffix": "。",
