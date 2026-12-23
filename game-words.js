@@ -15587,9 +15587,9 @@ const WORD_LEVELS = [
                 {
                     "jp": "進学",
                     "reading": "しんがく",
-                    "en": "going on to university",
+                    "en": "going on to the next school",
                     "meanings": [
-                        "going on to university"
+                        "going on to higher education"
                     ],
                     "example": {
                         "jp": "彼女は就職か大学進学か決心がつかない。",
@@ -18591,21 +18591,22 @@ const WORD_LEVELS = [
                 {
                     "jp": "正味",
                     "reading": "しょうみ",
-                    "en": "net weight",
+                    "en": "net (amount)",
                     "meanings": [
-                        "net (weight)"
+                        "net (amount)",
+                        "actual content"
                     ],
                     "example": {
                         "jp": "このジャムの正味重量は２００グラムです。",
                         "en": "The net weight of this jam is 200 grams.",
                         "furigana": "このジャムの<ruby>正味<rp>(</rp><rt>しょうみ</rt><rp>)</rp></ruby><ruby>重量<rp>(</rp><rt>じゅうりょう</rt><rp>)</rp></ruby>は２００グラムです。",
-                        "enMn": "Энэ жимийн цэвэр жин 200 грамм юм."
+                        "enMn": "Энэ чанамалын цэвэр жин 200 грамм."
                     },
                     "phonetic": "正",
                     "phoneticReading": "ショウ、セイ",
-                    "enMn": "цэвэр жин",
+                    "enMn": "цэвэр хэмжээ",
                     "meaningsMn": [
-                        "цэвэр (жин)"
+                        "цэвэр (хэмжээ)"
                     ]
                 },
                 {
@@ -22569,23 +22570,23 @@ const WORD_LEVELS = [
                 {
                     "jp": "乗車",
                     "reading": "じょうしゃ",
-                    "en": "boarding a train",
+                    "en": "boarding (a vehicle)",
                     "meanings": [
-                        "taking a train",
-                        "entraining"
+                        "boarding (a train, bus, etc.)",
+                        "getting into (a car)"
                     ],
                     "example": {
                         "jp": "この列車乗車券は３カ月有効だ。",
-                        "en": "This ticket is valid for three months.",
+                        "en": "This train ticket is valid for three months.",
                         "furigana": "この<ruby>列車<rp>(</rp><rt>れっしゃ</rt><rp>)</rp></ruby><ruby>乗車<rp>(</rp><rt>じょうしゃ</rt><rp>)</rp></ruby><ruby>券<rp>(</rp><rt>けん</rt><rp>)</rp></ruby>は３カ<ruby>月<rp>(</rp><rt>げつ</rt><rp>)</rp></ruby><ruby>有効<rp>(</rp><rt>ゆうこう</rt><rp>)</rp></ruby>だ。",
-                        "enMn": "Энэ тасалбар гурван сарын хугацаанд хүчинтэй."
+                        "enMn": "Энэ галт тэрэгний тасалбар гурван сарын хугацаанд хүчинтэй."
                     },
                     "phonetic": "乗",
                     "phoneticReading": "ジョウ",
-                    "enMn": "галт тэрэгт суух",
+                    "enMn": "унаанд суух",
                     "meaningsMn": [
-                        "галт тэрэгт суух",
-                        "галт тэрэгт суух"
+                        "унаанд суух",
+                        "галт тэрэг, автобусанд суух"
                     ]
                 },
                 {
@@ -22868,10 +22869,10 @@ const WORD_LEVELS = [
                 {
                     "jp": "線路",
                     "reading": "せんろ",
-                    "en": "line",
+                    "en": "railway track",
                     "meanings": [
+                        "railway track",
                         "line",
-                        "track",
                         "roadbed"
                     ],
                     "example": {
@@ -22882,9 +22883,9 @@ const WORD_LEVELS = [
                     },
                     "phonetic": null,
                     "phoneticReading": null,
-                    "enMn": "төмөр зам",
+                    "enMn": "төмөр замын шугам",
                     "meaningsMn": [
-                        "төмөр зам"
+                        "төмөр замын шугам"
                     ]
                 },
                 {
