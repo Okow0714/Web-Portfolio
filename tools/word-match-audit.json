@@ -1,0 +1,7866 @@
+[
+ {
+  "id": "1:今",
+  "hash": "fa80772cbe9c",
+  "findings": []
+ },
+ {
+  "id": "1:今日",
+  "hash": "b170ed7a56d4",
+  "findings": []
+ },
+ {
+  "id": "1:今晩",
+  "hash": "1328ba0c8aa4",
+  "findings": []
+ },
+ {
+  "id": "1:昨日",
+  "hash": "4de1d83a86e1",
+  "findings": []
+ },
+ {
+  "id": "1:明後日",
+  "hash": "64bb9a87e149",
+  "findings": []
+ },
+ {
+  "id": "1:朝",
+  "hash": "5e8524a87325",
+  "findings": []
+ },
+ {
+  "id": "1:今朝",
+  "hash": "92de7865e8ae",
+  "findings": []
+ },
+ {
+  "id": "1:今年",
+  "hash": "0b4a705f7a3f",
+  "findings": []
+ },
+ {
+  "id": "1:いつ",
+  "hash": "a94bdc849925",
+  "findings": []
+ },
+ {
+  "id": "1:明日",
+  "hash": "2b594b35e81a",
+  "findings": []
+ },
+ {
+  "id": "1:今月",
+  "hash": "d48efee5ec19",
+  "findings": []
+ },
+ {
+  "id": "1:今週",
+  "hash": "09754cbdbbe8",
+  "findings": []
+ },
+ {
+  "id": "1:一昨日",
+  "hash": "b13aa125eb67",
+  "findings": []
+ },
+ {
+  "id": "1:おととし",
+  "hash": "58f06f61c022",
+  "findings": []
+ },
+ {
+  "id": "1:火曜日",
+  "hash": "1414fd340a55",
+  "findings": []
+ },
+ {
+  "id": "1:去年",
+  "hash": "cd627a1ff510",
+  "findings": []
+ },
+ {
+  "id": "1:金曜日",
+  "hash": "9a43912efbe8",
+  "findings": []
+ },
+ {
+  "id": "1:月曜日",
+  "hash": "2c7c20f4ca76",
+  "findings": []
+ },
+ {
+  "id": "1:午後",
+  "hash": "c63ceced91cc",
+  "findings": []
+ },
+ {
+  "id": "1:午前",
+  "hash": "2922e272a256",
+  "findings": []
+ },
+ {
+  "id": "1:時間",
+  "hash": "b4036680b87c",
+  "findings": []
+ },
+ {
+  "id": "1:水曜日",
+  "hash": "0bafebf951d9",
+  "findings": []
+ },
+ {
+  "id": "1:先月",
+  "hash": "d320017294be",
+  "findings": []
+ },
+ {
+  "id": "1:先週",
+  "hash": "5c12a7da6ce2",
+  "findings": []
+ },
+ {
+  "id": "1:誕生日",
+  "hash": "3478ded5d5d7",
+  "findings": []
+ },
+ {
+  "id": "2:あなた",
+  "hash": "16f0bd609213",
+  "findings": []
+ },
+ {
+  "id": "2:姉",
+  "hash": "635c26d6b66b",
+  "findings": []
+ },
+ {
+  "id": "2:警官",
+  "hash": "366de985fb77",
+  "findings": []
+ },
+ {
+  "id": "2:妹",
+  "hash": "c6a7022cda4a",
+  "findings": []
+ },
+ {
+  "id": "2:兄弟",
+  "hash": "4cae8329fdf7",
+  "findings": []
+ },
+ {
+  "id": "2:兄",
+  "hash": "363912a64b4e",
+  "findings": []
+ },
+ {
+  "id": "2:お母さん",
+  "hash": "0c5f18a33d5e",
+  "findings": []
+ },
+ {
+  "id": "2:奥さん",
+  "hash": "f8b59a6b3ba0",
+  "findings": []
+ },
+ {
+  "id": "2:おじいさん",
+  "hash": "e1b4feafc0a4",
+  "findings": []
+ },
+ {
+  "id": "2:お父さん",
+  "hash": "0bf0e6b5ede8",
+  "findings": []
+ },
+ {
+  "id": "2:弟",
+  "hash": "0a282b4d89d7",
+  "findings": []
+ },
+ {
+  "id": "2:男",
+  "hash": "5551bfc4d63c",
+  "findings": []
+ },
+ {
+  "id": "2:男の子",
+  "hash": "23cef0ace8f5",
+  "findings": []
+ },
+ {
+  "id": "2:大人",
+  "hash": "9d782897e175",
+  "findings": []
+ },
+ {
+  "id": "2:おばあさん",
+  "hash": "79fe06be59a6",
+  "findings": []
+ },
+ {
+  "id": "2:おまわりさん",
+  "hash": "9a80c04a1226",
+  "findings": []
+ },
+ {
+  "id": "2:女",
+  "hash": "a80d6da7156f",
+  "findings": []
+ },
+ {
+  "id": "2:女の子",
+  "hash": "070b9a106c1a",
+  "findings": []
+ },
+ {
+  "id": "2:結婚",
+  "hash": "72b52b385560",
+  "findings": []
+ },
+ {
+  "id": "2:家族",
+  "hash": "020717f1303d",
+  "findings": []
+ },
+ {
+  "id": "2:子供",
+  "hash": "6c6c3450619a",
+  "findings": []
+ },
+ {
+  "id": "2:お兄さん",
+  "hash": "b6ac4b766555",
+  "findings": []
+ },
+ {
+  "id": "2:お姉さん",
+  "hash": "c6a005a8fcae",
+  "findings": []
+ },
+ {
+  "id": "2:方",
+  "hash": "24bbf48c6bf6",
+  "findings": []
+ },
+ {
+  "id": "2:自分",
+  "hash": "975f3ec69ad9",
+  "findings": []
+ },
+ {
+  "id": "3:熱い",
+  "hash": "df22e5cb378b",
+  "findings": []
+ },
+ {
+  "id": "3:朝御飯",
+  "hash": "70d6d7d8124f",
+  "findings": []
+ },
+ {
+  "id": "3:甘い",
+  "hash": "e2b4cab34f27",
+  "findings": []
+ },
+ {
+  "id": "3:飴",
+  "hash": "ebeb6fbb9dd5",
+  "findings": []
+ },
+ {
+  "id": "3:洗う",
+  "hash": "7f3d8deb7b3a",
+  "findings": []
+ },
+ {
+  "id": "3:切る",
+  "hash": "105b024dc456",
+  "findings": []
+ },
+ {
+  "id": "3:紅茶",
+  "hash": "4f21b77aad5a",
+  "findings": []
+ },
+ {
+  "id": "3:果物",
+  "hash": "6531da20cb49",
+  "findings": []
+ },
+ {
+  "id": "3:美味しい",
+  "hash": "c1299f305cb1",
+  "findings": []
+ },
+ {
+  "id": "3:お菓子",
+  "hash": "6f5630d03778",
+  "findings": []
+ },
+ {
+  "id": "3:置く",
+  "hash": "e6cafe2df189",
+  "findings": []
+ },
+ {
+  "id": "3:お茶",
+  "hash": "5a12d5c9e8d6",
+  "findings": []
+ },
+ {
+  "id": "3:お腹",
+  "hash": "230d2ac12730",
+  "findings": []
+ },
+ {
+  "id": "3:喫茶店",
+  "hash": "a982526eb52d",
+  "findings": []
+ },
+ {
+  "id": "3:牛乳",
+  "hash": "a4bc005d684b",
+  "findings": []
+ },
+ {
+  "id": "3:カップ",
+  "hash": "31fc047d31fb",
+  "findings": []
+ },
+ {
+  "id": "3:辛い",
+  "hash": "9790a5b6a455",
+  "findings": []
+ },
+ {
+  "id": "3:牛肉",
+  "hash": "23d8a4550018",
+  "findings": []
+ },
+ {
+  "id": "3:カレー",
+  "hash": "23cbd93ab81b",
+  "findings": []
+ },
+ {
+  "id": "3:御飯",
+  "hash": "05a9d820fd05",
+  "findings": []
+ },
+ {
+  "id": "3:コップ",
+  "hash": "0b7d3f3c363c",
+  "findings": []
+ },
+ {
+  "id": "3:砂糖",
+  "hash": "563b747e28ff",
+  "findings": []
+ },
+ {
+  "id": "3:コーヒー",
+  "hash": "139d0659cabe",
+  "findings": []
+ },
+ {
+  "id": "3:醤油",
+  "hash": "5ec8eb3a4c49",
+  "findings": []
+ },
+ {
+  "id": "3:台所",
+  "hash": "374707acf6ed",
+  "findings": []
+ },
+ {
+  "id": "4:頭",
+  "hash": "0b3a90cd77f6",
+  "findings": []
+ },
+ {
+  "id": "4:聞く",
+  "hash": "ce0432717203",
+  "findings": []
+ },
+ {
+  "id": "4:浴びる",
+  "hash": "26841c4f0fc7",
+  "findings": []
+ },
+ {
+  "id": "4:嫌い",
+  "hash": "23efb69980eb",
+  "findings": []
+ },
+ {
+  "id": "4:医者",
+  "hash": "091fe2063482",
+  "findings": []
+ },
+ {
+  "id": "4:痛い",
+  "hash": "e3b74efe0f31",
+  "findings": [
+   [
+    "mn",
+    "«өвдөлттэй» shares no word with the dictionary's Mongolian: өвдөж байгаа; өвчтэй / эвгүй; ичмээр / хохиролтой; гарз ихтэй"
+   ]
+  ]
+ },
+ {
+  "id": "4:元気",
+  "hash": "d90d749aca78",
+  "findings": []
+ },
+ {
+  "id": "4:嫌",
+  "hash": "09ec84007d2b",
+  "findings": []
+ },
+ {
+  "id": "4:うるさい",
+  "hash": "0e83ed61d349",
+  "findings": []
+ },
+ {
+  "id": "4:顔",
+  "hash": "6339cebcd497",
+  "findings": []
+ },
+ {
+  "id": "4:起きる",
+  "hash": "1f249f7ebef8",
+  "findings": []
+ },
+ {
+  "id": "4:体",
+  "hash": "48083ee7e5ff",
+  "findings": []
+ },
+ {
+  "id": "4:かぶる",
+  "hash": "fcd6d9ef794a",
+  "findings": []
+ },
+ {
+  "id": "4:薬",
+  "hash": "9919ff2f87e1",
+  "findings": []
+ },
+ {
+  "id": "4:着る",
+  "hash": "78d6b41746df",
+  "findings": []
+ },
+ {
+  "id": "4:口",
+  "hash": "8c4ba87f9861",
+  "findings": []
+ },
+ {
+  "id": "4:困る",
+  "hash": "84d5aa6c4554",
+  "findings": []
+ },
+ {
+  "id": "4:声",
+  "hash": "8971352f0b82",
+  "findings": []
+ },
+ {
+  "id": "4:死ぬ",
+  "hash": "11c981d61f19",
+  "findings": []
+ },
+ {
+  "id": "4:風邪",
+  "hash": "4400cbc4ef36",
+  "findings": []
+ },
+ {
+  "id": "4:締める",
+  "hash": "001bc9eb4205",
+  "findings": []
+ },
+ {
+  "id": "4:丈夫",
+  "hash": "584b9c24f7ef",
+  "findings": []
+ },
+ {
+  "id": "4:吸う",
+  "hash": "6ceb582d90d3",
+  "findings": []
+ },
+ {
+  "id": "4:座る",
+  "hash": "4da73e70a915",
+  "findings": []
+ },
+ {
+  "id": "4:立つ",
+  "hash": "1cc9f26c4a34",
+  "findings": []
+ },
+ {
+  "id": "5:家庭",
+  "hash": "53182353f0df",
+  "findings": []
+ },
+ {
+  "id": "5:門",
+  "hash": "c5665d6e09eb",
+  "findings": []
+ },
+ {
+  "id": "5:鍵",
+  "hash": "070a46ec9c6a",
+  "findings": []
+ },
+ {
+  "id": "5:階段",
+  "hash": "9a1757ea820a",
+  "findings": []
+ },
+ {
+  "id": "5:アパート",
+  "hash": "158dec8801b1",
+  "findings": []
+ },
+ {
+  "id": "5:椅子",
+  "hash": "c54f7c97f86e",
+  "findings": []
+ },
+ {
+  "id": "5:入口",
+  "hash": "e5b5cf54d28c",
+  "findings": []
+ },
+ {
+  "id": "5:うち",
+  "hash": "0061b771f0b0",
+  "findings": []
+ },
+ {
+  "id": "5:上着",
+  "hash": "02befab27cc0",
+  "findings": []
+ },
+ {
+  "id": "5:かばん",
+  "hash": "cbc99ea7b831",
+  "findings": []
+ },
+ {
+  "id": "5:花瓶",
+  "hash": "16835303308f",
+  "findings": []
+ },
+ {
+  "id": "5:カメラ",
+  "hash": "cd94cb749082",
+  "findings": []
+ },
+ {
+  "id": "5:靴",
+  "hash": "08d5aef48c9a",
+  "findings": []
+ },
+ {
+  "id": "5:靴下",
+  "hash": "eb11a20190d8",
+  "findings": []
+ },
+ {
+  "id": "5:掛ける",
+  "hash": "17901c652bb6",
+  "findings": []
+ },
+ {
+  "id": "5:カレンダー",
+  "hash": "161d564206ce",
+  "findings": []
+ },
+ {
+  "id": "5:切手",
+  "hash": "d4bb42fad481",
+  "findings": []
+ },
+ {
+  "id": "5:家",
+  "hash": "4b236a72feef",
+  "findings": []
+ },
+ {
+  "id": "5:玄関",
+  "hash": "06cc8663eef9",
+  "findings": []
+ },
+ {
+  "id": "5:コート",
+  "hash": "f9f2d440fd61",
+  "findings": []
+ },
+ {
+  "id": "5:お手洗い",
+  "hash": "daba1407ace8",
+  "findings": []
+ },
+ {
+  "id": "5:お風呂",
+  "hash": "225ddacd3f93",
+  "findings": []
+ },
+ {
+  "id": "5:背広",
+  "hash": "a3c1ca24d019",
+  "findings": []
+ },
+ {
+  "id": "5:洗濯",
+  "hash": "da8747fc6c26",
+  "findings": []
+ },
+ {
+  "id": "5:掃除",
+  "hash": "fea504f3a132",
+  "findings": []
+ },
+ {
+  "id": "6:紙",
+  "hash": "ee3abf7dafc0",
+  "findings": []
+ },
+ {
+  "id": "6:意味",
+  "hash": "64da40ef841d",
+  "findings": []
+ },
+ {
+  "id": "6:学生",
+  "hash": "3eb5c1d0ef4e",
+  "findings": []
+ },
+ {
+  "id": "6:学校",
+  "hash": "1b21e23abfcc",
+  "findings": []
+ },
+ {
+  "id": "6:書く",
+  "hash": "a45a36de7afc",
+  "findings": []
+ },
+ {
+  "id": "6:英語",
+  "hash": "7c8a5117f344",
+  "findings": []
+ },
+ {
+  "id": "6:鉛筆",
+  "hash": "f4c80510ecb5",
+  "findings": []
+ },
+ {
+  "id": "6:教える",
+  "hash": "1dcfd265fbd8",
+  "findings": []
+ },
+ {
+  "id": "6:漢字",
+  "hash": "181856c699b9",
+  "findings": []
+ },
+ {
+  "id": "6:覚える",
+  "hash": "3fd09c92f949",
+  "findings": []
+ },
+ {
+  "id": "6:クラス",
+  "hash": "d0b7c0101d83",
+  "findings": []
+ },
+ {
+  "id": "6:片仮名",
+  "hash": "170c96df8c7a",
+  "findings": [
+   [
+    "level",
+    "filed N5, Jisho (Tanos lists) N2"
+   ]
+  ]
+ },
+ {
+  "id": "6:教室",
+  "hash": "ee494ec0b334",
+  "findings": []
+ },
+ {
+  "id": "6:言葉",
+  "hash": "2d10885a13fc",
+  "findings": []
+ },
+ {
+  "id": "6:作文",
+  "hash": "9ca724c29cbe",
+  "findings": [
+   [
+    "meaning",
+    "\"essay\" matches none of JMdict's senses: writing (an essay, prose, etc.); composition; formal writing with little real meaning"
+   ]
+  ]
+ },
+ {
+  "id": "6:答える",
+  "hash": "fd94a348d8b2",
+  "findings": []
+ },
+ {
+  "id": "6:仕事",
+  "hash": "6f4cc1e4a9bb",
+  "findings": []
+ },
+ {
+  "id": "6:辞書",
+  "hash": "2be07f20ae8f",
+  "findings": []
+ },
+ {
+  "id": "6:質問",
+  "hash": "00dd43e3b899",
+  "findings": []
+ },
+ {
+  "id": "6:字引",
+  "hash": "c50349d9f617",
+  "findings": []
+ },
+ {
+  "id": "6:授業",
+  "hash": "4aa3b1069483",
+  "findings": []
+ },
+ {
+  "id": "6:宿題",
+  "hash": "b148238c59da",
+  "findings": []
+ },
+ {
+  "id": "6:知る",
+  "hash": "cd9a2ef9c176",
+  "findings": []
+ },
+ {
+  "id": "6:生徒",
+  "hash": "43ec84fc4795",
+  "findings": []
+ },
+ {
+  "id": "6:先生",
+  "hash": "121de116ad5f",
+  "findings": []
+ },
+ {
+  "id": "7:会社",
+  "hash": "317a950be84d",
+  "findings": []
+ },
+ {
+  "id": "7:映画",
+  "hash": "3ecace480a9d",
+  "findings": []
+ },
+ {
+  "id": "7:後ろ",
+  "hash": "f927458cef2f",
+  "findings": []
+ },
+ {
+  "id": "7:切符",
+  "hash": "77d04d043dee",
+  "findings": [
+   [
+    "borrow",
+    "the tile repeats 往復's meaning (тасалбар) from the example: 大阪までの往復切符を二枚下さい。"
+   ]
+  ]
+ },
+ {
+  "id": "7:行く",
+  "hash": "2e703af52cad",
+  "findings": []
+ },
+ {
+  "id": "7:外国",
+  "hash": "11ae63bd1d38",
+  "findings": []
+ },
+ {
+  "id": "7:駅",
+  "hash": "006a31aa039f",
+  "findings": []
+ },
+ {
+  "id": "7:エレベーター",
+  "hash": "650d47b14a97",
+  "findings": []
+ },
+ {
+  "id": "7:帰る",
+  "hash": "29ec089163a7",
+  "findings": []
+ },
+ {
+  "id": "7:会う",
+  "hash": "efb47974cc5a",
+  "findings": []
+ },
+ {
+  "id": "7:北",
+  "hash": "e25e047efce8",
+  "findings": []
+ },
+ {
+  "id": "7:降りる",
+  "hash": "cef4ee5acae6",
+  "findings": []
+ },
+ {
+  "id": "7:かかる",
+  "hash": "8f7698947226",
+  "findings": []
+ },
+ {
+  "id": "7:銀行",
+  "hash": "582c831c58d3",
+  "findings": []
+ },
+ {
+  "id": "7:国",
+  "hash": "9f8bab6b7d7b",
+  "findings": []
+ },
+ {
+  "id": "7:交差点",
+  "hash": "dfc232118169",
+  "findings": []
+ },
+ {
+  "id": "7:交番",
+  "hash": "0ad6d19c568b",
+  "findings": []
+ },
+ {
+  "id": "7:車",
+  "hash": "189cae3b3d79",
+  "findings": []
+ },
+ {
+  "id": "7:来る",
+  "hash": "d0c72fbaa270",
+  "findings": []
+ },
+ {
+  "id": "7:自転車",
+  "hash": "4ebd655a78c7",
+  "findings": []
+ },
+ {
+  "id": "7:自動車",
+  "hash": "ea8c9bfffe63",
+  "findings": []
+ },
+ {
+  "id": "7:映画館",
+  "hash": "a6d454fcbf8f",
+  "findings": []
+ },
+ {
+  "id": "7:大使館",
+  "hash": "364ad696f4c7",
+  "findings": []
+ },
+ {
+  "id": "7:建物",
+  "hash": "bf38b70a2d52",
+  "findings": []
+ },
+ {
+  "id": "7:地下鉄",
+  "hash": "ba8da4f5e997",
+  "findings": []
+ },
+ {
+  "id": "8:秋",
+  "hash": "00086a967a59",
+  "findings": []
+ },
+ {
+  "id": "8:暖かい",
+  "hash": "51af548bb93b",
+  "findings": []
+ },
+ {
+  "id": "8:暑い",
+  "hash": "dc4a5d743a21",
+  "findings": []
+ },
+ {
+  "id": "8:風",
+  "hash": "2aa5002c26f1",
+  "findings": []
+ },
+ {
+  "id": "8:海",
+  "hash": "153704ee736e",
+  "findings": []
+ },
+ {
+  "id": "8:危ない",
+  "hash": "16b1bd345d89",
+  "findings": []
+ },
+ {
+  "id": "8:雨",
+  "hash": "0d6a21f2f13f",
+  "findings": []
+ },
+ {
+  "id": "8:池",
+  "hash": "546351f3d149",
+  "findings": []
+ },
+ {
+  "id": "8:犬",
+  "hash": "499a9020210e",
+  "findings": []
+ },
+ {
+  "id": "8:明るい",
+  "hash": "bb5e109b4d7a",
+  "findings": []
+ },
+ {
+  "id": "8:歩く",
+  "hash": "4b313ea34b2d",
+  "findings": []
+ },
+ {
+  "id": "8:生まれる",
+  "hash": "587a3055ff19",
+  "findings": []
+ },
+ {
+  "id": "8:木",
+  "hash": "c61b075ad5c6",
+  "findings": []
+ },
+ {
+  "id": "8:川",
+  "hash": "b1f8641f1410",
+  "findings": []
+ },
+ {
+  "id": "8:泳ぐ",
+  "hash": "1a754e20256e",
+  "findings": []
+ },
+ {
+  "id": "8:曇り",
+  "hash": "e59cf2c96714",
+  "findings": []
+ },
+ {
+  "id": "8:傘",
+  "hash": "046bf0babb06",
+  "findings": []
+ },
+ {
+  "id": "8:暗い",
+  "hash": "437fffe7c481",
+  "findings": []
+ },
+ {
+  "id": "8:曇る",
+  "hash": "e9c69741283a",
+  "findings": []
+ },
+ {
+  "id": "8:魚",
+  "hash": "17e9693e9e71",
+  "findings": []
+ },
+ {
+  "id": "8:公園",
+  "hash": "46d7d8367398",
+  "findings": []
+ },
+ {
+  "id": "8:咲く",
+  "hash": "2ac3299d5c65",
+  "findings": []
+ },
+ {
+  "id": "8:寒い",
+  "hash": "7af201a1a4c5",
+  "findings": []
+ },
+ {
+  "id": "8:散歩",
+  "hash": "b5e3ed9d8437",
+  "findings": []
+ },
+ {
+  "id": "8:涼しい",
+  "hash": "e4413e519d24",
+  "findings": []
+ },
+ {
+  "id": "9:黄色",
+  "hash": "91bc7c54aa6a",
+  "findings": []
+ },
+ {
+  "id": "9:赤",
+  "hash": "27e1f3de61e1",
+  "findings": []
+ },
+ {
+  "id": "9:赤い",
+  "hash": "e71fa86de029",
+  "findings": []
+ },
+ {
+  "id": "9:厚い",
+  "hash": "e2d9dd0ca8ca",
+  "findings": []
+ },
+ {
+  "id": "9:軽い",
+  "hash": "8e74820cd50a",
+  "findings": []
+ },
+ {
+  "id": "9:綺麗",
+  "hash": "f0ec6bec60be",
+  "findings": []
+ },
+ {
+  "id": "9:色",
+  "hash": "49e864cda3e5",
+  "findings": []
+ },
+ {
+  "id": "9:薄い",
+  "hash": "bc1d8875ac89",
+  "findings": []
+ },
+ {
+  "id": "9:大きな",
+  "hash": "3bc478ce6e96",
+  "findings": []
+ },
+ {
+  "id": "9:新しい",
+  "hash": "115fd11ef9d8",
+  "findings": []
+ },
+ {
+  "id": "9:面白い",
+  "hash": "3bd299a42b60",
+  "findings": []
+ },
+ {
+  "id": "9:忙しい",
+  "hash": "6e041cc4394d",
+  "findings": []
+ },
+ {
+  "id": "9:汚い",
+  "hash": "a3df0621b6f6",
+  "findings": []
+ },
+ {
+  "id": "9:黄色い",
+  "hash": "51f69ca01fe5",
+  "findings": []
+ },
+ {
+  "id": "9:黒い",
+  "hash": "bbea57cd9603",
+  "findings": []
+ },
+ {
+  "id": "9:可愛い",
+  "hash": "40745eac022b",
+  "findings": []
+ },
+ {
+  "id": "9:黒",
+  "hash": "831acdd7dd94",
+  "findings": []
+ },
+ {
+  "id": "9:静か",
+  "hash": "9926e1580934",
+  "findings": []
+ },
+ {
+  "id": "9:青",
+  "hash": "20c9fd11f4a8",
+  "findings": []
+ },
+ {
+  "id": "9:青い",
+  "hash": "3b77e22bed22",
+  "findings": []
+ },
+ {
+  "id": "9:白",
+  "hash": "94e4a123d21b",
+  "findings": []
+ },
+ {
+  "id": "9:白い",
+  "hash": "e19b2d4ac5b6",
+  "findings": []
+ },
+ {
+  "id": "9:狭い",
+  "hash": "ccbbb98ec90d",
+  "findings": []
+ },
+ {
+  "id": "9:色々",
+  "hash": "3f7ac4de8830",
+  "findings": []
+ },
+ {
+  "id": "9:結構",
+  "hash": "ac51afdaec8c",
+  "findings": []
+ },
+ {
+  "id": "10:借りる",
+  "hash": "8a8a908b4eb8",
+  "findings": []
+ },
+ {
+  "id": "10:開ける",
+  "hash": "228236975a9a",
+  "findings": []
+ },
+ {
+  "id": "10:上げる",
+  "hash": "19c72a7385b2",
+  "findings": []
+ },
+ {
+  "id": "10:遊ぶ",
+  "hash": "12e4bdaa01f0",
+  "findings": []
+ },
+ {
+  "id": "10:貸す",
+  "hash": "99b9ebac06d4",
+  "findings": []
+ },
+ {
+  "id": "10:言う",
+  "hash": "31af9b85fc53",
+  "findings": []
+ },
+ {
+  "id": "10:歌",
+  "hash": "579ba140a345",
+  "findings": []
+ },
+ {
+  "id": "10:押す",
+  "hash": "2792ff918e49",
+  "findings": []
+ },
+ {
+  "id": "10:新聞",
+  "hash": "c76e7d2fdc9d",
+  "findings": []
+ },
+ {
+  "id": "10:絵",
+  "hash": "58c3eec02b2a",
+  "findings": []
+ },
+ {
+  "id": "10:ギター",
+  "hash": "6ec97e40b38d",
+  "findings": []
+ },
+ {
+  "id": "10:終る",
+  "hash": "acdb369774d2",
+  "findings": []
+ },
+ {
+  "id": "10:音楽",
+  "hash": "01819177c352",
+  "findings": []
+ },
+ {
+  "id": "10:返す",
+  "hash": "6e92729167df",
+  "findings": []
+ },
+ {
+  "id": "10:かける",
+  "hash": "8b297391db38",
+  "findings": [
+   [
+    "meaning",
+    "\"to call (on the phone)\" matches none of JMdict's senses: to hang up (e.g. a coat, a picture on the wall); to let hang; to suspend (from); to hoist (e.g. sail); to raise (e.g. flag); to put on (e.g. a blanket)"
+   ]
+  ]
+ },
+ {
+  "id": "10:忘れる",
+  "hash": "7705230f6c76",
+  "findings": []
+ },
+ {
+  "id": "10:消す",
+  "hash": "64ba5880e093",
+  "findings": []
+ },
+ {
+  "id": "10:差す",
+  "hash": "bcbff6a7659c",
+  "findings": [
+   [
+    "mn",
+    "«шүхэр дэлгэх» shares no word with the dictionary's Mongolian: тусах; гийх (нар) / харагдах / туяарах (өнгө) / нэмэгдэх (ус) / төрөх (мэдрэмж)"
+   ]
+  ]
+ },
+ {
+  "id": "10:雑誌",
+  "hash": "1237a9548466",
+  "findings": []
+ },
+ {
+  "id": "10:歌う",
+  "hash": "30437b926e11",
+  "findings": []
+ },
+ {
+  "id": "10:消える",
+  "hash": "def2edfb8bd5",
+  "findings": []
+ },
+ {
+  "id": "10:写真",
+  "hash": "b538dd87fbec",
+  "findings": []
+ },
+ {
+  "id": "10:要る",
+  "hash": "5e92f185906c",
+  "findings": []
+ },
+ {
+  "id": "10:違う",
+  "hash": "fa71cd41a684",
+  "findings": []
+ },
+ {
+  "id": "10:在る",
+  "hash": "a447b650718b",
+  "findings": []
+ },
+ {
+  "id": "11:ああ",
+  "hash": "15336ad2bbe7",
+  "findings": []
+ },
+ {
+  "id": "11:あそこ",
+  "hash": "edfa776321bf",
+  "findings": []
+ },
+ {
+  "id": "11:あちら",
+  "hash": "74dffd5101d1",
+  "findings": []
+ },
+ {
+  "id": "11:あっち",
+  "hash": "6edaec47d903",
+  "findings": []
+ },
+ {
+  "id": "11:あの",
+  "hash": "86c4d62958d2",
+  "findings": [
+   [
+    "meaning",
+    "\"that over there\" matches none of JMdict's senses: that; those; the; say; well; um"
+   ]
+  ]
+ },
+ {
+  "id": "11:余り",
+  "hash": "80c07f42d8ae",
+  "findings": []
+ },
+ {
+  "id": "11:有る",
+  "hash": "99b9ce51d12f",
+  "findings": []
+ },
+ {
+  "id": "11:いいえ",
+  "hash": "ae3e4059cc9d",
+  "findings": []
+ },
+ {
+  "id": "11:いかが",
+  "hash": "c1d4b5e9a7e3",
+  "findings": []
+ },
+ {
+  "id": "11:先",
+  "hash": "2f686f87b2b3",
+  "findings": [
+   [
+    "mn",
+    "«түрүүнд» shares no word with the dictionary's Mongolian: үзүүр; орой / урд; толгой / урьд; түрүүлээд / цаана; цаашаа / ирээдүй; цаашид"
+   ]
+  ]
+ },
+ {
+  "id": "11:居る",
+  "hash": "26921bf856a4",
+  "findings": []
+ },
+ {
+  "id": "11:ええ",
+  "hash": "e3b090e4aa22",
+  "findings": []
+ },
+ {
+  "id": "11:同じ",
+  "hash": "241cdb28e199",
+  "findings": []
+ },
+ {
+  "id": "11:下さい",
+  "hash": "94e7612011c2",
+  "findings": []
+ },
+ {
+  "id": "11:ここ",
+  "hash": "65348f091403",
+  "findings": []
+ },
+ {
+  "id": "11:こちら",
+  "hash": "d72fa3c5c599",
+  "findings": []
+ },
+ {
+  "id": "11:こっち",
+  "hash": "320633130bd8",
+  "findings": []
+ },
+ {
+  "id": "11:これ",
+  "hash": "3294179d5d52",
+  "findings": []
+ },
+ {
+  "id": "11:こんな",
+  "hash": "cbbd0d7e93f6",
+  "findings": []
+ },
+ {
+  "id": "11:さあ",
+  "hash": "649e9c8c2c2e",
+  "findings": []
+ },
+ {
+  "id": "11:しかし",
+  "hash": "9c64c230ca4c",
+  "findings": []
+ },
+ {
+  "id": "11:一緒",
+  "hash": "7590f6ee9122",
+  "findings": []
+ },
+ {
+  "id": "11:大丈夫",
+  "hash": "cad04f926f42",
+  "findings": []
+ },
+ {
+  "id": "11:大切",
+  "hash": "327bc1a5af70",
+  "findings": []
+ },
+ {
+  "id": "11:多分",
+  "hash": "e8f6204d4c7d",
+  "findings": []
+ },
+ {
+  "id": "12:九",
+  "hash": "7875a21c31b3",
+  "findings": [
+   [
+    "level",
+    "filed N5, Jisho (Tanos lists) N3"
+   ]
+  ]
+ },
+ {
+  "id": "12:いくつ",
+  "hash": "8d4f98006630",
+  "findings": []
+ },
+ {
+  "id": "12:いくら",
+  "hash": "efe311e83b66",
+  "findings": []
+ },
+ {
+  "id": "12:一",
+  "hash": "2035820f0651",
+  "findings": []
+ },
+ {
+  "id": "12:一番",
+  "hash": "e25b83ef8203",
+  "findings": []
+ },
+ {
+  "id": "12:五つ",
+  "hash": "fb2ef17c1d6e",
+  "findings": []
+ },
+ {
+  "id": "12:五",
+  "hash": "563c32090d37",
+  "findings": []
+ },
+ {
+  "id": "12:財布",
+  "hash": "b8a279b1795a",
+  "findings": []
+ },
+ {
+  "id": "12:大きい",
+  "hash": "d5a6b57d0992",
+  "findings": []
+ },
+ {
+  "id": "12:売る",
+  "hash": "7ea4b28e7f70",
+  "findings": []
+ },
+ {
+  "id": "12:大勢",
+  "hash": "98c9974e95ae",
+  "findings": []
+ },
+ {
+  "id": "12:買う",
+  "hash": "9ac9c45d7da7",
+  "findings": []
+ },
+ {
+  "id": "12:買い物",
+  "hash": "a7f82c6ad854",
+  "findings": []
+ },
+ {
+  "id": "12:グラム",
+  "hash": "6b01b59019aa",
+  "findings": []
+ },
+ {
+  "id": "12:九つ",
+  "hash": "163fd31e77a1",
+  "findings": []
+ },
+ {
+  "id": "12:三",
+  "hash": "93d8bcea3099",
+  "findings": []
+ },
+ {
+  "id": "12:四",
+  "hash": "54c312a6f3e1",
+  "findings": []
+ },
+ {
+  "id": "12:七",
+  "hash": "f6ddfc4c0419",
+  "findings": []
+ },
+ {
+  "id": "12:五日",
+  "hash": "b0ceb22244aa",
+  "findings": []
+ },
+ {
+  "id": "12:お金",
+  "hash": "9d453eb30b0e",
+  "findings": []
+ },
+ {
+  "id": "12:九日",
+  "hash": "47398e8579ed",
+  "findings": []
+ },
+ {
+  "id": "12:少ない",
+  "hash": "cba07221b73d",
+  "findings": []
+ },
+ {
+  "id": "12:少し",
+  "hash": "e5aa419fe3fe",
+  "findings": []
+ },
+ {
+  "id": "12:高い",
+  "hash": "31342d884377",
+  "findings": []
+ },
+ {
+  "id": "12:沢山",
+  "hash": "bb7a14d656f9",
+  "findings": []
+ },
+ {
+  "id": "13:星",
+  "hash": "94d9be0deac0",
+  "findings": []
+ },
+ {
+  "id": "13:台風",
+  "hash": "81af33bb8913",
+  "findings": []
+ },
+ {
+  "id": "13:揺れる",
+  "hash": "3277657c1985",
+  "findings": []
+ },
+ {
+  "id": "13:時代",
+  "hash": "ae1fab839a42",
+  "findings": []
+ },
+ {
+  "id": "13:過ぎる",
+  "hash": "72767dc14e4e",
+  "findings": []
+ },
+ {
+  "id": "13:今度",
+  "hash": "60938b637371",
+  "findings": []
+ },
+ {
+  "id": "13:止む",
+  "hash": "9424bcd3110d",
+  "findings": []
+ },
+ {
+  "id": "13:日",
+  "hash": "f3c2c35a360a",
+  "findings": []
+ },
+ {
+  "id": "13:季節",
+  "hash": "7803fe228069",
+  "findings": []
+ },
+ {
+  "id": "13:再来月",
+  "hash": "175eeda4a3d2",
+  "findings": []
+ },
+ {
+  "id": "13:寝坊",
+  "hash": "da924df4d801",
+  "findings": []
+ },
+ {
+  "id": "13:光る",
+  "hash": "0376b7cf25c6",
+  "findings": []
+ },
+ {
+  "id": "13:雲",
+  "hash": "46384bbf44a4",
+  "findings": []
+ },
+ {
+  "id": "13:すると",
+  "hash": "5c6363f8005b",
+  "findings": []
+ },
+ {
+  "id": "13:昔",
+  "hash": "e56e34985a41",
+  "findings": []
+ },
+ {
+  "id": "13:終わり",
+  "hash": "34193ae00515",
+  "findings": []
+ },
+ {
+  "id": "13:一度",
+  "hash": "66b6b2a61f0c",
+  "findings": []
+ },
+ {
+  "id": "13:月",
+  "hash": "c4fc4773e815",
+  "findings": []
+ },
+ {
+  "id": "13:残る",
+  "hash": "966cb4da4e1b",
+  "findings": []
+ },
+ {
+  "id": "13:やっと",
+  "hash": "6f298e641bf8",
+  "findings": []
+ },
+ {
+  "id": "13:さっき",
+  "hash": "4db9f88272c1",
+  "findings": []
+ },
+ {
+  "id": "13:乾く",
+  "hash": "82795eb1af17",
+  "findings": []
+ },
+ {
+  "id": "13:今夜",
+  "hash": "da576aa78ad4",
+  "findings": []
+ },
+ {
+  "id": "13:暮れる",
+  "hash": "c54168a9ddc9",
+  "findings": []
+ },
+ {
+  "id": "13:昼間",
+  "hash": "bf8a7532b465",
+  "findings": []
+ },
+ {
+  "id": "14:課長",
+  "hash": "2fdecf4e0e0f",
+  "findings": []
+ },
+ {
+  "id": "14:僕",
+  "hash": "5fcfd210a867",
+  "findings": []
+ },
+ {
+  "id": "14:親",
+  "hash": "4b163847d5b9",
+  "findings": []
+ },
+ {
+  "id": "14:泥棒",
+  "hash": "b2dc0d9ee9bd",
+  "findings": []
+ },
+ {
+  "id": "14:大学生",
+  "hash": "2bf4d603baf1",
+  "findings": []
+ },
+ {
+  "id": "14:パパ",
+  "hash": "a2281cf560eb",
+  "findings": []
+ },
+ {
+  "id": "14:夫",
+  "hash": "365f7c648de9",
+  "findings": []
+ },
+ {
+  "id": "14:運転手",
+  "hash": "9b2e41424f96",
+  "findings": []
+ },
+ {
+  "id": "14:社長",
+  "hash": "fdb13abd9248",
+  "findings": []
+ },
+ {
+  "id": "14:歯医者",
+  "hash": "de947750c103",
+  "findings": []
+ },
+ {
+  "id": "14:彼",
+  "hash": "75a5b016881b",
+  "findings": []
+ },
+ {
+  "id": "14:彼ら",
+  "hash": "378bbc68e38c",
+  "findings": []
+ },
+ {
+  "id": "14:人口",
+  "hash": "9478c5938f9b",
+  "findings": []
+ },
+ {
+  "id": "14:赤ちゃん",
+  "hash": "f1a1d5b272a8",
+  "findings": []
+ },
+ {
+  "id": "14:赤ん坊",
+  "hash": "2756488e43e5",
+  "findings": []
+ },
+ {
+  "id": "14:祖母",
+  "hash": "972b2b7e2a9e",
+  "findings": []
+ },
+ {
+  "id": "14:受付",
+  "hash": "26b7a47ae588",
+  "findings": []
+ },
+ {
+  "id": "14:公務員",
+  "hash": "91befebccc29",
+  "findings": []
+ },
+ {
+  "id": "14:お嬢さん",
+  "hash": "b812355a9da7",
+  "findings": []
+ },
+ {
+  "id": "14:皆",
+  "hash": "982d11ccbc03",
+  "findings": []
+ },
+ {
+  "id": "14:校長",
+  "hash": "5684eced3daa",
+  "findings": []
+ },
+ {
+  "id": "14:祖父",
+  "hash": "822ceb6fd4fc",
+  "findings": []
+ },
+ {
+  "id": "14:部長",
+  "hash": "395e7eb9192a",
+  "findings": []
+ },
+ {
+  "id": "14:男性",
+  "hash": "c9c4dc4a77bb",
+  "findings": []
+ },
+ {
+  "id": "14:女性",
+  "hash": "16635d437cb2",
+  "findings": []
+ },
+ {
+  "id": "15:苦い",
+  "hash": "2287bc0b562c",
+  "findings": []
+ },
+ {
+  "id": "15:沸く",
+  "hash": "4ab47aa42c1b",
+  "findings": []
+ },
+ {
+  "id": "15:柔らかい",
+  "hash": "ad9bb28498fe",
+  "findings": []
+ },
+ {
+  "id": "15:包む",
+  "hash": "28e38d67bd91",
+  "findings": []
+ },
+ {
+  "id": "15:売り場",
+  "hash": "5ca7316cf552",
+  "findings": []
+ },
+ {
+  "id": "15:ぶどう",
+  "hash": "e306b09a428b",
+  "findings": [
+   [
+    "meaning",
+    "\"grapes\" matches none of JMdict's senses: grape; grapevine"
+   ]
+  ]
+ },
+ {
+  "id": "15:焼く",
+  "hash": "72b4a7ef52ea",
+  "findings": []
+ },
+ {
+  "id": "15:倍",
+  "hash": "cc38ebdfb01c",
+  "findings": []
+ },
+ {
+  "id": "15:客",
+  "hash": "8aa2f8d7c340",
+  "findings": []
+ },
+ {
+  "id": "15:噛む",
+  "hash": "a1f4d44f8dd8",
+  "findings": []
+ },
+ {
+  "id": "15:匂い",
+  "hash": "3287195749b3",
+  "findings": []
+ },
+ {
+  "id": "15:足りる",
+  "hash": "bf1c1c03fcf0",
+  "findings": []
+ },
+ {
+  "id": "15:足す",
+  "hash": "4820248517e2",
+  "findings": []
+ },
+ {
+  "id": "15:サンドイッチ",
+  "hash": "25ebc021acef",
+  "findings": []
+ },
+ {
+  "id": "15:漬ける",
+  "hash": "b5fb85f19414",
+  "findings": []
+ },
+ {
+  "id": "15:増える",
+  "hash": "c7711f5fb21d",
+  "findings": []
+ },
+ {
+  "id": "15:以下",
+  "hash": "b4185f6805d8",
+  "findings": []
+ },
+ {
+  "id": "15:選ぶ",
+  "hash": "dbdfd008dadf",
+  "findings": []
+ },
+ {
+  "id": "15:サラダ",
+  "hash": "0418df6684d1",
+  "findings": []
+ },
+ {
+  "id": "15:品物",
+  "hash": "573a7ca6e020",
+  "findings": []
+ },
+ {
+  "id": "15:ステーキ",
+  "hash": "cf2d2cbcee0c",
+  "findings": []
+ },
+ {
+  "id": "15:細かい",
+  "hash": "b8def492d5d5",
+  "findings": []
+ },
+ {
+  "id": "15:味噌",
+  "hash": "521101a3f40a",
+  "findings": []
+ },
+ {
+  "id": "15:店員",
+  "hash": "8b4a4ed552c3",
+  "findings": []
+ },
+ {
+  "id": "15:味",
+  "hash": "45564ece8d9a",
+  "findings": []
+ },
+ {
+  "id": "16:気",
+  "hash": "06cf1dd57dd3",
+  "findings": []
+ },
+ {
+  "id": "16:気分",
+  "hash": "7b61a5f8cf4d",
+  "findings": []
+ },
+ {
+  "id": "16:怒る",
+  "hash": "189a53108ab7",
+  "findings": []
+ },
+ {
+  "id": "16:心配",
+  "hash": "975942b8bd0c",
+  "findings": []
+ },
+ {
+  "id": "16:一生懸命",
+  "hash": "18a14d063550",
+  "findings": []
+ },
+ {
+  "id": "16:頑張る",
+  "hash": "9c3ef0f5ba07",
+  "findings": []
+ },
+ {
+  "id": "16:思う",
+  "hash": "d6cb25a14443",
+  "findings": []
+ },
+ {
+  "id": "16:思い出す",
+  "hash": "8fc0121d3e6f",
+  "findings": []
+ },
+ {
+  "id": "16:祈る",
+  "hash": "cc3a077fa3c6",
+  "findings": []
+ },
+ {
+  "id": "16:素晴らしい",
+  "hash": "b6f75cf8902c",
+  "findings": []
+ },
+ {
+  "id": "16:熱心",
+  "hash": "4c99c7ab45c0",
+  "findings": []
+ },
+ {
+  "id": "16:泣く",
+  "hash": "13eaedbba42a",
+  "findings": []
+ },
+ {
+  "id": "16:おかしい",
+  "hash": "cc3ea15b2c41",
+  "findings": []
+ },
+ {
+  "id": "16:変",
+  "hash": "0a1c928a7cf9",
+  "findings": []
+ },
+ {
+  "id": "16:驚く",
+  "hash": "b158d6d0f636",
+  "findings": []
+ },
+ {
+  "id": "16:悲しい",
+  "hash": "ca0dd40ec6e6",
+  "findings": []
+ },
+ {
+  "id": "16:心",
+  "hash": "b6bfc66066ea",
+  "findings": []
+ },
+ {
+  "id": "16:残念",
+  "hash": "445e58ead5cc",
+  "findings": []
+ },
+ {
+  "id": "16:恥ずかしい",
+  "hash": "c2079b15d51a",
+  "findings": []
+ },
+ {
+  "id": "16:珍しい",
+  "hash": "2c2ea3dee472",
+  "findings": []
+ },
+ {
+  "id": "16:真面目",
+  "hash": "422381c1e17d",
+  "findings": []
+ },
+ {
+  "id": "16:喜ぶ",
+  "hash": "95a746f95e23",
+  "findings": []
+ },
+ {
+  "id": "16:興味",
+  "hash": "a60227e68bf1",
+  "findings": []
+ },
+ {
+  "id": "16:気持ち",
+  "hash": "acecb749e0eb",
+  "findings": []
+ },
+ {
+  "id": "16:凄い",
+  "hash": "3aa6c6e11fb4",
+  "findings": []
+ },
+ {
+  "id": "17:生きる",
+  "hash": "b1c8aee2b1e8",
+  "findings": []
+ },
+ {
+  "id": "17:踏む",
+  "hash": "de053117a49b",
+  "findings": []
+ },
+ {
+  "id": "17:盗む",
+  "hash": "18156e298ba3",
+  "findings": []
+ },
+ {
+  "id": "17:鳴る",
+  "hash": "ea669ff92d8b",
+  "findings": []
+ },
+ {
+  "id": "17:医学",
+  "hash": "1b51acaca651",
+  "findings": []
+ },
+ {
+  "id": "17:折る",
+  "hash": "8cd4ddbc6e75",
+  "findings": []
+ },
+ {
+  "id": "17:注意",
+  "hash": "a67bec9f168b",
+  "findings": []
+ },
+ {
+  "id": "17:拾う",
+  "hash": "785540322598",
+  "findings": []
+ },
+ {
+  "id": "17:捕まえる",
+  "hash": "6c020212d820",
+  "findings": []
+ },
+ {
+  "id": "17:逃げる",
+  "hash": "2fad1161a3c6",
+  "findings": []
+ },
+ {
+  "id": "17:だめ",
+  "hash": "f9b3cd98f456",
+  "findings": []
+ },
+ {
+  "id": "17:故障",
+  "hash": "0a101bd32b85",
+  "findings": []
+ },
+ {
+  "id": "17:壊す",
+  "hash": "3238d4fec8b8",
+  "findings": []
+ },
+ {
+  "id": "17:壊れる",
+  "hash": "64f5d4fd4f7d",
+  "findings": []
+ },
+ {
+  "id": "17:無くなる",
+  "hash": "32158efdc3c2",
+  "findings": []
+ },
+ {
+  "id": "17:痩せる",
+  "hash": "2cbc19c8d7e2",
+  "findings": []
+ },
+ {
+  "id": "17:戦争",
+  "hash": "c6704c89fff9",
+  "findings": []
+ },
+ {
+  "id": "17:地震",
+  "hash": "d0d399c79409",
+  "findings": []
+ },
+ {
+  "id": "17:触る",
+  "hash": "ceb2e2ac463a",
+  "findings": []
+ },
+ {
+  "id": "17:治る",
+  "hash": "83805d3cd08c",
+  "findings": []
+ },
+ {
+  "id": "17:熱",
+  "hash": "2ec60aef8c7b",
+  "findings": []
+ },
+ {
+  "id": "17:事故",
+  "hash": "24fab1b42bf2",
+  "findings": []
+ },
+ {
+  "id": "17:怖い",
+  "hash": "20398c9d4844",
+  "findings": []
+ },
+ {
+  "id": "17:原因",
+  "hash": "63edad8b5ca8",
+  "findings": []
+ },
+ {
+  "id": "17:亡くなる",
+  "hash": "cd778f99084b",
+  "findings": []
+ },
+ {
+  "id": "18:ステレオ",
+  "hash": "27c6c9d4fc5b",
+  "findings": []
+ },
+ {
+  "id": "18:起こす",
+  "hash": "c67e9ac8d69d",
+  "findings": []
+ },
+ {
+  "id": "18:お宅",
+  "hash": "ec635edc1d7f",
+  "findings": []
+ },
+ {
+  "id": "18:屋上",
+  "hash": "ca4e3f6f4068",
+  "findings": []
+ },
+ {
+  "id": "18:ごみ",
+  "hash": "c024dae7c69c",
+  "findings": []
+ },
+ {
+  "id": "18:建てる",
+  "hash": "81fe07342893",
+  "findings": []
+ },
+ {
+  "id": "18:ガス",
+  "hash": "acfc031d7e04",
+  "findings": []
+ },
+ {
+  "id": "18:建て",
+  "hash": "17a28617c41e",
+  "findings": [
+   [
+    "meaning",
+    "\"-storied (building)\" matches none of JMdict's senses: indicates storeys, structures, or materials used in a building; indicates denomination"
+   ]
+  ]
+ },
+ {
+  "id": "18:畳",
+  "hash": "5fca5c69737c",
+  "findings": []
+ },
+ {
+  "id": "18:ガラス",
+  "hash": "5b2a92c5b295",
+  "findings": []
+ },
+ {
+  "id": "18:捨てる",
+  "hash": "aeadb7071d2b",
+  "findings": []
+ },
+ {
+  "id": "18:壁",
+  "hash": "62166fac032d",
+  "findings": []
+ },
+ {
+  "id": "18:絹",
+  "hash": "e0d06ba1b513",
+  "findings": []
+ },
+ {
+  "id": "18:水道",
+  "hash": "8a56c5ff02c1",
+  "findings": []
+ },
+ {
+  "id": "18:ベル",
+  "hash": "f3daa053aed5",
+  "findings": []
+ },
+ {
+  "id": "18:立てる",
+  "hash": "01b5a76c8917",
+  "findings": []
+ },
+ {
+  "id": "18:開く",
+  "hash": "e1d15a922aa7",
+  "findings": []
+ },
+ {
+  "id": "18:飾る",
+  "hash": "c705d0cd6e0e",
+  "findings": []
+ },
+ {
+  "id": "18:布団",
+  "hash": "9ced52272205",
+  "findings": []
+ },
+ {
+  "id": "18:オーバー",
+  "hash": "65f3ac415b87",
+  "findings": []
+ },
+ {
+  "id": "18:塗る",
+  "hash": "b298acf3a927",
+  "findings": []
+ },
+ {
+  "id": "18:鏡",
+  "hash": "f87c86ff08e3",
+  "findings": []
+ },
+ {
+  "id": "18:手袋",
+  "hash": "bf38fb91fabb",
+  "findings": []
+ },
+ {
+  "id": "18:冷房",
+  "hash": "ac2bfc23bcdf",
+  "findings": []
+ },
+ {
+  "id": "18:片付ける",
+  "hash": "010e41b7fc9e",
+  "findings": []
+ },
+ {
+  "id": "19:比べる",
+  "hash": "e1cf6c2be4b4",
+  "findings": []
+ },
+ {
+  "id": "19:意見",
+  "hash": "6311586ffa2d",
+  "findings": []
+ },
+ {
+  "id": "19:テキスト",
+  "hash": "26a72d76eeac",
+  "findings": []
+ },
+ {
+  "id": "19:表",
+  "hash": "1ea805f60120",
+  "findings": []
+ },
+ {
+  "id": "19:予習",
+  "hash": "2f75cae5181f",
+  "findings": [
+   [
+    "mn",
+    "«урьдчилсан бэлтгэл» shares no word with the dictionary's Mongolian: хичээлээ урьдчилан бэлдэх"
+   ]
+  ]
+ },
+ {
+  "id": "19:厳しい",
+  "hash": "12e924e9573b",
+  "findings": []
+ },
+ {
+  "id": "19:点",
+  "hash": "de24439b89b1",
+  "findings": []
+ },
+ {
+  "id": "19:間違える",
+  "hash": "8bae5b31ea4a",
+  "findings": []
+ },
+ {
+  "id": "19:中学校",
+  "hash": "2e400c480e73",
+  "findings": []
+ },
+ {
+  "id": "19:受ける",
+  "hash": "0462ed5d74dc",
+  "findings": []
+ },
+ {
+  "id": "19:発音",
+  "hash": "9207d855e720",
+  "findings": []
+ },
+ {
+  "id": "19:調べる",
+  "hash": "84667972b473",
+  "findings": []
+ },
+ {
+  "id": "19:正しい",
+  "hash": "62270aefff17",
+  "findings": []
+ },
+ {
+  "id": "19:小学校",
+  "hash": "310d3e1d1287",
+  "findings": []
+ },
+ {
+  "id": "19:地理",
+  "hash": "4005f10fd732",
+  "findings": [
+   [
+    "mn",
+    "«газарзүй» shares no word with the dictionary's Mongolian: газар зүй"
+   ]
+  ]
+ },
+ {
+  "id": "19:文法",
+  "hash": "78f34d1d11af",
+  "findings": []
+ },
+ {
+  "id": "19:出席",
+  "hash": "2f5bc2d2fd5a",
+  "findings": []
+ },
+ {
+  "id": "19:辞典",
+  "hash": "119c6e94b3bc",
+  "findings": []
+ },
+ {
+  "id": "19:答",
+  "hash": "b7e2167edf14",
+  "findings": []
+ },
+ {
+  "id": "19:線",
+  "hash": "297b38f3ef7f",
+  "findings": []
+ },
+ {
+  "id": "19:消しゴム",
+  "hash": "df829952d228",
+  "findings": []
+ },
+ {
+  "id": "19:反対",
+  "hash": "ca89c0b291d3",
+  "findings": []
+ },
+ {
+  "id": "19:試験",
+  "hash": "fd5972bbc092",
+  "findings": []
+ },
+ {
+  "id": "19:会話",
+  "hash": "1695f4e259be",
+  "findings": []
+ },
+ {
+  "id": "19:理由",
+  "hash": "7bb7faefa110",
+  "findings": []
+ },
+ {
+  "id": "20:規則",
+  "hash": "2398c96668c7",
+  "findings": []
+ },
+ {
+  "id": "20:盛ん",
+  "hash": "cf24953af71f",
+  "findings": []
+ },
+ {
+  "id": "20:必要",
+  "hash": "9f981e4a4071",
+  "findings": []
+ },
+ {
+  "id": "20:決まる",
+  "hash": "4871dd46e738",
+  "findings": []
+ },
+ {
+  "id": "20:無理",
+  "hash": "035b406e3bad",
+  "findings": []
+ },
+ {
+  "id": "20:機会",
+  "hash": "15680d3bd70a",
+  "findings": []
+ },
+ {
+  "id": "20:複雑",
+  "hash": "200451ff5984",
+  "findings": []
+ },
+ {
+  "id": "20:大事",
+  "hash": "be2d83ad07c4",
+  "findings": []
+ },
+ {
+  "id": "20:会議室",
+  "hash": "ef660a6393a5",
+  "findings": []
+ },
+ {
+  "id": "20:利用",
+  "hash": "798b2b26b642",
+  "findings": []
+ },
+ {
+  "id": "20:用事",
+  "hash": "bc2abee75783",
+  "findings": []
+ },
+ {
+  "id": "20:行う",
+  "hash": "8e85bbf1f81d",
+  "findings": []
+ },
+ {
+  "id": "20:準備",
+  "hash": "dac773986cfa",
+  "findings": []
+ },
+ {
+  "id": "20:決める",
+  "hash": "950457eda55e",
+  "findings": []
+ },
+ {
+  "id": "20:止める",
+  "hash": "2197d3bb8d3f",
+  "findings": []
+ },
+ {
+  "id": "20:事務所",
+  "hash": "1552e77a5db1",
+  "findings": []
+ },
+ {
+  "id": "20:適当",
+  "hash": "52777f56347b",
+  "findings": []
+ },
+ {
+  "id": "20:始める",
+  "hash": "06e52271a29a",
+  "findings": []
+ },
+ {
+  "id": "20:アルバイト",
+  "hash": "cc6766c2ad4f",
+  "findings": []
+ },
+ {
+  "id": "20:予定",
+  "hash": "c1af72603db9",
+  "findings": []
+ },
+ {
+  "id": "20:用",
+  "hash": "fc58f028ab65",
+  "findings": []
+ },
+ {
+  "id": "20:用意",
+  "hash": "8243bef01e57",
+  "findings": []
+ },
+ {
+  "id": "20:技術",
+  "hash": "8c229ff13d51",
+  "findings": []
+ },
+ {
+  "id": "20:貿易",
+  "hash": "247a10285298",
+  "findings": []
+ },
+ {
+  "id": "20:都合",
+  "hash": "65899829a1e1",
+  "findings": []
+ },
+ {
+  "id": "21:通る",
+  "hash": "606523185cf5",
+  "findings": []
+ },
+ {
+  "id": "21:通う",
+  "hash": "8010483d0714",
+  "findings": []
+ },
+ {
+  "id": "21:ガソリン",
+  "hash": "aaf3be5c9e22",
+  "findings": []
+ },
+ {
+  "id": "21:床屋",
+  "hash": "34f7c367f5c0",
+  "findings": []
+ },
+ {
+  "id": "21:オートバイ",
+  "hash": "0c35606dd742",
+  "findings": []
+ },
+ {
+  "id": "21:アフリカ",
+  "hash": "eba571c64d97",
+  "findings": []
+ },
+ {
+  "id": "21:郊外",
+  "hash": "7a00bc1e7240",
+  "findings": []
+ },
+ {
+  "id": "21:交通",
+  "hash": "0922848ee789",
+  "findings": []
+ },
+ {
+  "id": "21:ビル",
+  "hash": "a9aa7f0a1bc7",
+  "findings": []
+ },
+ {
+  "id": "21:世界",
+  "hash": "76d8a1a6a8bd",
+  "findings": []
+ },
+ {
+  "id": "21:住所",
+  "hash": "1169533f215d",
+  "findings": []
+ },
+ {
+  "id": "21:飛行場",
+  "hash": "2c5d3f6735ac",
+  "findings": []
+ },
+ {
+  "id": "21:動物園",
+  "hash": "c2de82ee9416",
+  "findings": []
+ },
+ {
+  "id": "21:西洋",
+  "hash": "2711e5b9c528",
+  "findings": []
+ },
+ {
+  "id": "21:美術館",
+  "hash": "e589e20d10a0",
+  "findings": []
+ },
+ {
+  "id": "21:エスカレーター",
+  "hash": "8533ad362430",
+  "findings": []
+ },
+ {
+  "id": "21:場所",
+  "hash": "1106f849b012",
+  "findings": []
+ },
+ {
+  "id": "21:旅館",
+  "hash": "9aa0bbc3695c",
+  "findings": []
+ },
+ {
+  "id": "21:乗り物",
+  "hash": "6022c9e4ce38",
+  "findings": []
+ },
+ {
+  "id": "21:下宿",
+  "hash": "e7a7efd84e28",
+  "findings": []
+ },
+ {
+  "id": "21:泊まる",
+  "hash": "d6b6c9632081",
+  "findings": []
+ },
+ {
+  "id": "21:空港",
+  "hash": "bb0af4edf33d",
+  "findings": []
+ },
+ {
+  "id": "21:港",
+  "hash": "1bd767def5d9",
+  "findings": []
+ },
+ {
+  "id": "21:教会",
+  "hash": "d485ff24c206",
+  "findings": []
+ },
+ {
+  "id": "21:国際",
+  "hash": "b166f482bf9b",
+  "findings": []
+ },
+ {
+  "id": "22:浅い",
+  "hash": "ca983138630a",
+  "findings": []
+ },
+ {
+  "id": "22:聞こえる",
+  "hash": "918f5ff0c2bc",
+  "findings": []
+ },
+ {
+  "id": "22:深い",
+  "hash": "272fdb079462",
+  "findings": []
+ },
+ {
+  "id": "22:正月",
+  "hash": "7aa0ed32bd0e",
+  "findings": []
+ },
+ {
+  "id": "22:小説",
+  "hash": "28d43ea03cd8",
+  "findings": []
+ },
+ {
+  "id": "22:運動",
+  "hash": "668dfefa101e",
+  "findings": []
+ },
+ {
+  "id": "22:葉",
+  "hash": "2b652754a0a6",
+  "findings": []
+ },
+ {
+  "id": "22:坂",
+  "hash": "ccd0a3eb38ea",
+  "findings": []
+ },
+ {
+  "id": "22:柔道",
+  "hash": "8b1db4b990c8",
+  "findings": []
+ },
+ {
+  "id": "22:美しい",
+  "hash": "ffa5d38bcbef",
+  "findings": []
+ },
+ {
+  "id": "22:試合",
+  "hash": "54a4ced93d6d",
+  "findings": []
+ },
+ {
+  "id": "22:動く",
+  "hash": "082332fb1627",
+  "findings": []
+ },
+ {
+  "id": "22:お祭り",
+  "hash": "fbeee79e6dcf",
+  "findings": []
+ },
+ {
+  "id": "22:人形",
+  "hash": "bb8492eb78f2",
+  "findings": []
+ },
+ {
+  "id": "22:投げる",
+  "hash": "62b5582605ce",
+  "findings": []
+ },
+ {
+  "id": "22:スクリーン",
+  "hash": "e5b94788f156",
+  "findings": []
+ },
+ {
+  "id": "22:景色",
+  "hash": "4e8b2ded10fe",
+  "findings": []
+ },
+ {
+  "id": "22:力",
+  "hash": "d4d6ec489292",
+  "findings": []
+ },
+ {
+  "id": "22:森",
+  "hash": "91641a29269d",
+  "findings": []
+ },
+ {
+  "id": "22:石",
+  "hash": "bae96fd60304",
+  "findings": []
+ },
+ {
+  "id": "22:踊る",
+  "hash": "0362cd9d5ded",
+  "findings": []
+ },
+ {
+  "id": "22:漫画",
+  "hash": "b16a8506fded",
+  "findings": []
+ },
+ {
+  "id": "22:林",
+  "hash": "a1b2a1bef783",
+  "findings": []
+ },
+ {
+  "id": "22:海岸",
+  "hash": "c60a7e3b8222",
+  "findings": []
+ },
+ {
+  "id": "22:空気",
+  "hash": "36bd754ee76d",
+  "findings": []
+ },
+ {
+  "id": "23:贈り物",
+  "hash": "fc59162eca40",
+  "findings": []
+ },
+ {
+  "id": "23:うかがう",
+  "hash": "46db76f329ff",
+  "findings": [
+   [
+    "meaning",
+    "\"to ask\" matches none of JMdict's senses: to peep (through); to peek; to examine (esp. covertly); to await (one's chance); to guess; to infer"
+   ]
+  ]
+ },
+ {
+  "id": "23:親切",
+  "hash": "fe42a23a12aa",
+  "findings": []
+ },
+ {
+  "id": "23:いらっしゃる",
+  "hash": "b73533bd3758",
+  "findings": []
+ },
+ {
+  "id": "23:寄る",
+  "hash": "59bc38f201e2",
+  "findings": []
+ },
+ {
+  "id": "23:丁寧",
+  "hash": "4f796d6d6c80",
+  "findings": []
+ },
+ {
+  "id": "23:申し上げる",
+  "hash": "af632364065b",
+  "findings": []
+ },
+ {
+  "id": "23:致す",
+  "hash": "c0165caccd4b",
+  "findings": []
+ },
+ {
+  "id": "23:うそ",
+  "hash": "394e7be8f1a9",
+  "findings": [
+   [
+    "meaning",
+    "\"lie\" matches none of JMdict's senses: otter (Lutra lutra); Japanese river otter (Lutra lutra whiteleyi); Eurasian bullfinch (Pyrrhula pyrrhula); Japanese bullfinch"
+   ]
+  ]
+ },
+ {
+  "id": "23:失礼",
+  "hash": "419b6c322009",
+  "findings": []
+ },
+ {
+  "id": "23:連絡",
+  "hash": "de793be22ba6",
+  "findings": []
+ },
+ {
+  "id": "23:なさる",
+  "hash": "990a57c5cad4",
+  "findings": []
+ },
+ {
+  "id": "23:迎える",
+  "hash": "5069b70a413a",
+  "findings": []
+ },
+ {
+  "id": "23:お礼",
+  "hash": "2b7e8a5a017a",
+  "findings": []
+ },
+ {
+  "id": "23:知らせる",
+  "hash": "df420a0c3756",
+  "findings": []
+ },
+ {
+  "id": "23:もらう",
+  "hash": "a1f9d92ee75d",
+  "findings": []
+ },
+ {
+  "id": "23:くれる",
+  "hash": "6abf1da630d2",
+  "findings": []
+ },
+ {
+  "id": "23:いただく",
+  "hash": "d3e8b3e1e7c7",
+  "findings": []
+ },
+ {
+  "id": "23:届ける",
+  "hash": "3ecba45d8d69",
+  "findings": []
+ },
+ {
+  "id": "23:連れる",
+  "hash": "fa31652b057e",
+  "findings": []
+ },
+ {
+  "id": "23:申す",
+  "hash": "b507f0486562",
+  "findings": []
+ },
+ {
+  "id": "23:差し上げる",
+  "hash": "ef4b931c786a",
+  "findings": []
+ },
+ {
+  "id": "23:予約",
+  "hash": "bab318965d68",
+  "findings": []
+ },
+ {
+  "id": "23:謝る",
+  "hash": "80aec8242100",
+  "findings": []
+ },
+ {
+  "id": "23:邪魔",
+  "hash": "5b0ca742fcda",
+  "findings": []
+ },
+ {
+  "id": "24:すっと",
+  "hash": "01c073a0b2cb",
+  "findings": []
+ },
+ {
+  "id": "24:大抵",
+  "hash": "509dba7828cb",
+  "findings": []
+ },
+ {
+  "id": "24:とうとう",
+  "hash": "736d1a5b2f4f",
+  "findings": []
+ },
+ {
+  "id": "24:しっかり",
+  "hash": "472d6c807f9d",
+  "findings": []
+ },
+ {
+  "id": "24:もし",
+  "hash": "f45cd80b2c3d",
+  "findings": []
+ },
+ {
+  "id": "24:ほとんど",
+  "hash": "1ab52e5e9b26",
+  "findings": []
+ },
+ {
+  "id": "24:つもり",
+  "hash": "c576df88e83c",
+  "findings": []
+ },
+ {
+  "id": "24:必ず",
+  "hash": "28a2f58f98d7",
+  "findings": []
+ },
+ {
+  "id": "24:うん",
+  "hash": "4ac3f4a6ec92",
+  "findings": []
+ },
+ {
+  "id": "24:そう",
+  "hash": "fc7567fe8f14",
+  "findings": [
+   [
+    "meaning",
+    "\"really\" matches none of JMdict's senses: appearing that; seeming that; looking like; having the appearance of; in that way; thus"
+   ]
+  ]
+ },
+ {
+  "id": "24:ちっとも",
+  "hash": "0e849eb33bc4",
+  "findings": []
+ },
+ {
+  "id": "24:できるだけ",
+  "hash": "7ccf3d156a43",
+  "findings": []
+ },
+ {
+  "id": "24:そんな",
+  "hash": "3d6ea740ca87",
+  "findings": []
+ },
+ {
+  "id": "24:別",
+  "hash": "ae8a298e2ee5",
+  "findings": []
+ },
+ {
+  "id": "24:決して",
+  "hash": "a8048160a005",
+  "findings": [
+   [
+    "meaning",
+    "\"never\" matches none of JMdict's senses: (not) ever; (not) by any means; (not) in the least; (not) in any way; (not) at all"
+   ]
+  ]
+ },
+ {
+  "id": "24:事",
+  "hash": "250da2addda0",
+  "findings": []
+ },
+ {
+  "id": "24:それに",
+  "hash": "066ff3ea96d7",
+  "findings": []
+ },
+ {
+  "id": "24:非常に",
+  "hash": "141bce9e4f5f",
+  "findings": []
+ },
+ {
+  "id": "24:場合",
+  "hash": "7d01b870c180",
+  "findings": []
+ },
+ {
+  "id": "24:もちろん",
+  "hash": "75eb71afd19e",
+  "findings": []
+ },
+ {
+  "id": "24:内",
+  "hash": "f0f0abc6e5a8",
+  "findings": []
+ },
+ {
+  "id": "24:または",
+  "hash": "1c2b07b58219",
+  "findings": []
+ },
+ {
+  "id": "24:なるべく",
+  "hash": "6d0119ef5080",
+  "findings": []
+ },
+ {
+  "id": "24:だから",
+  "hash": "932c43b11c48",
+  "findings": []
+ },
+ {
+  "id": "24:確か",
+  "hash": "40cf531aa5db",
+  "findings": []
+ },
+ {
+  "id": "25:支払う",
+  "hash": "92fca68af406",
+  "findings": []
+ },
+ {
+  "id": "25:借金",
+  "hash": "a43f1eb422ec",
+  "findings": []
+ },
+ {
+  "id": "25:奨学金",
+  "hash": "0b63a5bb83b9",
+  "findings": []
+ },
+ {
+  "id": "25:消費",
+  "hash": "1e462dff98e2",
+  "findings": []
+ },
+ {
+  "id": "25:需要",
+  "hash": "253f5ea44869",
+  "findings": []
+ },
+ {
+  "id": "25:支給",
+  "hash": "dd8364c6fc77",
+  "findings": []
+ },
+ {
+  "id": "25:支出",
+  "hash": "dbac8ba27d9e",
+  "findings": []
+ },
+ {
+  "id": "25:賞",
+  "hash": "ea7ff6a91a21",
+  "findings": []
+ },
+ {
+  "id": "25:賞品",
+  "hash": "dbfe18b6f53a",
+  "findings": []
+ },
+ {
+  "id": "25:収入",
+  "hash": "3420a46d3519",
+  "findings": []
+ },
+ {
+  "id": "25:支払",
+  "hash": "711b160130e9",
+  "findings": []
+ },
+ {
+  "id": "25:支店",
+  "hash": "b70b9920b3d7",
+  "findings": []
+ },
+ {
+  "id": "25:商人",
+  "hash": "e94a9e362676",
+  "findings": []
+ },
+ {
+  "id": "25:資源",
+  "hash": "f2c5a76c2206",
+  "findings": []
+ },
+ {
+  "id": "25:資本",
+  "hash": "6b879285a11e",
+  "findings": []
+ },
+ {
+  "id": "25:商売",
+  "hash": "d61aa7d272a9",
+  "findings": []
+ },
+ {
+  "id": "25:商品",
+  "hash": "9d1ea96470df",
+  "findings": []
+ },
+ {
+  "id": "25:税",
+  "hash": "194884b41ba2",
+  "findings": []
+ },
+ {
+  "id": "25:安定",
+  "hash": "3f2a98c89d04",
+  "findings": []
+ },
+ {
+  "id": "25:市",
+  "hash": "a531522d54c0",
+  "findings": [
+   [
+    "mn",
+    "«зах» shares no word with the dictionary's Mongolian: хот"
+   ]
+  ]
+ },
+ {
+  "id": "25:価格",
+  "hash": "e497d2db6855",
+  "findings": []
+ },
+ {
+  "id": "25:金銭",
+  "hash": "9842845d59c4",
+  "findings": []
+ },
+ {
+  "id": "25:財産",
+  "hash": "9019537add09",
+  "findings": []
+ },
+ {
+  "id": "25:出版",
+  "hash": "20d4dfcfbcaa",
+  "findings": []
+ },
+ {
+  "id": "25:工場",
+  "hash": "01008372dcf7",
+  "findings": []
+ },
+ {
+  "id": "26:参加",
+  "hash": "ecc566a760e0",
+  "findings": []
+ },
+ {
+  "id": "26:就職",
+  "hash": "32663ec21d1d",
+  "findings": []
+ },
+ {
+  "id": "26:集中",
+  "hash": "af35a4d41319",
+  "findings": []
+ },
+ {
+  "id": "26:主婦",
+  "hash": "a073cdb1b6a3",
+  "findings": []
+ },
+ {
+  "id": "26:実行",
+  "hash": "ee3afc7081cf",
+  "findings": []
+ },
+ {
+  "id": "26:実施",
+  "hash": "688dd2010a41",
+  "findings": []
+ },
+ {
+  "id": "26:実力",
+  "hash": "72d3515c1f05",
+  "findings": []
+ },
+ {
+  "id": "26:指導",
+  "hash": "14a76ec2f030",
+  "findings": []
+ },
+ {
+  "id": "26:出場",
+  "hash": "449b8a62a0b2",
+  "findings": []
+ },
+ {
+  "id": "26:使用",
+  "hash": "26241c32b82d",
+  "findings": []
+ },
+ {
+  "id": "26:占める",
+  "hash": "4ce48240f93d",
+  "findings": []
+ },
+ {
+  "id": "26:実現",
+  "hash": "b9edb2b8ce88",
+  "findings": [
+   [
+    "mn",
+    "«биелэл» shares no word with the dictionary's Mongolian: хэрэгжилт; биелэлт"
+   ]
+  ]
+ },
+ {
+  "id": "26:失業",
+  "hash": "11ac781a3b37",
+  "findings": []
+ },
+ {
+  "id": "26:助手",
+  "hash": "13087464d679",
+  "findings": []
+ },
+ {
+  "id": "26:進歩",
+  "hash": "15884cee8841",
+  "findings": []
+ },
+ {
+  "id": "26:手段",
+  "hash": "d4e23aeffcaa",
+  "findings": []
+ },
+ {
+  "id": "26:修正",
+  "hash": "49a1879264f8",
+  "findings": []
+ },
+ {
+  "id": "26:職業",
+  "hash": "bf5a5e04ca28",
+  "findings": []
+ },
+ {
+  "id": "26:職",
+  "hash": "2170ecdb6a4e",
+  "findings": []
+ },
+ {
+  "id": "26:進める",
+  "hash": "8d55fd3e41ec",
+  "findings": []
+ },
+ {
+  "id": "26:勧める",
+  "hash": "164924c85280",
+  "findings": []
+ },
+ {
+  "id": "26:処理",
+  "hash": "2854800ee5d0",
+  "findings": []
+ },
+ {
+  "id": "26:為る",
+  "hash": "9c69a24844a9",
+  "findings": [
+   [
+    "level",
+    "filed N3, Jisho (Tanos lists) N5"
+   ]
+  ]
+ },
+ {
+  "id": "26:上達",
+  "hash": "3de3d3ac522e",
+  "findings": [
+   [
+    "mn",
+    "«сайжрах» shares no word with the dictionary's Mongolian: ахиц; дэвшил"
+   ]
+  ]
+ },
+ {
+  "id": "26:結果",
+  "hash": "5ef023c42230",
+  "findings": []
+ },
+ {
+  "id": "27:正午",
+  "hash": "e9407ba76de9",
+  "findings": [
+   [
+    "mn",
+    "«үд дунд» shares no word with the dictionary's Mongolian: үд; үдийн арван хоёр цаг"
+   ]
+  ]
+ },
+ {
+  "id": "27:更に",
+  "hash": "1d4d928e110b",
+  "findings": []
+ },
+ {
+  "id": "27:直に",
+  "hash": "9d1917a7075a",
+  "findings": []
+ },
+ {
+  "id": "27:直",
+  "hash": "e50377eb04c2",
+  "findings": []
+ },
+ {
+  "id": "27:時期",
+  "hash": "f2520e18edea",
+  "findings": []
+ },
+ {
+  "id": "27:至急",
+  "hash": "d4063b280bdb",
+  "findings": []
+ },
+ {
+  "id": "27:時刻",
+  "hash": "e2c8b33ed0fb",
+  "findings": []
+ },
+ {
+  "id": "27:事情",
+  "hash": "156caf233740",
+  "findings": []
+ },
+ {
+  "id": "27:次第",
+  "hash": "1926ce903157",
+  "findings": [
+   [
+    "mn",
+    "«шалтгаалах» shares no word with the dictionary's Mongolian: -аас шалтгаалж / -магц; даруй / -ын дагуу / дэс дараа; хөтөлбөр / учир явдал"
+   ]
+  ]
+ },
+ {
+  "id": "27:順番",
+  "hash": "4ade225ffb79",
+  "findings": []
+ },
+ {
+  "id": "27:順",
+  "hash": "1400d1ed1e51",
+  "findings": []
+ },
+ {
+  "id": "27:瞬間",
+  "hash": "d1a1f2ec906b",
+  "findings": []
+ },
+ {
+  "id": "27:末",
+  "hash": "2ec48e51fca7",
+  "findings": []
+ },
+ {
+  "id": "27:条件",
+  "hash": "6f0def814ff3",
+  "findings": []
+ },
+ {
+  "id": "27:ずっと",
+  "hash": "649fc408e3f4",
+  "findings": []
+ },
+ {
+  "id": "27:既に",
+  "hash": "72cc4ceeda26",
+  "findings": []
+ },
+ {
+  "id": "27:週",
+  "hash": "29d251a460af",
+  "findings": []
+ },
+ {
+  "id": "27:順調",
+  "hash": "ae1b7d435c77",
+  "findings": []
+ },
+ {
+  "id": "27:状況",
+  "hash": "182c12219663",
+  "findings": []
+ },
+ {
+  "id": "27:一生",
+  "hash": "eb2b5258f664",
+  "findings": []
+ },
+ {
+  "id": "27:永遠",
+  "hash": "536e0dece44b",
+  "findings": []
+ },
+ {
+  "id": "27:過去",
+  "hash": "fff95d19fdee",
+  "findings": []
+ },
+ {
+  "id": "27:状態",
+  "hash": "88968afffec2",
+  "findings": []
+ },
+ {
+  "id": "27:済ませる",
+  "hash": "af58c6fea223",
+  "findings": []
+ },
+ {
+  "id": "27:章",
+  "hash": "4084deb55f46",
+  "findings": []
+ },
+ {
+  "id": "28:覚ます",
+  "hash": "0f3a05647f87",
+  "findings": []
+ },
+ {
+  "id": "28:覚める",
+  "hash": "dd013f8c5837",
+  "findings": []
+ },
+ {
+  "id": "28:刺激",
+  "hash": "53cc1c6a1f3f",
+  "findings": []
+ },
+ {
+  "id": "28:症状",
+  "hash": "4540f99b4620",
+  "findings": []
+ },
+ {
+  "id": "28:自殺",
+  "hash": "80125def84a4",
+  "findings": []
+ },
+ {
+  "id": "28:重体",
+  "hash": "1ee51aecc240",
+  "findings": [
+   [
+    "meaning",
+    "\"seriously ill\" matches none of JMdict's senses: serious condition; critical condition"
+   ]
+  ]
+ },
+ {
+  "id": "28:舌",
+  "hash": "22eef52b9d10",
+  "findings": []
+ },
+ {
+  "id": "28:尻",
+  "hash": "c7cb205b71a3",
+  "findings": []
+ },
+ {
+  "id": "28:手術",
+  "hash": "1df1489e61da",
+  "findings": []
+ },
+ {
+  "id": "28:診察",
+  "hash": "62de686df63d",
+  "findings": []
+ },
+ {
+  "id": "28:人生",
+  "hash": "94cfe5d3ee0a",
+  "findings": []
+ },
+ {
+  "id": "28:心臓",
+  "hash": "bb6d1ae36920",
+  "findings": []
+ },
+ {
+  "id": "28:身体",
+  "hash": "d7d6ff353f97",
+  "findings": []
+ },
+ {
+  "id": "28:身長",
+  "hash": "516b0ffb538a",
+  "findings": []
+ },
+ {
+  "id": "28:心理",
+  "hash": "d5558b0d7ce9",
+  "findings": []
+ },
+ {
+  "id": "28:睡眠",
+  "hash": "d0189936fa3f",
+  "findings": []
+ },
+ {
+  "id": "28:姿",
+  "hash": "97da498da5f6",
+  "findings": []
+ },
+ {
+  "id": "28:食欲",
+  "hash": "3c65f7f9e40b",
+  "findings": []
+ },
+ {
+  "id": "28:筋",
+  "hash": "de83b3cc4e91",
+  "findings": []
+ },
+ {
+  "id": "28:頭痛",
+  "hash": "a042e1da37fe",
+  "findings": []
+ },
+ {
+  "id": "28:生",
+  "hash": "cff84dfd9816",
+  "findings": []
+ },
+ {
+  "id": "28:神経",
+  "hash": "82637205e4d7",
+  "findings": []
+ },
+ {
+  "id": "28:汗",
+  "hash": "6ea6538c099a",
+  "findings": []
+ },
+ {
+  "id": "28:皮",
+  "hash": "880585e80dfd",
+  "findings": []
+ },
+ {
+  "id": "28:感覚",
+  "hash": "2a43ac539615",
+  "findings": []
+ },
+ {
+  "id": "29:正直",
+  "hash": "a5615e93bba2",
+  "findings": []
+ },
+ {
+  "id": "29:地味",
+  "hash": "99724fbb98a4",
+  "findings": []
+ },
+ {
+  "id": "29:じっと",
+  "hash": "c77ef5f98d3d",
+  "findings": []
+ },
+ {
+  "id": "29:自慢",
+  "hash": "9efa5bfb44aa",
+  "findings": []
+ },
+ {
+  "id": "29:真剣",
+  "hash": "da4355b20e8e",
+  "findings": []
+ },
+ {
+  "id": "29:信仰",
+  "hash": "53695d5e5c42",
+  "findings": []
+ },
+ {
+  "id": "29:幸せ",
+  "hash": "0298a1788504",
+  "findings": []
+ },
+ {
+  "id": "29:幸運",
+  "hash": "61ed8b655ad0",
+  "findings": []
+ },
+ {
+  "id": "29:信じる",
+  "hash": "58e0295acac5",
+  "findings": []
+ },
+ {
+  "id": "29:慎重",
+  "hash": "7bfbf0f1c178",
+  "findings": []
+ },
+ {
+  "id": "29:親友",
+  "hash": "74a3f5c466bc",
+  "findings": []
+ },
+ {
+  "id": "29:信用",
+  "hash": "8790ae612cdf",
+  "findings": []
+ },
+ {
+  "id": "29:信頼",
+  "hash": "5e1d20436f51",
+  "findings": []
+ },
+ {
+  "id": "29:親しい",
+  "hash": "730ead47d487",
+  "findings": []
+ },
+ {
+  "id": "29:親戚",
+  "hash": "e4e4e4d1ba55",
+  "findings": []
+ },
+ {
+  "id": "29:すてき",
+  "hash": "a00c896c8471",
+  "findings": []
+ },
+ {
+  "id": "29:常識",
+  "hash": "70a16535ff43",
+  "findings": []
+ },
+ {
+  "id": "29:性格",
+  "hash": "163ce6eeefef",
+  "findings": []
+ },
+ {
+  "id": "29:性質",
+  "hash": "21a6a6ab265d",
+  "findings": []
+ },
+ {
+  "id": "29:愛する",
+  "hash": "b384d1b2ec59",
+  "findings": []
+ },
+ {
+  "id": "29:感情",
+  "hash": "935b9ce479f3",
+  "findings": []
+ },
+ {
+  "id": "29:感じる",
+  "hash": "be37c880a822",
+  "findings": []
+ },
+ {
+  "id": "29:感心",
+  "hash": "8b5c51f65014",
+  "findings": []
+ },
+ {
+  "id": "29:希望",
+  "hash": "d4221c6ce2ee",
+  "findings": []
+ },
+ {
+  "id": "29:交際",
+  "hash": "143ea677d193",
+  "findings": []
+ },
+ {
+  "id": "30:猿",
+  "hash": "58381b04a423",
+  "findings": []
+ },
+ {
+  "id": "30:酸性",
+  "hash": "5a7042b78478",
+  "findings": []
+ },
+ {
+  "id": "30:四角",
+  "hash": "8f1d72640058",
+  "findings": []
+ },
+ {
+  "id": "30:自然",
+  "hash": "ce37605072c2",
+  "findings": []
+ },
+ {
+  "id": "30:湿気",
+  "hash": "8153685ee000",
+  "findings": []
+ },
+ {
+  "id": "30:実験",
+  "hash": "8ed1e61a6bad",
+  "findings": []
+ },
+ {
+  "id": "30:湿度",
+  "hash": "0fa1cf18bfeb",
+  "findings": []
+ },
+ {
+  "id": "30:芝生",
+  "hash": "c19987e2235e",
+  "findings": []
+ },
+ {
+  "id": "30:四季",
+  "hash": "7b9fde3b590d",
+  "findings": []
+ },
+ {
+  "id": "30:植物",
+  "hash": "601a78511cc1",
+  "findings": []
+ },
+ {
+  "id": "30:酸素",
+  "hash": "a6493cd1e1de",
+  "findings": []
+ },
+ {
+  "id": "30:霜",
+  "hash": "25a88029bc7a",
+  "findings": []
+ },
+ {
+  "id": "30:人工",
+  "hash": "a7dcd51901cb",
+  "findings": []
+ },
+ {
+  "id": "30:人種",
+  "hash": "a6f151d3e40d",
+  "findings": []
+ },
+ {
+  "id": "30:巣",
+  "hash": "dc6c2938e737",
+  "findings": []
+ },
+ {
+  "id": "30:図",
+  "hash": "c4f67127b01a",
+  "findings": []
+ },
+ {
+  "id": "30:種",
+  "hash": "891447a688f4",
+  "findings": []
+ },
+ {
+  "id": "30:生物",
+  "hash": "b4fc40ea13a2",
+  "findings": []
+ },
+ {
+  "id": "30:飼う",
+  "hash": "8fa1e17e7461",
+  "findings": []
+ },
+ {
+  "id": "30:化学",
+  "hash": "982f3909881a",
+  "findings": []
+ },
+ {
+  "id": "30:気候",
+  "hash": "b55ce65bd351",
+  "findings": []
+ },
+ {
+  "id": "30:腐る",
+  "hash": "6c64715d1ac0",
+  "findings": []
+ },
+ {
+  "id": "30:種類",
+  "hash": "db6c39239051",
+  "findings": []
+ },
+ {
+  "id": "30:収穫",
+  "hash": "fb1af268aac7",
+  "findings": []
+ },
+ {
+  "id": "30:人類",
+  "hash": "3fa6e87c4349",
+  "findings": []
+ },
+ {
+  "id": "31:参考",
+  "hash": "597dcb1e300d",
+  "findings": []
+ },
+ {
+  "id": "31:情報",
+  "hash": "a886bfb9ab3f",
+  "findings": []
+ },
+ {
+  "id": "31:思想",
+  "hash": "c03805fc5e4b",
+  "findings": []
+ },
+ {
+  "id": "31:主張",
+  "hash": "c1e4512346b9",
+  "findings": []
+ },
+ {
+  "id": "31:詩",
+  "hash": "0d2e44fcfbd1",
+  "findings": []
+ },
+ {
+  "id": "31:しゃべる",
+  "hash": "89dfce881a43",
+  "findings": []
+ },
+ {
+  "id": "31:芝居",
+  "hash": "9c2c43eb3865",
+  "findings": []
+ },
+ {
+  "id": "31:上",
+  "hash": "191dc62be0f1",
+  "findings": []
+ },
+ {
+  "id": "31:示す",
+  "hash": "a6a05b229147",
+  "findings": []
+ },
+ {
+  "id": "31:署名",
+  "hash": "a820afbbcc11",
+  "findings": []
+ },
+ {
+  "id": "31:書物",
+  "hash": "5e9e8cde64bf",
+  "findings": []
+ },
+ {
+  "id": "31:知らせ",
+  "hash": "5b7190f28f4f",
+  "findings": []
+ },
+ {
+  "id": "31:進学",
+  "hash": "ccdee70bc118",
+  "findings": []
+ },
+ {
+  "id": "31:推薦",
+  "hash": "95c9b6ba793b",
+  "findings": []
+ },
+ {
+  "id": "31:冗談",
+  "hash": "6a44bc42b953",
+  "findings": []
+ },
+ {
+  "id": "31:スター",
+  "hash": "6c71ec585662",
+  "findings": []
+ },
+ {
+  "id": "31:女優",
+  "hash": "b4c34e69fdd5",
+  "findings": []
+ },
+ {
+  "id": "31:スピーチ",
+  "hash": "af915412a09a",
+  "findings": []
+ },
+ {
+  "id": "31:表す",
+  "hash": "da429e870eb3",
+  "findings": []
+ },
+ {
+  "id": "31:映す",
+  "hash": "70b55ac1eb2b",
+  "findings": []
+ },
+ {
+  "id": "31:言語",
+  "hash": "701f700014d4",
+  "findings": []
+ },
+ {
+  "id": "31:事実",
+  "hash": "094169cb7fae",
+  "findings": []
+ },
+ {
+  "id": "31:証明",
+  "hash": "c68f806e570d",
+  "findings": []
+ },
+ {
+  "id": "31:省略",
+  "hash": "728fd77eadca",
+  "findings": []
+ },
+ {
+  "id": "31:書類",
+  "hash": "75bf4ebd9252",
+  "findings": []
+ },
+ {
+  "id": "32:氏",
+  "hash": "cb193dc9c9f1",
+  "findings": []
+ },
+ {
+  "id": "32:姉妹",
+  "hash": "13ef0e989337",
+  "findings": []
+ },
+ {
+  "id": "32:作法",
+  "hash": "11f2fc4803f6",
+  "findings": []
+ },
+ {
+  "id": "32:自身",
+  "hash": "536e62f350ea",
+  "findings": [
+   [
+    "borrow",
+    "the tile repeats 自分's meaning (өөрөө) from the example: 妹はそれを自分自身の目で見た。"
+   ]
+  ]
+ },
+ {
+  "id": "32:従う",
+  "hash": "8e081df67e72",
+  "findings": []
+ },
+ {
+  "id": "32:宗教",
+  "hash": "05d50fad215e",
+  "findings": []
+ },
+ {
+  "id": "32:支配",
+  "hash": "c7a9a4b88a0a",
+  "findings": []
+ },
+ {
+  "id": "32:承認",
+  "hash": "b454ba054394",
+  "findings": []
+ },
+ {
+  "id": "32:少年",
+  "hash": "1f6dda6f6142",
+  "findings": []
+ },
+ {
+  "id": "32:女王",
+  "hash": "7a6724fc42c6",
+  "findings": []
+ },
+ {
+  "id": "32:児童",
+  "hash": "20dc20ec8c24",
+  "findings": []
+ },
+ {
+  "id": "32:女子",
+  "hash": "28b5a75e45c5",
+  "findings": []
+ },
+ {
+  "id": "32:少女",
+  "hash": "a746a03bf2cf",
+  "findings": [
+   [
+    "example",
+    "kuromoji does not know: ケート in 本を読んでいる少女はケートだ。"
+   ]
+  ]
+ },
+ {
+  "id": "32:主義",
+  "hash": "00e5fb53b1cb",
+  "findings": []
+ },
+ {
+  "id": "32:審判",
+  "hash": "319c9d245e09",
+  "findings": []
+ },
+ {
+  "id": "32:集団",
+  "hash": "0a33b7e31c43",
+  "findings": []
+ },
+ {
+  "id": "32:首相",
+  "hash": "7356e98ee9a6",
+  "findings": []
+ },
+ {
+  "id": "32:性",
+  "hash": "cb3ae758c963",
+  "findings": []
+ },
+ {
+  "id": "32:姓",
+  "hash": "253db1f96fd8",
+  "findings": []
+ },
+ {
+  "id": "32:政府",
+  "hash": "30ab6986116b",
+  "findings": []
+ },
+ {
+  "id": "32:決まり",
+  "hash": "4ec568b44e33",
+  "findings": []
+ },
+ {
+  "id": "32:義務",
+  "hash": "9fb79a96440c",
+  "findings": []
+ },
+ {
+  "id": "32:国民",
+  "hash": "0eda384c856c",
+  "findings": []
+ },
+ {
+  "id": "32:国家",
+  "hash": "9f39d34a5e27",
+  "findings": []
+ },
+ {
+  "id": "32:賛成",
+  "hash": "9cd0e4064f0b",
+  "findings": []
+ },
+ {
+  "id": "33:冷ます",
+  "hash": "c7e2a12c572b",
+  "findings": []
+ },
+ {
+  "id": "33:冷める",
+  "hash": "3d5e132bfcef",
+  "findings": []
+ },
+ {
+  "id": "33:ジーンズ",
+  "hash": "3344c5870208",
+  "findings": []
+ },
+ {
+  "id": "33:品",
+  "hash": "d64cb018668e",
+  "findings": []
+ },
+ {
+  "id": "33:皿",
+  "hash": "9c3e37b458d7",
+  "findings": []
+ },
+ {
+  "id": "33:ジュース",
+  "hash": "662eba6f3e64",
+  "findings": []
+ },
+ {
+  "id": "33:食卓",
+  "hash": "b4ca11421e0b",
+  "findings": []
+ },
+ {
+  "id": "33:食品",
+  "hash": "de94907d1097",
+  "findings": []
+ },
+ {
+  "id": "33:食物",
+  "hash": "83ca45275361",
+  "findings": []
+ },
+ {
+  "id": "33:食料",
+  "hash": "8b7ccc9f6085",
+  "findings": []
+ },
+ {
+  "id": "33:食糧",
+  "hash": "d71e4e7a66d4",
+  "findings": []
+ },
+ {
+  "id": "33:印",
+  "hash": "d49ca442f7dd",
+  "findings": []
+ },
+ {
+  "id": "33:新鮮",
+  "hash": "37e551c9b3eb",
+  "findings": []
+ },
+ {
+  "id": "33:酢",
+  "hash": "60f1b3b687d9",
+  "findings": []
+ },
+ {
+  "id": "33:スープ",
+  "hash": "9a88b10d0f89",
+  "findings": []
+ },
+ {
+  "id": "33:スケジュール",
+  "hash": "98be2dcd1baa",
+  "findings": []
+ },
+ {
+  "id": "33:スタイル",
+  "hash": "dd325095876f",
+  "findings": []
+ },
+ {
+  "id": "33:スタンド",
+  "hash": "51e66783f670",
+  "findings": []
+ },
+ {
+  "id": "33:墨",
+  "hash": "790fbd026fe9",
+  "findings": []
+ },
+ {
+  "id": "33:衣服",
+  "hash": "630b7765ddf2",
+  "findings": []
+ },
+ {
+  "id": "33:香り",
+  "hash": "a906ce4d3100",
+  "findings": []
+ },
+ {
+  "id": "33:家具",
+  "hash": "eb40a232beef",
+  "findings": []
+ },
+ {
+  "id": "33:切れる",
+  "hash": "183e6e7fa693",
+  "findings": []
+ },
+ {
+  "id": "33:粉",
+  "hash": "4bc8363a544c",
+  "findings": []
+ },
+ {
+  "id": "33:修理",
+  "hash": "564b49efc7f1",
+  "findings": []
+ },
+ {
+  "id": "34:銃",
+  "hash": "4423fdd656f3",
+  "findings": []
+ },
+ {
+  "id": "34:障害",
+  "hash": "7240b5820584",
+  "findings": []
+ },
+ {
+  "id": "34:騒ぎ",
+  "hash": "3e11d65b8ab2",
+  "findings": []
+ },
+ {
+  "id": "34:事件",
+  "hash": "c1cd458ab403",
+  "findings": []
+ },
+ {
+  "id": "34:渋滞",
+  "hash": "62c7da349841",
+  "findings": []
+ },
+ {
+  "id": "34:重大",
+  "hash": "fd15e6a35db6",
+  "findings": []
+ },
+ {
+  "id": "34:失望",
+  "hash": "db896bc76c41",
+  "findings": []
+ },
+ {
+  "id": "34:沈む",
+  "hash": "d33d990e390b",
+  "findings": []
+ },
+ {
+  "id": "34:生じる",
+  "hash": "3b3356bd7358",
+  "findings": []
+ },
+ {
+  "id": "34:消防",
+  "hash": "cf83a039e842",
+  "findings": []
+ },
+ {
+  "id": "34:死亡",
+  "hash": "a6f513be8e08",
+  "findings": []
+ },
+ {
+  "id": "34:深刻",
+  "hash": "25a5cb964670",
+  "findings": []
+ },
+ {
+  "id": "34:救う",
+  "hash": "98f3235c3fec",
+  "findings": []
+ },
+ {
+  "id": "34:衝突",
+  "hash": "0bfc82f07559",
+  "findings": []
+ },
+ {
+  "id": "34:鋭い",
+  "hash": "099f0f653f5a",
+  "findings": []
+ },
+ {
+  "id": "34:所為",
+  "hash": "999b9f0b3952",
+  "findings": []
+ },
+ {
+  "id": "34:諦める",
+  "hash": "67209f899474",
+  "findings": []
+ },
+ {
+  "id": "34:抱く",
+  "hash": "097c5d702485",
+  "findings": []
+ },
+ {
+  "id": "34:疑う",
+  "hash": "fa36543760c0",
+  "findings": []
+ },
+ {
+  "id": "34:起こる",
+  "hash": "da278052656e",
+  "findings": []
+ },
+ {
+  "id": "34:堅い",
+  "hash": "b78b1f509472",
+  "findings": []
+ },
+ {
+  "id": "34:恐怖",
+  "hash": "fd558ca7ee73",
+  "findings": []
+ },
+ {
+  "id": "34:嫌う",
+  "hash": "c8b2eb29f395",
+  "findings": []
+ },
+ {
+  "id": "34:加える",
+  "hash": "2aaa897386a1",
+  "findings": []
+ },
+ {
+  "id": "34:加わる",
+  "hash": "d92102d22624",
+  "findings": []
+ },
+ {
+  "id": "35:宿泊",
+  "hash": "03f2df8c18b6",
+  "findings": []
+ },
+ {
+  "id": "35:宿",
+  "hash": "7394eb560b41",
+  "findings": []
+ },
+ {
+  "id": "35:去る",
+  "hash": "1165514eb95e",
+  "findings": []
+ },
+ {
+  "id": "35:ジェット機",
+  "hash": "49cc9e85cf3d",
+  "findings": []
+ },
+ {
+  "id": "35:州",
+  "hash": "a764a427e2c2",
+  "findings": []
+ },
+ {
+  "id": "35:左右",
+  "hash": "170ed3cc1e88",
+  "findings": []
+ },
+ {
+  "id": "35:下",
+  "hash": "21b9dc9d6afc",
+  "findings": []
+ },
+ {
+  "id": "35:住宅",
+  "hash": "fe2563acfa0b",
+  "findings": []
+ },
+ {
+  "id": "35:乗客",
+  "hash": "0631a03d4d38",
+  "findings": []
+ },
+ {
+  "id": "35:乗せる",
+  "hash": "b16c3d27461d",
+  "findings": []
+ },
+ {
+  "id": "35:上京",
+  "hash": "ee30fcd95be5",
+  "findings": [
+   [
+    "mn",
+    "«нийслэлд очих» shares no word with the dictionary's Mongolian: нийслэл; Токио орох"
+   ]
+  ]
+ },
+ {
+  "id": "35:自動",
+  "hash": "fb2c83dca120",
+  "findings": []
+ },
+ {
+  "id": "35:城",
+  "hash": "ee44a2d1e30f",
+  "findings": []
+ },
+ {
+  "id": "35:信号",
+  "hash": "64b066e26170",
+  "findings": []
+ },
+ {
+  "id": "35:住民",
+  "hash": "eb18d959f779",
+  "findings": []
+ },
+ {
+  "id": "35:首都",
+  "hash": "80e836d5459d",
+  "findings": []
+ },
+ {
+  "id": "35:出身",
+  "hash": "68068d845129",
+  "findings": [
+   [
+    "meaning",
+    "\"hometown\" matches none of JMdict's senses: one's origin (e.g. city, country, parentage, school)"
+   ]
+  ]
+ },
+ {
+  "id": "35:スイッチ",
+  "hash": "98e38aee2512",
+  "findings": []
+ },
+ {
+  "id": "35:スキー",
+  "hash": "4306c8df5bf4",
+  "findings": []
+ },
+ {
+  "id": "35:スケート",
+  "hash": "93c647261917",
+  "findings": []
+ },
+ {
+  "id": "35:周囲",
+  "hash": "8eaeadfe6148",
+  "findings": []
+ },
+ {
+  "id": "35:角",
+  "hash": "a8ece4e8c7c0",
+  "findings": []
+ },
+ {
+  "id": "35:すれ違う",
+  "hash": "016c1ca479e3",
+  "findings": []
+ },
+ {
+  "id": "35:追う",
+  "hash": "a3982d3a872d",
+  "findings": []
+ },
+ {
+  "id": "35:書斎",
+  "hash": "b416f0a53afa",
+  "findings": []
+ },
+ {
+  "id": "36:様々",
+  "hash": "722068f9653d",
+  "findings": []
+ },
+ {
+  "id": "36:しかも",
+  "hash": "f2f9a5b020ae",
+  "findings": []
+ },
+ {
+  "id": "36:したがって",
+  "hash": "9fc9d16affea",
+  "findings": []
+ },
+ {
+  "id": "36:実際",
+  "hash": "96d39528590b",
+  "findings": []
+ },
+ {
+  "id": "36:実に",
+  "hash": "942eaf80fe22",
+  "findings": []
+ },
+ {
+  "id": "36:重要",
+  "hash": "0a594c0967e8",
+  "findings": []
+ },
+ {
+  "id": "36:小",
+  "hash": "d9a3dd2aa0cd",
+  "findings": []
+ },
+ {
+  "id": "36:上等",
+  "hash": "ec6c5b1bbdee",
+  "findings": []
+ },
+ {
+  "id": "36:実は",
+  "hash": "21c7fcb142ad",
+  "findings": []
+ },
+ {
+  "id": "36:少々",
+  "hash": "39e6e5141dd1",
+  "findings": []
+ },
+ {
+  "id": "36:重視",
+  "hash": "f5a9682cbfc0",
+  "findings": []
+ },
+ {
+  "id": "36:主要",
+  "hash": "d9596bd097e4",
+  "findings": []
+ },
+ {
+  "id": "36:すくなくとも",
+  "hash": "f81f6c9e40de",
+  "findings": []
+ },
+ {
+  "id": "36:すなわち",
+  "hash": "aad85a483feb",
+  "findings": []
+ },
+ {
+  "id": "36:全て",
+  "hash": "8c9d5a56a882",
+  "findings": []
+ },
+ {
+  "id": "36:正確",
+  "hash": "e72259296bd6",
+  "findings": []
+ },
+ {
+  "id": "36:一般",
+  "hash": "80a4ede9f368",
+  "findings": []
+ },
+ {
+  "id": "36:差",
+  "hash": "ad5b9233512f",
+  "findings": []
+ },
+ {
+  "id": "36:数",
+  "hash": "57769aa0cca9",
+  "findings": []
+ },
+ {
+  "id": "36:数字",
+  "hash": "8db68ae3b528",
+  "findings": []
+ },
+ {
+  "id": "36:質",
+  "hash": "ecccf6bf3bdc",
+  "findings": []
+ },
+ {
+  "id": "36:水準",
+  "hash": "de764b3dd2c6",
+  "findings": []
+ },
+ {
+  "id": "36:しばしば",
+  "hash": "89207890812a",
+  "findings": []
+ },
+ {
+  "id": "36:しきりに",
+  "hash": "e3cf4f62aa4b",
+  "findings": []
+ },
+ {
+  "id": "36:徐々に",
+  "hash": "f57d4dfb4b42",
+  "findings": []
+ },
+ {
+  "id": "37:垂直",
+  "hash": "e9b7b998c5dc",
+  "findings": []
+ },
+ {
+  "id": "37:縮小",
+  "hash": "49017e3f69f7",
+  "findings": []
+ },
+ {
+  "id": "37:定規",
+  "hash": "35a52afe97cc",
+  "findings": []
+ },
+ {
+  "id": "37:図形",
+  "hash": "df02ca760588",
+  "findings": []
+ },
+ {
+  "id": "37:図表",
+  "hash": "31eb865c8884",
+  "findings": []
+ },
+ {
+  "id": "37:重量",
+  "hash": "7c65dff0abf1",
+  "findings": []
+ },
+ {
+  "id": "37:正方形",
+  "hash": "940759b3e95e",
+  "findings": []
+ },
+ {
+  "id": "37:正味",
+  "hash": "a470cffe7fed",
+  "findings": []
+ },
+ {
+  "id": "37:小数",
+  "hash": "1067c7c6d44b",
+  "findings": []
+ },
+ {
+  "id": "37:センチ",
+  "hash": "faad5844912d",
+  "findings": []
+ },
+ {
+  "id": "37:全般",
+  "hash": "50a084b33517",
+  "findings": [
+   [
+    "mn",
+    "«ерөнхий» shares no word with the dictionary's Mongolian: бүх; бүхэл / ерөнхийдөө"
+   ]
+  ]
+ },
+ {
+  "id": "37:増減",
+  "hash": "7b35eb32cf64",
+  "findings": []
+ },
+ {
+  "id": "37:増大",
+  "hash": "2fd1c2794d46",
+  "findings": []
+ },
+ {
+  "id": "37:整数",
+  "hash": "d92e14f03eb2",
+  "findings": []
+ },
+ {
+  "id": "37:測定",
+  "hash": "5c2344d239bb",
+  "findings": []
+ },
+ {
+  "id": "37:測量",
+  "hash": "c5020bd08d8f",
+  "findings": []
+ },
+ {
+  "id": "37:算盤",
+  "hash": "a149cc05fcf0",
+  "findings": []
+ },
+ {
+  "id": "37:大小",
+  "hash": "47f204edfefe",
+  "findings": []
+ },
+ {
+  "id": "37:体積",
+  "hash": "baa7195be9b6",
+  "findings": []
+ },
+ {
+  "id": "37:水平",
+  "hash": "00477b127429",
+  "findings": []
+ },
+ {
+  "id": "37:楕円",
+  "hash": "d21b4d21dd85",
+  "findings": []
+ },
+ {
+  "id": "37:寸法",
+  "hash": "3c2a49116729",
+  "findings": []
+ },
+ {
+  "id": "37:広さ",
+  "hash": "41114ef34439",
+  "findings": []
+ },
+ {
+  "id": "37:面積",
+  "hash": "857771ff93c9",
+  "findings": []
+ },
+ {
+  "id": "37:桁",
+  "hash": "d4cf470ad6be",
+  "findings": []
+ },
+ {
+  "id": "38:循環",
+  "hash": "61e7914e5508",
+  "findings": []
+ },
+ {
+  "id": "38:水滴",
+  "hash": "561a9a387517",
+  "findings": []
+ },
+ {
+  "id": "38:真空",
+  "hash": "009d601c247f",
+  "findings": []
+ },
+ {
+  "id": "38:森林",
+  "hash": "171172e0fd86",
+  "findings": []
+ },
+ {
+  "id": "38:成分",
+  "hash": "ac0ca810afc3",
+  "findings": []
+ },
+ {
+  "id": "38:焦点",
+  "hash": "5676356ad357",
+  "findings": []
+ },
+ {
+  "id": "38:水平線",
+  "hash": "16c2882cb78c",
+  "findings": []
+ },
+ {
+  "id": "38:赤道",
+  "hash": "08b09597eef4",
+  "findings": []
+ },
+ {
+  "id": "38:重力",
+  "hash": "449669865297",
+  "findings": []
+ },
+ {
+  "id": "38:大木",
+  "hash": "ad573c139661",
+  "findings": []
+ },
+ {
+  "id": "38:生存",
+  "hash": "a8ae0a089e76",
+  "findings": []
+ },
+ {
+  "id": "38:水分",
+  "hash": "7f22ff94823e",
+  "findings": []
+ },
+ {
+  "id": "38:水素",
+  "hash": "dc52fc6ab3ca",
+  "findings": []
+ },
+ {
+  "id": "38:田植え",
+  "hash": "7648cfff03a9",
+  "findings": []
+ },
+ {
+  "id": "38:滝",
+  "hash": "112c2affc9ce",
+  "findings": []
+ },
+ {
+  "id": "38:竹",
+  "hash": "223f99775103",
+  "findings": []
+ },
+ {
+  "id": "38:蒸気",
+  "hash": "1ac06f350858",
+  "findings": []
+ },
+ {
+  "id": "38:蒸発",
+  "hash": "a3a422274474",
+  "findings": []
+ },
+ {
+  "id": "38:水蒸気",
+  "hash": "6229abeac108",
+  "findings": []
+ },
+ {
+  "id": "38:水面",
+  "hash": "bfd563152ea4",
+  "findings": []
+ },
+ {
+  "id": "38:水産",
+  "hash": "b64f458b71d7",
+  "findings": []
+ },
+ {
+  "id": "38:海洋",
+  "hash": "1317c3bda44d",
+  "findings": []
+ },
+ {
+  "id": "38:透明",
+  "hash": "9c853133661c",
+  "findings": []
+ },
+ {
+  "id": "38:地帯",
+  "hash": "9673202e5fb4",
+  "findings": []
+ },
+ {
+  "id": "38:火山",
+  "hash": "ed6c415bd17a",
+  "findings": []
+ },
+ {
+  "id": "39:熟語",
+  "hash": "3134339a887d",
+  "findings": []
+ },
+ {
+  "id": "39:述語",
+  "hash": "23370f469da6",
+  "findings": []
+ },
+ {
+  "id": "39:小学生",
+  "hash": "980c4de98899",
+  "findings": []
+ },
+ {
+  "id": "39:初歩",
+  "hash": "ebc4c841e389",
+  "findings": [
+   [
+    "mn",
+    "«суурь мэдлэг» shares no word with the dictionary's Mongolian: анхан шат; үндэс"
+   ]
+  ]
+ },
+ {
+  "id": "39:私立",
+  "hash": "3f0af3a8f7b4",
+  "findings": []
+ },
+ {
+  "id": "39:受験",
+  "hash": "6624a8c16cb5",
+  "findings": []
+ },
+ {
+  "id": "39:図鑑",
+  "hash": "bf2c15cc7185",
+  "findings": []
+ },
+ {
+  "id": "39:スクール",
+  "hash": "63a3ef338163",
+  "findings": []
+ },
+ {
+  "id": "39:随筆",
+  "hash": "90f94d89a5fd",
+  "findings": []
+ },
+ {
+  "id": "39:上級",
+  "hash": "e719d207919c",
+  "findings": []
+ },
+ {
+  "id": "39:ゼミ",
+  "hash": "6fed61fbfe4f",
+  "findings": []
+ },
+ {
+  "id": "39:主語",
+  "hash": "a28828307bee",
+  "findings": []
+ },
+ {
+  "id": "39:台詞",
+  "hash": "7ca42b65aef2",
+  "findings": [
+   [
+    "mn",
+    "«жүжгийн үг» shares no word with the dictionary's Mongolian: үг (жүжгийн, киноны) / хэлсэн үг; хэллэг / бэлэн хэллэг"
+   ]
+  ]
+ },
+ {
+  "id": "39:全集",
+  "hash": "b2f2a576cf83",
+  "findings": []
+ },
+ {
+  "id": "39:書籍",
+  "hash": "afea39a0dcde",
+  "findings": []
+ },
+ {
+  "id": "39:書道",
+  "hash": "56fd7851e4a7",
+  "findings": []
+ },
+ {
+  "id": "39:人文科学",
+  "hash": "e5344993ee0d",
+  "findings": []
+ },
+ {
+  "id": "39:初級",
+  "hash": "ed8ddebd0ced",
+  "findings": []
+ },
+ {
+  "id": "39:書店",
+  "hash": "e1598283a333",
+  "findings": []
+ },
+ {
+  "id": "39:大学院",
+  "hash": "7f97b1ef7785",
+  "findings": []
+ },
+ {
+  "id": "39:助教授",
+  "hash": "4ffbf2c6f10b",
+  "findings": []
+ },
+ {
+  "id": "39:代名詞",
+  "hash": "a11435c6a2c2",
+  "findings": []
+ },
+ {
+  "id": "39:敬語",
+  "hash": "6e187ab28e33",
+  "findings": []
+ },
+ {
+  "id": "39:形容詞",
+  "hash": "88f7ef375430",
+  "findings": []
+ },
+ {
+  "id": "39:副詞",
+  "hash": "72c86fe2b701",
+  "findings": []
+ },
+ {
+  "id": "40:将棋",
+  "hash": "04e1b9de7d65",
+  "findings": []
+ },
+ {
+  "id": "40:勝負",
+  "hash": "097213ffacaa",
+  "findings": [
+   [
+    "mn",
+    "«өрсөлдөөн» shares no word with the dictionary's Mongolian: ялалт; ялагдал / тэмцээн; тулаан"
+   ]
+  ]
+ },
+ {
+  "id": "40:シリーズ",
+  "hash": "9f51ce46fc20",
+  "findings": []
+ },
+ {
+  "id": "40:スタート",
+  "hash": "c90e0ff97a7f",
+  "findings": []
+ },
+ {
+  "id": "40:ステージ",
+  "hash": "d216539db22c",
+  "findings": []
+ },
+ {
+  "id": "40:ストップ",
+  "hash": "8a4640166144",
+  "findings": []
+ },
+ {
+  "id": "40:スピーカー",
+  "hash": "66e885103594",
+  "findings": []
+ },
+ {
+  "id": "40:スマート",
+  "hash": "132982c3c0b9",
+  "findings": []
+ },
+ {
+  "id": "40:相撲",
+  "hash": "599081eefc7a",
+  "findings": []
+ },
+ {
+  "id": "40:スライド",
+  "hash": "937cf5a4e182",
+  "findings": []
+ },
+ {
+  "id": "40:迫る",
+  "hash": "b3d4c4cb37a0",
+  "findings": []
+ },
+ {
+  "id": "40:全力",
+  "hash": "13f882dae8ae",
+  "findings": []
+ },
+ {
+  "id": "40:主役",
+  "hash": "209e7f4d2782",
+  "findings": []
+ },
+ {
+  "id": "40:勝敗",
+  "hash": "4ef02a186440",
+  "findings": [
+   [
+    "meaning",
+    "\"win or loss\" matches none of JMdict's senses: victory or defeat; outcome (of a game, battle, etc.)"
+   ]
+  ]
+ },
+ {
+  "id": "40:創作",
+  "hash": "e776943f84c1",
+  "findings": []
+ },
+ {
+  "id": "40:製作",
+  "hash": "3dce29fffff8",
+  "findings": []
+ },
+ {
+  "id": "40:制作",
+  "hash": "17866e0f5302",
+  "findings": []
+ },
+ {
+  "id": "40:太鼓",
+  "hash": "6d2d6d8084ee",
+  "findings": []
+ },
+ {
+  "id": "40:体操",
+  "hash": "b5c162e5755b",
+  "findings": []
+ },
+ {
+  "id": "40:ダイヤモンド",
+  "hash": "dc8360f751de",
+  "findings": []
+ },
+ {
+  "id": "40:立ち止まる",
+  "hash": "a230a2dfe70c",
+  "findings": []
+ },
+ {
+  "id": "40:ダブル",
+  "hash": "8f4749e647ed",
+  "findings": []
+ },
+ {
+  "id": "40:オーケストラ",
+  "hash": "7217805e838e",
+  "findings": []
+ },
+ {
+  "id": "40:司会",
+  "hash": "09d674094553",
+  "findings": []
+ },
+ {
+  "id": "40:跳ねる",
+  "hash": "a250e943012b",
+  "findings": []
+ },
+ {
+  "id": "41:賞金",
+  "hash": "f3e2a2e019c6",
+  "findings": []
+ },
+ {
+  "id": "41:就任",
+  "hash": "655ec1018898",
+  "findings": []
+ },
+ {
+  "id": "41:出勤",
+  "hash": "38bcaaa6e8e8",
+  "findings": []
+ },
+ {
+  "id": "41:出張",
+  "hash": "67c2cc5a25a9",
+  "findings": []
+ },
+ {
+  "id": "41:受話器",
+  "hash": "465b542f20d6",
+  "findings": []
+ },
+ {
+  "id": "41:定員",
+  "hash": "54e05643ac46",
+  "findings": []
+ },
+ {
+  "id": "41:資料",
+  "hash": "1303912b81ba",
+  "findings": []
+ },
+ {
+  "id": "41:商業",
+  "hash": "3283d0386797",
+  "findings": []
+ },
+ {
+  "id": "41:政党",
+  "hash": "d29887f1adf3",
+  "findings": []
+ },
+ {
+  "id": "41:商店",
+  "hash": "5b9e569d1e6f",
+  "findings": []
+ },
+ {
+  "id": "41:成立",
+  "hash": "02f1c45c4e0d",
+  "findings": []
+ },
+ {
+  "id": "41:専制",
+  "hash": "d0782e88f46d",
+  "findings": []
+ },
+ {
+  "id": "41:職場",
+  "hash": "46d661df9504",
+  "findings": []
+ },
+ {
+  "id": "41:商社",
+  "hash": "de5be02afe55",
+  "findings": []
+ },
+ {
+  "id": "41:送料",
+  "hash": "40e0b4c2bf92",
+  "findings": []
+ },
+ {
+  "id": "41:整備",
+  "hash": "cbe4baaaa45d",
+  "findings": []
+ },
+ {
+  "id": "41:速達",
+  "hash": "ae35eaff6218",
+  "findings": []
+ },
+ {
+  "id": "41:損得",
+  "hash": "e8c11335e691",
+  "findings": []
+ },
+ {
+  "id": "41:申請",
+  "hash": "e317e32d125a",
+  "findings": []
+ },
+ {
+  "id": "41:体系",
+  "hash": "2c8ca244d87f",
+  "findings": []
+ },
+ {
+  "id": "41:対策",
+  "hash": "0440ab66cbd2",
+  "findings": []
+ },
+ {
+  "id": "41:体制",
+  "hash": "18b194440759",
+  "findings": [
+   [
+    "mn",
+    "«дэглэм» shares no word with the dictionary's Mongolian: тогтолцоо; бүтэц / эрх баригчид; засаглал / биеийн бүтэц"
+   ]
+  ]
+ },
+ {
+  "id": "41:対立",
+  "hash": "5eba2f2cc7ae",
+  "findings": []
+ },
+ {
+  "id": "41:清書",
+  "hash": "b88c2fdcbf71",
+  "findings": []
+ },
+ {
+  "id": "41:推定",
+  "hash": "9a4045859f89",
+  "findings": []
+ },
+ {
+  "id": "42:障子",
+  "hash": "87070184a4c8",
+  "findings": [
+   [
+    "meaning",
+    "\"sliding door\" matches none of JMdict's senses: shoji (paper sliding door)"
+   ]
+  ]
+ },
+ {
+  "id": "42:汁",
+  "hash": "ef42d786d827",
+  "findings": []
+ },
+ {
+  "id": "42:スカーフ",
+  "hash": "fb4b63b1247d",
+  "findings": []
+ },
+ {
+  "id": "42:ストッキング",
+  "hash": "0d2984d59747",
+  "findings": []
+ },
+ {
+  "id": "42:住まい",
+  "hash": "0c14efc992ff",
+  "findings": []
+ },
+ {
+  "id": "42:スリッパ",
+  "hash": "4cd29707927f",
+  "findings": [
+   [
+    "level",
+    "filed N2, Jisho (Tanos lists) N5"
+   ]
+  ]
+ },
+ {
+  "id": "42:鈴",
+  "hash": "309f4a9004c3",
+  "findings": []
+ },
+ {
+  "id": "42:瀬戸物",
+  "hash": "49beb0ba7a44",
+  "findings": []
+ },
+ {
+  "id": "42:寝台",
+  "hash": "205469a6db51",
+  "findings": [
+   [
+    "meaning",
+    "\"berth\" matches none of JMdict's senses: bed; couch"
+   ]
+  ]
+ },
+ {
+  "id": "42:セメント",
+  "hash": "936015434acc",
+  "findings": []
+ },
+ {
+  "id": "42:栓",
+  "hash": "2a5a4f20d3a9",
+  "findings": []
+ },
+ {
+  "id": "42:扇子",
+  "hash": "776278f7edf9",
+  "findings": []
+ },
+ {
+  "id": "42:扇風機",
+  "hash": "3fbedbbfb7b2",
+  "findings": []
+ },
+ {
+  "id": "42:雑巾",
+  "hash": "13e8c829f6d6",
+  "findings": [
+   [
+    "meaning",
+    "\"cleaning rag\" matches none of JMdict's senses: house-cloth; dust cloth"
+   ]
+  ]
+ },
+ {
+  "id": "42:倉庫",
+  "hash": "41b89c740727",
+  "findings": []
+ },
+ {
+  "id": "42:草履",
+  "hash": "4eb307423e4c",
+  "findings": []
+ },
+ {
+  "id": "42:食塩",
+  "hash": "5059a144d992",
+  "findings": []
+ },
+ {
+  "id": "42:食器",
+  "hash": "e4327343f967",
+  "findings": []
+ },
+ {
+  "id": "42:芯",
+  "hash": "3e8df74c3a08",
+  "findings": []
+ },
+ {
+  "id": "42:水筒",
+  "hash": "ef709188b041",
+  "findings": []
+ },
+ {
+  "id": "42:炊事",
+  "hash": "2746c92940ea",
+  "findings": []
+ },
+ {
+  "id": "42:おかず",
+  "hash": "25c5bb4858a7",
+  "findings": []
+ },
+ {
+  "id": "42:家屋",
+  "hash": "fbc2a0c560d2",
+  "findings": []
+ },
+ {
+  "id": "42:便箋",
+  "hash": "91611c4ec9f4",
+  "findings": []
+ },
+ {
+  "id": "42:櫛",
+  "hash": "b681d72053f4",
+  "findings": []
+ },
+ {
+  "id": "43:消化",
+  "hash": "db98b32146f3",
+  "findings": []
+ },
+ {
+  "id": "43:消耗",
+  "hash": "e82356fb0330",
+  "findings": []
+ },
+ {
+  "id": "43:小便",
+  "hash": "a48f1efea598",
+  "findings": []
+ },
+ {
+  "id": "43:白髪",
+  "hash": "e4d3a99a284b",
+  "findings": []
+ },
+ {
+  "id": "43:隙",
+  "hash": "5a9ad06018c1",
+  "findings": []
+ },
+ {
+  "id": "43:消毒",
+  "hash": "810931cd4b96",
+  "findings": []
+ },
+ {
+  "id": "43:消防署",
+  "hash": "9d1f9342e472",
+  "findings": []
+ },
+ {
+  "id": "43:真っ暗",
+  "hash": "7e51eff544b9",
+  "findings": [
+   [
+    "meaning",
+    "\"total darkness\" matches none of JMdict's senses: pitch-dark; pitch-black; completely dark; very bleak (future); utterly hopeless"
+   ]
+  ]
+ },
+ {
+  "id": "43:頭脳",
+  "hash": "59b550d3be26",
+  "findings": []
+ },
+ {
+  "id": "43:診断",
+  "hash": "7c0310087f79",
+  "findings": []
+ },
+ {
+  "id": "43:すっきり",
+  "hash": "b6e0c7eb7b82",
+  "findings": []
+ },
+ {
+  "id": "43:寿命",
+  "hash": "c11b3b085bf6",
+  "findings": []
+ },
+ {
+  "id": "43:洗面",
+  "hash": "6a3d65997926",
+  "findings": []
+ },
+ {
+  "id": "43:騒々しい",
+  "hash": "a07e31b6c620",
+  "findings": [
+   [
+    "mn",
+    "«шуугиан ихтэй» shares no word with the dictionary's Mongolian: чимээ шуугиантай; шуугиантай / түвэгтэй; тогтворгүй"
+   ]
+  ]
+ },
+ {
+  "id": "43:心身",
+  "hash": "dbe85e42d522",
+  "findings": []
+ },
+ {
+  "id": "43:人命",
+  "hash": "9b36144f2494",
+  "findings": []
+ },
+ {
+  "id": "43:清掃",
+  "hash": "1105d6f0e503",
+  "findings": []
+ },
+ {
+  "id": "43:隙間",
+  "hash": "59bb54c92b43",
+  "findings": []
+ },
+ {
+  "id": "43:溜息",
+  "hash": "11ebd6ba428e",
+  "findings": []
+ },
+ {
+  "id": "43:感ずる",
+  "hash": "0a83ad6b2253",
+  "findings": []
+ },
+ {
+  "id": "43:唇",
+  "hash": "063b2076a52b",
+  "findings": []
+ },
+ {
+  "id": "43:静まる",
+  "hash": "671abbc1c7e2",
+  "findings": []
+ },
+ {
+  "id": "43:味わう",
+  "hash": "e39cd693d5ab",
+  "findings": []
+ },
+ {
+  "id": "43:囁く",
+  "hash": "ed86ffa78573",
+  "findings": []
+ },
+ {
+  "id": "43:騒がしい",
+  "hash": "9bd4510fe9f8",
+  "findings": []
+ },
+ {
+  "id": "44:消極的",
+  "hash": "559b0180b47b",
+  "findings": []
+ },
+ {
+  "id": "44:性能",
+  "hash": "1a02f3a55e77",
+  "findings": []
+ },
+ {
+  "id": "44:信ずる",
+  "hash": "5e1a019eeaed",
+  "findings": []
+ },
+ {
+  "id": "44:図々しい",
+  "hash": "b8858a761773",
+  "findings": []
+ },
+ {
+  "id": "44:好き嫌い",
+  "hash": "08e948cee71c",
+  "findings": []
+ },
+ {
+  "id": "44:好き好き",
+  "hash": "2549c2f65946",
+  "findings": []
+ },
+ {
+  "id": "44:純粋",
+  "hash": "c2c826574e39",
+  "findings": []
+ },
+ {
+  "id": "44:性別",
+  "hash": "104547bb6618",
+  "findings": [
+   [
+    "mn",
+    "«хүйсийн ялгаа» shares no word with the dictionary's Mongolian: хүйс"
+   ]
+  ]
+ },
+ {
+  "id": "44:接する",
+  "hash": "84766a2d4dd2",
+  "findings": [
+   [
+    "mn",
+    "«харьцах» shares no word with the dictionary's Mongolian: хүрэлцэх; хиллэх / хүлээж авах; үйлчлэх; харилцах / сонсох (мэдээ) / тааралдах / шүргэх (геометр)"
+   ]
+  ]
+ },
+ {
+  "id": "44:上品",
+  "hash": "4b709b14e626",
+  "findings": []
+ },
+ {
+  "id": "44:純情",
+  "hash": "05e240b0de73",
+  "findings": []
+ },
+ {
+  "id": "44:相違",
+  "hash": "2364f4234fb1",
+  "findings": []
+ },
+ {
+  "id": "44:相互",
+  "hash": "67499ca3da6b",
+  "findings": []
+ },
+ {
+  "id": "44:送別",
+  "hash": "e4d49b0e528c",
+  "findings": []
+ },
+ {
+  "id": "44:そそっかしい",
+  "hash": "682918e10051",
+  "findings": []
+ },
+ {
+  "id": "44:妥当",
+  "hash": "714645a97304",
+  "findings": []
+ },
+ {
+  "id": "44:頼もしい",
+  "hash": "86cb8987b595",
+  "findings": []
+ },
+ {
+  "id": "44:素直",
+  "hash": "05ed11de2707",
+  "findings": []
+ },
+ {
+  "id": "44:ためらう",
+  "hash": "212ef7a1dfbc",
+  "findings": []
+ },
+ {
+  "id": "44:悔やむ",
+  "hash": "94c9db9aef32",
+  "findings": []
+ },
+ {
+  "id": "44:慌ただしい",
+  "hash": "a9d3d6b93f97",
+  "findings": []
+ },
+ {
+  "id": "44:勇ましい",
+  "hash": "8031d15f26e2",
+  "findings": []
+ },
+ {
+  "id": "44:打ち消す",
+  "hash": "f7a99390da67",
+  "findings": []
+ },
+ {
+  "id": "44:敬う",
+  "hash": "8fcfd5086cd3",
+  "findings": []
+ },
+ {
+  "id": "44:誓う",
+  "hash": "aec8935ef3eb",
+  "findings": []
+ },
+ {
+  "id": "45:乗車",
+  "hash": "b2b644ff0de7",
+  "findings": []
+ },
+ {
+  "id": "45:ショップ",
+  "hash": "f58eb2ff4822",
+  "findings": []
+ },
+ {
+  "id": "45:新幹線",
+  "hash": "54bf6e390973",
+  "findings": []
+ },
+ {
+  "id": "45:周辺",
+  "hash": "04853db8e2e8",
+  "findings": []
+ },
+ {
+  "id": "45:スチュワーデス",
+  "hash": "64b97a240887",
+  "findings": []
+ },
+ {
+  "id": "45:税関",
+  "hash": "78fa68a95a57",
+  "findings": []
+ },
+ {
+  "id": "45:正門",
+  "hash": "328051a073af",
+  "findings": []
+ },
+ {
+  "id": "45:接近",
+  "hash": "3d34abd41ac8",
+  "findings": []
+ },
+ {
+  "id": "45:正面",
+  "hash": "34b7581b4758",
+  "findings": []
+ },
+ {
+  "id": "45:侵入",
+  "hash": "a62bb4529358",
+  "findings": []
+ },
+ {
+  "id": "45:上下",
+  "hash": "a0da1552f9b0",
+  "findings": []
+ },
+ {
+  "id": "45:前後",
+  "hash": "bf9a8fd7b38f",
+  "findings": []
+ },
+ {
+  "id": "45:先端",
+  "hash": "1df652e5d028",
+  "findings": []
+ },
+ {
+  "id": "45:先頭",
+  "hash": "4cadcbd27cbf",
+  "findings": []
+ },
+ {
+  "id": "45:線路",
+  "hash": "4d7190bc3fa1",
+  "findings": []
+ },
+ {
+  "id": "45:ダイヤル",
+  "hash": "b0d6d0a35ac0",
+  "findings": []
+ },
+ {
+  "id": "45:針路",
+  "hash": "109b13d615a5",
+  "findings": []
+ },
+ {
+  "id": "45:発",
+  "hash": "bba5a568e4d0",
+  "findings": []
+ },
+ {
+  "id": "45:脱線",
+  "hash": "6f1fd1b958e0",
+  "findings": []
+ },
+ {
+  "id": "45:ダム",
+  "hash": "5c7422a65b06",
+  "findings": []
+ },
+ {
+  "id": "45:大通り",
+  "hash": "4d8bf3aaa753",
+  "findings": []
+ },
+ {
+  "id": "45:オートメーション",
+  "hash": "c5f2ebc0530a",
+  "findings": []
+ },
+ {
+  "id": "45:屋外",
+  "hash": "56e29d5da684",
+  "findings": []
+ },
+ {
+  "id": "45:境界",
+  "hash": "0a421d6347fa",
+  "findings": []
+ },
+ {
+  "id": "45:終点",
+  "hash": "96d9b95b4c1e",
+  "findings": []
+ },
+ {
+  "id": "46:終了",
+  "hash": "ebbe6ccb974f",
+  "findings": []
+ },
+ {
+  "id": "46:順序",
+  "hash": "7e4689b5d6ca",
+  "findings": []
+ },
+ {
+  "id": "46:初旬",
+  "hash": "f34425181dd8",
+  "findings": []
+ },
+ {
+  "id": "46:西暦",
+  "hash": "346bb5727896",
+  "findings": []
+ },
+ {
+  "id": "46:折角",
+  "hash": "1fb12dd9a001",
+  "findings": []
+ },
+ {
+  "id": "46:せっせと",
+  "hash": "cc656636aedb",
+  "findings": []
+ },
+ {
+  "id": "46:接続",
+  "hash": "dfc528ba8eeb",
+  "findings": []
+ },
+ {
+  "id": "46:ぜひとも",
+  "hash": "ff20bd73c0ca",
+  "findings": []
+ },
+ {
+  "id": "46:せめて",
+  "hash": "c4ee76eb7f8f",
+  "findings": []
+ },
+ {
+  "id": "46:順々",
+  "hash": "e75a30aafa26",
+  "findings": []
+ },
+ {
+  "id": "46:上旬",
+  "hash": "baa9c966a1f7",
+  "findings": []
+ },
+ {
+  "id": "46:祝日",
+  "hash": "9971bdd9ee00",
+  "findings": []
+ },
+ {
+  "id": "46:そうっと",
+  "hash": "f628f9b3afd0",
+  "findings": [
+   [
+    "mn",
+    "«зөөлхөн» shares no word with the dictionary's Mongolian: зөөлөн; болгоомжтой / нууцаар; сэмхэн / зүгээр орхих; хөндөхгүй орхих"
+   ]
+  ]
+ },
+ {
+  "id": "46:続々",
+  "hash": "93c2d3fb543a",
+  "findings": []
+ },
+ {
+  "id": "46:その他",
+  "hash": "be6df6f39483",
+  "findings": []
+ },
+ {
+  "id": "46:それなのに",
+  "hash": "25249b99f2f1",
+  "findings": [
+   [
+    "meaning",
+    "\"though\" matches none of JMdict's senses: and yet; despite this; but even so; but even then; however; nevertheless"
+   ]
+  ]
+ },
+ {
+  "id": "46:それなら",
+  "hash": "28ee5ba9ea7b",
+  "findings": []
+ },
+ {
+  "id": "46:大して",
+  "hash": "317af434c4a8",
+  "findings": []
+ },
+ {
+  "id": "46:大層",
+  "hash": "af75e7fbe890",
+  "findings": [
+   [
+    "meaning",
+    "\"very much\" matches none of JMdict's senses: very; extremely; exceedingly; greatly; terribly; extreme"
+   ]
+  ]
+ },
+ {
+  "id": "46:大分",
+  "hash": "307b730f82b9",
+  "findings": [
+   [
+    "level",
+    "filed N2, Jisho (Tanos lists) N4"
+   ]
+  ]
+ },
+ {
+  "id": "46:深夜",
+  "hash": "53c392741796",
+  "findings": []
+ },
+ {
+  "id": "46:絶えず",
+  "hash": "6d69fd7c0198",
+  "findings": []
+ },
+ {
+  "id": "46:ただいま",
+  "hash": "7b798d20ae1c",
+  "findings": [
+   [
+    "example",
+    "kuromoji does not know: ー in 「ただいまー」「お帰りなさい」"
+   ]
+  ]
+ },
+ {
+  "id": "46:たちまち",
+  "hash": "071d3059edec",
+  "findings": [
+   [
+    "mn",
+    "«тэр дороо» shares no word with the dictionary's Mongolian: хоромхон зуур; дорхноо / гэнэт"
+   ]
+  ]
+ },
+ {
+  "id": "46:お先に",
+  "hash": "a8d9ad45d3ad",
+  "findings": []
+ },
+ {
+  "id": "47:主人",
+  "hash": "e168a1c62077",
+  "findings": []
+ },
+ {
+  "id": "47:親類",
+  "hash": "38b4ecaf324e",
+  "findings": []
+ },
+ {
+  "id": "47:末っ子",
+  "hash": "233a3775d2a0",
+  "findings": []
+ },
+ {
+  "id": "47:重役",
+  "hash": "e3b4a8119fab",
+  "findings": []
+ },
+ {
+  "id": "47:青少年",
+  "hash": "6607b43b97bc",
+  "findings": []
+ },
+ {
+  "id": "47:巡査",
+  "hash": "db910dbb37ae",
+  "findings": []
+ },
+ {
+  "id": "47:先祖",
+  "hash": "ec9b27e478dd",
+  "findings": []
+ },
+ {
+  "id": "47:職人",
+  "hash": "b1d7790e1386",
+  "findings": []
+ },
+ {
+  "id": "47:葬式",
+  "hash": "7b3e38492f06",
+  "findings": []
+ },
+ {
+  "id": "47:素質",
+  "hash": "83a917687f04",
+  "findings": []
+ },
+ {
+  "id": "47:祖先",
+  "hash": "b13cd922f659",
+  "findings": []
+ },
+ {
+  "id": "47:大工",
+  "hash": "6ce19d6e42f8",
+  "findings": []
+ },
+ {
+  "id": "47:神話",
+  "hash": "e6e5c8368a5b",
+  "findings": []
+ },
+ {
+  "id": "47:人造",
+  "hash": "3243a8034594",
+  "findings": []
+ },
+ {
+  "id": "47:素人",
+  "hash": "1fd4bdefd9b8",
+  "findings": []
+ },
+ {
+  "id": "47:人事",
+  "hash": "af006397a5c2",
+  "findings": []
+ },
+ {
+  "id": "47:生ずる",
+  "hash": "c275e08f5518",
+  "findings": []
+ },
+ {
+  "id": "47:例える",
+  "hash": "b34a46b0d36f",
+  "findings": []
+ },
+ {
+  "id": "47:足る",
+  "hash": "69708857fecd",
+  "findings": []
+ },
+ {
+  "id": "47:怠る",
+  "hash": "97b0b070c759",
+  "findings": []
+ },
+ {
+  "id": "47:伯父",
+  "hash": "884252fd8230",
+  "findings": [
+   [
+    "mn",
+    "«эцэг эхийн ах» shares no word with the dictionary's Mongolian: авга ах; нагац ах"
+   ]
+  ]
+ },
+ {
+  "id": "47:叔父",
+  "hash": "cfef46b5d813",
+  "findings": [
+   [
+    "mn",
+    "«эцэг эхийн эрэгтэй дүү» shares no word with the dictionary's Mongolian: авга ах; нагац ах"
+   ]
+  ]
+ },
+ {
+  "id": "47:神様",
+  "hash": "7dedabc19d85",
+  "findings": []
+ },
+ {
+  "id": "47:坊や",
+  "hash": "b1b938b2d838",
+  "findings": []
+ },
+ {
+  "id": "47:努める",
+  "hash": "d7d5c0503d74",
+  "findings": []
+ },
+ {
+  "id": "48:焦がす",
+  "hash": "ee0d4c9088d8",
+  "findings": []
+ },
+ {
+  "id": "48:涼む",
+  "hash": "d1bdca84c10e",
+  "findings": []
+ },
+ {
+  "id": "48:属する",
+  "hash": "abfe16a4236b",
+  "findings": []
+ },
+ {
+  "id": "48:剃る",
+  "hash": "ae53a22d2f6f",
+  "findings": []
+ },
+ {
+  "id": "48:耕す",
+  "hash": "863ee73e74d0",
+  "findings": []
+ },
+ {
+  "id": "48:蓄える",
+  "hash": "ad4eec838b5b",
+  "findings": []
+ },
+ {
+  "id": "48:補う",
+  "hash": "8a32365c4a23",
+  "findings": []
+ },
+ {
+  "id": "48:被せる",
+  "hash": "4edac5ac2f39",
+  "findings": []
+ },
+ {
+  "id": "48:崩れる",
+  "hash": "02b7573b2a8b",
+  "findings": []
+ },
+ {
+  "id": "48:擦る",
+  "hash": "9e3fa4cdd34e",
+  "findings": []
+ },
+ {
+  "id": "48:捜す",
+  "hash": "acea48635cf5",
+  "findings": [
+   [
+    "level",
+    "filed N2, Jisho (Tanos lists) N4"
+   ]
+  ]
+ },
+ {
+  "id": "48:仕上がる",
+  "hash": "c60b2e7d6f97",
+  "findings": []
+ },
+ {
+  "id": "48:溶かす",
+  "hash": "4deda1bc4f37",
+  "findings": []
+ },
+ {
+  "id": "48:取り入れる",
+  "hash": "20b74b8ef6ca",
+  "findings": []
+ },
+ {
+  "id": "48:逃がす",
+  "hash": "6b815de01e79",
+  "findings": []
+ },
+ {
+  "id": "48:捻る",
+  "hash": "70886d633910",
+  "findings": []
+ },
+ {
+  "id": "48:放る",
+  "hash": "09beb206d8c5",
+  "findings": []
+ },
+ {
+  "id": "48:解く",
+  "hash": "a7f07e489fa0",
+  "findings": []
+ },
+ {
+  "id": "48:掘る",
+  "hash": "6b5a0320a6eb",
+  "findings": []
+ },
+ {
+  "id": "48:縮む",
+  "hash": "dcc4d30a34c6",
+  "findings": []
+ },
+ {
+  "id": "48:縮める",
+  "hash": "b83c965adcc5",
+  "findings": []
+ },
+ {
+  "id": "48:砕く",
+  "hash": "9cf9ec99c17f",
+  "findings": []
+ },
+ {
+  "id": "48:配る",
+  "hash": "320346d9b57a",
+  "findings": []
+ },
+ {
+  "id": "48:こしらえる",
+  "hash": "356984842275",
+  "findings": []
+ },
+ {
+  "id": "48:錆びる",
+  "hash": "496d731b97bb",
+  "findings": []
+ },
+ {
+  "id": "49:倹約",
+  "hash": "cce18019fe57",
+  "findings": []
+ },
+ {
+  "id": "49:好況",
+  "hash": "d68d3ca48ff1",
+  "findings": []
+ },
+ {
+  "id": "49:控除",
+  "hash": "88866e8c1b22",
+  "findings": [
+   [
+    "mn",
+    "«суутгал» shares no word with the dictionary's Mongolian: хасалт; хөнгөлөлт (татварын)"
+   ]
+  ]
+ },
+ {
+  "id": "49:購買",
+  "hash": "a9596501b10b",
+  "findings": []
+ },
+ {
+  "id": "49:財源",
+  "hash": "11bfd6187836",
+  "findings": []
+ },
+ {
+  "id": "49:在庫",
+  "hash": "f53829a66ce4",
+  "findings": []
+ },
+ {
+  "id": "49:採算",
+  "hash": "90f8f2f644f2",
+  "findings": []
+ },
+ {
+  "id": "49:財政",
+  "hash": "70f02e4a8611",
+  "findings": []
+ },
+ {
+  "id": "49:財",
+  "hash": "d06d490f85e8",
+  "findings": [
+   [
+    "meaning",
+    "\"wealth\" matches none of JMdict's senses: fortune; riches; goods; incorporated foundation"
+   ]
+  ]
+ },
+ {
+  "id": "49:差額",
+  "hash": "159e84dca31c",
+  "findings": []
+ },
+ {
+  "id": "49:詐欺",
+  "hash": "72c4beacc6eb",
+  "findings": [
+   [
+    "example",
+    "kuromoji does not know: タチ in 最近、タチの悪い詐欺事件が多いわね。"
+   ]
+  ]
+ },
+ {
+  "id": "49:削減",
+  "hash": "a3ef03656084",
+  "findings": [
+   [
+    "mn",
+    "«бууруулалт» shares no word with the dictionary's Mongolian: хасалт; бууралт; танах"
+   ]
+  ]
+ },
+ {
+  "id": "49:購入",
+  "hash": "89956c9d1094",
+  "findings": []
+ },
+ {
+  "id": "49:残金",
+  "hash": "ed48b9b414a1",
+  "findings": []
+ },
+ {
+  "id": "49:購読",
+  "hash": "1a1d3496d490",
+  "findings": [
+   [
+    "meaning",
+    "\"subscription\" matches none of JMdict's senses: buying and reading (book, magazine, etc.); subscribing (incl. free subscriptions); taking (e.g. newspaper)"
+   ],
+   [
+    "borrow",
+    "the tile repeats 予約's meaning (subscription, захиалга) from the example: 彼はタイム誌を予約購読している。"
+   ]
+  ]
+ },
+ {
+  "id": "49:小切手",
+  "hash": "eb4b9d9987bc",
+  "findings": []
+ },
+ {
+  "id": "49:残高",
+  "hash": "9e1fa5796a74",
+  "findings": []
+ },
+ {
+  "id": "49:小売",
+  "hash": "29b2f2fd6b88",
+  "findings": []
+ },
+ {
+  "id": "49:光熱費",
+  "hash": "657b358313c5",
+  "findings": []
+ },
+ {
+  "id": "49:決算",
+  "hash": "e2b0e1255842",
+  "findings": []
+ },
+ {
+  "id": "49:月謝",
+  "hash": "53f3cf46299f",
+  "findings": []
+ },
+ {
+  "id": "49:原油",
+  "hash": "40701c548fb7",
+  "findings": []
+ },
+ {
+  "id": "49:月賦",
+  "hash": "916837f90628",
+  "findings": []
+ },
+ {
+  "id": "49:欠乏",
+  "hash": "310011f02e71",
+  "findings": []
+ },
+ {
+  "id": "49:仕入れる",
+  "hash": "d4b865fc10a8",
+  "findings": [
+   [
+    "mn",
+    "«бараа татах» shares no word with the dictionary's Mongolian: худалдан авах (бараа, түүхий эд) / олж авах"
+   ]
+  ]
+ },
+ {
+  "id": "50:抗議",
+  "hash": "cd7b01e69865",
+  "findings": []
+ },
+ {
+  "id": "50:皇居",
+  "hash": "7fe0be0ef427",
+  "findings": []
+ },
+ {
+  "id": "50:交付",
+  "hash": "b1ec6b979817",
+  "findings": []
+ },
+ {
+  "id": "50:公然",
+  "hash": "f76d2df01464",
+  "findings": []
+ },
+ {
+  "id": "50:抗争",
+  "hash": "097665dfb60a",
+  "findings": []
+ },
+ {
+  "id": "50:国防",
+  "hash": "2ca89305c158",
+  "findings": []
+ },
+ {
+  "id": "50:採決",
+  "hash": "3e837d20ac95",
+  "findings": []
+ },
+ {
+  "id": "50:権力",
+  "hash": "f3103142628d",
+  "findings": []
+ },
+ {
+  "id": "50:採択",
+  "hash": "f7540fd4d779",
+  "findings": []
+ },
+ {
+  "id": "50:公用",
+  "hash": "4e098c6b4aab",
+  "findings": []
+ },
+ {
+  "id": "50:合意",
+  "hash": "c2ee1821a255",
+  "findings": []
+ },
+ {
+  "id": "50:参議院",
+  "hash": "5a9afa521395",
+  "findings": []
+ },
+ {
+  "id": "50:国連",
+  "hash": "7ef33a040ce1",
+  "findings": []
+ },
+ {
+  "id": "50:国有",
+  "hash": "6ac551c6031e",
+  "findings": []
+ },
+ {
+  "id": "50:公立",
+  "hash": "1bbdb797045c",
+  "findings": []
+ },
+ {
+  "id": "50:国定",
+  "hash": "1d13d5046494",
+  "findings": []
+ },
+ {
+  "id": "50:国交",
+  "hash": "3e3329634fff",
+  "findings": []
+ },
+ {
+  "id": "50:戸籍",
+  "hash": "31b8fea67cee",
+  "findings": []
+ },
+ {
+  "id": "50:決議",
+  "hash": "cd4347b750e2",
+  "findings": []
+ },
+ {
+  "id": "50:結成",
+  "hash": "dc2673eea9fc",
+  "findings": []
+ },
+ {
+  "id": "50:権威",
+  "hash": "fffce1806983",
+  "findings": []
+ },
+ {
+  "id": "50:権限",
+  "hash": "d8d050f00610",
+  "findings": []
+ },
+ {
+  "id": "50:検事",
+  "hash": "2d794db986da",
+  "findings": []
+ },
+ {
+  "id": "50:強制",
+  "hash": "f99fb25a1560",
+  "findings": []
+ },
+ {
+  "id": "50:行政",
+  "hash": "28b0229a99f0",
+  "findings": []
+ },
+ {
+  "id": "51:耕作",
+  "hash": "8838282633a4",
+  "findings": []
+ },
+ {
+  "id": "51:降水",
+  "hash": "6f9a21d1a679",
+  "findings": []
+ },
+ {
+  "id": "51:洪水",
+  "hash": "0e552316f194",
+  "findings": []
+ },
+ {
+  "id": "51:栽培",
+  "hash": "31e00791548e",
+  "findings": []
+ },
+ {
+  "id": "51:細胞",
+  "hash": "e8c3e416ba29",
+  "findings": []
+ },
+ {
+  "id": "51:鉱業",
+  "hash": "0530db9ce45c",
+  "findings": []
+ },
+ {
+  "id": "51:鉱山",
+  "hash": "dd4d9faa0bea",
+  "findings": []
+ },
+ {
+  "id": "51:酸",
+  "hash": "12007f09639e",
+  "findings": []
+ },
+ {
+  "id": "51:山岳",
+  "hash": "ed9c4cc54efe",
+  "findings": []
+ },
+ {
+  "id": "51:高原",
+  "hash": "b01650370af4",
+  "findings": [
+   [
+    "meaning",
+    "\"highland\" matches none of JMdict's senses: tableland; plateau"
+   ]
+  ]
+ },
+ {
+  "id": "51:山腹",
+  "hash": "61c131ce7c74",
+  "findings": []
+ },
+ {
+  "id": "51:山脈",
+  "hash": "ec3133ff78f6",
+  "findings": []
+ },
+ {
+  "id": "51:飼育",
+  "hash": "eaeced860517",
+  "findings": []
+ },
+ {
+  "id": "51:昆虫",
+  "hash": "414fe07befda",
+  "findings": []
+ },
+ {
+  "id": "51:潮",
+  "hash": "dfeec3793cfb",
+  "findings": []
+ },
+ {
+  "id": "51:獣",
+  "hash": "668603ac5552",
+  "findings": []
+ },
+ {
+  "id": "51:結晶",
+  "hash": "52b58b23c2a3",
+  "findings": []
+ },
+ {
+  "id": "51:細菌",
+  "hash": "0cbbf958a365",
+  "findings": []
+ },
+ {
+  "id": "51:災害",
+  "hash": "dda7ea0d4e6d",
+  "findings": []
+ },
+ {
+  "id": "51:原子",
+  "hash": "ea2304a30538",
+  "findings": []
+ },
+ {
+  "id": "51:沿岸",
+  "hash": "2ec6d875f123",
+  "findings": []
+ },
+ {
+  "id": "51:河川",
+  "hash": "9df76da82563",
+  "findings": []
+ },
+ {
+  "id": "51:惑星",
+  "hash": "4dc678a1b502",
+  "findings": []
+ },
+ {
+  "id": "51:香辛料",
+  "hash": "46281b674387",
+  "findings": []
+ },
+ {
+  "id": "51:蜂蜜",
+  "hash": "370bb1c27790",
+  "findings": []
+ },
+ {
+  "id": "52:誇張",
+  "hash": "b5c65ffd9b26",
+  "findings": []
+ },
+ {
+  "id": "52:原典",
+  "hash": "9ef738f1de0c",
+  "findings": []
+ },
+ {
+  "id": "52:原文",
+  "hash": "e1f4c510ca12",
+  "findings": []
+ },
+ {
+  "id": "52:語彙",
+  "hash": "5867aa902a91",
+  "findings": []
+ },
+ {
+  "id": "52:語源",
+  "hash": "fe9dc5c27c03",
+  "findings": []
+ },
+ {
+  "id": "52:告白",
+  "hash": "134ec53de47f",
+  "findings": []
+ },
+ {
+  "id": "52:コメント",
+  "hash": "68e4bb447cac",
+  "findings": []
+ },
+ {
+  "id": "52:さえずる",
+  "hash": "28e1848f6125",
+  "findings": []
+ },
+ {
+  "id": "52:口頭",
+  "hash": "3311cb739cb5",
+  "findings": []
+ },
+ {
+  "id": "52:叫び",
+  "hash": "86a3eccbc430",
+  "findings": []
+ },
+ {
+  "id": "52:雑談",
+  "hash": "f5ee97176f6c",
+  "findings": []
+ },
+ {
+  "id": "52:言論",
+  "hash": "533429481ebe",
+  "findings": []
+ },
+ {
+  "id": "52:口述",
+  "hash": "3082a52aa0d8",
+  "findings": []
+ },
+ {
+  "id": "52:参照",
+  "hash": "f172fcdec413",
+  "findings": []
+ },
+ {
+  "id": "52:参上",
+  "hash": "c9768d406f01",
+  "findings": []
+ },
+ {
+  "id": "52:賛美",
+  "hash": "f883229d569e",
+  "findings": []
+ },
+ {
+  "id": "52:ごまかす",
+  "hash": "d72759068b58",
+  "findings": []
+ },
+ {
+  "id": "52:言付け",
+  "hash": "9a3d8f88aa73",
+  "findings": []
+ },
+ {
+  "id": "52:けなす",
+  "hash": "4a53ca474d0c",
+  "findings": []
+ },
+ {
+  "id": "52:原形",
+  "hash": "3452f4356efe",
+  "findings": []
+ },
+ {
+  "id": "52:原作",
+  "hash": "9d60166fe6f1",
+  "findings": []
+ },
+ {
+  "id": "52:打ち明ける",
+  "hash": "15ac0f8c33e6",
+  "findings": [
+   [
+    "meaning",
+    "\"to confess\" matches none of JMdict's senses: to confide; to reveal; to disclose; to lay bare; to speak frankly; to open (one's heart)"
+   ]
+  ]
+ },
+ {
+  "id": "52:会見",
+  "hash": "97d0db3111e9",
+  "findings": []
+ },
+ {
+  "id": "52:簡潔",
+  "hash": "99feecf73cc6",
+  "findings": []
+ },
+ {
+  "id": "52:記す",
+  "hash": "35335fde4841",
+  "findings": []
+ },
+ {
+  "id": "53:個性",
+  "hash": "3f8b0689b268",
+  "findings": []
+ },
+ {
+  "id": "53:固有",
+  "hash": "e5cfa98b6be3",
+  "findings": []
+ },
+ {
+  "id": "53:混同",
+  "hash": "06ba34bf4945",
+  "findings": []
+ },
+ {
+  "id": "53:根底",
+  "hash": "da36a48c481f",
+  "findings": []
+ },
+ {
+  "id": "53:根本",
+  "hash": "b6a6fba8146b",
+  "findings": []
+ },
+ {
+  "id": "53:賢明",
+  "hash": "be82a5f3492a",
+  "findings": []
+ },
+ {
+  "id": "53:志す",
+  "hash": "7ff8f9f961ed",
+  "findings": []
+ },
+ {
+  "id": "53:試みる",
+  "hash": "a840ca354242",
+  "findings": []
+ },
+ {
+  "id": "53:心得",
+  "hash": "0147e30f4dde",
+  "findings": []
+ },
+ {
+  "id": "53:志",
+  "hash": "00dce5ec021e",
+  "findings": []
+ },
+ {
+  "id": "53:見地",
+  "hash": "9a754d26f8d2",
+  "findings": []
+ },
+ {
+  "id": "53:定まる",
+  "hash": "7f3740ff5b86",
+  "findings": []
+ },
+ {
+  "id": "53:定める",
+  "hash": "6c9c4dc938d3",
+  "findings": []
+ },
+ {
+  "id": "53:察する",
+  "hash": "02f0a6b5029a",
+  "findings": []
+ },
+ {
+  "id": "53:悟る",
+  "hash": "52e1f362cc0c",
+  "findings": []
+ },
+ {
+  "id": "53:自我",
+  "hash": "79e5284cf4a0",
+  "findings": []
+ },
+ {
+  "id": "53:自覚",
+  "hash": "252c27eabca8",
+  "findings": []
+ },
+ {
+  "id": "53:根気",
+  "hash": "0c72550f072a",
+  "findings": []
+ },
+ {
+  "id": "53:根拠",
+  "hash": "11d4e6d71157",
+  "findings": []
+ },
+ {
+  "id": "53:決意",
+  "hash": "814c78255b28",
+  "findings": [
+   [
+    "mn",
+    "«зориг шулуудах» shares no word with the dictionary's Mongolian: шийдвэр; эрс шийдэл; эрмэлзэл"
+   ]
+  ]
+ },
+ {
+  "id": "53:決断",
+  "hash": "e6935117c764",
+  "findings": []
+ },
+ {
+  "id": "53:原則",
+  "hash": "12502b9f952c",
+  "findings": []
+ },
+ {
+  "id": "53:事柄",
+  "hash": "de5932c36820",
+  "findings": []
+ },
+ {
+  "id": "53:試み",
+  "hash": "9a4a82a27c93",
+  "findings": []
+ },
+ {
+  "id": "53:真実",
+  "hash": "f0683fdcb5a4",
+  "findings": []
+ },
+ {
+  "id": "54:滑稽",
+  "hash": "d1ca25f1e867",
+  "findings": []
+ },
+ {
+  "id": "54:恋する",
+  "hash": "1c45a7e42670",
+  "findings": []
+ },
+ {
+  "id": "54:こだわる",
+  "hash": "289b5ab79541",
+  "findings": []
+ },
+ {
+  "id": "54:孤立",
+  "hash": "caf454683925",
+  "findings": [
+   [
+    "mn",
+    "«тусгаарлал» shares no word with the dictionary's Mongolian: тусгаарлагдмал байдал; ганцаардал"
+   ]
+  ]
+ },
+ {
+  "id": "54:孤独",
+  "hash": "8fce738ce408",
+  "findings": []
+ },
+ {
+  "id": "54:懲りる",
+  "hash": "b0b3640a1c53",
+  "findings": []
+ },
+ {
+  "id": "54:好意",
+  "hash": "2a9b747167bc",
+  "findings": []
+ },
+ {
+  "id": "54:好評",
+  "hash": "267db5ffa9d5",
+  "findings": []
+ },
+ {
+  "id": "54:高尚",
+  "hash": "e5f9df6ce675",
+  "findings": []
+ },
+ {
+  "id": "54:心強い",
+  "hash": "23032ea8df5e",
+  "findings": []
+ },
+ {
+  "id": "54:残酷",
+  "hash": "62cb56a37a91",
+  "findings": []
+ },
+ {
+  "id": "54:心細い",
+  "hash": "57856b730625",
+  "findings": []
+ },
+ {
+  "id": "54:心地",
+  "hash": "1ff7121c59b5",
+  "findings": []
+ },
+ {
+  "id": "54:軽蔑",
+  "hash": "5586331f0bd4",
+  "findings": []
+ },
+ {
+  "id": "54:好ましい",
+  "hash": "276be46a579a",
+  "findings": []
+ },
+ {
+  "id": "54:細やか",
+  "hash": "04fb1e99001b",
+  "findings": [
+   [
+    "meaning",
+    "\"delicate\" matches none of JMdict's senses: tender; warm; caring; thoughtful; meticulous; detailed"
+   ]
+  ]
+ },
+ {
+  "id": "54:激励",
+  "hash": "54c6b63182f0",
+  "findings": []
+ },
+ {
+  "id": "54:げっそり",
+  "hash": "305e256719ba",
+  "findings": []
+ },
+ {
+  "id": "54:快い",
+  "hash": "af0e56da2cb1",
+  "findings": []
+ },
+ {
+  "id": "54:凝らす",
+  "hash": "844212c80c53",
+  "findings": []
+ },
+ {
+  "id": "54:煙たい",
+  "hash": "d4487dca291e",
+  "findings": []
+ },
+ {
+  "id": "54:尊ぶ",
+  "hash": "853c9970a1c4",
+  "findings": []
+ },
+ {
+  "id": "54:臆病",
+  "hash": "469c4f18cc8e",
+  "findings": []
+ },
+ {
+  "id": "54:荒っぽい",
+  "hash": "1e4399371782",
+  "findings": []
+ },
+ {
+  "id": "54:案じる",
+  "hash": "d49243c33af4",
+  "findings": []
+ },
+ {
+  "id": "55:凝る",
+  "hash": "676dae122c9b",
+  "findings": [
+   [
+    "meaning",
+    "\"to stiffen\" matches none of JMdict's senses: to become stiff (of muscles); to get absorbed in; to develop a passion for; to devote oneself to; to become obsessed with; to get hooked on"
+   ]
+  ]
+ },
+ {
+  "id": "55:孤児",
+  "hash": "e774a9e57e05",
+  "findings": []
+ },
+ {
+  "id": "55:冴える",
+  "hash": "a42bef18c063",
+  "findings": []
+ },
+ {
+  "id": "55:逆立ち",
+  "hash": "7cb446eacd22",
+  "findings": []
+ },
+ {
+  "id": "55:殺人",
+  "hash": "c8264a9cd81a",
+  "findings": []
+ },
+ {
+  "id": "55:寒気",
+  "hash": "c99594abf014",
+  "findings": []
+ },
+ {
+  "id": "55:障る",
+  "hash": "406d8771cef6",
+  "findings": []
+ },
+ {
+  "id": "55:産休",
+  "hash": "0faf2bdf711c",
+  "findings": []
+ },
+ {
+  "id": "55:産後",
+  "hash": "67c7e4d6f174",
+  "findings": []
+ },
+ {
+  "id": "55:護衛",
+  "hash": "4cb9f60ca7b8",
+  "findings": []
+ },
+ {
+  "id": "55:心掛け",
+  "hash": "ed7971dbe2c3",
+  "findings": []
+ },
+ {
+  "id": "55:産婦人科",
+  "hash": "ddf135651a43",
+  "findings": []
+ },
+ {
+  "id": "55:混血",
+  "hash": "c187aa1ff809",
+  "findings": []
+ },
+ {
+  "id": "55:小柄",
+  "hash": "54003ce52039",
+  "findings": []
+ },
+ {
+  "id": "55:歯科",
+  "hash": "98bba5295e9f",
+  "findings": []
+ },
+ {
+  "id": "55:結核",
+  "hash": "36c1f4ff73bd",
+  "findings": []
+ },
+ {
+  "id": "55:蹴飛ばす",
+  "hash": "9e1ef81657d4",
+  "findings": []
+ },
+ {
+  "id": "55:下痢",
+  "hash": "ac7859b950b1",
+  "findings": []
+ },
+ {
+  "id": "55:健在",
+  "hash": "f7e2c0a2f6d9",
+  "findings": []
+ },
+ {
+  "id": "55:逃げ出す",
+  "hash": "1c4d8b186317",
+  "findings": []
+ },
+ {
+  "id": "55:生まれつき",
+  "hash": "27ca42406612",
+  "findings": []
+ },
+ {
+  "id": "55:侵す",
+  "hash": "7aa68b2cb048",
+  "findings": []
+ },
+ {
+  "id": "55:傾ける",
+  "hash": "da483cc5c25b",
+  "findings": []
+ },
+ {
+  "id": "55:空腹",
+  "hash": "be856bf5084d",
+  "findings": [
+   [
+    "mn",
+    "«өлөн байх» shares no word with the dictionary's Mongolian: өлсгөлөн; хоосон ходоод"
+   ]
+  ]
+ },
+ {
+  "id": "55:体格",
+  "hash": "2ea5059f0163",
+  "findings": []
+ },
+ {
+  "id": "56:交渉",
+  "hash": "0ef3b04e7010",
+  "findings": []
+ },
+ {
+  "id": "56:採用",
+  "hash": "fd875a844c06",
+  "findings": []
+ },
+ {
+  "id": "56:作戦",
+  "hash": "be5dd93047eb",
+  "findings": []
+ },
+ {
+  "id": "56:指図",
+  "hash": "80c2756a1d01",
+  "findings": []
+ },
+ {
+  "id": "56:工学",
+  "hash": "8f28073b10fd",
+  "findings": []
+ },
+ {
+  "id": "56:行為",
+  "hash": "aaf3a368bb74",
+  "findings": []
+ },
+ {
+  "id": "56:サボる",
+  "hash": "6fbd96e22819",
+  "findings": [
+   [
+    "mn",
+    "«тасалах» shares no word with the dictionary's Mongolian: тасалж зугтах; ажил хаях"
+   ]
+  ]
+ },
+ {
+  "id": "56:産出",
+  "hash": "3f4690c12cb8",
+  "findings": [
+   [
+    "meaning",
+    "\"yield\" matches none of JMdict's senses: production; output; turning out; extraction (e.g. of minerals)"
+   ]
+  ]
+ },
+ {
+  "id": "56:産物",
+  "hash": "c74af31438fc",
+  "findings": []
+ },
+ {
+  "id": "56:仕上がり",
+  "hash": "a8a2ee6fe2dc",
+  "findings": [
+   [
+    "mn",
+    "«дуусгалт» shares no word with the dictionary's Mongolian: гүйцэтгэл; эцсийн өнгөлгөө / тэмцээний бэлтгэл"
+   ]
+  ]
+ },
+ {
+  "id": "56:仕上げる",
+  "hash": "ce89568875c7",
+  "findings": []
+ },
+ {
+  "id": "56:国産",
+  "hash": "c075032fda72",
+  "findings": []
+ },
+ {
+  "id": "56:仕掛ける",
+  "hash": "97b71e88025b",
+  "findings": []
+ },
+ {
+  "id": "56:事業",
+  "hash": "664c7fb64099",
+  "findings": []
+ },
+ {
+  "id": "56:経歴",
+  "hash": "0d0735a86428",
+  "findings": []
+ },
+ {
+  "id": "56:整える",
+  "hash": "54ad0af95f41",
+  "findings": []
+ },
+ {
+  "id": "56:取り扱う",
+  "hash": "c8331feab28e",
+  "findings": []
+ },
+ {
+  "id": "56:担う",
+  "hash": "7400b71efb08",
+  "findings": []
+ },
+ {
+  "id": "56:構える",
+  "hash": "1058595a77d7",
+  "findings": []
+ },
+ {
+  "id": "56:操る",
+  "hash": "e9ec71b571b0",
+  "findings": []
+ },
+ {
+  "id": "56:準じる",
+  "hash": "faff5b30e738",
+  "findings": []
+ },
+ {
+  "id": "56:使用人",
+  "hash": "b6d8802a8b50",
+  "findings": []
+ },
+ {
+  "id": "56:従業員",
+  "hash": "06486c46bdd6",
+  "findings": []
+ },
+ {
+  "id": "56:採掘",
+  "hash": "541d9655afb1",
+  "findings": []
+ },
+ {
+  "id": "56:作用",
+  "hash": "570c4408db75",
+  "findings": []
+ },
+ {
+  "id": "57:骨董品",
+  "hash": "cb6e83a4d5a3",
+  "findings": []
+ },
+ {
+  "id": "57:考古学",
+  "hash": "d3a2e7eefdfb",
+  "findings": []
+ },
+ {
+  "id": "57:こたつ",
+  "hash": "175e5e78d4e1",
+  "findings": []
+ },
+ {
+  "id": "57:古代",
+  "hash": "f425fc4f48fc",
+  "findings": []
+ },
+ {
+  "id": "57:碁盤",
+  "hash": "30ddc1bf83d3",
+  "findings": []
+ },
+ {
+  "id": "57:暦",
+  "hash": "552c0c09e1b5",
+  "findings": []
+ },
+ {
+  "id": "57:竿",
+  "hash": "d5280c1643ce",
+  "findings": []
+ },
+ {
+  "id": "57:杯",
+  "hash": "0eacf4ac2245",
+  "findings": []
+ },
+ {
+  "id": "57:雑貨",
+  "hash": "2712cbda8510",
+  "findings": []
+ },
+ {
+  "id": "57:行進",
+  "hash": "85fdf7c2f9c6",
+  "findings": []
+ },
+ {
+  "id": "57:侍",
+  "hash": "d8518ffaf2e2",
+  "findings": []
+ },
+ {
+  "id": "57:極楽",
+  "hash": "1f6344a22d5a",
+  "findings": []
+ },
+ {
+  "id": "57:サンタクロース",
+  "hash": "e0d68622253c",
+  "findings": []
+ },
+ {
+  "id": "57:桟橋",
+  "hash": "34f546d00c72",
+  "findings": []
+ },
+ {
+  "id": "57:しきたり",
+  "hash": "3fb1540b6975",
+  "findings": []
+ },
+ {
+  "id": "57:劇団",
+  "hash": "72d8fb1344f3",
+  "findings": []
+ },
+ {
+  "id": "57:家来",
+  "hash": "2312281930a2",
+  "findings": []
+ },
+ {
+  "id": "57:扉",
+  "hash": "f14d6ce700a7",
+  "findings": []
+ },
+ {
+  "id": "57:地獄",
+  "hash": "1d1981dac12f",
+  "findings": []
+ },
+ {
+  "id": "57:網",
+  "hash": "47c158b1d866",
+  "findings": []
+ },
+ {
+  "id": "57:細工",
+  "hash": "0006774b1b2d",
+  "findings": []
+ },
+ {
+  "id": "57:工作",
+  "hash": "372575b9c8b4",
+  "findings": []
+ },
+ {
+  "id": "57:合成",
+  "hash": "9f0922caefb6",
+  "findings": []
+ },
+ {
+  "id": "57:コンパス",
+  "hash": "08b4f0a71321",
+  "findings": []
+ },
+ {
+  "id": "57:光沢",
+  "hash": "d1577926ee50",
+  "findings": []
+ },
+ {
+  "id": "58:固定",
+  "hash": "834c93f545d2",
+  "findings": []
+ },
+ {
+  "id": "58:巧妙",
+  "hash": "3fa3b64fb5f0",
+  "findings": []
+ },
+ {
+  "id": "58:誤差",
+  "hash": "500622d96cf0",
+  "findings": []
+ },
+ {
+  "id": "58:原点",
+  "hash": "b357ca65d13e",
+  "findings": []
+ },
+ {
+  "id": "58:兼用",
+  "hash": "141c2adf23c2",
+  "findings": []
+ },
+ {
+  "id": "58:甲",
+  "hash": "6eab89222754",
+  "findings": []
+ },
+ {
+  "id": "58:交互",
+  "hash": "245026daedee",
+  "findings": []
+ },
+ {
+  "id": "58:ことごとく",
+  "hash": "df9fc04b6c2a",
+  "findings": []
+ },
+ {
+  "id": "58:粉々",
+  "hash": "e942af11979a",
+  "findings": []
+ },
+ {
+  "id": "58:個別",
+  "hash": "582a17099a55",
+  "findings": []
+ },
+ {
+  "id": "58:殊に",
+  "hash": "02bde583262e",
+  "findings": []
+ },
+ {
+  "id": "58:厳密",
+  "hash": "e3d6a5ba1748",
+  "findings": [
+   [
+    "meaning",
+    "\"rigorous\" matches none of JMdict's senses: strict; close; precise; scrupulous"
+   ]
+  ]
+ },
+ {
+  "id": "58:最善",
+  "hash": "279c0bfa39b1",
+  "findings": []
+ },
+ {
+  "id": "58:雑",
+  "hash": "56b93297abf1",
+  "findings": []
+ },
+ {
+  "id": "58:さっと",
+  "hash": "8c6f1a36f390",
+  "findings": []
+ },
+ {
+  "id": "58:最中",
+  "hash": "297424bb8a40",
+  "findings": [
+   [
+    "level",
+    "filed N1, Jisho (Tanos lists) N3"
+   ]
+  ]
+ },
+ {
+  "id": "58:さほど",
+  "hash": "c91d7b00aada",
+  "findings": [
+   [
+    "meaning",
+    "\"not so\" matches none of JMdict's senses: (not) so; (not) particularly; (not) very; (not) that much"
+   ]
+  ]
+ },
+ {
+  "id": "58:様",
+  "hash": "ca189f06968c",
+  "findings": []
+ },
+ {
+  "id": "58:さも",
+  "hash": "2bb50996f6b5",
+  "findings": []
+ },
+ {
+  "id": "58:しかしながら",
+  "hash": "cfac24389568",
+  "findings": []
+ },
+ {
+  "id": "58:色彩",
+  "hash": "0df6af48cb60",
+  "findings": []
+ },
+ {
+  "id": "58:一連",
+  "hash": "6dc81047872b",
+  "findings": []
+ },
+ {
+  "id": "58:確定",
+  "hash": "69b637bcf7ca",
+  "findings": []
+ },
+ {
+  "id": "58:兆し",
+  "hash": "4f0872ae5519",
+  "findings": []
+ },
+ {
+  "id": "58:中枢",
+  "hash": "147c83b9a830",
+  "findings": []
+ },
+ {
+  "id": "59:現地",
+  "hash": "06224b5ca105",
+  "findings": []
+ },
+ {
+  "id": "59:向上",
+  "hash": "c213dbad08c6",
+  "findings": []
+ },
+ {
+  "id": "59:再建",
+  "hash": "7980b949deef",
+  "findings": []
+ },
+ {
+  "id": "59:再発",
+  "hash": "912b41a61031",
+  "findings": []
+ },
+ {
+  "id": "59:栄える",
+  "hash": "b9dfec56d96a",
+  "findings": []
+ },
+ {
+  "id": "59:後退",
+  "hash": "f9b05e6c0709",
+  "findings": []
+ },
+ {
+  "id": "59:捧げる",
+  "hash": "ed43988ec93e",
+  "findings": []
+ },
+ {
+  "id": "59:差し出す",
+  "hash": "3d9f4c514ef0",
+  "findings": []
+ },
+ {
+  "id": "59:授ける",
+  "hash": "602d8af0a301",
+  "findings": []
+ },
+ {
+  "id": "59:経路",
+  "hash": "d30255ed200a",
+  "findings": []
+ },
+ {
+  "id": "59:再会",
+  "hash": "f5ac4b3a71e6",
+  "findings": []
+ },
+ {
+  "id": "59:込める",
+  "hash": "1e83a8f351f8",
+  "findings": []
+ },
+ {
+  "id": "59:伴う",
+  "hash": "54c9dec93104",
+  "findings": []
+ },
+ {
+  "id": "59:取り除く",
+  "hash": "f1a1d9dc3873",
+  "findings": []
+ },
+ {
+  "id": "59:練る",
+  "hash": "15523e25a502",
+  "findings": []
+ },
+ {
+  "id": "59:乗っ取る",
+  "hash": "67f5ee18d7ce",
+  "findings": []
+ },
+ {
+  "id": "59:乗り込む",
+  "hash": "f965cc71079e",
+  "findings": []
+ },
+ {
+  "id": "59:訪れる",
+  "hash": "9aa6ccea797d",
+  "findings": []
+ },
+ {
+  "id": "59:固める",
+  "hash": "5790f53b67c8",
+  "findings": []
+ },
+ {
+  "id": "59:覆す",
+  "hash": "2490462b164c",
+  "findings": []
+ },
+ {
+  "id": "59:経過",
+  "hash": "6b417274a986",
+  "findings": []
+ },
+ {
+  "id": "59:漂う",
+  "hash": "ed11e9ee4db3",
+  "findings": []
+ },
+ {
+  "id": "59:繕う",
+  "hash": "70dcb969eb22",
+  "findings": []
+ },
+ {
+  "id": "59:連ねる",
+  "hash": "99c94f434d32",
+  "findings": []
+ },
+ {
+  "id": "59:結合",
+  "hash": "4d0110cf3a13",
+  "findings": []
+ },
+ {
+  "id": "60:コーナー",
+  "hash": "0ea475acd977",
+  "findings": []
+ },
+ {
+  "id": "60:コマーシャル",
+  "hash": "f3aebe886176",
+  "findings": []
+ },
+ {
+  "id": "60:コントラスト",
+  "hash": "1d8c54af9e8d",
+  "findings": []
+ },
+ {
+  "id": "60:コントロール",
+  "hash": "87e3faa5f8b0",
+  "findings": []
+ },
+ {
+  "id": "60:サイクル",
+  "hash": "64050e42f090",
+  "findings": []
+ },
+ {
+  "id": "60:再現",
+  "hash": "26a516a0fb18",
+  "findings": []
+ },
+ {
+  "id": "60:サイズ",
+  "hash": "995e49f337f2",
+  "findings": []
+ },
+ {
+  "id": "60:再生",
+  "hash": "eefdbc175547",
+  "findings": []
+ },
+ {
+  "id": "60:効率",
+  "hash": "368318db49aa",
+  "findings": []
+ },
+ {
+  "id": "60:講習",
+  "hash": "8c8eff422dc7",
+  "findings": []
+ },
+ {
+  "id": "60:公認",
+  "hash": "b780a19cc02b",
+  "findings": []
+ },
+ {
+  "id": "60:公募",
+  "hash": "5eb346ca702f",
+  "findings": []
+ },
+ {
+  "id": "60:好調",
+  "hash": "736f10b135a4",
+  "findings": []
+ },
+ {
+  "id": "60:公団",
+  "hash": "33280f682995",
+  "findings": []
+ },
+ {
+  "id": "60:限定",
+  "hash": "676cf9f4e7e0",
+  "findings": []
+ },
+ {
+  "id": "60:構想",
+  "hash": "32a71269ef87",
+  "findings": [
+   [
+    "meaning",
+    "\"concept\" matches none of JMdict's senses: plan; plot; idea; conception; vision; scheme"
+   ]
+  ]
+ },
+ {
+  "id": "60:シート",
+  "hash": "a08f7244db5c",
+  "findings": []
+ },
+ {
+  "id": "60:ジーパン",
+  "hash": "02db9d0173f6",
+  "findings": []
+ },
+ {
+  "id": "60:ゲスト",
+  "hash": "570e2f8a3416",
+  "findings": []
+ },
+ {
+  "id": "60:決",
+  "hash": "63d0cdbcdd29",
+  "findings": []
+ },
+ {
+  "id": "60:決勝",
+  "hash": "79fb0ed6572a",
+  "findings": []
+ },
+ {
+  "id": "60:現行",
+  "hash": "834a9e22cf8e",
+  "findings": []
+ },
+ {
+  "id": "60:現像",
+  "hash": "aefa54b1dff2",
+  "findings": [
+   [
+    "meaning",
+    "\"developing (film)\" matches none of JMdict's senses: development (of film); photographic processing"
+   ]
+  ]
+ },
+ {
+  "id": "60:原爆",
+  "hash": "4fe61ad67dba",
+  "findings": []
+ },
+ {
+  "id": "60:軌道",
+  "hash": "1ac717c42bc0",
+  "findings": []
+ }
+]

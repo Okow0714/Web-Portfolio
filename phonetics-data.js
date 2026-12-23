@@ -213,9 +213,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ジ(呉)、シ(漢)",
                     "kunyomi": "さむらい、はべ（る）、さぶら（う）",
                     "meanings": [
+                        "samurai",
                         "waiter",
-                        "attend upon",
-                        "samurai"
+                        "attend upon"
                     ],
                     "example": {
                         "jp": "現代の日本に忍者や侍はいません。",
@@ -224,9 +224,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өнөө үед Японд ниндзя, самурай гэж байхгүй."
                     },
                     "meaningsMn": [
+                        "самурай",
                         "үйлчлэгч",
-                        "зарц",
-                        "самурай"
+                        "зарц"
                     ]
                 }
             ]
@@ -554,8 +554,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(漢)、ケン(呉)",
                     "kunyomi": "つづま（しい）、えら（ぶ）、ふだ",
                     "meanings": [
-                        "simplicity",
-                        "simple"
+                        "simple",
+                        "simplicity"
                     ],
                     "example": {
                         "jp": "彼女はそのパズルを簡単に解いた。",
@@ -564,8 +564,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр оньсогыг амархан бодож олсон."
                     },
                     "meaningsMn": [
-                        "энгийн байдал",
-                        "энгийн"
+                        "энгийн",
+                        "энгийн байдал"
                     ]
                 },
                 {
@@ -1489,8 +1489,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セイ(漢)、ショウ(呉)",
                     "kunyomi": "かえり（みる）、はぶ（く）",
                     "meanings": [
-                        "focus",
                         "ministry",
+                        "omit",
                         "save",
                         "introspect"
                     ],
@@ -1501,8 +1501,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр өөрийн хийсэн зүйлээ эргэцүүлэн бодов."
                     },
                     "meaningsMn": [
-                        "анхаарал төвлөрүүлэх",
                         "яам",
+                        "товчлох, хасах",
                         "хэмнэх",
                         "өөрийгөө шинжих"
                     ]
@@ -1578,8 +1578,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ギョウ(呉)、キョウ(呉)",
                     "kunyomi": "かせ、あぜ、かんが（える）、くら（べる）",
                     "meanings": [
-                        "exam",
                         "school",
+                        "exam",
                         "collate"
                     ],
                     "example": {
@@ -1589,8 +1589,8 @@ const PHONETICS_DATA = {
                         "enMn": "Ахлах сургуульд байхдаа би өглөө бүр 6 цагт босдог байсан."
                     },
                     "meaningsMn": [
-                        "шалгалт",
                         "сургууль",
+                        "шалгалт",
                         "тулгах"
                     ]
                 },
@@ -1823,8 +1823,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハク(漢)、ヒャク(呉)",
                     "kunyomi": "せま（る）、せ（る）",
                     "meanings": [
-                        "urge",
-                        "press"
+                        "press",
+                        "urge"
                     ],
                     "example": {
                         "jp": "物価の高騰が家計を圧迫している。",
@@ -1833,8 +1833,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үнийн өсөлт манай гэр бүлийн төсөвт дарамт учруулж байна."
                     },
                     "meaningsMn": [
-                        "яаравчлах",
-                        "дарамтлах"
+                        "дарамтлах",
+                        "яаравчлах"
                     ]
                 },
                 {
@@ -1995,7 +1995,7 @@ const PHONETICS_DATA = {
                     "onyomi": "コ(漢)、ク(呉)",
                     "kunyomi": "ゆえ、ふる（い）、もと、ことさら（に）",
                     "meanings": [
-                        "happenstance",
+                        "reason",
                         "old",
                         "the late",
                         "circumstances"
@@ -2007,7 +2007,7 @@ const PHONETICS_DATA = {
                         "enMn": "Цагдаа эмнэлгийн хэргүүдэд гэмт хэргийн хэрэг үүсгэхэд дур сонирхолгүй байна."
                     },
                     "meaningsMn": [
-                        "санамсаргүй явдал",
+                        "шалтгаан",
                         "хуучин",
                         "нас барсан",
                         "нөхцөл байдал"
@@ -2342,8 +2342,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、バン(呉)",
                     "kunyomi": "ともな（う）、とも",
                     "meanings": [
-                        "consort",
-                        "accompany"
+                        "accompany",
+                        "consort"
                     ],
                     "example": {
                         "jp": "理論と実践は相伴うとは限らない。",
@@ -2352,8 +2352,8 @@ const PHONETICS_DATA = {
                         "enMn": "Онол ба практик заавал хамт явдаг гэж үгүй."
                     },
                     "meaningsMn": [
-                        "хамтрагч",
-                        "дагалдах"
+                        "дагалдах",
+                        "хамтрагч"
                     ]
                 },
                 {
@@ -2528,9 +2528,9 @@ const PHONETICS_DATA = {
                     "onyomi": "チョウ(漢)、ジョウ(呉)",
                     "kunyomi": "しら（べる）、しら（べ）、ととの（う）、ととの（える）、みつぎ、やわら（ぐ）、あざけ（る）",
                     "meanings": [
+                        "investigate",
                         "tune",
                         "tone",
-                        "investigate",
                         "prepare"
                     ],
                     "example": {
@@ -2540,9 +2540,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өндгөвчлөлтийг шалгах ямар нэг арга байдаг уу?"
                     },
                     "meaningsMn": [
+                        "шалгах, судлах",
                         "аялгуу",
                         "өнгө аяс",
-                        "судлах",
                         "бэлтгэх"
                     ]
                 },
@@ -2617,8 +2617,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シャ(呉)",
                     "kunyomi": "もの",
                     "meanings": [
-                        "someone",
-                        "person"
+                        "person",
+                        "someone"
                     ],
                     "example": {
                         "jp": "私は一時期、天体物理学者になりたかった。",
@@ -2627,8 +2627,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би нэгэн цагт одон орон физикч болохыг хүсэж байсан."
                     },
                     "meaningsMn": [
-                        "хэн нэгэн",
-                        "хүн"
+                        "хүн",
+                        "хэн нэгэн"
                     ]
                 },
                 {
@@ -2657,8 +2657,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チョ(呉)、チャク(漢)、ジャク(呉)",
                     "kunyomi": "あらわ（す）、いちじる（しい）、つ（く）、き（る）",
                     "meanings": [
-                        "renowned",
                         "author",
+                        "renowned",
                         "conspicuous"
                     ],
                     "example": {
@@ -2668,8 +2668,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хоёрын хооронд мэдэгдэхүйц ялгаа бий."
                     },
                     "meaningsMn": [
-                        "алдартай",
                         "зохиогч",
+                        "алдартай",
                         "тод харагдах"
                     ]
                 },
@@ -2739,9 +2739,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ショ(呉)",
                     "kunyomi": "あつ（い）",
                     "meanings": [
+                        "hot",
                         "sultry",
-                        "summer heat",
-                        "hot"
+                        "summer heat"
                     ],
                     "example": {
                         "jp": "明日はまた暑くなるでしょうか。",
@@ -2750,9 +2750,9 @@ const PHONETICS_DATA = {
                         "enMn": "Маргааш дахин халуун байх болов уу?"
                     },
                     "meaningsMn": [
+                        "халуун",
                         "халуун чийглэг",
-                        "зуны халуун",
-                        "халуун"
+                        "зуны халуун"
                     ]
                 },
                 {
@@ -2868,6 +2868,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ボウ(呉)、ホウ(漢)",
                     "kunyomi": "ふさ、へや、いえ",
                     "meanings": [
+                        "room",
                         "tassel",
                         "chamber"
                     ],
@@ -2878,7 +2879,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би өнөөдөр гэрийн халаагуураа ашиглахгүй байна."
                     },
                     "meaningsMn": [
-                        "занга",
+                        "өрөө",
+                        "цацаг",
                         "танхим"
                     ]
                 },
@@ -3393,7 +3395,7 @@ const PHONETICS_DATA = {
                         "enMn": "Чи хохирлын мөнгийг бүрэн төлөхгүй гэж үү?"
                     },
                     "meaningsMn": [
-                        "орлогч",
+                        "орлох",
                         "үе",
                         "төлбөр"
                     ]
@@ -3695,8 +3697,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)、セキ(漢)、シャク(呉)",
                     "kunyomi": "さ（す）、さ（さる）、さ（し）、さし、とげ、なふだ、そし（る）",
                     "meanings": [
-                        "thorn",
-                        "stab"
+                        "stab",
+                        "thorn"
                     ],
                     "example": {
                         "jp": "夕食には刺し身をつくりましょう。",
@@ -3705,8 +3707,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би оройн хоолонд сашими бэлдэнэ."
                     },
                     "meaningsMn": [
-                        "зүү",
-                        "хатгах"
+                        "хатгах",
+                        "зүү"
                     ]
                 }
             ]
@@ -3866,9 +3868,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ジ(呉)、シ(漢)",
                     "kunyomi": "さむらい、はべ（る）、さぶら（う）",
                     "meanings": [
+                        "samurai",
                         "waiter",
-                        "attend upon",
-                        "samurai"
+                        "attend upon"
                     ],
                     "example": {
                         "jp": "現代の日本に忍者や侍はいません。",
@@ -3877,9 +3879,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өнөө үед Японд ниндзя, самурай гэж байхгүй."
                     },
                     "meaningsMn": [
+                        "самурай",
                         "үйлчлэгч",
-                        "зарц",
-                        "самурай"
+                        "зарц"
                     ]
                 }
             ]
@@ -3957,8 +3959,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チョウ(呉)、テイ(漢)",
                     "kunyomi": "いただ（く）、いただき",
                     "meanings": [
-                        "place on the head",
                         "summit",
+                        "place on the head",
                         "receive humbly"
                     ],
                     "example": {
@@ -3968,8 +3970,8 @@ const PHONETICS_DATA = {
                         "enMn": "Фүжи уулын орой цасаар хучигдсан байв."
                     },
                     "meaningsMn": [
-                        "толгой дээр тавих",
                         "оргил",
+                        "толгой дээр тавих",
                         "даруухнаар хүлээн авах"
                     ]
                 },
@@ -4283,8 +4285,8 @@ const PHONETICS_DATA = {
                     "onyomi": "リョウ(漢)、ロウ(呉)",
                     "kunyomi": "すず（しい）、すず（む）、すず（やか）、うす（い）、ひや（す）、まことに",
                     "meanings": [
-                        "refreshing",
-                        "cool"
+                        "cool",
+                        "refreshing"
                     ],
                     "example": {
                         "jp": "当地では夕方によく涼しい風が吹く。",
@@ -4293,8 +4295,8 @@ const PHONETICS_DATA = {
                         "enMn": "Энд орой ихэвчлэн сэрүүн салхи үлээдэг."
                     },
                     "meaningsMn": [
-                        "сэргээгч",
-                        "сэрүүн"
+                        "сэрүүн",
+                        "сэргээгч"
                     ]
                 },
                 {
@@ -5106,8 +5108,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(漢)、ケン(呉)",
                     "kunyomi": "つづま（しい）、えら（ぶ）、ふだ",
                     "meanings": [
-                        "simplicity",
-                        "simple"
+                        "simple",
+                        "simplicity"
                     ],
                     "example": {
                         "jp": "彼女はそのパズルを簡単に解いた。",
@@ -5116,8 +5118,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр оньсогыг амархан бодож олсон."
                     },
                     "meaningsMn": [
-                        "энгийн байдал",
-                        "энгийн"
+                        "энгийн",
+                        "энгийн байдал"
                     ]
                 },
                 {
@@ -5225,8 +5227,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セツ(漢)、セチ(呉)、ゼイ(慣)、セイ(呉)、エツ(漢)、エチ(呉)",
                     "kunyomi": "と（く）、よろこ（ぶ）",
                     "meanings": [
-                        "rumor",
                         "explanation",
+                        "rumor",
                         "explain",
                         "theory"
                     ],
@@ -5237,8 +5239,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тайлбарласанд баярлалаа."
                     },
                     "meaningsMn": [
-                        "цуу яриа",
                         "тайлбар",
+                        "цуу яриа",
                         "тайлбарлах",
                         "онол"
                     ]
@@ -5549,8 +5551,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キ(漢)、コ(呉)",
                     "kunyomi": "しる（す）",
                     "meanings": [
-                        "scribe",
-                        "write down"
+                        "write down",
+                        "scribe"
                     ],
                     "example": {
                         "jp": "持ち物すべてに記名してください。",
@@ -5559,8 +5561,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэдний авч явах бүх зүйл дээр нэрийг нь бичнэ үү."
                     },
                     "meaningsMn": [
-                        "бичигч",
-                        "тэмдэглэх"
+                        "тэмдэглэх",
+                        "бичигч"
                     ]
                 },
                 {
@@ -5569,8 +5571,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キ(漢)、コ(呉)",
                     "kunyomi": "お（きる）、お（こる）、お（こす）、おこ（す）、た（つ）",
                     "meanings": [
-                        "rouse",
                         "rise",
+                        "rouse",
                         "wake up"
                     ],
                     "example": {
@@ -5580,8 +5582,8 @@ const PHONETICS_DATA = {
                         "enMn": "Чамайг ийм оройтол сэрүүн байлгаж байгаа юу вэ?"
                     },
                     "meaningsMn": [
-                        "сэрээх",
                         "босох",
+                        "сэрээх",
                         "сэрэх"
                     ]
                 },
@@ -5722,8 +5724,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)",
                     "kunyomi": "しる（す）",
                     "meanings": [
-                        "document",
-                        "magazine"
+                        "magazine",
+                        "document"
                     ],
                     "example": {
                         "jp": "彼女は雑誌にざっと目を通した。",
@@ -5732,8 +5734,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр сэтгүүлийг хурдхан харав."
                     },
                     "meaningsMn": [
-                        "баримт бичиг",
-                        "сэтгүүл"
+                        "сэтгүүл",
+                        "баримт бичиг"
                     ]
                 }
             ]
@@ -5961,8 +5963,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "せ（める）、おさ（める）、みが（く）",
                     "meanings": [
-                        "aggression",
                         "attack",
+                        "aggression",
                         "criticize",
                         "polish"
                     ],
@@ -5973,8 +5975,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би амин чухал эрхтэнээс бусад бүх дайралтыг зөвшөөрч байна."
                     },
                     "meaningsMn": [
-                        "түрэмгийлэл",
                         "довтлох",
+                        "түрэмгийлэл",
                         "шүүмжлэх",
                         "гялалзуулах"
                     ]
@@ -6063,7 +6065,7 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、クウ(呉)",
                     "kunyomi": "ひか（える）、ひか（え）、つ（げる）、のぞ（く）",
                     "meanings": [
-                        "withdraw",
+                        "hold back",
                         "hold back"
                     ],
                     "example": {
@@ -6073,7 +6075,7 @@ const PHONETICS_DATA = {
                         "enMn": "Түүний ард баян дэмжигч бий."
                     },
                     "meaningsMn": [
-                        "буцаах",
+                        "биеэ барих, цээрлэх",
                         "барих"
                     ]
                 }
@@ -7057,8 +7059,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キョウ(漢)、コウ(呉)",
                     "kunyomi": "まし（て）、いわ（んや）、おもむき、ありさま",
                     "meanings": [
-                        "but of course",
-                        "condition"
+                        "condition",
+                        "but of course"
                     ],
                     "example": {
                         "jp": "状況証拠としちゃあ、十分だね。",
@@ -7067,8 +7069,8 @@ const PHONETICS_DATA = {
                         "enMn": "Шууд бус нотолгооны хувьд энэ хангалттай."
                     },
                     "meaningsMn": [
-                        "мэдээж",
-                        "нөхцөл байдал"
+                        "нөхцөл байдал",
+                        "мэдээж"
                     ]
                 }
             ]
@@ -7129,8 +7131,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケン(慣)、ゲン(呉)",
                     "kunyomi": "あかし、しるし、ため（す）、ためし",
                     "meanings": [
-                        "verification",
-                        "test"
+                        "test",
+                        "verification"
                     ],
                     "example": {
                         "jp": "試験が教育を駄目にしていると思う。",
@@ -7139,8 +7141,8 @@ const PHONETICS_DATA = {
                         "enMn": "Шалгалтууд боловсролыг сүйтгэж байна гэж би бодож байна."
                     },
                     "meaningsMn": [
-                        "баталгаажуулалт",
-                        "шалгалт"
+                        "шалгалт",
+                        "баталгаажуулалт"
                     ]
                 },
                 {
@@ -7169,8 +7171,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケン(呉)",
                     "kunyomi": "けわ（しい）",
                     "meanings": [
-                        "precipitous",
                         "danger",
+                        "precipitous",
                         "steep"
                     ],
                     "example": {
@@ -7180,8 +7182,8 @@ const PHONETICS_DATA = {
                         "enMn": "Унаж буй чулуу авирагчдад аюул учруулдаг."
                     },
                     "meaningsMn": [
-                        "эгц",
                         "аюул",
+                        "эгц",
                         "эгц"
                     ]
                 },
@@ -7447,8 +7449,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケイ(漢)、キョウ(呉)、キン(唐)",
                     "kunyomi": "へ（る）、た（つ）、たていと、はか（る）、のり、おさめる",
                     "meanings": [
-                        "sutra",
                         "pass through",
+                        "sutra",
                         "manage"
                     ],
                     "example": {
@@ -7458,8 +7460,8 @@ const PHONETICS_DATA = {
                         "enMn": "Япон улс зүүн уртрагийн 135 градус дээр байрладаг."
                     },
                     "meaningsMn": [
-                        "судар",
                         "дамжих",
+                        "судар",
                         "удирдах"
                     ]
                 },
@@ -7658,7 +7660,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、ホン(呉)",
                     "kunyomi": "あきな（う）、ひさ（ぐ）",
                     "meanings": [
-                        "marketing",
+                        "sell",
                         "engage in sales"
                     ],
                     "example": {
@@ -7668,7 +7670,7 @@ const PHONETICS_DATA = {
                         "enMn": "Гоёл чимэглэлийн зүйлс тавиур дээр худалдаанд гарсан байв."
                     },
                     "meaningsMn": [
-                        "маркетинг",
+                        "худалдах, борлуулах",
                         "худалдаа хийх"
                     ]
                 }
@@ -7707,7 +7709,7 @@ const PHONETICS_DATA = {
                     "onyomi": "セキ(漢)、ジャク(呉)",
                     "kunyomi": "ふみ、し（く）、ふ（む）",
                     "meanings": [
-                        "enroll",
+                        "register",
                         "register"
                     ],
                     "example": {
@@ -7717,7 +7719,7 @@ const PHONETICS_DATA = {
                         "enMn": "Бид үндэс угсаа харгалзахгүйгээр хэн бүхнийг хүлээн авдаг."
                     },
                     "meaningsMn": [
-                        "элсэх",
+                        "бүртгэл",
                         "бүртгэх"
                     ]
                 },
@@ -7996,10 +7998,10 @@ const PHONETICS_DATA = {
                     "onyomi": "セイ(漢)、ジョウ(呉)",
                     "kunyomi": "な（る）、な（す）",
                     "meanings": [
+                        "become",
                         "turn into",
                         "form",
-                        "achieve",
-                        "become"
+                        "achieve"
                     ],
                     "example": {
                         "jp": "自分のウェブサイトの構成を変えた。",
@@ -8008,10 +8010,10 @@ const PHONETICS_DATA = {
                         "enMn": "Би вэбсайтынхаа бүтцийг өөрчилсөн."
                     },
                     "meaningsMn": [
+                        "болох",
                         "хувирах",
                         "бүрэлдэх",
-                        "биелүүлэх",
-                        "болох"
+                        "биелүүлэх"
                     ]
                 },
                 {
@@ -8232,8 +8234,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(漢)、ケン(呉)",
                     "kunyomi": "つづま（しい）、えら（ぶ）、ふだ",
                     "meanings": [
-                        "simplicity",
-                        "simple"
+                        "simple",
+                        "simplicity"
                     ],
                     "example": {
                         "jp": "彼女はそのパズルを簡単に解いた。",
@@ -8242,8 +8244,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр оньсогыг амархан бодож олсон."
                     },
                     "meaningsMn": [
-                        "энгийн байдал",
-                        "энгийн"
+                        "энгийн",
+                        "энгийн байдал"
                     ]
                 },
                 {
@@ -8279,7 +8281,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シン(漢)、ジン(呉)",
                     "kunyomi": "かみ、かん、こう、たましい",
                     "meanings": [
-                        "gods",
+                        "god",
                         "mind"
                     ],
                     "example": {
@@ -8289,7 +8291,7 @@ const PHONETICS_DATA = {
                         "enMn": "Шинэ жилийн сүм хийд зочлол; аль сүм хийд нь ач тустай вэ?"
                     },
                     "meaningsMn": [
-                        "бурхад",
+                        "бурхан",
                         "сэтгэл"
                     ]
                 },
@@ -9104,8 +9106,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キ(漢)、コ(呉)",
                     "kunyomi": "しる（す）",
                     "meanings": [
-                        "scribe",
-                        "write down"
+                        "write down",
+                        "scribe"
                     ],
                     "example": {
                         "jp": "持ち物すべてに記名してください。",
@@ -9114,8 +9116,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэдний авч явах бүх зүйл дээр нэрийг нь бичнэ үү."
                     },
                     "meaningsMn": [
-                        "бичигч",
-                        "тэмдэглэх"
+                        "тэмдэглэх",
+                        "бичигч"
                     ]
                 },
                 {
@@ -9124,8 +9126,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キ(漢)、コ(呉)",
                     "kunyomi": "お（きる）、お（こる）、お（こす）、おこ（す）、た（つ）",
                     "meanings": [
-                        "rouse",
                         "rise",
+                        "rouse",
                         "wake up"
                     ],
                     "example": {
@@ -9135,8 +9137,8 @@ const PHONETICS_DATA = {
                         "enMn": "Чамайг ийм оройтол сэрүүн байлгаж байгаа юу вэ?"
                     },
                     "meaningsMn": [
-                        "сэрээх",
                         "босох",
+                        "сэрээх",
                         "сэрэх"
                     ]
                 },
@@ -9237,7 +9239,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ソウ(呉)、ソ(慣)、ショウ(漢)",
                     "kunyomi": "おも（う）",
                     "meanings": [
-                        "concept",
+                        "thought",
                         "conceive"
                     ],
                     "example": {
@@ -9247,7 +9249,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр түүний идеалыг биелүүлсэн мэт хүн байсан."
                     },
                     "meaningsMn": [
-                        "ойлголт",
+                        "бодол, санаа",
                         "төсөөлөх"
                     ]
                 },
@@ -9837,6 +9839,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ボウ(呉)、ホウ(漢)",
                     "kunyomi": "ふさ、へや、いえ",
                     "meanings": [
+                        "room",
                         "tassel",
                         "chamber"
                     ],
@@ -9847,7 +9850,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би өнөөдөр гэрийн халаагуураа ашиглахгүй байна."
                     },
                     "meaningsMn": [
-                        "занга",
+                        "өрөө",
+                        "цацаг",
                         "танхим"
                     ]
                 },
@@ -10026,8 +10030,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケイ(漢)、キョウ(呉)、キン(唐)",
                     "kunyomi": "へ（る）、た（つ）、たていと、はか（る）、のり、おさめる",
                     "meanings": [
-                        "sutra",
                         "pass through",
+                        "sutra",
                         "manage"
                     ],
                     "example": {
@@ -10037,8 +10041,8 @@ const PHONETICS_DATA = {
                         "enMn": "Япон улс зүүн уртрагийн 135 градус дээр байрладаг."
                     },
                     "meaningsMn": [
-                        "судар",
                         "дамжих",
+                        "судар",
                         "удирдах"
                     ]
                 },
@@ -10278,7 +10282,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ソ(漢)、ス(呉)",
                     "kunyomi": "く（む）、くみ、くみひも",
                     "meanings": [
-                        "association",
+                        "group",
                         "organize",
                         "assemble"
                     ],
@@ -10289,7 +10293,7 @@ const PHONETICS_DATA = {
                         "enMn": "Хөдөлмөрийн эвлэл эзэдтэй хэлэлцээ хийж байна."
                     },
                     "meaningsMn": [
-                        "холбоо",
+                        "бүлэг, баг",
                         "зохион байгуулах",
                         "угсрах"
                     ]
@@ -12141,8 +12145,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チュウ(漢)、ジュウ(呉)",
                     "kunyomi": "そら",
                     "meanings": [
-                        "mid-air",
-                        "space"
+                        "space",
+                        "mid-air"
                     ],
                     "example": {
                         "jp": "彼らは宇宙のなぞを追究している。",
@@ -12151,8 +12155,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд орчлон ертөнцийн нууцыг нарийвчлан судалж байна."
                     },
                     "meaningsMn": [
-                        "агаарт",
-                        "сансар"
+                        "сансар",
+                        "агаарт"
                     ]
                 },
                 {
@@ -12206,8 +12210,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ギョウ(呉)、キョウ(呉)",
                     "kunyomi": "かせ、あぜ、かんが（える）、くら（べる）",
                     "meanings": [
-                        "exam",
                         "school",
+                        "exam",
                         "collate"
                     ],
                     "example": {
@@ -12217,8 +12221,8 @@ const PHONETICS_DATA = {
                         "enMn": "Ахлах сургуульд байхдаа би өглөө бүр 6 цагт босдог байсан."
                     },
                     "meaningsMn": [
-                        "шалгалт",
                         "сургууль",
+                        "шалгалт",
                         "тулгах"
                     ]
                 },
@@ -12319,9 +12323,9 @@ const PHONETICS_DATA = {
                     "onyomi": "チョウ(漢)、ジョウ(呉)",
                     "kunyomi": "しら（べる）、しら（べ）、ととの（う）、ととの（える）、みつぎ、やわら（ぐ）、あざけ（る）",
                     "meanings": [
+                        "investigate",
                         "tune",
                         "tone",
-                        "investigate",
                         "prepare"
                     ],
                     "example": {
@@ -12331,9 +12335,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өндгөвчлөлтийг шалгах ямар нэг арга байдаг уу?"
                     },
                     "meaningsMn": [
+                        "шалгах, судлах",
                         "аялгуу",
                         "өнгө аяс",
-                        "судлах",
                         "бэлтгэх"
                     ]
                 },
@@ -12528,7 +12532,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、ホン(呉)",
                     "kunyomi": "あきな（う）、ひさ（ぐ）",
                     "meanings": [
-                        "marketing",
+                        "sell",
                         "engage in sales"
                     ],
                     "example": {
@@ -12538,7 +12542,7 @@ const PHONETICS_DATA = {
                         "enMn": "Гоёл чимэглэлийн зүйлс тавиур дээр худалдаанд гарсан байв."
                     },
                     "meaningsMn": [
-                        "маркетинг",
+                        "худалдах, борлуулах",
                         "худалдаа хийх"
                     ]
                 }
@@ -12564,7 +12568,7 @@ const PHONETICS_DATA = {
                         "enMn": "Бидний туршилтын үр дүн тийм ч сайн гараагүй."
                     },
                     "meaningsMn": [
-                        "жимс"
+                        "үр жимс; үр дүн"
                     ]
                 },
                 {
@@ -12573,9 +12577,9 @@ const PHONETICS_DATA = {
                     "onyomi": "カ(呉)",
                     "kunyomi": "わりあ（てる）、はか（る）、こころ（みる）",
                     "meanings": [
+                        "lesson",
                         "chapter",
-                        "section",
-                        "lesson"
+                        "section"
                     ],
                     "example": {
                         "jp": "畑違いの品質管理課は如何ですか？",
@@ -12584,9 +12588,9 @@ const PHONETICS_DATA = {
                         "enMn": "Чанарын хяналтын хэлтэс чамд ямар санагдаж байна?"
                     },
                     "meaningsMn": [
+                        "хичээл",
                         "бүлэг",
-                        "хэсэг",
-                        "хичээл"
+                        "хэсэг"
                     ]
                 },
                 {
@@ -12595,8 +12599,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カ(呉)",
                     "kunyomi": "くだもの",
                     "meanings": [
-                        "candy",
                         "confectionary",
+                        "candy",
                         "confectionery"
                     ],
                     "example": {
@@ -12606,8 +12610,8 @@ const PHONETICS_DATA = {
                         "enMn": "Чихэр эрхтэн шүдэнд муу гэж ойр ойрхон хэлдэг."
                     },
                     "meaningsMn": [
-                        "чихэр",
                         "амттан",
+                        "чихэр",
                         "амттан"
                     ]
                 }
@@ -13136,8 +13140,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、バン(呉)",
                     "kunyomi": "ともな（う）、とも",
                     "meanings": [
-                        "consort",
-                        "accompany"
+                        "accompany",
+                        "consort"
                     ],
                     "example": {
                         "jp": "理論と実践は相伴うとは限らない。",
@@ -13146,8 +13150,8 @@ const PHONETICS_DATA = {
                         "enMn": "Онол ба практик заавал хамт явдаг гэж үгүй."
                     },
                     "meaningsMn": [
-                        "хамтрагч",
-                        "дагалдах"
+                        "дагалдах",
+                        "хамтрагч"
                     ]
                 },
                 {
@@ -13331,9 +13335,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ジ(呉)、シ(漢)",
                     "kunyomi": "さむらい、はべ（る）、さぶら（う）",
                     "meanings": [
+                        "samurai",
                         "waiter",
-                        "attend upon",
-                        "samurai"
+                        "attend upon"
                     ],
                     "example": {
                         "jp": "現代の日本に忍者や侍はいません。",
@@ -13342,9 +13346,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өнөө үед Японд ниндзя, самурай гэж байхгүй."
                     },
                     "meaningsMn": [
+                        "самурай",
                         "үйлчлэгч",
-                        "зарц",
-                        "самурай"
+                        "зарц"
                     ]
                 }
             ]
@@ -13360,8 +13364,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ヒツ(漢)、ヒチ(呉)",
                     "kunyomi": "かなら（ず）",
                     "meanings": [
-                        "invariably",
-                        "without fail"
+                        "without fail",
+                        "invariably"
                     ],
                     "example": {
                         "jp": "痩せる必要がないというのは残念だ。",
@@ -13370,8 +13374,8 @@ const PHONETICS_DATA = {
                         "enMn": "Надад жин хасах хэрэггүй нь харамсалтай юм."
                     },
                     "meaningsMn": [
-                        "үргэлж",
-                        "заавал"
+                        "заавал",
+                        "үргэлж"
                     ]
                 },
                 {
@@ -13974,8 +13978,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ソク(漢)、シキ(呉)",
                     "kunyomi": "はか（る）",
                     "meanings": [
-                        "fathom",
                         "measure",
+                        "fathom",
                         "conjecture"
                     ],
                     "example": {
@@ -13985,8 +13989,8 @@ const PHONETICS_DATA = {
                         "enMn": "Түүний үйлдлийн шалтгааныг би тааж чадахгүй байна."
                     },
                     "meaningsMn": [
-                        "гүнзгийрүүлэх",
                         "хэмжих",
+                        "гүнийг хэмжих",
                         "таамаглах"
                     ]
                 }
@@ -14117,9 +14121,9 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "かま（える）、かま（う）",
                     "meanings": [
+                        "construct",
                         "posture",
-                        "mind",
-                        "construct"
+                        "mind"
                     ],
                     "example": {
                         "jp": "面白ければどんな本でも結構です。",
@@ -14128,9 +14132,9 @@ const PHONETICS_DATA = {
                         "enMn": "Сонирхолтой байвал ямар ч ном болно."
                     },
                     "meaningsMn": [
+                        "барих",
                         "байрлал",
-                        "санаа",
-                        "барих"
+                        "санаа"
                     ]
                 },
                 {
@@ -14157,8 +14161,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "あがな（う）",
                     "meanings": [
-                        "subscription",
-                        "purchase"
+                        "purchase",
+                        "subscription"
                     ],
                     "example": {
                         "jp": "彼はタイム誌を予約購読している。",
@@ -14167,8 +14171,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр Тайм сэтгүүлд захиалга өгсөн."
                     },
                     "meaningsMn": [
-                        "захиалга",
-                        "худалдан авах"
+                        "худалдан авах",
+                        "захиалга"
                     ]
                 },
                 {
@@ -14187,7 +14191,7 @@ const PHONETICS_DATA = {
                         "enMn": "Би тэр суваг дээгүүр үсрэхээс айж байна."
                     },
                     "meaningsMn": [
-                        "шүүр",
+                        "шуудуу",
                         "суваг"
                     ]
                 }
@@ -16139,8 +16143,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(漢)、ジ(呉)",
                     "kunyomi": "ことば",
                     "meanings": [
-                        "part of speech",
                         "words",
+                        "part of speech",
                         "poetry"
                     ],
                     "example": {
@@ -16150,8 +16154,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би дүрэмт бус үйл үг сурахад дургүй."
                     },
                     "meaningsMn": [
-                        "үгийн ангилал",
                         "үг",
+                        "үгийн ангилал",
                         "шүлэг"
                     ]
                 },
@@ -16161,6 +16165,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(漢)、ジ(呉)",
                     "kunyomi": "か（う）、やしな（う）",
                     "meanings": [
+                        "keep (animals)",
                         "domesticate",
                         "raise animals"
                     ],
@@ -16171,7 +16176,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд олон хонь маллаж байна."
                     },
                     "meaningsMn": [
-                        "гэршүүлэх",
+                        "тэжээх",
+                        "гаршуулах",
                         "мал маллах"
                     ]
                 },
@@ -16181,7 +16187,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)",
                     "kunyomi": "うかが（う）",
                     "meanings": [
-                        "pay respects",
+                        "visit humbly",
                         "inquire"
                     ],
                     "example": {
@@ -16191,7 +16197,7 @@ const PHONETICS_DATA = {
                         "enMn": "Би маргааш танд зочилж болох уу?"
                     },
                     "meaningsMn": [
-                        "хүндэтгэл үзүүлэх",
+                        "айлчлах (даруу хэлбэр)",
                         "асуух"
                     ]
                 },
@@ -16462,8 +16468,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ショウ(呉)",
                     "kunyomi": "あや、しるし、ふみ",
                     "meanings": [
-                        "badge",
-                        "chapter"
+                        "chapter",
+                        "badge"
                     ],
                     "example": {
                         "jp": "ヘミングウェイの文章は悪文だった。",
@@ -16472,8 +16478,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хемингуэйгийн бичлэгийн хэв маяг тааруу байсан."
                     },
                     "meaningsMn": [
-                        "тэмдэг",
-                        "бүлэг"
+                        "бүлэг",
+                        "тэмдэг"
                     ]
                 },
                 {
@@ -16573,8 +16579,8 @@ const PHONETICS_DATA = {
                     "onyomi": "リョウ(漢)、ロウ(呉)",
                     "kunyomi": "すず（しい）、すず（む）、すず（やか）、うす（い）、ひや（す）、まことに",
                     "meanings": [
-                        "refreshing",
-                        "cool"
+                        "cool",
+                        "refreshing"
                     ],
                     "example": {
                         "jp": "当地では夕方によく涼しい風が吹く。",
@@ -16583,8 +16589,8 @@ const PHONETICS_DATA = {
                         "enMn": "Энд орой ихэвчлэн сэрүүн салхи үлээдэг."
                     },
                     "meaningsMn": [
-                        "сэргээгч",
-                        "сэрүүн"
+                        "сэрүүн",
+                        "сэргээгч"
                     ]
                 },
                 {
@@ -16711,8 +16717,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ショウ(呉)",
                     "kunyomi": "め（す）",
                     "meanings": [
-                        "seduce",
-                        "summon"
+                        "summon",
+                        "seduce"
                     ],
                     "example": {
                         "jp": "彼は証言をするために召喚された。",
@@ -16721,8 +16727,8 @@ const PHONETICS_DATA = {
                         "enMn": "Түүнийг гэрчийн мэдүүлэг өгөхөөр дуудсан."
                     },
                     "meaningsMn": [
-                        "татах",
-                        "дуудах"
+                        "дуудах",
+                        "татах"
                     ]
                 },
                 {
@@ -16791,8 +16797,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キョウ(漢)、コウ(呉)",
                     "kunyomi": "まし（て）、いわ（んや）、おもむき、ありさま",
                     "meanings": [
-                        "but of course",
-                        "condition"
+                        "condition",
+                        "but of course"
                     ],
                     "example": {
                         "jp": "状況証拠としちゃあ、十分だね。",
@@ -16801,8 +16807,8 @@ const PHONETICS_DATA = {
                         "enMn": "Шууд бус нотолгооны хувьд энэ хангалттай."
                     },
                     "meaningsMn": [
-                        "мэдээж",
-                        "нөхцөл байдал"
+                        "нөхцөл байдал",
+                        "мэдээж"
                     ]
                 }
             ]
@@ -16916,7 +16922,7 @@ const PHONETICS_DATA = {
                         "enMn": "Гажуудалгүй төлөвлөгөө ажилладаггүй, тийм үү?"
                     },
                     "meaningsMn": [
-                        "-үгүй",
+                        "бус, -гүй",
                         "биш",
                         "сөрөг"
                     ]
@@ -17032,8 +17038,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セキ(漢)、シャク(呉)、シ(呉)",
                     "kunyomi": "つ（む）、つ（もる）、つ（もり）、たくわ（える）",
                     "meanings": [
-                        "volume",
-                        "accumulate"
+                        "accumulate",
+                        "volume"
                     ],
                     "example": {
                         "jp": "民主主義は自由を積極的に認める。",
@@ -17042,8 +17048,8 @@ const PHONETICS_DATA = {
                         "enMn": "Ардчилал эрх чөлөөг дэмждэг."
                     },
                     "meaningsMn": [
-                        "эзэлхүүн",
-                        "хуримтлуулах"
+                        "овоолох, хуримтлуулах",
+                        "эзэлхүүн"
                     ]
                 },
                 {
@@ -17119,8 +17125,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セイ(漢)、ショウ(呉)",
                     "kunyomi": "かえり（みる）、はぶ（く）",
                     "meanings": [
-                        "focus",
                         "ministry",
+                        "omit",
                         "save",
                         "introspect"
                     ],
@@ -17131,8 +17137,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр өөрийн хийсэн зүйлээ эргэцүүлэн бодов."
                     },
                     "meaningsMn": [
-                        "анхаарал төвлөрүүлэх",
                         "яам",
+                        "товчлох, хасах",
                         "хэмнэх",
                         "өөрийгөө шинжих"
                     ]
@@ -17666,7 +17672,7 @@ const PHONETICS_DATA = {
                     "onyomi": "セキ(漢)、ジャク(呉)",
                     "kunyomi": "ふみ、し（く）、ふ（む）",
                     "meanings": [
-                        "enroll",
+                        "register",
                         "register"
                     ],
                     "example": {
@@ -17676,7 +17682,7 @@ const PHONETICS_DATA = {
                         "enMn": "Бид үндэс угсаа харгалзахгүйгээр хэн бүхнийг хүлээн авдаг."
                     },
                     "meaningsMn": [
-                        "элсэх",
+                        "бүртгэл",
                         "бүртгэх"
                     ]
                 },
@@ -17959,7 +17965,7 @@ const PHONETICS_DATA = {
                     "onyomi": "コ(漢)、ク(呉)",
                     "kunyomi": "ゆえ、ふる（い）、もと、ことさら（に）",
                     "meanings": [
-                        "happenstance",
+                        "reason",
                         "old",
                         "the late",
                         "circumstances"
@@ -17971,7 +17977,7 @@ const PHONETICS_DATA = {
                         "enMn": "Цагдаа эмнэлгийн хэргүүдэд гэмт хэргийн хэрэг үүсгэхэд дур сонирхолгүй байна."
                     },
                     "meaningsMn": [
-                        "санамсаргүй явдал",
+                        "шалтгаан",
                         "хуучин",
                         "нас барсан",
                         "нөхцөл байдал"
@@ -18110,8 +18116,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ヒョウ(呉)",
                     "kunyomi": "しるべ、しるし、しめ、こずえ、しる（す）",
                     "meanings": [
-                        "signpost",
-                        "mark"
+                        "mark",
+                        "signpost"
                     ],
                     "example": {
                         "jp": "彼らはその標識を壁に取り付けた。",
@@ -18120,8 +18126,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд тэмдгийг ханад бэхэлсэн."
                     },
                     "meaningsMn": [
-                        "заавар самбар",
-                        "тэмдэг"
+                        "тэмдэг",
+                        "заавар самбар"
                     ]
                 },
                 {
@@ -18505,7 +18511,7 @@ const PHONETICS_DATA = {
                         "enMn": "Ээж нярайгаа тэвэрч авав."
                     },
                     "meaningsMn": [
-                        "тэвэрэх",
+                        "тэврэх",
                         "тэврэх"
                     ]
                 },
@@ -18555,6 +18561,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ホウ(漢)、ヒョウ(呉)",
                     "kunyomi": "はら",
                     "meanings": [
+                        "cell",
                         "placenta",
                         "membranous sac"
                     ],
@@ -18565,7 +18572,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хүний бие тоо томшгүй эсээс тогтдог."
                     },
                     "meaningsMn": [
-                        "ханган",
+                        "эс",
+                        "ихэс",
                         "мембран уут"
                     ]
                 },
@@ -18782,8 +18790,8 @@ const PHONETICS_DATA = {
                     "onyomi": "バイ(呉)、ベ(呉)、ハイ(漢)",
                     "kunyomi": "そむ（く）、ま（す）",
                     "meanings": [
-                        "double",
-                        "times"
+                        "times",
+                        "double"
                     ],
                     "example": {
                         "jp": "物価は１０年前の倍になっている。",
@@ -18792,8 +18800,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үнэ арван жилийн өмнөхөөс хоёр дахин өссөн."
                     },
                     "meaningsMn": [
-                        "хос",
-                        "дахин"
+                        "дахин",
+                        "хос"
                     ]
                 },
                 {
@@ -18811,7 +18819,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр цэцэрлэгтээ улаан лооль тарьдаг."
                     },
                     "meaningsMn": [
-                        "тарималжуулах"
+                        "тарьж ургуулах"
                     ]
                 },
                 {
@@ -18983,8 +18991,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ド(漢)、ヌ(呉)",
                     "kunyomi": "やつ、やっこ",
                     "meanings": [
-                        "guy",
-                        "slave"
+                        "slave",
+                        "guy"
                     ],
                     "example": {
                         "jp": "のいて・・・奴らは逃げちゃうよ。",
@@ -18993,8 +19001,8 @@ const PHONETICS_DATA = {
                         "enMn": "Замаас зайл... тэд зугтчихно!"
                     },
                     "meaningsMn": [
-                        "залуу",
-                        "боол"
+                        "боол",
+                        "залуу"
                     ]
                 },
                 {
@@ -19023,8 +19031,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ド(漢)、ヌ(呉)",
                     "kunyomi": "つと（める）、ゆめ",
                     "meanings": [
-                        "toil",
-                        "exert"
+                        "exert",
+                        "toil"
                     ],
                     "example": {
                         "jp": "努力なくしては何も得られない。",
@@ -19033,8 +19041,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хичээл зүтгэлгүйгээр юу ч бүтэхгүй."
                     },
                     "meaningsMn": [
-                        "хөдөлмөрлөх",
-                        "хичээх"
+                        "хичээх",
+                        "хөдөлмөрлөх"
                     ]
                 }
             ]
@@ -19267,8 +19275,8 @@ const PHONETICS_DATA = {
                     "onyomi": "エイ(漢)、ヨウ(呉)",
                     "kunyomi": "なが（い）、とこしえ",
                     "meanings": [
-                        "eternity",
-                        "eternal"
+                        "eternal",
+                        "eternity"
                     ],
                     "example": {
                         "jp": "満ち足りた心は永遠の祝宴である。",
@@ -19277,8 +19285,8 @@ const PHONETICS_DATA = {
                         "enMn": "Сэтгэл ханамжтай сэтгэл бол мөнхийн найр юм."
                     },
                     "meaningsMn": [
-                        "мөнхжилт",
-                        "мөнхийн"
+                        "мөнхийн",
+                        "мөнхжилт"
                     ]
                 },
                 {
@@ -19979,8 +19987,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)、セキ(漢)、シャク(呉)",
                     "kunyomi": "さ（す）、さ（さる）、さ（し）、さし、とげ、なふだ、そし（る）",
                     "meanings": [
-                        "thorn",
-                        "stab"
+                        "stab",
+                        "thorn"
                     ],
                     "example": {
                         "jp": "夕食には刺し身をつくりましょう。",
@@ -19989,8 +19997,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би оройн хоолонд сашими бэлдэнэ."
                     },
                     "meaningsMn": [
-                        "зүү",
-                        "хатгах"
+                        "хатгах",
+                        "зүү"
                     ]
                 }
             ]
@@ -20182,10 +20190,10 @@ const PHONETICS_DATA = {
                     "onyomi": "セイ(漢)、ジョウ(呉)",
                     "kunyomi": "な（る）、な（す）",
                     "meanings": [
+                        "become",
                         "turn into",
                         "form",
-                        "achieve",
-                        "become"
+                        "achieve"
                     ],
                     "example": {
                         "jp": "自分のウェブサイトの構成を変えた。",
@@ -20194,10 +20202,10 @@ const PHONETICS_DATA = {
                         "enMn": "Би вэбсайтынхаа бүтцийг өөрчилсөн."
                     },
                     "meaningsMn": [
+                        "болох",
                         "хувирах",
                         "бүрэлдэх",
-                        "биелүүлэх",
-                        "болох"
+                        "биелүүлэх"
                     ]
                 },
                 {
@@ -20447,7 +20455,7 @@ const PHONETICS_DATA = {
                         "enMn": "Гажуудалгүй төлөвлөгөө ажилладаггүй, тийм үү?"
                     },
                     "meaningsMn": [
-                        "-үгүй",
+                        "бус, -гүй",
                         "биш",
                         "сөрөг"
                     ]
@@ -20880,8 +20888,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、キョウ(呉)",
                     "kunyomi": "さら、さら（に）、ふ（ける）、ふ（かす）、か（える）、あらた（める）",
                     "meanings": [
-                        "grow late",
-                        "renew"
+                        "renew",
+                        "grow late"
                     ],
                     "example": {
                         "jp": "予約を３泊から５泊に変更したい。",
@@ -20890,8 +20898,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би захиалгаа гурван шөнөөс таван шөнө болгож өөрчлөхийг хүсч байна."
                     },
                     "meaningsMn": [
-                        "оройтох",
-                        "шинэчлэх"
+                        "шинэчлэх",
+                        "оройтох"
                     ]
                 },
                 {
@@ -21159,9 +21167,9 @@ const PHONETICS_DATA = {
                     "onyomi": "シキ(呉)、ショク(漢)、シ(呉)",
                     "kunyomi": "し（る）、しる（す）",
                     "meanings": [
+                        "knowledge",
                         "discriminating",
-                        "discriminate",
-                        "knowledge"
+                        "discriminate"
                     ],
                     "example": {
                         "jp": "自分自身に疑問を持つことは良識の第一歩だ。",
@@ -21170,9 +21178,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өөрийгөө эргэлзэх нь ухаалаг байдлын анхны шинж юм."
                     },
                     "meaningsMn": [
+                        "мэдлэг",
                         "ялгах чадвартай",
-                        "ялгах",
-                        "мэдлэг"
+                        "ялгах"
                     ]
                 },
                 {
@@ -21244,7 +21252,7 @@ const PHONETICS_DATA = {
                     "onyomi": "コ(漢)、ク(呉)",
                     "kunyomi": "ゆえ、ふる（い）、もと、ことさら（に）",
                     "meanings": [
-                        "happenstance",
+                        "reason",
                         "old",
                         "the late",
                         "circumstances"
@@ -21256,7 +21264,7 @@ const PHONETICS_DATA = {
                         "enMn": "Цагдаа эмнэлгийн хэргүүдэд гэмт хэргийн хэрэг үүсгэхэд дур сонирхолгүй байна."
                     },
                     "meaningsMn": [
-                        "санамсаргүй явдал",
+                        "шалтгаан",
                         "хуучин",
                         "нас барсан",
                         "нөхцөл байдал"
@@ -21513,8 +21521,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シャ(呉)",
                     "kunyomi": "もの",
                     "meanings": [
-                        "someone",
-                        "person"
+                        "person",
+                        "someone"
                     ],
                     "example": {
                         "jp": "私は一時期、天体物理学者になりたかった。",
@@ -21523,8 +21531,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би нэгэн цагт одон орон физикч болохыг хүсэж байсан."
                     },
                     "meaningsMn": [
-                        "хэн нэгэн",
-                        "хүн"
+                        "хүн",
+                        "хэн нэгэн"
                     ]
                 },
                 {
@@ -21553,8 +21561,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チョ(呉)、チャク(漢)、ジャク(呉)",
                     "kunyomi": "あらわ（す）、いちじる（しい）、つ（く）、き（る）",
                     "meanings": [
-                        "renowned",
                         "author",
+                        "renowned",
                         "conspicuous"
                     ],
                     "example": {
@@ -21564,8 +21572,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хоёрын хооронд мэдэгдэхүйц ялгаа бий."
                     },
                     "meaningsMn": [
-                        "алдартай",
                         "зохиогч",
+                        "алдартай",
                         "тод харагдах"
                     ]
                 },
@@ -21635,9 +21643,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ショ(呉)",
                     "kunyomi": "あつ（い）",
                     "meanings": [
+                        "hot",
                         "sultry",
-                        "summer heat",
-                        "hot"
+                        "summer heat"
                     ],
                     "example": {
                         "jp": "明日はまた暑くなるでしょうか。",
@@ -21646,9 +21654,9 @@ const PHONETICS_DATA = {
                         "enMn": "Маргааш дахин халуун байх болов уу?"
                     },
                     "meaningsMn": [
+                        "халуун",
                         "халуун чийглэг",
-                        "зуны халуун",
-                        "халуун"
+                        "зуны халуун"
                     ]
                 },
                 {
@@ -21764,8 +21772,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)",
                     "kunyomi": "しる（す）",
                     "meanings": [
-                        "document",
-                        "magazine"
+                        "magazine",
+                        "document"
                     ],
                     "example": {
                         "jp": "彼女は雑誌にざっと目を通した。",
@@ -21774,8 +21782,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр сэтгүүлийг хурдхан харав."
                     },
                     "meaningsMn": [
-                        "баримт бичиг",
-                        "сэтгүүл"
+                        "сэтгүүл",
+                        "баримт бичиг"
                     ]
                 }
             ]
@@ -22054,6 +22062,7 @@ const PHONETICS_DATA = {
                     "onyomi": "フク(呉)",
                     "kunyomi": "かさ（ねる）",
                     "meanings": [
+                        "double",
                         "duplicate",
                         "compound"
                     ],
@@ -22064,6 +22073,7 @@ const PHONETICS_DATA = {
                         "enMn": "Нарийн нүүрсустөрөгчийн тухай юм мэдэх үү?"
                     },
                     "meaningsMn": [
+                        "давхар",
                         "хуулбар",
                         "нийлмэл"
                     ]
@@ -22234,6 +22244,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ボウ(呉)、ホウ(漢)",
                     "kunyomi": "ふさ、へや、いえ",
                     "meanings": [
+                        "room",
                         "tassel",
                         "chamber"
                     ],
@@ -22244,7 +22255,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би өнөөдөр гэрийн халаагуураа ашиглахгүй байна."
                     },
                     "meaningsMn": [
-                        "занга",
+                        "өрөө",
+                        "цацаг",
                         "танхим"
                     ]
                 },
@@ -22674,8 +22686,8 @@ const PHONETICS_DATA = {
                     "onyomi": "エイ(漢)、ヨウ(呉)",
                     "kunyomi": "なが（い）、とこしえ",
                     "meanings": [
-                        "eternity",
-                        "eternal"
+                        "eternal",
+                        "eternity"
                     ],
                     "example": {
                         "jp": "満ち足りた心は永遠の祝宴である。",
@@ -22684,8 +22696,8 @@ const PHONETICS_DATA = {
                         "enMn": "Сэтгэл ханамжтай сэтгэл бол мөнхийн найр юм."
                     },
                     "meaningsMn": [
-                        "мөнхжилт",
-                        "мөнхийн"
+                        "мөнхийн",
+                        "мөнхжилт"
                     ]
                 },
                 {
@@ -22962,8 +22974,8 @@ const PHONETICS_DATA = {
                     "onyomi": "タン(呉)",
                     "kunyomi": "あき（らか）、あきら、ただし、あさ、あした",
                     "meanings": [
-                        "nightbreak",
-                        "daybreak"
+                        "daybreak",
+                        "nightbreak"
                     ],
                     "example": {
                         "jp": "旦那様をしっかり捕まえていなさい。",
@@ -22972,8 +22984,8 @@ const PHONETICS_DATA = {
                         "enMn": "Нөхрөө бат бариарай."
                     },
                     "meaningsMn": [
-                        "шөнийн төгсгөл",
-                        "үүр цайх"
+                        "үүр цайх",
+                        "шөнийн төгсгөл"
                     ]
                 },
                 {
@@ -23125,8 +23137,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(漢)、ジ(呉)",
                     "kunyomi": "ことば",
                     "meanings": [
-                        "part of speech",
                         "words",
+                        "part of speech",
                         "poetry"
                     ],
                     "example": {
@@ -23136,8 +23148,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би дүрэмт бус үйл үг сурахад дургүй."
                     },
                     "meaningsMn": [
-                        "үгийн ангилал",
                         "үг",
+                        "үгийн ангилал",
                         "шүлэг"
                     ]
                 },
@@ -23147,6 +23159,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(漢)、ジ(呉)",
                     "kunyomi": "か（う）、やしな（う）",
                     "meanings": [
+                        "keep (animals)",
                         "domesticate",
                         "raise animals"
                     ],
@@ -23157,7 +23170,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд олон хонь маллаж байна."
                     },
                     "meaningsMn": [
-                        "гэршүүлэх",
+                        "тэжээх",
+                        "гаршуулах",
                         "мал маллах"
                     ]
                 },
@@ -23167,7 +23181,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)",
                     "kunyomi": "うかが（う）",
                     "meanings": [
-                        "pay respects",
+                        "visit humbly",
                         "inquire"
                     ],
                     "example": {
@@ -23177,7 +23191,7 @@ const PHONETICS_DATA = {
                         "enMn": "Би маргааш танд зочилж болох уу?"
                     },
                     "meaningsMn": [
-                        "хүндэтгэл үзүүлэх",
+                        "айлчлах (даруу хэлбэр)",
                         "асуух"
                     ]
                 },
@@ -23469,6 +23483,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、バン(呉)、ヘン(呉)",
                     "kunyomi": "めぐ（る）、たぐい",
                     "meanings": [
+                        "general",
                         "carrier",
                         "sort",
                         "generally"
@@ -23480,6 +23495,7 @@ const PHONETICS_DATA = {
                         "enMn": "Ажилчин ерөнхийдөө өдөрт найман цаг ажилладаг."
                     },
                     "meaningsMn": [
+                        "ерөнхий",
                         "зөөгч",
                         "төрөл",
                         "ерөнхийдөө"
@@ -23513,8 +23529,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、バン(呉)",
                     "kunyomi": "はこ（ぶ）",
                     "meanings": [
-                        "conveyor",
-                        "carry"
+                        "carry",
+                        "conveyor"
                     ],
                     "example": {
                         "jp": "この後、ミキは病院へ搬送された。",
@@ -23523,8 +23539,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үүний дараа Мики эмнэлэгт хүргэгдсэн."
                     },
                     "meaningsMn": [
-                        "зөөгч",
-                        "зөөх"
+                        "зөөх",
+                        "зөөгч"
                     ]
                 }
             ]
@@ -24202,7 +24218,7 @@ const PHONETICS_DATA = {
                         "enMn": "Ээж нярайгаа тэвэрч авав."
                     },
                     "meaningsMn": [
-                        "тэвэрэх",
+                        "тэврэх",
                         "тэврэх"
                     ]
                 },
@@ -24252,6 +24268,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ホウ(漢)、ヒョウ(呉)",
                     "kunyomi": "はら",
                     "meanings": [
+                        "cell",
                         "placenta",
                         "membranous sac"
                     ],
@@ -24262,7 +24279,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хүний бие тоо томшгүй эсээс тогтдог."
                     },
                     "meaningsMn": [
-                        "ханган",
+                        "эс",
+                        "ихэс",
                         "мембран уут"
                     ]
                 },
@@ -24317,8 +24335,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケン(慣)、ゲン(呉)",
                     "kunyomi": "あかし、しるし、ため（す）、ためし",
                     "meanings": [
-                        "verification",
-                        "test"
+                        "test",
+                        "verification"
                     ],
                     "example": {
                         "jp": "試験が教育を駄目にしていると思う。",
@@ -24327,8 +24345,8 @@ const PHONETICS_DATA = {
                         "enMn": "Шалгалтууд боловсролыг сүйтгэж байна гэж би бодож байна."
                     },
                     "meaningsMn": [
-                        "баталгаажуулалт",
-                        "шалгалт"
+                        "шалгалт",
+                        "баталгаажуулалт"
                     ]
                 },
                 {
@@ -24357,8 +24375,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケン(呉)",
                     "kunyomi": "けわ（しい）",
                     "meanings": [
-                        "precipitous",
                         "danger",
+                        "precipitous",
                         "steep"
                     ],
                     "example": {
@@ -24368,8 +24386,8 @@ const PHONETICS_DATA = {
                         "enMn": "Унаж буй чулуу авирагчдад аюул учруулдаг."
                     },
                     "meaningsMn": [
-                        "эгц",
                         "аюул",
+                        "эгц",
                         "эгц"
                     ]
                 },
@@ -24424,9 +24442,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ボ(漢)、モ(呉)、ム(呉)",
                     "kunyomi": "く（れる）、く（らす）",
                     "meanings": [
+                        "live",
                         "livelihood",
-                        "dusk",
-                        "live"
+                        "dusk"
                     ],
                     "example": {
                         "jp": "彼らは仲良く一緒に暮らしている。",
@@ -24435,9 +24453,9 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд эв найртай хамт амьдардаг."
                     },
                     "meaningsMn": [
+                        "амьдрах",
                         "амьжиргаа",
-                        "бүрий",
-                        "амьдрах"
+                        "бүрий"
                     ]
                 },
                 {
@@ -24495,7 +24513,7 @@ const PHONETICS_DATA = {
                         "enMn": "Булшинд өргөл болгон цэцэг тавьсан байв."
                     },
                     "meaningsMn": [
-                        "бунхан"
+                        "булш"
                     ]
                 },
                 {
@@ -24591,9 +24609,9 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "かま（える）、かま（う）",
                     "meanings": [
+                        "construct",
                         "posture",
-                        "mind",
-                        "construct"
+                        "mind"
                     ],
                     "example": {
                         "jp": "面白ければどんな本でも結構です。",
@@ -24602,9 +24620,9 @@ const PHONETICS_DATA = {
                         "enMn": "Сонирхолтой байвал ямар ч ном болно."
                     },
                     "meaningsMn": [
+                        "барих",
                         "байрлал",
-                        "санаа",
-                        "барих"
+                        "санаа"
                     ]
                 },
                 {
@@ -24631,8 +24649,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "あがな（う）",
                     "meanings": [
-                        "subscription",
-                        "purchase"
+                        "purchase",
+                        "subscription"
                     ],
                     "example": {
                         "jp": "彼はタイム誌を予約購読している。",
@@ -24641,8 +24659,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр Тайм сэтгүүлд захиалга өгсөн."
                     },
                     "meaningsMn": [
-                        "захиалга",
-                        "худалдан авах"
+                        "худалдан авах",
+                        "захиалга"
                     ]
                 },
                 {
@@ -24661,7 +24679,7 @@ const PHONETICS_DATA = {
                         "enMn": "Би тэр суваг дээгүүр үсрэхээс айж байна."
                     },
                     "meaningsMn": [
-                        "шүүр",
+                        "шуудуу",
                         "суваг"
                     ]
                 }
@@ -25047,7 +25065,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シン(漢)、ジン(呉)",
                     "kunyomi": "かみ、かん、こう、たましい",
                     "meanings": [
-                        "gods",
+                        "god",
                         "mind"
                     ],
                     "example": {
@@ -25057,7 +25075,7 @@ const PHONETICS_DATA = {
                         "enMn": "Шинэ жилийн сүм хийд зочлол; аль сүм хийд нь ач тустай вэ?"
                     },
                     "meaningsMn": [
-                        "бурхад",
+                        "бурхан",
                         "сэтгэл"
                     ]
                 },
@@ -25211,8 +25229,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハク(漢)、バク(呉)",
                     "kunyomi": "うす（い）、うす、うす（める）、うす（まる）、うす（らぐ）、うす（ら）、うす（れる）、すすき、せま（る）",
                     "meanings": [
-                        "dilute",
-                        "thin"
+                        "thin",
+                        "dilute"
                     ],
                     "example": {
                         "jp": "氷が薄いから君の体重では無理だ。",
@@ -25221,8 +25239,8 @@ const PHONETICS_DATA = {
                         "enMn": "Мөс хэтэрхий нимгэн тул таны жинг дааж чадахгүй."
                     },
                     "meaningsMn": [
-                        "шингэлэх",
-                        "нимгэн"
+                        "нимгэн",
+                        "шингэлэх"
                     ]
                 },
                 {
@@ -25341,7 +25359,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ソ(漢)、ス(呉)",
                     "kunyomi": "く（む）、くみ、くみひも",
                     "meanings": [
-                        "association",
+                        "group",
                         "organize",
                         "assemble"
                     ],
@@ -25352,7 +25370,7 @@ const PHONETICS_DATA = {
                         "enMn": "Хөдөлмөрийн эвлэл эзэдтэй хэлэлцээ хийж байна."
                     },
                     "meaningsMn": [
-                        "холбоо",
+                        "бүлэг, баг",
                         "зохион байгуулах",
                         "угсрах"
                     ]
@@ -26071,8 +26089,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ギョウ(呉)、キョウ(呉)",
                     "kunyomi": "かせ、あぜ、かんが（える）、くら（べる）",
                     "meanings": [
-                        "exam",
                         "school",
+                        "exam",
                         "collate"
                     ],
                     "example": {
@@ -26082,8 +26100,8 @@ const PHONETICS_DATA = {
                         "enMn": "Ахлах сургуульд байхдаа би өглөө бүр 6 цагт босдог байсан."
                     },
                     "meaningsMn": [
-                        "шалгалт",
                         "сургууль",
+                        "шалгалт",
                         "тулгах"
                     ]
                 },
@@ -26184,8 +26202,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セキ(漢)、シャク(呉)、シ(呉)",
                     "kunyomi": "つ（む）、つ（もる）、つ（もり）、たくわ（える）",
                     "meanings": [
-                        "volume",
-                        "accumulate"
+                        "accumulate",
+                        "volume"
                     ],
                     "example": {
                         "jp": "民主主義は自由を積極的に認める。",
@@ -26194,8 +26212,8 @@ const PHONETICS_DATA = {
                         "enMn": "Ардчилал эрх чөлөөг дэмждэг."
                     },
                     "meaningsMn": [
-                        "эзэлхүүн",
-                        "хуримтлуулах"
+                        "овоолох, хуримтлуулах",
+                        "эзэлхүүн"
                     ]
                 },
                 {
@@ -26343,8 +26361,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ド(漢)、ヌ(呉)",
                     "kunyomi": "やつ、やっこ",
                     "meanings": [
-                        "guy",
-                        "slave"
+                        "slave",
+                        "guy"
                     ],
                     "example": {
                         "jp": "のいて・・・奴らは逃げちゃうよ。",
@@ -26353,8 +26371,8 @@ const PHONETICS_DATA = {
                         "enMn": "Замаас зайл... тэд зугтчихно!"
                     },
                     "meaningsMn": [
-                        "залуу",
-                        "боол"
+                        "боол",
+                        "залуу"
                     ]
                 },
                 {
@@ -26383,8 +26401,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ド(漢)、ヌ(呉)",
                     "kunyomi": "つと（める）、ゆめ",
                     "meanings": [
-                        "toil",
-                        "exert"
+                        "exert",
+                        "toil"
                     ],
                     "example": {
                         "jp": "努力なくしては何も得られない。",
@@ -26393,8 +26411,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хичээл зүтгэлгүйгээр юу ч бүтэхгүй."
                     },
                     "meaningsMn": [
-                        "хөдөлмөрлөх",
-                        "хичээх"
+                        "хичээх",
+                        "хөдөлмөрлөх"
                     ]
                 }
             ]
@@ -26808,8 +26826,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "せ（める）、おさ（める）、みが（く）",
                     "meanings": [
-                        "aggression",
                         "attack",
+                        "aggression",
                         "criticize",
                         "polish"
                     ],
@@ -26820,8 +26838,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би амин чухал эрхтэнээс бусад бүх дайралтыг зөвшөөрч байна."
                     },
                     "meaningsMn": [
-                        "түрэмгийлэл",
                         "довтлох",
+                        "түрэмгийлэл",
                         "шүүмжлэх",
                         "гялалзуулах"
                     ]
@@ -26910,7 +26928,7 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、クウ(呉)",
                     "kunyomi": "ひか（える）、ひか（え）、つ（げる）、のぞ（く）",
                     "meanings": [
-                        "withdraw",
+                        "hold back",
                         "hold back"
                     ],
                     "example": {
@@ -26920,7 +26938,7 @@ const PHONETICS_DATA = {
                         "enMn": "Түүний ард баян дэмжигч бий."
                     },
                     "meaningsMn": [
-                        "буцаах",
+                        "биеэ барих, цээрлэх",
                         "барих"
                     ]
                 }
@@ -27020,8 +27038,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ソク(漢)、シキ(呉)",
                     "kunyomi": "はか（る）",
                     "meanings": [
-                        "fathom",
                         "measure",
+                        "fathom",
                         "conjecture"
                     ],
                     "example": {
@@ -27031,8 +27049,8 @@ const PHONETICS_DATA = {
                         "enMn": "Түүний үйлдлийн шалтгааныг би тааж чадахгүй байна."
                     },
                     "meaningsMn": [
-                        "гүнзгийрүүлэх",
                         "хэмжих",
+                        "гүнийг хэмжих",
                         "таамаглах"
                     ]
                 }
@@ -27403,8 +27421,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セイ(漢)、ショウ(呉)",
                     "kunyomi": "かえり（みる）、はぶ（く）",
                     "meanings": [
-                        "focus",
                         "ministry",
+                        "omit",
                         "save",
                         "introspect"
                     ],
@@ -27415,8 +27433,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр өөрийн хийсэн зүйлээ эргэцүүлэн бодов."
                     },
                     "meaningsMn": [
-                        "анхаарал төвлөрүүлэх",
                         "яам",
+                        "товчлох, хасах",
                         "хэмнэх",
                         "өөрийгөө шинжих"
                     ]
@@ -27650,8 +27668,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チョウ(呉)、テイ(漢)",
                     "kunyomi": "いただ（く）、いただき",
                     "meanings": [
-                        "place on the head",
                         "summit",
+                        "place on the head",
                         "receive humbly"
                     ],
                     "example": {
@@ -27661,8 +27679,8 @@ const PHONETICS_DATA = {
                         "enMn": "Фүжи уулын орой цасаар хучигдсан байв."
                     },
                     "meaningsMn": [
-                        "толгой дээр тавих",
                         "оргил",
+                        "толгой дээр тавих",
                         "даруухнаар хүлээн авах"
                     ]
                 },
@@ -27819,7 +27837,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、ホン(呉)",
                     "kunyomi": "あきな（う）、ひさ（ぐ）",
                     "meanings": [
-                        "marketing",
+                        "sell",
                         "engage in sales"
                     ],
                     "example": {
@@ -27829,7 +27847,7 @@ const PHONETICS_DATA = {
                         "enMn": "Гоёл чимэглэлийн зүйлс тавиур дээр худалдаанд гарсан байв."
                     },
                     "meaningsMn": [
-                        "маркетинг",
+                        "худалдах, борлуулах",
                         "худалдаа хийх"
                     ]
                 }
@@ -27978,8 +27996,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チュウ(漢)、ジュウ(呉)",
                     "kunyomi": "そら",
                     "meanings": [
-                        "mid-air",
-                        "space"
+                        "space",
+                        "mid-air"
                     ],
                     "example": {
                         "jp": "彼らは宇宙のなぞを追究している。",
@@ -27988,8 +28006,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд орчлон ертөнцийн нууцыг нарийвчлан судалж байна."
                     },
                     "meaningsMn": [
-                        "агаарт",
-                        "сансар"
+                        "сансар",
+                        "агаарт"
                     ]
                 },
                 {
@@ -28619,8 +28637,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(漢)、ケン(呉)",
                     "kunyomi": "つづま（しい）、えら（ぶ）、ふだ",
                     "meanings": [
-                        "simplicity",
-                        "simple"
+                        "simple",
+                        "simplicity"
                     ],
                     "example": {
                         "jp": "彼女はそのパズルを簡単に解いた。",
@@ -28629,8 +28647,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр оньсогыг амархан бодож олсон."
                     },
                     "meaningsMn": [
-                        "энгийн байдал",
-                        "энгийн"
+                        "энгийн",
+                        "энгийн байдал"
                     ]
                 },
                 {
@@ -28809,8 +28827,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ショウ(呉)",
                     "kunyomi": "め（す）",
                     "meanings": [
-                        "seduce",
-                        "summon"
+                        "summon",
+                        "seduce"
                     ],
                     "example": {
                         "jp": "彼は証言をするために召喚された。",
@@ -28819,8 +28837,8 @@ const PHONETICS_DATA = {
                         "enMn": "Түүнийг гэрчийн мэдүүлэг өгөхөөр дуудсан."
                     },
                     "meaningsMn": [
-                        "татах",
-                        "дуудах"
+                        "дуудах",
+                        "татах"
                     ]
                 },
                 {
@@ -28860,7 +28878,7 @@ const PHONETICS_DATA = {
                         "enMn": "Чи хохирлын мөнгийг бүрэн төлөхгүй гэж үү?"
                     },
                     "meaningsMn": [
-                        "орлогч",
+                        "орлох",
                         "үе",
                         "төлбөр"
                     ]
@@ -29027,8 +29045,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハク(漢)、ヒャク(呉)",
                     "kunyomi": "せま（る）、せ（る）",
                     "meanings": [
-                        "urge",
-                        "press"
+                        "press",
+                        "urge"
                     ],
                     "example": {
                         "jp": "物価の高騰が家計を圧迫している。",
@@ -29037,8 +29055,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үнийн өсөлт манай гэр бүлийн төсөвт дарамт учруулж байна."
                     },
                     "meaningsMn": [
-                        "яаравчлах",
-                        "дарамтлах"
+                        "дарамтлах",
+                        "яаравчлах"
                     ]
                 },
                 {
@@ -29219,8 +29237,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キョウ(漢)、コウ(呉)",
                     "kunyomi": "まし（て）、いわ（んや）、おもむき、ありさま",
                     "meanings": [
-                        "but of course",
-                        "condition"
+                        "condition",
+                        "but of course"
                     ],
                     "example": {
                         "jp": "状況証拠としちゃあ、十分だね。",
@@ -29229,8 +29247,8 @@ const PHONETICS_DATA = {
                         "enMn": "Шууд бус нотолгооны хувьд энэ хангалттай."
                     },
                     "meaningsMn": [
-                        "мэдээж",
-                        "нөхцөл байдал"
+                        "нөхцөл байдал",
+                        "мэдээж"
                     ]
                 }
             ]
@@ -29562,8 +29580,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セツ(漢)、セチ(呉)、ゼイ(慣)、セイ(呉)、エツ(漢)、エチ(呉)",
                     "kunyomi": "と（く）、よろこ（ぶ）",
                     "meanings": [
-                        "rumor",
                         "explanation",
+                        "rumor",
                         "explain",
                         "theory"
                     ],
@@ -29574,8 +29592,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тайлбарласанд баярлалаа."
                     },
                     "meaningsMn": [
-                        "цуу яриа",
                         "тайлбар",
+                        "цуу яриа",
                         "тайлбарлах",
                         "онол"
                     ]
@@ -30109,8 +30127,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(呉)、ケン(漢)、ゲン(呉)",
                     "kunyomi": "かわ（く）、かわ（かす）、ほ（す）、ひ（る）、いぬい、ひ",
                     "meanings": [
-                        "drought",
-                        "dry"
+                        "dry",
+                        "drought"
                     ],
                     "example": {
                         "jp": "魅力的なホステスのために乾杯！",
@@ -30119,8 +30137,8 @@ const PHONETICS_DATA = {
                         "enMn": "Сэтгэл татам эзэгтэйнхээ төлөө ундаалцгаая!"
                     },
                     "meaningsMn": [
-                        "ган гачиг",
-                        "хуурай"
+                        "хуурай",
+                        "ган гачиг"
                     ]
                 }
             ]
@@ -30560,7 +30578,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэмцэх атгаа хэзээ ч бүү мартаарай."
                     },
                     "meaningsMn": [
-                        "нүдэн атга"
+                        "нударга"
                     ]
                 }
             ]
@@ -30836,8 +30854,8 @@ const PHONETICS_DATA = {
                     "onyomi": "マ(呉)、バ(漢)",
                     "kunyomi": "",
                     "meanings": [
-                        "witch",
-                        "demon"
+                        "demon",
+                        "witch"
                     ],
                     "example": {
                         "jp": "離れて邪魔にならないようにする。",
@@ -30846,8 +30864,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хол зогсож саад болохгүй байя."
                     },
                     "meaningsMn": [
-                        "шулам",
-                        "чөтгөр"
+                        "чөтгөр",
+                        "шулам"
                     ]
                 },
                 {
@@ -30896,8 +30914,8 @@ const PHONETICS_DATA = {
                     "onyomi": "マ(呉)、バ(漢)",
                     "kunyomi": "みが（く）、す（る）、と（ぐ）",
                     "meanings": [
-                        "grind",
-                        "polish"
+                        "polish",
+                        "grind"
                     ],
                     "example": {
                         "jp": "彼女の車はぴかぴかに磨いてある。",
@@ -30906,8 +30924,8 @@ const PHONETICS_DATA = {
                         "enMn": "Түүний машин гялалзтал өнгөлөгдсөн байна."
                     },
                     "meaningsMn": [
-                        "нунтаглах",
-                        "өнгөлөх"
+                        "өнгөлөх",
+                        "нунтаглах"
                     ]
                 }
             ]
@@ -30965,8 +30983,8 @@ const PHONETICS_DATA = {
                     "onyomi": "リョウ(漢)、ロウ(呉)",
                     "kunyomi": "すず（しい）、すず（む）、すず（やか）、うす（い）、ひや（す）、まことに",
                     "meanings": [
-                        "refreshing",
-                        "cool"
+                        "cool",
+                        "refreshing"
                     ],
                     "example": {
                         "jp": "当地では夕方によく涼しい風が吹く。",
@@ -30975,8 +30993,8 @@ const PHONETICS_DATA = {
                         "enMn": "Энд орой ихэвчлэн сэрүүн салхи үлээдэг."
                     },
                     "meaningsMn": [
-                        "сэргээгч",
-                        "сэрүүн"
+                        "сэрүүн",
+                        "сэргээгч"
                     ]
                 },
                 {
@@ -31104,7 +31122,7 @@ const PHONETICS_DATA = {
                         "enMn": "Бидний туршилтын үр дүн тийм ч сайн гараагүй."
                     },
                     "meaningsMn": [
-                        "жимс"
+                        "үр жимс; үр дүн"
                     ]
                 },
                 {
@@ -31113,9 +31131,9 @@ const PHONETICS_DATA = {
                     "onyomi": "カ(呉)",
                     "kunyomi": "わりあ（てる）、はか（る）、こころ（みる）",
                     "meanings": [
+                        "lesson",
                         "chapter",
-                        "section",
-                        "lesson"
+                        "section"
                     ],
                     "example": {
                         "jp": "畑違いの品質管理課は如何ですか？",
@@ -31124,9 +31142,9 @@ const PHONETICS_DATA = {
                         "enMn": "Чанарын хяналтын хэлтэс чамд ямар санагдаж байна?"
                     },
                     "meaningsMn": [
+                        "хичээл",
                         "бүлэг",
-                        "хэсэг",
-                        "хичээл"
+                        "хэсэг"
                     ]
                 },
                 {
@@ -31135,8 +31153,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カ(呉)",
                     "kunyomi": "くだもの",
                     "meanings": [
-                        "candy",
                         "confectionary",
+                        "candy",
                         "confectionery"
                     ],
                     "example": {
@@ -31146,8 +31164,8 @@ const PHONETICS_DATA = {
                         "enMn": "Чихэр эрхтэн шүдэнд муу гэж ойр ойрхон хэлдэг."
                     },
                     "meaningsMn": [
-                        "чихэр",
                         "амттан",
+                        "чихэр",
                         "амттан"
                     ]
                 }
@@ -32166,8 +32184,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)",
                     "kunyomi": "しる（す）",
                     "meanings": [
-                        "document",
-                        "magazine"
+                        "magazine",
+                        "document"
                     ],
                     "example": {
                         "jp": "彼女は雑誌にざっと目を通した。",
@@ -32176,8 +32194,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр сэтгүүлийг хурдхан харав."
                     },
                     "meaningsMn": [
-                        "баримт бичиг",
-                        "сэтгүүл"
+                        "сэтгүүл",
+                        "баримт бичиг"
                     ]
                 }
             ]
@@ -32441,8 +32459,8 @@ const PHONETICS_DATA = {
                     "onyomi": "トウ(漢)、ドウ(呉)",
                     "kunyomi": "あが（る）、のぼ（る）、あ（がる）",
                     "meanings": [
-                        "inflation",
-                        "rise"
+                        "rise",
+                        "boil"
                     ],
                     "example": {
                         "jp": "物価の高騰が家計を圧迫している。",
@@ -32451,8 +32469,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үнийн өсөлт манай гэр бүлийн төсөвт дарамт учруулж байна."
                     },
                     "meaningsMn": [
-                        "инфляц",
-                        "өсөх"
+                        "өсөх",
+                        "буцлах"
                     ]
                 },
                 {
@@ -32787,8 +32805,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ショウ(呉)",
                     "kunyomi": "め（す）",
                     "meanings": [
-                        "seduce",
-                        "summon"
+                        "summon",
+                        "seduce"
                     ],
                     "example": {
                         "jp": "彼は証言をするために召喚された。",
@@ -32797,8 +32815,8 @@ const PHONETICS_DATA = {
                         "enMn": "Түүнийг гэрчийн мэдүүлэг өгөхөөр дуудсан."
                     },
                     "meaningsMn": [
-                        "татах",
-                        "дуудах"
+                        "дуудах",
+                        "татах"
                     ]
                 },
                 {
@@ -32889,8 +32907,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "せ（める）、おさ（める）、みが（く）",
                     "meanings": [
-                        "aggression",
                         "attack",
+                        "aggression",
                         "criticize",
                         "polish"
                     ],
@@ -32901,8 +32919,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би амин чухал эрхтэнээс бусад бүх дайралтыг зөвшөөрч байна."
                     },
                     "meaningsMn": [
-                        "түрэмгийлэл",
                         "довтлох",
+                        "түрэмгийлэл",
                         "шүүмжлэх",
                         "гялалзуулах"
                     ]
@@ -32991,7 +33009,7 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、クウ(呉)",
                     "kunyomi": "ひか（える）、ひか（え）、つ（げる）、のぞ（く）",
                     "meanings": [
-                        "withdraw",
+                        "hold back",
                         "hold back"
                     ],
                     "example": {
@@ -33001,7 +33019,7 @@ const PHONETICS_DATA = {
                         "enMn": "Түүний ард баян дэмжигч бий."
                     },
                     "meaningsMn": [
-                        "буцаах",
+                        "биеэ барих, цээрлэх",
                         "барих"
                     ]
                 }
@@ -33407,6 +33425,7 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(漢)、ケン(呉)",
                     "kunyomi": "かんが（みる）、かがみ",
                     "meanings": [
+                        "model",
                         "specimen",
                         "appraise",
                         "reference volume"
@@ -33418,6 +33437,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр урлагийг үнэлэх нүдтэй."
                     },
                     "meaningsMn": [
+                        "үлгэр жишээ",
                         "дээж",
                         "үнэлэх",
                         "лавлах ном"
@@ -33686,8 +33706,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハク(漢)、バク(呉)",
                     "kunyomi": "うす（い）、うす、うす（める）、うす（まる）、うす（らぐ）、うす（ら）、うす（れる）、すすき、せま（る）",
                     "meanings": [
-                        "dilute",
-                        "thin"
+                        "thin",
+                        "dilute"
                     ],
                     "example": {
                         "jp": "氷が薄いから君の体重では無理だ。",
@@ -33696,8 +33716,8 @@ const PHONETICS_DATA = {
                         "enMn": "Мөс хэтэрхий нимгэн тул таны жинг дааж чадахгүй."
                     },
                     "meaningsMn": [
-                        "шингэлэх",
-                        "нимгэн"
+                        "нимгэн",
+                        "шингэлэх"
                     ]
                 },
                 {
@@ -33849,8 +33869,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キ(漢)、コ(呉)",
                     "kunyomi": "しる（す）",
                     "meanings": [
-                        "scribe",
-                        "write down"
+                        "write down",
+                        "scribe"
                     ],
                     "example": {
                         "jp": "持ち物すべてに記名してください。",
@@ -33859,8 +33879,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэдний авч явах бүх зүйл дээр нэрийг нь бичнэ үү."
                     },
                     "meaningsMn": [
-                        "бичигч",
-                        "тэмдэглэх"
+                        "тэмдэглэх",
+                        "бичигч"
                     ]
                 },
                 {
@@ -33869,8 +33889,8 @@ const PHONETICS_DATA = {
                     "onyomi": "キ(漢)、コ(呉)",
                     "kunyomi": "お（きる）、お（こる）、お（こす）、おこ（す）、た（つ）",
                     "meanings": [
-                        "rouse",
                         "rise",
+                        "rouse",
                         "wake up"
                     ],
                     "example": {
@@ -33880,8 +33900,8 @@ const PHONETICS_DATA = {
                         "enMn": "Чамайг ийм оройтол сэрүүн байлгаж байгаа юу вэ?"
                     },
                     "meaningsMn": [
-                        "сэрээх",
                         "босох",
+                        "сэрээх",
                         "сэрэх"
                     ]
                 },
@@ -34080,7 +34100,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、ホン(呉)",
                     "kunyomi": "あきな（う）、ひさ（ぐ）",
                     "meanings": [
-                        "marketing",
+                        "sell",
                         "engage in sales"
                     ],
                     "example": {
@@ -34090,7 +34110,7 @@ const PHONETICS_DATA = {
                         "enMn": "Гоёл чимэглэлийн зүйлс тавиур дээр худалдаанд гарсан байв."
                     },
                     "meaningsMn": [
-                        "маркетинг",
+                        "худалдах, борлуулах",
                         "худалдаа хийх"
                     ]
                 }
@@ -34107,8 +34127,8 @@ const PHONETICS_DATA = {
                     "onyomi": "マ(呉)、バ(漢)",
                     "kunyomi": "",
                     "meanings": [
-                        "witch",
-                        "demon"
+                        "demon",
+                        "witch"
                     ],
                     "example": {
                         "jp": "離れて邪魔にならないようにする。",
@@ -34117,8 +34137,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хол зогсож саад болохгүй байя."
                     },
                     "meaningsMn": [
-                        "шулам",
-                        "чөтгөр"
+                        "чөтгөр",
+                        "шулам"
                     ]
                 },
                 {
@@ -34167,8 +34187,8 @@ const PHONETICS_DATA = {
                     "onyomi": "マ(呉)、バ(漢)",
                     "kunyomi": "みが（く）、す（る）、と（ぐ）",
                     "meanings": [
-                        "grind",
-                        "polish"
+                        "polish",
+                        "grind"
                     ],
                     "example": {
                         "jp": "彼女の車はぴかぴかに磨いてある。",
@@ -34177,8 +34197,8 @@ const PHONETICS_DATA = {
                         "enMn": "Түүний машин гялалзтал өнгөлөгдсөн байна."
                     },
                     "meaningsMn": [
-                        "нунтаглах",
-                        "өнгөлөх"
+                        "өнгөлөх",
+                        "нунтаглах"
                     ]
                 }
             ]
@@ -34287,8 +34307,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チョウ(呉)、テイ(漢)",
                     "kunyomi": "いただ（く）、いただき",
                     "meanings": [
-                        "place on the head",
                         "summit",
+                        "place on the head",
                         "receive humbly"
                     ],
                     "example": {
@@ -34298,8 +34318,8 @@ const PHONETICS_DATA = {
                         "enMn": "Фүжи уулын орой цасаар хучигдсан байв."
                     },
                     "meaningsMn": [
-                        "толгой дээр тавих",
                         "оргил",
+                        "толгой дээр тавих",
                         "даруухнаар хүлээн авах"
                     ]
                 },
@@ -34403,9 +34423,9 @@ const PHONETICS_DATA = {
                     "onyomi": "サイ(漢)、ザイ(呉)",
                     "kunyomi": "た（つ）、さば（く）",
                     "meanings": [
+                        "judge",
                         "tailor",
-                        "cut out",
-                        "judge"
+                        "cut out"
                     ],
                     "example": {
                         "jp": "彼女はその事件を裁判ざたにした。",
@@ -34414,9 +34434,9 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр хэргийг шүүхэд өгсөн."
                     },
                     "meaningsMn": [
+                        "шүүх",
                         "оёдолчин",
-                        "огтлох",
-                        "шүүх"
+                        "огтлох"
                     ]
                 },
                 {
@@ -34425,8 +34445,8 @@ const PHONETICS_DATA = {
                     "onyomi": "サイ(呉)",
                     "kunyomi": "う（える）",
                     "meanings": [
-                        "plantation",
-                        "plant"
+                        "plant",
+                        "plantation"
                     ],
                     "example": {
                         "jp": "彼女は庭でトマトを栽培している。",
@@ -34435,8 +34455,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр цэцэрлэгтээ улаан лооль тарьдаг."
                     },
                     "meaningsMn": [
-                        "тарьц",
-                        "тарих"
+                        "тарих",
+                        "тарьц"
                     ]
                 }
             ]
@@ -34661,6 +34681,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ボウ(呉)、ホウ(漢)",
                     "kunyomi": "ふさ、へや、いえ",
                     "meanings": [
+                        "room",
                         "tassel",
                         "chamber"
                     ],
@@ -34671,7 +34692,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би өнөөдөр гэрийн халаагуураа ашиглахгүй байна."
                     },
                     "meaningsMn": [
-                        "занга",
+                        "өрөө",
+                        "цацаг",
                         "танхим"
                     ]
                 },
@@ -35248,9 +35270,9 @@ const PHONETICS_DATA = {
                     "onyomi": "シキ(呉)、ショク(漢)、シ(呉)",
                     "kunyomi": "し（る）、しる（す）",
                     "meanings": [
+                        "knowledge",
                         "discriminating",
-                        "discriminate",
-                        "knowledge"
+                        "discriminate"
                     ],
                     "example": {
                         "jp": "自分自身に疑問を持つことは良識の第一歩だ。",
@@ -35259,9 +35281,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өөрийгөө эргэлзэх нь ухаалаг байдлын анхны шинж юм."
                     },
                     "meaningsMn": [
+                        "мэдлэг",
                         "ялгах чадвартай",
-                        "ялгах",
-                        "мэдлэг"
+                        "ялгах"
                     ]
                 },
                 {
@@ -35776,8 +35798,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ド(漢)、ヌ(呉)",
                     "kunyomi": "やつ、やっこ",
                     "meanings": [
-                        "guy",
-                        "slave"
+                        "slave",
+                        "guy"
                     ],
                     "example": {
                         "jp": "のいて・・・奴らは逃げちゃうよ。",
@@ -35786,8 +35808,8 @@ const PHONETICS_DATA = {
                         "enMn": "Замаас зайл... тэд зугтчихно!"
                     },
                     "meaningsMn": [
-                        "залуу",
-                        "боол"
+                        "боол",
+                        "залуу"
                     ]
                 },
                 {
@@ -35816,8 +35838,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ド(漢)、ヌ(呉)",
                     "kunyomi": "つと（める）、ゆめ",
                     "meanings": [
-                        "toil",
-                        "exert"
+                        "exert",
+                        "toil"
                     ],
                     "example": {
                         "jp": "努力なくしては何も得られない。",
@@ -35826,8 +35848,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хичээл зүтгэлгүйгээр юу ч бүтэхгүй."
                     },
                     "meaningsMn": [
-                        "хөдөлмөрлөх",
-                        "хичээх"
+                        "хичээх",
+                        "хөдөлмөрлөх"
                     ]
                 }
             ]
@@ -36011,10 +36033,10 @@ const PHONETICS_DATA = {
                     "onyomi": "セイ(漢)、ジョウ(呉)",
                     "kunyomi": "な（る）、な（す）",
                     "meanings": [
+                        "become",
                         "turn into",
                         "form",
-                        "achieve",
-                        "become"
+                        "achieve"
                     ],
                     "example": {
                         "jp": "自分のウェブサイトの構成を変えた。",
@@ -36023,10 +36045,10 @@ const PHONETICS_DATA = {
                         "enMn": "Би вэбсайтынхаа бүтцийг өөрчилсөн."
                     },
                     "meaningsMn": [
+                        "болох",
                         "хувирах",
                         "бүрэлдэх",
-                        "биелүүлэх",
-                        "болох"
+                        "биелүүлэх"
                     ]
                 },
                 {
@@ -36317,9 +36339,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ボ(漢)、モ(呉)、ム(呉)",
                     "kunyomi": "く（れる）、く（らす）",
                     "meanings": [
+                        "live",
                         "livelihood",
-                        "dusk",
-                        "live"
+                        "dusk"
                     ],
                     "example": {
                         "jp": "彼らは仲良く一緒に暮らしている。",
@@ -36328,9 +36350,9 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд эв найртай хамт амьдардаг."
                     },
                     "meaningsMn": [
+                        "амьдрах",
                         "амьжиргаа",
-                        "бүрий",
-                        "амьдрах"
+                        "бүрий"
                     ]
                 },
                 {
@@ -36388,7 +36410,7 @@ const PHONETICS_DATA = {
                         "enMn": "Булшинд өргөл болгон цэцэг тавьсан байв."
                     },
                     "meaningsMn": [
-                        "бунхан"
+                        "булш"
                     ]
                 },
                 {
@@ -36522,8 +36544,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、バン(呉)",
                     "kunyomi": "ともな（う）、とも",
                     "meanings": [
-                        "consort",
-                        "accompany"
+                        "accompany",
+                        "consort"
                     ],
                     "example": {
                         "jp": "理論と実践は相伴うとは限らない。",
@@ -36532,8 +36554,8 @@ const PHONETICS_DATA = {
                         "enMn": "Онол ба практик заавал хамт явдаг гэж үгүй."
                     },
                     "meaningsMn": [
-                        "хамтрагч",
-                        "дагалдах"
+                        "дагалдах",
+                        "хамтрагч"
                     ]
                 },
                 {
@@ -36759,8 +36781,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ヒツ(漢)、ヒチ(呉)",
                     "kunyomi": "かなら（ず）",
                     "meanings": [
-                        "invariably",
-                        "without fail"
+                        "without fail",
+                        "invariably"
                     ],
                     "example": {
                         "jp": "痩せる必要がないというのは残念だ。",
@@ -36769,8 +36791,8 @@ const PHONETICS_DATA = {
                         "enMn": "Надад жин хасах хэрэггүй нь харамсалтай юм."
                     },
                     "meaningsMn": [
-                        "үргэлж",
-                        "заавал"
+                        "заавал",
+                        "үргэлж"
                     ]
                 },
                 {
@@ -37181,7 +37203,7 @@ const PHONETICS_DATA = {
                     "onyomi": "セキ(漢)、ジャク(呉)",
                     "kunyomi": "ふみ、し（く）、ふ（む）",
                     "meanings": [
-                        "enroll",
+                        "register",
                         "register"
                     ],
                     "example": {
@@ -37191,7 +37213,7 @@ const PHONETICS_DATA = {
                         "enMn": "Бид үндэс угсаа харгалзахгүйгээр хэн бүхнийг хүлээн авдаг."
                     },
                     "meaningsMn": [
-                        "элсэх",
+                        "бүртгэл",
                         "бүртгэх"
                     ]
                 },
@@ -37246,8 +37268,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ショウ(呉)",
                     "kunyomi": "あや、しるし、ふみ",
                     "meanings": [
-                        "badge",
-                        "chapter"
+                        "chapter",
+                        "badge"
                     ],
                     "example": {
                         "jp": "ヘミングウェイの文章は悪文だった。",
@@ -37256,8 +37278,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хемингуэйгийн бичлэгийн хэв маяг тааруу байсан."
                     },
                     "meaningsMn": [
-                        "тэмдэг",
-                        "бүлэг"
+                        "бүлэг",
+                        "тэмдэг"
                     ]
                 },
                 {
@@ -37435,6 +37457,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、バン(呉)、ヘン(呉)",
                     "kunyomi": "めぐ（る）、たぐい",
                     "meanings": [
+                        "general",
                         "carrier",
                         "sort",
                         "generally"
@@ -37446,6 +37469,7 @@ const PHONETICS_DATA = {
                         "enMn": "Ажилчин ерөнхийдөө өдөрт найман цаг ажилладаг."
                     },
                     "meaningsMn": [
+                        "ерөнхий",
                         "зөөгч",
                         "төрөл",
                         "ерөнхийдөө"
@@ -37479,8 +37503,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハン(漢)、バン(呉)",
                     "kunyomi": "はこ（ぶ）",
                     "meanings": [
-                        "conveyor",
-                        "carry"
+                        "carry",
+                        "conveyor"
                     ],
                     "example": {
                         "jp": "この後、ミキは病院へ搬送された。",
@@ -37489,8 +37513,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үүний дараа Мики эмнэлэгт хүргэгдсэн."
                     },
                     "meaningsMn": [
-                        "зөөгч",
-                        "зөөх"
+                        "зөөх",
+                        "зөөгч"
                     ]
                 }
             ]
@@ -37625,8 +37649,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケン(慣)、ゲン(呉)",
                     "kunyomi": "あかし、しるし、ため（す）、ためし",
                     "meanings": [
-                        "verification",
-                        "test"
+                        "test",
+                        "verification"
                     ],
                     "example": {
                         "jp": "試験が教育を駄目にしていると思う。",
@@ -37635,8 +37659,8 @@ const PHONETICS_DATA = {
                         "enMn": "Шалгалтууд боловсролыг сүйтгэж байна гэж би бодож байна."
                     },
                     "meaningsMn": [
-                        "баталгаажуулалт",
-                        "шалгалт"
+                        "шалгалт",
+                        "баталгаажуулалт"
                     ]
                 },
                 {
@@ -37665,8 +37689,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケン(呉)",
                     "kunyomi": "けわ（しい）",
                     "meanings": [
-                        "precipitous",
                         "danger",
+                        "precipitous",
                         "steep"
                     ],
                     "example": {
@@ -37676,8 +37700,8 @@ const PHONETICS_DATA = {
                         "enMn": "Унаж буй чулуу авирагчдад аюул учруулдаг."
                     },
                     "meaningsMn": [
-                        "эгц",
                         "аюул",
+                        "эгц",
                         "эгц"
                     ]
                 },
@@ -37866,8 +37890,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ハク(漢)、ヒャク(呉)",
                     "kunyomi": "せま（る）、せ（る）",
                     "meanings": [
-                        "urge",
-                        "press"
+                        "press",
+                        "urge"
                     ],
                     "example": {
                         "jp": "物価の高騰が家計を圧迫している。",
@@ -37876,8 +37900,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үнийн өсөлт манай гэр бүлийн төсөвт дарамт учруулж байна."
                     },
                     "meaningsMn": [
-                        "яаравчлах",
-                        "дарамтлах"
+                        "дарамтлах",
+                        "яаравчлах"
                     ]
                 },
                 {
@@ -38244,7 +38268,7 @@ const PHONETICS_DATA = {
                         "enMn": "Ээж нярайгаа тэвэрч авав."
                     },
                     "meaningsMn": [
-                        "тэвэрэх",
+                        "тэврэх",
                         "тэврэх"
                     ]
                 },
@@ -38294,6 +38318,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ホウ(漢)、ヒョウ(呉)",
                     "kunyomi": "はら",
                     "meanings": [
+                        "cell",
                         "placenta",
                         "membranous sac"
                     ],
@@ -38304,7 +38329,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хүний бие тоо томшгүй эсээс тогтдог."
                     },
                     "meaningsMn": [
-                        "ханган",
+                        "эс",
+                        "ихэс",
                         "мембран уут"
                     ]
                 },
@@ -39147,7 +39173,7 @@ const PHONETICS_DATA = {
                         "enMn": "Гажуудалгүй төлөвлөгөө ажилладаггүй, тийм үү?"
                     },
                     "meaningsMn": [
-                        "-үгүй",
+                        "бус, -гүй",
                         "биш",
                         "сөрөг"
                     ]
@@ -39285,8 +39311,8 @@ const PHONETICS_DATA = {
                     "onyomi": "タン(呉)",
                     "kunyomi": "あき（らか）、あきら、ただし、あさ、あした",
                     "meanings": [
-                        "nightbreak",
-                        "daybreak"
+                        "daybreak",
+                        "nightbreak"
                     ],
                     "example": {
                         "jp": "旦那様をしっかり捕まえていなさい。",
@@ -39295,8 +39321,8 @@ const PHONETICS_DATA = {
                         "enMn": "Нөхрөө бат бариарай."
                     },
                     "meaningsMn": [
-                        "шөнийн төгсгөл",
-                        "үүр цайх"
+                        "үүр цайх",
+                        "шөнийн төгсгөл"
                     ]
                 },
                 {
@@ -40380,8 +40406,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(呉)、ケン(漢)、ゲン(呉)",
                     "kunyomi": "かわ（く）、かわ（かす）、ほ（す）、ひ（る）、いぬい、ひ",
                     "meanings": [
-                        "drought",
-                        "dry"
+                        "dry",
+                        "drought"
                     ],
                     "example": {
                         "jp": "魅力的なホステスのために乾杯！",
@@ -40390,8 +40416,8 @@ const PHONETICS_DATA = {
                         "enMn": "Сэтгэл татам эзэгтэйнхээ төлөө ундаалцгаая!"
                     },
                     "meaningsMn": [
-                        "ган гачиг",
-                        "хуурай"
+                        "хуурай",
+                        "ган гачиг"
                     ]
                 }
             ]
@@ -41133,9 +41159,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ジ(呉)、シ(漢)",
                     "kunyomi": "さむらい、はべ（る）、さぶら（う）",
                     "meanings": [
+                        "samurai",
                         "waiter",
-                        "attend upon",
-                        "samurai"
+                        "attend upon"
                     ],
                     "example": {
                         "jp": "現代の日本に忍者や侍はいません。",
@@ -41144,9 +41170,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өнөө үед Японд ниндзя, самурай гэж байхгүй."
                     },
                     "meaningsMn": [
+                        "самурай",
                         "үйлчлэгч",
-                        "зарц",
-                        "самурай"
+                        "зарц"
                     ]
                 }
             ]
@@ -41636,7 +41662,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ジョウ(漢)、ニョウ(呉)",
                     "kunyomi": "ゆず（る）、せ（める）",
                     "meanings": [
-                        "defer",
+                        "yield",
                         "cede"
                     ],
                     "example": {
@@ -41646,7 +41672,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр бүх өмчөө хүүдээ шилжүүлэв."
                     },
                     "meaningsMn": [
-                        "хойшлуулах",
+                        "тавьж өгөх, шилжүүлэх",
                         "шилжүүлэх"
                     ]
                 },
@@ -42263,8 +42289,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ヒョウ(呉)",
                     "kunyomi": "しるべ、しるし、しめ、こずえ、しる（す）",
                     "meanings": [
-                        "signpost",
-                        "mark"
+                        "mark",
+                        "signpost"
                     ],
                     "example": {
                         "jp": "彼らはその標識を壁に取り付けた。",
@@ -42273,8 +42299,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд тэмдгийг ханад бэхэлсэн."
                     },
                     "meaningsMn": [
-                        "заавар самбар",
-                        "тэмдэг"
+                        "тэмдэг",
+                        "заавар самбар"
                     ]
                 },
                 {
@@ -43862,8 +43888,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セイ(漢)、ショウ(呉)",
                     "kunyomi": "かえり（みる）、はぶ（く）",
                     "meanings": [
-                        "focus",
                         "ministry",
+                        "omit",
                         "save",
                         "introspect"
                     ],
@@ -43874,8 +43900,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр өөрийн хийсэн зүйлээ эргэцүүлэн бодов."
                     },
                     "meaningsMn": [
-                        "анхаарал төвлөрүүлэх",
                         "яам",
+                        "товчлох, хасах",
                         "хэмнэх",
                         "өөрийгөө шинжих"
                     ]
@@ -44354,8 +44380,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(漢)、ジ(呉)",
                     "kunyomi": "ことば",
                     "meanings": [
-                        "part of speech",
                         "words",
+                        "part of speech",
                         "poetry"
                     ],
                     "example": {
@@ -44365,8 +44391,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би дүрэмт бус үйл үг сурахад дургүй."
                     },
                     "meaningsMn": [
-                        "үгийн ангилал",
                         "үг",
+                        "үгийн ангилал",
                         "шүлэг"
                     ]
                 },
@@ -44376,6 +44402,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(漢)、ジ(呉)",
                     "kunyomi": "か（う）、やしな（う）",
                     "meanings": [
+                        "keep (animals)",
                         "domesticate",
                         "raise animals"
                     ],
@@ -44386,7 +44413,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд олон хонь маллаж байна."
                     },
                     "meaningsMn": [
-                        "гэршүүлэх",
+                        "тэжээх",
+                        "гаршуулах",
                         "мал маллах"
                     ]
                 },
@@ -44396,7 +44424,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シ(呉)",
                     "kunyomi": "うかが（う）",
                     "meanings": [
-                        "pay respects",
+                        "visit humbly",
                         "inquire"
                     ],
                     "example": {
@@ -44406,7 +44434,7 @@ const PHONETICS_DATA = {
                         "enMn": "Би маргааш танд зочилж болох уу?"
                     },
                     "meaningsMn": [
-                        "хүндэтгэл үзүүлэх",
+                        "айлчлах (даруу хэлбэр)",
                         "асуух"
                     ]
                 },
@@ -44593,7 +44621,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэмцэх атгаа хэзээ ч бүү мартаарай."
                     },
                     "meaningsMn": [
-                        "нүдэн атга"
+                        "нударга"
                     ]
                 }
             ]
@@ -44868,9 +44896,9 @@ const PHONETICS_DATA = {
                     "onyomi": "チョウ(漢)、ジョウ(呉)",
                     "kunyomi": "しら（べる）、しら（べ）、ととの（う）、ととの（える）、みつぎ、やわら（ぐ）、あざけ（る）",
                     "meanings": [
+                        "investigate",
                         "tune",
                         "tone",
-                        "investigate",
                         "prepare"
                     ],
                     "example": {
@@ -44880,9 +44908,9 @@ const PHONETICS_DATA = {
                         "enMn": "Өндгөвчлөлтийг шалгах ямар нэг арга байдаг уу?"
                     },
                     "meaningsMn": [
+                        "шалгах, судлах",
                         "аялгуу",
                         "өнгө аяс",
-                        "судлах",
                         "бэлтгэх"
                     ]
                 },
@@ -45113,6 +45141,7 @@ const PHONETICS_DATA = {
                     "onyomi": "フク(呉)",
                     "kunyomi": "かさ（ねる）",
                     "meanings": [
+                        "double",
                         "duplicate",
                         "compound"
                     ],
@@ -45123,6 +45152,7 @@ const PHONETICS_DATA = {
                         "enMn": "Нарийн нүүрсустөрөгчийн тухай юм мэдэх үү?"
                     },
                     "meaningsMn": [
+                        "давхар",
                         "хуулбар",
                         "нийлмэл"
                     ]
@@ -45247,8 +45277,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チュウ(漢)、ジュウ(呉)",
                     "kunyomi": "そら",
                     "meanings": [
-                        "mid-air",
-                        "space"
+                        "space",
+                        "mid-air"
                     ],
                     "example": {
                         "jp": "彼らは宇宙のなぞを追究している。",
@@ -45257,8 +45287,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэд орчлон ертөнцийн нууцыг нарийвчлан судалж байна."
                     },
                     "meaningsMn": [
-                        "агаарт",
-                        "сансар"
+                        "сансар",
+                        "агаарт"
                     ]
                 },
                 {
@@ -46178,8 +46208,8 @@ const PHONETICS_DATA = {
                     "onyomi": "セツ(漢)、セチ(呉)、ゼイ(慣)、セイ(呉)、エツ(漢)、エチ(呉)",
                     "kunyomi": "と（く）、よろこ（ぶ）",
                     "meanings": [
-                        "rumor",
                         "explanation",
+                        "rumor",
                         "explain",
                         "theory"
                     ],
@@ -46190,8 +46220,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тайлбарласанд баярлалаа."
                     },
                     "meaningsMn": [
-                        "цуу яриа",
                         "тайлбар",
+                        "цуу яриа",
                         "тайлбарлах",
                         "онол"
                     ]
@@ -46410,8 +46440,8 @@ const PHONETICS_DATA = {
                     "onyomi": "カン(漢)、ケン(呉)",
                     "kunyomi": "つづま（しい）、えら（ぶ）、ふだ",
                     "meanings": [
-                        "simplicity",
-                        "simple"
+                        "simple",
+                        "simplicity"
                     ],
                     "example": {
                         "jp": "彼女はそのパズルを簡単に解いた。",
@@ -46420,8 +46450,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр оньсогыг амархан бодож олсон."
                     },
                     "meaningsMn": [
-                        "энгийн байдал",
-                        "энгийн"
+                        "энгийн",
+                        "энгийн байдал"
                     ]
                 },
                 {
@@ -46671,9 +46701,9 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "かま（える）、かま（う）",
                     "meanings": [
+                        "construct",
                         "posture",
-                        "mind",
-                        "construct"
+                        "mind"
                     ],
                     "example": {
                         "jp": "面白ければどんな本でも結構です。",
@@ -46682,9 +46712,9 @@ const PHONETICS_DATA = {
                         "enMn": "Сонирхолтой байвал ямар ч ном болно."
                     },
                     "meaningsMn": [
+                        "барих",
                         "байрлал",
-                        "санаа",
-                        "барих"
+                        "санаа"
                     ]
                 },
                 {
@@ -46711,8 +46741,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ク(呉)",
                     "kunyomi": "あがな（う）",
                     "meanings": [
-                        "subscription",
-                        "purchase"
+                        "purchase",
+                        "subscription"
                     ],
                     "example": {
                         "jp": "彼はタイム誌を予約購読している。",
@@ -46721,8 +46751,8 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр Тайм сэтгүүлд захиалга өгсөн."
                     },
                     "meaningsMn": [
-                        "захиалга",
-                        "худалдан авах"
+                        "худалдан авах",
+                        "захиалга"
                     ]
                 },
                 {
@@ -46741,7 +46771,7 @@ const PHONETICS_DATA = {
                         "enMn": "Би тэр суваг дээгүүр үсрэхээс айж байна."
                     },
                     "meaningsMn": [
-                        "шүүр",
+                        "шуудуу",
                         "суваг"
                     ]
                 }
@@ -46926,8 +46956,8 @@ const PHONETICS_DATA = {
                     "onyomi": "シャ(呉)",
                     "kunyomi": "もの",
                     "meanings": [
-                        "someone",
-                        "person"
+                        "person",
+                        "someone"
                     ],
                     "example": {
                         "jp": "私は一時期、天体物理学者になりたかった。",
@@ -46936,8 +46966,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би нэгэн цагт одон орон физикч болохыг хүсэж байсан."
                     },
                     "meaningsMn": [
-                        "хэн нэгэн",
-                        "хүн"
+                        "хүн",
+                        "хэн нэгэн"
                     ]
                 },
                 {
@@ -46966,8 +46996,8 @@ const PHONETICS_DATA = {
                     "onyomi": "チョ(呉)、チャク(漢)、ジャク(呉)",
                     "kunyomi": "あらわ（す）、いちじる（しい）、つ（く）、き（る）",
                     "meanings": [
-                        "renowned",
                         "author",
+                        "renowned",
                         "conspicuous"
                     ],
                     "example": {
@@ -46977,8 +47007,8 @@ const PHONETICS_DATA = {
                         "enMn": "Хоёрын хооронд мэдэгдэхүйц ялгаа бий."
                     },
                     "meaningsMn": [
-                        "алдартай",
                         "зохиогч",
+                        "алдартай",
                         "тод харагдах"
                     ]
                 },
@@ -47048,9 +47078,9 @@ const PHONETICS_DATA = {
                     "onyomi": "ショ(呉)",
                     "kunyomi": "あつ（い）",
                     "meanings": [
+                        "hot",
                         "sultry",
-                        "summer heat",
-                        "hot"
+                        "summer heat"
                     ],
                     "example": {
                         "jp": "明日はまた暑くなるでしょうか。",
@@ -47059,9 +47089,9 @@ const PHONETICS_DATA = {
                         "enMn": "Маргааш дахин халуун байх болов уу?"
                     },
                     "meaningsMn": [
+                        "халуун",
                         "халуун чийглэг",
-                        "зуны халуун",
-                        "халуун"
+                        "зуны халуун"
                     ]
                 },
                 {
@@ -47158,7 +47188,7 @@ const PHONETICS_DATA = {
                     "onyomi": "シン(漢)、ジン(呉)",
                     "kunyomi": "かみ、かん、こう、たましい",
                     "meanings": [
-                        "gods",
+                        "god",
                         "mind"
                     ],
                     "example": {
@@ -47168,7 +47198,7 @@ const PHONETICS_DATA = {
                         "enMn": "Шинэ жилийн сүм хийд зочлол; аль сүм хийд нь ач тустай вэ?"
                     },
                     "meaningsMn": [
-                        "бурхад",
+                        "бурхан",
                         "сэтгэл"
                     ]
                 },
@@ -47251,8 +47281,8 @@ const PHONETICS_DATA = {
                     "onyomi": "ケイ(漢)、キョウ(呉)、キン(唐)",
                     "kunyomi": "へ（る）、た（つ）、たていと、はか（る）、のり、おさめる",
                     "meanings": [
-                        "sutra",
                         "pass through",
+                        "sutra",
                         "manage"
                     ],
                     "example": {
@@ -47262,8 +47292,8 @@ const PHONETICS_DATA = {
                         "enMn": "Япон улс зүүн уртрагийн 135 градус дээр байрладаг."
                     },
                     "meaningsMn": [
-                        "судар",
                         "дамжих",
+                        "судар",
                         "удирдах"
                     ]
                 },
@@ -48239,7 +48269,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ソ(漢)、ス(呉)",
                     "kunyomi": "く（む）、くみ、くみひも",
                     "meanings": [
-                        "association",
+                        "group",
                         "organize",
                         "assemble"
                     ],
@@ -48250,7 +48280,7 @@ const PHONETICS_DATA = {
                         "enMn": "Хөдөлмөрийн эвлэл эзэдтэй хэлэлцээ хийж байна."
                     },
                     "meaningsMn": [
-                        "холбоо",
+                        "бүлэг, баг",
                         "зохион байгуулах",
                         "угсрах"
                     ]
@@ -49581,8 +49611,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、ギョウ(呉)、キョウ(呉)",
                     "kunyomi": "かせ、あぜ、かんが（える）、くら（べる）",
                     "meanings": [
-                        "exam",
                         "school",
+                        "exam",
                         "collate"
                     ],
                     "example": {
@@ -49592,8 +49622,8 @@ const PHONETICS_DATA = {
                         "enMn": "Ахлах сургуульд байхдаа би өглөө бүр 6 цагт босдог байсан."
                     },
                     "meaningsMn": [
-                        "шалгалт",
                         "сургууль",
+                        "шалгалт",
                         "тулгах"
                     ]
                 },
@@ -49942,7 +49972,7 @@ const PHONETICS_DATA = {
                     "onyomi": "ソウ(呉)、ソ(慣)、ショウ(漢)",
                     "kunyomi": "おも（う）",
                     "meanings": [
-                        "concept",
+                        "thought",
                         "conceive"
                     ],
                     "example": {
@@ -49952,7 +49982,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр түүний идеалыг биелүүлсэн мэт хүн байсан."
                     },
                     "meaningsMn": [
-                        "ойлголт",
+                        "бодол, санаа",
                         "төсөөлөх"
                     ]
                 },
@@ -50195,8 +50225,8 @@ const PHONETICS_DATA = {
                     "onyomi": "バイ(呉)、ベ(呉)、ハイ(漢)",
                     "kunyomi": "そむ（く）、ま（す）",
                     "meanings": [
-                        "double",
-                        "times"
+                        "times",
+                        "double"
                     ],
                     "example": {
                         "jp": "物価は１０年前の倍になっている。",
@@ -50205,8 +50235,8 @@ const PHONETICS_DATA = {
                         "enMn": "Үнэ арван жилийн өмнөхөөс хоёр дахин өссөн."
                     },
                     "meaningsMn": [
-                        "хос",
-                        "дахин"
+                        "дахин",
+                        "хос"
                     ]
                 },
                 {
@@ -50224,7 +50254,7 @@ const PHONETICS_DATA = {
                         "enMn": "Тэр цэцэрлэгтээ улаан лооль тарьдаг."
                     },
                     "meaningsMn": [
-                        "тарималжуулах"
+                        "тарьж ургуулах"
                     ]
                 },
                 {
@@ -50412,8 +50442,8 @@ const PHONETICS_DATA = {
                     "onyomi": "エイ(漢)、ヨウ(呉)",
                     "kunyomi": "なが（い）、とこしえ",
                     "meanings": [
-                        "eternity",
-                        "eternal"
+                        "eternal",
+                        "eternity"
                     ],
                     "example": {
                         "jp": "満ち足りた心は永遠の祝宴である。",
@@ -50422,8 +50452,8 @@ const PHONETICS_DATA = {
                         "enMn": "Сэтгэл ханамжтай сэтгэл бол мөнхийн найр юм."
                     },
                     "meaningsMn": [
-                        "мөнхжилт",
-                        "мөнхийн"
+                        "мөнхийн",
+                        "мөнхжилт"
                     ]
                 },
                 {
@@ -52370,8 +52400,8 @@ const PHONETICS_DATA = {
                     "onyomi": "コウ(漢)、キョウ(呉)",
                     "kunyomi": "さら、さら（に）、ふ（ける）、ふ（かす）、か（える）、あらた（める）",
                     "meanings": [
-                        "grow late",
-                        "renew"
+                        "renew",
+                        "grow late"
                     ],
                     "example": {
                         "jp": "予約を３泊から５泊に変更したい。",
@@ -52380,8 +52410,8 @@ const PHONETICS_DATA = {
                         "enMn": "Би захиалгаа гурван шөнөөс таван шөнө болгож өөрчлөхийг хүсч байна."
                     },
                     "meaningsMn": [
-                        "оройтох",
-                        "шинэчлэх"
+                        "шинэчлэх",
+                        "оройтох"
                     ]
                 },
                 {
@@ -52963,8 +52993,8 @@ const PHONETICS_DATA = {
                     "onyomi": "リョウ(漢)、ロウ(呉)",
                     "kunyomi": "すず（しい）、すず（む）、すず（やか）、うす（い）、ひや（す）、まことに",
                     "meanings": [
-                        "refreshing",
-                        "cool"
+                        "cool",
+                        "refreshing"
                     ],
                     "example": {
                         "jp": "当地では夕方によく涼しい風が吹く。",
@@ -52973,8 +53003,8 @@ const PHONETICS_DATA = {
                         "enMn": "Энд орой ихэвчлэн сэрүүн салхи үлээдэг."
                     },
                     "meaningsMn": [
-                        "сэргээгч",
-                        "сэрүүн"
+                        "сэрүүн",
+                        "сэргээгч"
                     ]
                 },
                 {
@@ -53223,7 +53253,7 @@ const PHONETICS_DATA = {
                     "onyomi": "コ(漢)、ク(呉)",
                     "kunyomi": "ゆえ、ふる（い）、もと、ことさら（に）",
                     "meanings": [
-                        "happenstance",
+                        "reason",
                         "old",
                         "the late",
                         "circumstances"
@@ -53235,7 +53265,7 @@ const PHONETICS_DATA = {
                         "enMn": "Цагдаа эмнэлгийн хэргүүдэд гэмт хэргийн хэрэг үүсгэхэд дур сонирхолгүй байна."
                     },
                     "meaningsMn": [
-                        "санамсаргүй явдал",
+                        "шалтгаан",
                         "хуучин",
                         "нас барсан",
                         "нөхцөл байдал"

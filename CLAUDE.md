@@ -704,7 +704,7 @@ reading *and* a Mongolian gloss), plus every compound mined out of the site's fu
 word forms, because the vocabulary lists alone reach only half the kanji. **A real compound always beats the
 headword repeated** (性 → 個性, not 性), then a gloss, then the least sound change.
 **677 of 684 kanji get a word (99.0%), 491 of them with a Mongolian gloss (72%)** — 548/362 of
-those derived, plus **129 written by hand** by the site's author in one pass (2026-10-15), which
+those derived, plus **133 written by hand** by the site's author in one pass (2026-10-15), which
 is what took it from four fifths to all but seven. An ungloss word is still shown — 忠実(ちゅうじつ)
 under 忠 demonstrates the reading, which is the lesson, and the node already prints the kanji's
 own meaning. Example *sentences* were tried first and reached 74.4%; words beat that and are a
@@ -2278,6 +2278,16 @@ reload, plus the reader suites). The phone layout is not done (owner: later).
 **PARTS LEAVE THEIR STRIPS** (2026-12-21, the owner: "very limiting especially on word match and dokkai reader"; the design stays as pushed). Word Match: the toolbar (`wm-bar`: back, level name, sound) and the counters (`wm-stats`: one block per stat, clock and lives keep their ids and `hidden`) are hosts in the board's region `wm-board`, so any part goes onto the board grid, into the side column or the other strip. Dokkai Reader: the reading view's toolbar (`reader-top`), its bottom bar (`reader-bar`) and a new zone beside the passage (`reader-side`, `.reader-side-zone`, laid out only once it holds a block or while editing) join the rail's region. Two new attributes: `data-mod-within="<sel>"` keeps a block in hosts inside that selector (the reader's buttons never reach the level select), `data-mod-accept="<sel>"` makes a host take only matching blocks (the reader's strips refuse rail blocks). A region may now mix grid and plain hosts: `enterGrid()` / `leaveGrid()` in `onMove()`. Two faults found doing it: `bleed()` added to the margin it set while the host was hidden, so a reload drew the saved board ~700px off (it resets the margin and skips an undrawn host now); and `tutorial.js` decided whether a help button existed by the anchor's next sibling, so moving a part beside it made copies (it is keyed by `data-help-for` now). `mod.wm.back/level/sound` and `mod.rd.back/title/progress/tip` are Claude drafts. Probes: the scratchpad's `cross/wm.js`, `wm-real.js`, `rd.js`. **NO TWITCHING** (same day, the owner: crowded strips "start bugging and twitching"): a rearrangement moves blocks around a pointer that has not moved, which set off the next one. Three guards in `modules.js`: in a grid a block keeps its cell until the pointer is `CELL_HOLD` (0.8) of a cell away, except going to an edge cell, which the window's edge would stop it reaching (the 14 reversals per run `cross/twitch2.js` measured were all this); the host a block is in keeps it until the pointer is `STICKY_PX` past its edge, since a strip that grows or wraps moves its own edge; and after a strip rearrangement the next waits for `SETTLE_PX` of travel and `SETTLE_MS`, re-checking a pointer that stopped inside the wait. Probe: `cross/twitch2.js` (holds with a 3px jitter and slow edge crawls, counts A-B-A reversals; 14 per run before, 0 after); `modcheck/edge.js` caught the edge-cell case.
 
 ## Working conventions
+
+- **CONTENT IS AUDITED AGAINST DICTIONARIES AND NEWS TEXT** (2026-12-23, the owner: "make a system to make
+  sure of no such a hole"). Each tool has `tools/audit-<area>.js` (word-match, grammar, dictionary, reading,
+  kanji) checking against JMdict (what Jisho and Takoboto show), KANJIDIC2, Mainichi frequency tags, Japanese
+  Wikinews, Jisho's JLPT tags (the Tanos lists: no official JLPT lists exist since 2010) and kuromoji, each
+  writing a worklist `.md`. **Word Match is enforced**: `tests/word-match-content.spec.js` fails on a tile that
+  is new or changed since `tools/word-match-audit.json` was written, on any finding without a reason in
+  `tools/word-match-decisions.json`, and on two tiles of one level with the same Mongolian answer. After
+  editing `game-words.js`, rerun `tools/audit-word-match.js` (arguments in its header) and settle what it
+  reports: fix the tile, or write why it stands. Never write a decision just to pass.
 
 - **The owner asks for changes through `.vscode/edit-picker.html`** (2026-12-13, at their request).
   It opens in the browser whenever this folder is opened in VS Code (`.vscode/tasks.json`,
