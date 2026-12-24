@@ -138,6 +138,20 @@ menu down, and `build-chrome.js` throws on a page missing its markers anyway. Th
 are drawn light-on-wine for the masthead, so the hub re-colours them: measured at **1.62:1** against
 the light ground before that override.
 
+**THE TOOL TABS FOLLOW FOUR RULES** (2026-12-24, the owner's "build it" on the "Integrated UI"
+canvas's section menu; this wins over the trapezoid paragraphs below wherever they disagree). One
+strong colour per strip: the bar is the open tool's colour and the closed tabs have NO fill, labels
+and icons `color-mix(--bar 10%, #fff)` (4.92:1 or better). The open tab is the PAGE'S GROUND
+(`--tab-ground`, declared at the end of each tool's CSS: origins/game `var(--ground)`, phonetics/reading
+`var(--bg-page)`, which body declares; grammar and dictionary as literals, grammar with a Darker
+copy) with a deep shade of the tool colour as ink, so it runs into the page. One centre line: the
+header is 64px and nothing changes size on hover or open, only colours (hover 18% black, press 28%,
+focus a ring 4px inside). Six equal slots, a grid, names wrap to two balanced lines. Below 1320px
+(mn) / 1200px (en) the icon goes above the name, below 1000px every tab is an icon; the role line
+under the wordmark goes below 1200px. All measured: `scratchpad/menu/check.js` (10 pages x 11
+widths x 2 languages x 4 theme states, equal slots, open tab = body ground, contrast, hover moves
+nothing, focus ring). The `--h`/`--slant`/clip-path machinery is gone.
+
 **THE MASTHEAD NAV IS NOW SIX TOOL TABS** (2026-11-16, at the owner's direction, after five
 previews: folder tabs, then per-section, then named, then one row, then the shape). The two groups,
 their drop-downs and the tap-to-open script are gone; the paragraph below is history. One

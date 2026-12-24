@@ -1799,3 +1799,8 @@ body:has(.grammar-main) {
     .gc-cleared-item .en { min-height: 44px; padding-block: 10px; margin: 0; }
     .gc-cleared-item .en::before { top: calc(10px + 0.5em); }
 }
+
+/* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
+   Tool tabs in the masthead). Body paints this ground as a literal, so it is written out here too. */
+.site-header-wrap { --tab-ground: light-dark(#d9cdb0, #12192b); }
+html[data-contrast="darker"] .site-header-wrap { --tab-ground: light-dark(#d9cdb0, #0b0f1a); }

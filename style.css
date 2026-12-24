@@ -2232,128 +2232,111 @@ body:has(.khanjp-loader) .container {
 
 
 /* =============================================================================================
-   Tool tabs in the masthead (2026-11-16, reshaped 2026-11-19). One tab per tool, in the home
-   page's order; Home is the logo and Study Path lives on the home page and in the footer. Each
-   tab wears its tool's --seal -- the same literal index.html gives the tile and the tool page
-   gives its own --header-bg, so it is now written in THREE places: change one and change all three.
-   Each tab is a full trapezoid: two skewed pseudo-elements make its slanted sides (::before the
-   right, ::after the left). Not a clip-path, which would take the outline with it. The tabs are
-   STACKED: each sits on the right slant of the one before it, by rising z-index. The open tab is
-   the bar's own colour and sits BEHIND its neighbours (z-index 0), so neither of their slants is
-   cut by it, and it reaches down through the line under the strip so the two read as one piece.
-   A 4px line in the bar's colour runs the width of the header under the tabs; on a tool page by
-   day it is the bar itself, at night the same shade the bar is. Desktop only: below 861px these
-   are rows in the drawer.
+   Tool tabs in the masthead (2026-11-16; REBUILT 2026-12-24 at the owner's direction, from the
+   "Integrated UI" canvas). One tab per tool, in the home page's order; Home is the logo. Four
+   rules, each one fixing a cause the old trapezoids had:
+   1. ONE STRONG COLOUR PER STRIP. The bar is the open tool's own colour (each tool page's
+      --header-bg, the seal on the home page). The closed tabs have no fill of their own: they
+      are told apart by their icons, and their labels are a pale tint of the bar (10% bar in
+      white), which measures 4.89:1 or better on all seven bars. Six coloured tabs on a coloured
+      bar was seven strong colours fighting in one strip.
+   2. THE OPEN TAB JOINS THE PAGE. It takes the page's own ground (--tab-ground, declared by each
+      tool page's stylesheet beside its --header-bg) and runs into the page below it, like a
+      folder tab. Filled with the bar's colour, as before, it read as a hole in the strip.
+   3. ONE CENTRE LINE, NO SIZE CHANGE. Logo, tabs and controls share the header's centre line,
+      and opening or hovering a tab changes only its colours, so nothing beside it moves.
+   4. SIX EQUAL SLOTS. Every tab is the same width; a long name wraps to two balanced lines
+      instead of stretching its tab or being cut to an icon.
+   Hover darkens the tab (18% black) under a white label, a press 28%; keyboard focus is a ring
+   inside the tab. Desktop only: below 861px these are rows in the drawer.
    ============================================================================================= */
 .site-header-wrap { --bar: var(--header-bg); }
-/* A tab's height is registered so it can animate: the slant is computed from it (below), and an
-   unregistered property would jump to its end value while the height was still moving. */
-@property --h { syntax: "<length>"; inherits: false; initial-value: 33px; }
 @media (min-width: 861px) {
-    .site-header-wrap { --line-h: 4px; }
     .header {
+        height: 64px;
+        box-sizing: border-box;
         border-bottom: 0;
-        box-shadow: inset 0 calc(var(--line-h) * -1) 0 var(--bar);
     }
     .header-nav {
-        align-items: flex-end;
-        gap: 2px;
-        padding: 0 18px var(--line-h);
+        flex: 1 1 auto;
+        align-self: stretch;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+        margin: 0 8px;
+        padding-top: 8px;
+        max-width: 960px;
     }
-    .nav-tool-item { align-items: flex-end; }
-    /* Flat, like Phonetics Family's tiles and Word Match's cards: one solid colour, square corners,
-       no gradient or shadow. A closed tab is its tool's full colour; hover raises it.
-       ONE SHAPE PER TAB (2026-11-19). A tab was a rectangle plus two skewed pseudo-elements for its
-       slants, and where those pieces met the browser's edge smoothing let the bar show through as
-       hairline seams -- visible at 100% on a screen with fractional scaling and gone on zooming in,
-       which is exactly how they were reported. Now the element itself is cut to the trapezoid with
-       clip-path and painted in the edge colour, and ::before is the same trapezoid 1px inside it in
-       the fill colour: two whole shapes, one on the other, no joins. The box includes both slants
-       and equal negative margins give the room back, so the row lays out exactly as before. A
-       clip-path also clips the hit area, so the overlapping boxes never steal each other's clicks. */
+    .nav-tool-item { min-width: 0; }
     .header-nav .nav-tool {
-        --h: 33px;
-        /* The slant is the HEIGHT times tan(18deg): the angle stays the same at every height. A
-           fixed 10px left the top corners standing past the slant (0.7px closed, 2.3px on hover,
-           a 6px block each side of the 50px open tab). */
-        --slant: calc(var(--h) * 0.32492);
-        --fill: var(--tab);
-        --edge: color-mix(in srgb, #fff 30%, var(--tab));   /* the old 1px of white at 30% */
-        position: relative;
-        isolation: isolate;
-        z-index: var(--i, 1);
-        height: var(--h);
-        align-self: flex-end;
-        gap: 6px;
-        margin: 0 calc(var(--slant) * -1);
-        /* 15px on the right: room for the next tab's slant, which sits on top */
-        padding: 0 calc(15px + var(--slant)) 0 calc(6px + var(--slant));
+        --tab-ink: color-mix(in srgb, var(--bar) 10%, #fff);
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 10px;
         border: 0;
-        border-radius: 0;
-        font-size: var(--fs-12);
-        background: var(--edge);
-        color: #fff;
-        clip-path: polygon(var(--slant) 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%);
-        transition: --h 0.18s var(--ease-out), color 0.18s;
-    }
-    /* the face: the same trapezoid 1px in along the top and both slants (1.05px across, since a
-       slant at 18deg needs 1/cos 18 to stand 1px off), and flush along the bottom */
-    .header-nav .nav-tool::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: var(--fill);
-        clip-path: polygon(calc(var(--slant) + 0.73px) 1px, calc(100% - var(--slant) - 0.73px) 1px, calc(100% - 1.05px) 100%, 1.05px 100%);
+        background: transparent;
+        color: var(--tab-ink);
+        font-size: var(--fs-14);
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+        transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
     }
     .header-nav .nav-tool .nav-ico {
-        width: 16px;
-        height: 16px;
+        flex: none;
+        width: 18px;
+        height: 18px;
         opacity: 1;
         margin-right: 0;   /* the shared .nav-ico margin; the tab's own gap spaces it */
-        position: relative;
     }
-    .header-nav .nav-tool span { position: relative; }
-    .header-nav .nav-tool:not(.nav-current):hover { --h: 38px; }
-    /* The open tab: the bar's own colour, larger type and icon, BEHIND its neighbours, and one
-       piece with the bar, so its edge is the bar's colour too (no outline). */
-    .header-nav .nav-tool.nav-current {
-        --h: 50px;
-        --fill: var(--bar);
-        --edge: var(--bar);
-        z-index: 0;
-        margin: 0 calc(var(--slant) * -1) calc(var(--line-h) * -1);
-        gap: 9px;
-        padding: 0 calc(18px + var(--slant));
-        font-size: var(--fs-16);
-        letter-spacing: 0.005em;
+    .header-nav .nav-tool span { min-width: 0; text-wrap: balance; overflow-wrap: anywhere; }
+    .header-nav .nav-tool:not(.nav-current):hover {
+        background: color-mix(in srgb, var(--bar) 82%, #000);
         color: #fff;
     }
-    .header-nav .nav-tool.nav-current .nav-ico { width: 25px; height: 25px; }
-    /* a clip-path clips an outline as well, so focus turns the tab's own edge white instead */
-    .header-nav .nav-tool:focus-visible {
-        outline: none;
-        --edge: #fff;
+    .header-nav .nav-tool:not(.nav-current):active {
+        background: color-mix(in srgb, var(--bar) 72%, #000);
+        color: #fff;
     }
-    .nav-tool[href="origins.html"] { --tab: #0e6c83; --i: 1; }
-    .nav-tool[href="game.html"] { --tab: #5a55b0; --i: 2; }
-    .nav-tool[href="phonetics.html"] { --tab: #1f6b52; --i: 3; }
-    .nav-tool[href="grammar.html"] { --tab: #b0432f; --i: 4; }
-    .nav-tool[href="reading.html"] { --tab: #6b1f52; --i: 5; }
-    .nav-tool[href="dictionary.html"] { --tab: #222939; --i: 6; }
+    /* The open tab: the page's own ground, the page's ink (a deep shade of the tool's colour by
+       day, a pale one at night) and the tool's colour on its icon. */
+    .header-nav .nav-tool.nav-current {
+        background: var(--tab-ground, var(--bar));
+        color: light-dark(color-mix(in srgb, var(--bar) 55%, #000), color-mix(in srgb, var(--bar) 18%, #fff));
+        border-bottom: 0;
+    }
+    .header-nav .nav-tool.nav-current .nav-ico {
+        color: light-dark(var(--bar), color-mix(in srgb, var(--bar) 45%, #fff));
+    }
+    .header-nav .nav-tool:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -4px;
+    }
 }
 
-/* The wordmark beside the logo stays at every width. Short of room, the closed tabs show only
-   their icons instead. Measured per language -- the Mongolian names are about 80px longer --
-   against the larger open tab and the three controls below: all six names fit beside the
-   wordmark down to 1400px (mn) and 1320px (en). */
-@media (min-width: 861px) and (max-width: 1399px) {
-    html[lang="mn"] .header-nav .nav-tool:not(.nav-current) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    html[lang="mn"] .header-nav .nav-tool:not(.nav-current) { padding: 0 4px 0 12px; }
+/* Narrower bars, measured (2026-12-24): a slot holds its icon BESIDE the name only while it is
+   as wide as the longest word plus the icon and padding -- 127px for Дуудлагаар (81px), so from
+   1320px in Mongolian and 1200px in English. Below that the icon goes ABOVE the name, which then
+   has the slot's whole width; below 1000px even that is too narrow and every tab is an icon, the
+   names staying in the markup as the accessible names. The role line under the wordmark gives its
+   room back below 1200px. */
+@media (min-width: 861px) and (max-width: 1199px) {
+    .brand-role { display: none; }
 }
 @media (min-width: 861px) and (max-width: 1319px) {
-    html[lang="en"] .header-nav .nav-tool:not(.nav-current) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    html[lang="en"] .header-nav .nav-tool:not(.nav-current) { padding: 0 4px 0 12px; }
+    html[lang="mn"] .header-nav .nav-tool { flex-direction: column; gap: 3px; padding: 0 4px; line-height: 1.15; }
+    html[lang="mn"] .header-nav .nav-tool .nav-ico { width: 16px; height: 16px; }
+}
+@media (min-width: 861px) and (max-width: 1199px) {
+    html[lang="en"] .header-nav .nav-tool { flex-direction: column; gap: 3px; padding: 0 4px; line-height: 1.15; }
+    html[lang="en"] .header-nav .nav-tool .nav-ico { width: 16px; height: 16px; }
+}
+@media (min-width: 861px) and (max-width: 999px) {
+    .header-nav .nav-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .header-nav .nav-tool .nav-ico { width: 20px; height: 20px; }
 }
 
 /* =============================================================================================

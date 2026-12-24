@@ -1428,3 +1428,7 @@ html[data-contrast="darker"] .site-footer {
     .track-card,
     .track-notes { flex-basis: 100%; max-width: none; }
 }
+
+/* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
+   Tool tabs in the masthead). Body declares the token, and the header is inside body. */
+.site-header-wrap { --tab-ground: var(--bg-page); }

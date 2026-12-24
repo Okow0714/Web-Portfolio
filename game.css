@@ -1434,3 +1434,7 @@ body:has(.game-main) {
     body.game-playing .game-main { padding-bottom: 96px; }
     .last-pair-ex { font-size: var(--fs-16); line-height: 2; }
 }
+
+/* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
+   Tool tabs in the masthead). Body declares the token, and the header is inside body. */
+.site-header-wrap { --tab-ground: var(--ground); }

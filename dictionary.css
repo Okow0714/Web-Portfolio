@@ -1610,3 +1610,7 @@ body:has(.dictionary-main) {
     .phonetic-chip { align-items: center; }
     .gr-practise { display: inline-flex; align-items: center; }
 }
+
+/* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
+   Tool tabs in the masthead). The ground is declared on <main>, which the header is outside, so it is written out. */
+.site-header-wrap { --tab-ground: light-dark(#eee8da, #14120e); }

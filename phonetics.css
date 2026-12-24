@@ -1322,3 +1322,7 @@ html[data-contrast="darker"] .site-footer {
        was struck through by the vertical line); a patch of the page ground lifts them off it. */
     .tmn, .ton { background: var(--bg-page); padding: 0 4px; border-radius: 3px; }
 }
+
+/* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
+   Tool tabs in the masthead). Body declares the token, and the header is inside body. */
+.site-header-wrap { --tab-ground: var(--bg-page); }

@@ -380,3 +380,7 @@ html[data-contrast="darker"] .site-footer {
     .ko-btn { min-height: 44px; }
     .ko-replay { width: 44px; height: 44px; right: -52px; }
 }
+
+/* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
+   Tool tabs in the masthead). Body declares the token, and the header is inside body. */
+.site-header-wrap { --tab-ground: var(--ground); }
