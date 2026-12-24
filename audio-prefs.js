@@ -2,16 +2,16 @@
 //
 // Until now one key, khanjp-volume (0 muted .. 3 full), was shared by every tool, and each tool's
 // speaker button changed it for all of them. The Settings page now gives each tool its own music
-// level and its own sounds level, plus two music choices and the two devices. Everything that makes
-// a sound reads from here, so a tool never needs to know which other tools exist.
+// level and its own sounds level, and the two devices. Everything that makes a sound reads from
+// here, so a tool never needs to know which other tools exist. THERE IS NO MUSIC on the site since
+// 2026-12-24 (the owner's call): only the sounds have levels, and old music keys on a device are
+// simply never read.
 //
-//   KhanAudio.volume('game', 'music')     0..100  Word Match's music, a percentage (Settings' slider)
+//   KhanAudio.volume('game', 'sfx')       0..100  Word Match's sounds, a percentage (Settings' slider)
 //   KhanAudio.setVolume(tool, kind, pct)  stores it and fires 'audioprefchange'
 //   KhanAudio.level(tool, kind)           0..3    the same, as the toolbar speaker's four steps
 //   KhanAudio.setLevel(tool, kind, n)     a step: 0 / 30 / 60 / 100 %
 //   KhanAudio.gain(n)                     the 0..1 gain for a step
-//   KhanAudio.selectMusic()               'play' | 'mute'   music while choosing a level
-//   KhanAudio.flow()                      'loop' | 'sparse' music during a level
 //   KhanAudio.speaker() / mic()           a deviceId, or '' for the device's default
 //   KhanAudio.useSpeaker(audioCtxOrEl)    routes a context or an <audio> to the chosen speaker
 //   KhanAudio.ttsRate()                   multiplier for Dokkai Reader's read-aloud voice
@@ -26,13 +26,11 @@
     const STEP_PCT = [0, 30, 60, 100];
     const LEGACY = 'khanjp-volume';
     const K = {
-        select: 'khanjp-music-select',   // 'mute' or absent
-        flow: 'khanjp-music-flow',       // 'sparse' or absent
         speaker: 'khanjp-speaker',
         mic: 'khanjp-mic',
         tts: 'khanjp-tts-rate',          // 'slow' | 'fast' | absent
     };
-    const TOOLS = { game: ['music', 'sfx'], grammar: ['music', 'sfx'], phonetics: ['sfx'] };
+    const TOOLS = { game: ['sfx'], grammar: ['sfx'], phonetics: ['sfx'] };
 
     const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     const write = (k, v) => { try { if (v === null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) { /* private mode */ } };
@@ -73,10 +71,6 @@
             return step;
         },
         gain: n => STEPS[Math.max(0, Math.min(3, n | 0))],
-        selectMusic: () => read(K.select) === 'mute' ? 'mute' : 'play',
-        setSelectMusic(v) { write(K.select, v === 'mute' ? 'mute' : null); announce({ select: v }); },
-        flow: () => read(K.flow) === 'sparse' ? 'sparse' : 'loop',
-        setFlow(v) { write(K.flow, v === 'sparse' ? 'sparse' : null); announce({ flow: v }); },
         speaker: () => read(K.speaker) || '',
         setSpeaker(id) { write(K.speaker, id || null); announce({ speaker: id || '' }); },
         mic: () => read(K.mic) || '',
@@ -100,15 +94,12 @@
     // LIVE ACROSS TABS. 'audioprefchange' is a DOM event, so it only ever reached the page that
     // made the change -- a Word Match tab left open behind Settings kept its old volume until it
     // was reloaded. Another tab writing one of these keys fires 'storage' here, which is turned
-    // into the same event, so every listener (the music player, the sound effects, the toolbar
-    // speakers) follows a slider while it is being dragged.
+    // into the same event, so every listener (the sound effects, the toolbar speakers) follows a slider while it is being dragged.
     window.addEventListener('storage', (e) => {
         if (!e.key) return;
-        const m = /^khanjp-volp-([a-z]+)-(music|sfx)$/.exec(e.key);
+        const m = /^khanjp-volp-([a-z]+)-(sfx)$/.exec(e.key);
         if (m) { const A = window.KhanAudio; announce({ tool: m[1], kind: m[2], volume: A.volume(m[1], m[2]), level: A.level(m[1], m[2]) }); return; }
-        if (e.key === K.select) announce({ select: e.newValue || '' });
-        else if (e.key === K.flow) announce({ flow: e.newValue || '' });
-        else if (e.key === K.speaker) announce({ speaker: e.newValue || '' });
+        if (e.key === K.speaker) announce({ speaker: e.newValue || '' });
         else if (e.key === K.tts) announce({ tts: e.newValue || '' });
     });
 })();

@@ -4,7 +4,7 @@ Khan Japanese — licensing
 This repository holds two kinds of material under two different licences.
 Which one applies depends on the file, so both are set out in full below.
 
-Per-source attribution for the data, photography and music is on the site
+Per-source attribution for the data and photography is on the site
 itself, at credits.html.
 
 
@@ -159,12 +159,6 @@ elzup/jlpt-word-list — JLPT vocabulary curation and level labelling
         LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
         OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
         WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-Pixabay — background photography and music
-    https://pixabay.com
-    Pixabay Content License. Free for commercial use; the assets may not be
-    sold as-is or made the primary basis of a product for sale. Per-track and
-    per-photo credits are on credits.html.
 
 Wikimedia Commons — background photography
     https://commons.wikimedia.org

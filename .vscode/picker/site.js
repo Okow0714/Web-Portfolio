@@ -78,7 +78,7 @@ const SITE = [
     { n: 'Mode pop-up (Time Attack / Perfectionist)' },
     { n: 'Board', c: ['Card faces (word, reading)', 'Card back', 'Deal / gather animation', 'Bonus round', 'Toolbar (sound, hint, clock, lives)', 'Hand progress marks'] },
     { n: 'Result pop-up / failed run', c: ['Seal', 'Stats', 'Buttons'] },
-    { n: 'Sounds & music', f: 'game-audio.js, music-player.js' },
+    { n: 'Sounds', f: 'game-audio.js' },
   ] },
 
   { n: 'Phonetics Family', f: 'phonetics.html, phonetics.css, phonetics.js, phonetics-i18n-strings.js', c: [
@@ -95,7 +95,7 @@ const SITE = [
     { n: 'Start pop-up' },
     { n: 'Match board', c: ['Sentence card & furigana', 'Answer tiles', 'Clock', 'Cleared list', 'Explanations'] },
     { n: 'Result pop-up' },
-    { n: 'Music & sounds', f: 'music-player.js, desk-sfx.js' },
+    { n: 'Sounds', f: 'desk-sfx.js' },
   ] },
 
   { n: 'Dokkai Reader', f: 'reading.html, reading.css, reading.js, reading-i18n-strings.js', c: [
@@ -121,7 +121,7 @@ const SITE = [
 
   { n: 'Settings page', f: 'tools/settings-page/settings.template.html (then make-settings.js + build-chrome.js), settings.css, settings.js, settings-i18n-strings.js', c: [
     { n: 'Language & display', c: ['Language', 'Light / dark', 'Look (Bento-box / Glass-sphere)', 'Darker', 'Reading style (furigana)', 'Reset page tours'] },
-    { n: 'Audio & speech', c: ['Volume sliders', 'Music choices', 'Speaker & microphone'] },
+    { n: 'Audio & speech', c: ['Volume sliders', 'Speaker & microphone'] },
     { n: 'Account & contact', c: ['Profile picture', 'Name', 'Phone number', 'Two-step verification', 'Reset progress', 'Delete account'] },
     { n: 'Tab bar' },
   ] },

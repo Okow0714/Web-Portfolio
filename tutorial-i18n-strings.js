@@ -23,8 +23,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'JLPT-ийн таван түвшин, тус бүр 12 шаттай. N5-аас эхлээрэй — анхан шатны үгс байгаа.'
     },
     'tour.game.sound': {
-        en: 'Music and sound effects. They start on — tap here to mute.',
-        mn: 'Хөгжим, дуу чимээ. Асаалттай эхэлдэг — дуугүй болгохыг хүсвэл эндээс дарна уу.'
+        en: 'Sound effects. They start on — tap here to mute.',
+        mn: 'Дуу чимээ. Асаалттай эхэлдэг — дуугүй болгохыг хүсвэл эндээс дарна уу.'
     },
     'tour.game.board': {
         en: 'Twelve cards, six pairs. Turn one over, then the card you think means the same. Get it wrong and both turn back — so remember where things were.',
@@ -135,8 +135,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Энэ хэсгээс та өөрийн явцаа хянана уу.'
     },
     'tour.grammar.sound': {
-        en: 'Music and sound effects for the level. They start on.',
-        mn: 'Тухайн шатны хөгжим, дуу чимээ. Асаалттай эхэлдэг.'
+        en: 'Sound effects for the level. They start on.',
+        mn: 'Тухайн шатны дуу чимээ. Асаалттай эхэлдэг.'
     },
 
     // --- Dictionary -----------------------------------------------------------

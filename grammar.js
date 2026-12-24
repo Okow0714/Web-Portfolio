@@ -23,32 +23,6 @@ const LOW_TIME_THRESHOLD = 30;
 const SENTENCES_PER_LEVEL = 10;
 const TRACKS = ['foundation', 'advanced'];
 
-// Grammar Connect's tracks span a JLPT *range* (foundation = N5-N3, advanced = N2-N1) rather
-// than one tier per track the way Word Match's WORD_LEVELS does, so there's no per-level tier
-// tag in grammar-data.js to key music off of. Splitting each 20-level track into thirds (or
-// halves) reproduces that same five-tier structure for music purposes only -- it doesn't
-// change anything about how levels/tracks are actually played.
-const JLPT_TIER_BOUNDARIES = {
-    foundation: [{ tier: 'N5', max: 7 }, { tier: 'N4', max: 14 }, { tier: 'N3', max: 20 }],
-    advanced: [{ tier: 'N2', max: 10 }, { tier: 'N1', max: 20 }],
-};
-function levelToJlptTier(track, levelNum) {
-    const bounds = JLPT_TIER_BOUNDARIES[track];
-    return (bounds.find(b => levelNum <= b.max) || bounds[bounds.length - 1]).tier;
-}
-// Position within that tier's own level range (0-indexed), so each tier cycles through its
-// 3-track music pool starting from track 0 rather than picking up wherever the level number
-// happens to land -- e.g. foundation's N4 tier (levels 8-14) starts its own pass at level 8.
-function withinTierIndex(track, levelNum) {
-    const bounds = JLPT_TIER_BOUNDARIES[track];
-    let prevMax = 0;
-    for (const b of bounds) {
-        if (levelNum <= b.max) return levelNum - prevMax - 1;
-        prevMax = b.max;
-    }
-    return 0;
-}
-
 let activeTrack = 'foundation'; // level-select screen: which track's 20 levels are shown
 
 // The level select is four bands of ten, not two tracks of twenty and not the five JLPT levels
@@ -146,40 +120,6 @@ let progressCache = {};         // "track:level" -> grammar_progress row
 let lastResult = null;          // result earned as a guest, pending save once they log in
 let resultPrimaryTarget = null; // { track, levelObj } the result modal's primary button opens
 
-// Background music: real licensed Japanese lofi tracks from Pixabay Music (same source/license
-// as Word Match's jazz playlist -- see game.js's GameAudio for the identical reasoning), three
-// per JLPT tier plus one ambient track for the level-select screen. Roughly graded lighter/
-// cozier for N5 through moodier/nighttime for N1, same gradient idea as Word Match's jazz
-// subgenre-per-tier pool. Full attribution on credits.html (#grammar-connect-music).
-const MUSIC_POOLS = {
-    N5: [
-        'sound/grammar-music/n5-cozy-vlog-chill.mp3',
-        'sound/grammar-music/n5-ancient-garden-zen.mp3',
-        'sound/grammar-music/n5-zen-drift.mp3',
-    ],
-    N4: [
-        'sound/grammar-music/n4-japanese-lofi-vlog.mp3',
-        'sound/grammar-music/n4-lofimercurius.mp3',
-        'sound/grammar-music/n4-lost-train.mp3',
-    ],
-    N3: [
-        'sound/grammar-music/n3-slowburn-relaxing.mp3',
-        'sound/grammar-music/n3-japanese-lofi-jazz-piano.mp3',
-        'sound/grammar-music/n3-japan-japanese-music.mp3',
-    ],
-    N2: [
-        'sound/grammar-music/n2-asian-lofi-hiphop-04.mp3',
-        'sound/grammar-music/n2-asian-lofi-hiphop-08.mp3',
-        'sound/grammar-music/n2-asian-lofi-hiphop-10.mp3',
-    ],
-    N1: [
-        'sound/grammar-music/n1-fireflies-in-the-city.mp3',
-        'sound/grammar-music/n1-petals-on-the-water.mp3',
-        'sound/grammar-music/n1-tokyo-bridge-dream.mp3',
-    ],
-};
-const LEVEL_SELECT_TRACK = 'sound/grammar-music/all-levels-zen-garden-beats.mp3';
-
 // Desk sound effects: desk-sfx.js, loaded before this file. A keyswitch, paper, a pencil and
 // a rubber stamp -- the office half of the world Word Match's CardSfx covers with cards.
 // Everything goes through this shim rather than naming DeskSfx at each call site, because a
@@ -193,15 +133,11 @@ const Sfx = (function () {
     return d;
 })();
 
-// The background track. The player is music-player.js, shared with Word Match and loaded
-// before this file; the effects that go with it are DeskSfx above.
-const GrammarAudio = window.createMusicPlayer({ tool: 'grammar' });
-// The toolbar's speaker steps the music and the desk sounds together; Settings sets them apart.
-function grammarLevel() { return Math.max(GrammarAudio.getLevel(), window.KhanAudio ? KhanAudio.level('grammar', 'sfx') : 0); }
+// The toolbar's speaker steps the desk sounds' level (the site has no background music).
+function grammarLevel() { return window.KhanAudio ? KhanAudio.level('grammar', 'sfx') : 3; }
 function cycleGrammarSound() {
     const now = grammarLevel();
     const next = now <= 0 ? 3 : now - 1;
-    GrammarAudio.setLevel(next);
     if (window.KhanAudio) KhanAudio.setLevel('grammar', 'sfx', next);
     return next;
 }
@@ -737,10 +673,6 @@ function openLevel(track, levelNum) {
     clearedCount = 0;
     timeRemaining = MATCH_DURATION;
 
-    const jlptTier = levelToJlptTier(track, levelNum);
-    const musicPool = MUSIC_POOLS[jlptTier];
-    GrammarAudio.setTrack(musicPool[withinTierIndex(track, levelNum) % musicPool.length], 'level');
-
     document.getElementById('gc-cleared-list').innerHTML = `<p class="gc-cleared-empty">${escapeHtml(window.t('grammar.clearedEmptyHint'))}</p>`;
     levelLabel = () => window.tf('grammar.bandLevel',
         { band: bandLabel(bandOf(track, levelNum)), n: levelNum - BANDS[bandOf(track, levelNum)].from + 1 });
@@ -844,7 +776,6 @@ function openReviewLevel(sentences) {
     clearedCount = 0;
     timeRemaining = MATCH_DURATION;
 
-    GrammarAudio.setTrack(LEVEL_SELECT_TRACK);
     document.getElementById('gc-cleared-list').innerHTML = `<p class="gc-cleared-empty">${escapeHtml(window.t('grammar.clearedEmptyHint'))}</p>`;
     levelLabel = () => window.t('grammar.reviewTitle');
     document.getElementById('gc-level-label').textContent = levelLabel();
@@ -862,7 +793,6 @@ function backToLevels() {
     stopTimer();
     hideEl(document.getElementById('gc-match-section'));
     showEl(document.getElementById('gc-select-section'));
-    GrammarAudio.setTrack(LEVEL_SELECT_TRACK);
     // Back from a level is back to the band it belongs to. A review belongs to none, so it
     // returns to wherever the select was left.
     if (currentLevel && !currentLevel.review) {
@@ -1283,9 +1213,9 @@ async function saveProgress(session, result) {
 // over. They were drawn elements rather than images, so nothing about them showed up in a check
 // for photo requests -- the moon in particular read as a sun behind the volume toggle.)
 
-// Music credits for this page live on credits.html (#grammar-connect-music), linked from every
-// page's footer -- no longer rendered in-page here. The background photographs, and their credit
-// section, were removed on 2026-10-24 when the page's ground became a plain wash.
+// This page ships no music and no photographs: the background photographs, and their credit
+// section, were removed on 2026-10-24 when the page's ground became a plain wash, and the
+// background music on 2026-12-24.
 
 // ---------------------------------------------------------------------------
 // Wiring
@@ -1409,7 +1339,6 @@ if (gcParams.get('review') === '1') {
         startGrammarReview(session);
     });
 }
-GrammarAudio.setTrack(LEVEL_SELECT_TRACK); // level-select screen's own ambient track
 
 // A section shown with showEl starts at the top of the page (see showEl in auth-shared.js);
 // this stops the browser restoring an old offset over that on a reload or a Back.

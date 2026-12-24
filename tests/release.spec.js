@@ -256,7 +256,9 @@ module.exports = async function run(page, assert) {
 
         // ---- 7. what is stored, and offline
         p = await open('grammar.html?track=advanced&code=secret');
-        await p.evaluate(() => fetch('sound/grammar-music/n5-zen-drift.mp3').then((res) => res.arrayBuffer()));
+        // A range request is left to the browser: LICENSE is in no APP_SHELL and no page loads
+        // it, so it is stored only if the worker wrongly took the request. (No audio ships now.)
+        await p.evaluate(() => fetch('LICENSE', { headers: { Range: 'bytes=0-99' } }).then((res) => res.arrayBuffer()));
         await sleep(1000);
         const stored = await p.evaluate(async () => {
             const urls = [];
@@ -266,7 +268,7 @@ module.exports = async function run(page, assert) {
             return { urls, releases: (await caches.keys()).filter((n) => n.startsWith('khan-japanese-')) };
         });
         assert.deepStrictEqual(stored.urls.filter((u) => u.includes('?') || u.includes('secret')), [], 'a query string was stored');
-        assert.deepStrictEqual(stored.urls.filter((u) => u.endsWith('.mp3')), [], 'audio was stored');
+        assert.deepStrictEqual(stored.urls.filter((u) => u.endsWith('/LICENSE')), [], 'a range request was stored');
         assert.ok(stored.releases.length <= 3, 'old releases are not cleared: ' + stored.releases.join(' '));
         await p.close();
 

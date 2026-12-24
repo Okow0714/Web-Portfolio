@@ -42,57 +42,6 @@ const BOARD_BG_IMAGES = [
     'images/game-bg/hikone.jpg',
 ];
 
-// Background music, one pool per JLPT tier (N4 and N5 share the lofi pool) — real licensed
-// tracks, not synthesized, per the site owner's explicit direction. All from the "alex-morgan"
-// modern-jazz collection on Pixabay Music, under Pixabay's site-wide Content License (verified:
-// permits commercial/game use, no attribution required; only forbids reselling the bare audio
-// file standalone, which doesn't apply to embedding it as background music). Re-encoded from the
-// 256kbps originals down to 112kbps. Full credits on credits.html (#word-game-music).
-const LOFI_JAZZ_POOL = [
-    'sound/game-music/lofi-jazz-trio-sunny-cafe.mp3',
-    'sound/game-music/lofi-jazz-study.mp3',
-    'sound/game-music/lofi-jazz-retro-coffee-shop.mp3',
-    'sound/game-music/lofi-jazz-melody-restaurant.mp3',
-    'sound/game-music/lofi-jazz-soulful-midnight-club.mp3',
-    'sound/game-music/lofi-jazz-swing-cocktail-bar.mp3',
-    'sound/game-music/lofi-jazz-smooth-study-session.mp3',
-];
-const MUSIC_POOLS = {
-    N1: [
-        'sound/game-music/n1-soul-jazz-restaurant.mp3',
-        'sound/game-music/n1-soul-jazz-coffee-shop.mp3',
-        'sound/game-music/n1-soul-jazz-study-session.mp3',
-        'sound/game-music/n1-soul-jazz-rainy-night.mp3',
-        'sound/game-music/n1-soul-jazz-midnight-club.mp3',
-        'sound/game-music/n1-soul-jazz-sunny-cafe.mp3',
-        'sound/game-music/n1-soul-jazz-cocktail-bar.mp3',
-    ],
-    N2: [
-        'sound/game-music/n2-jazz-study-1.mp3',
-        'sound/game-music/n2-jazz-study-2.mp3',
-        'sound/game-music/n2-jazz-study-3.mp3',
-        'sound/game-music/n2-saxophone-jazz-study.mp3',
-        'sound/game-music/n2-samba-jazz-study.mp3',
-        'sound/game-music/n2-jazz-study-session.mp3',
-        'sound/game-music/n2-jazz-lounge-study.mp3',
-        'sound/game-music/n2-swing-jazz-study.mp3',
-    ],
-    N3: [
-        'sound/game-music/n3-smooth-jazz-restaurant.mp3',
-        'sound/game-music/n3-smooth-jazz-coffee-shop-1.mp3',
-        'sound/game-music/n3-smooth-jazz-lounge-evening.mp3',
-        'sound/game-music/n3-smooth-jazz-midnight-club.mp3',
-        'sound/game-music/n3-smooth-jazz-coffee-shop-2.mp3',
-        'sound/game-music/n3-smooth-jazz-rainy-night.mp3',
-        'sound/game-music/n3-smooth-jazz-study-session.mp3',
-        'sound/game-music/n3-smooth-jazz-cocktail-bar.mp3',
-    ],
-    N4: LOFI_JAZZ_POOL,
-    N5: LOFI_JAZZ_POOL,
-};
-// Plays on the gate (all tiers, before a level is chosen) — separate from any tier's pool.
-const LEVEL_SELECT_TRACK = 'sound/game-music/all-levels-jazzy-pop-piano.mp3';
-
 // ---------------------------------------------------------------------------
 // The shape of a level
 // ---------------------------------------------------------------------------

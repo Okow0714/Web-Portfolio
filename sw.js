@@ -129,7 +129,6 @@ const APP_SHELL = [
     './progress-shared.js',
     './about.js',
     './particles.js',
-    './music-player.js',
     './audio-prefs.js',
     './game-audio.js',
     './game-core.js',

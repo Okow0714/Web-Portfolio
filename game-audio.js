@@ -1,17 +1,14 @@
-// Audio for Word Match: the background track, and the two synthesised phrases that end a
+// Audio for Word Match: the two synthesised phrases that end a
 // level -- a rising run when it is cleared and a falling one when the clock or the lives run
 // out. Both phrases are built on the Japanese "in" (陰) pentatonic scale (semitone offsets
 // 0,1,5,7,8 from the root) with the Web Audio API, so there are no effect files to ship.
 //
-// The card-handling sounds are not here: they are CardSfx in game-memory.js. Since 2026-11-19
-// Word Match has its own music level and its own sounds level (audio-prefs.js): the phrases here
-// and CardSfx follow the sounds level, the track follows the music level, and the toolbar's
-// speaker button steps the two together.
+// The card-handling sounds are not here: they are CardSfx in game-memory.js. The phrases here
+// and CardSfx follow Word Match's sounds level (audio-prefs.js), which the toolbar's speaker
+// button steps. The site has no background music (removed 2026-12-24 at the owner's request).
 // This file once also carried ten effects for the pre-2026-10-21 board (tile select, match,
 // streak, lightning chain, powerups, the Wakan flyer); that board is gone and nothing called
 // them, so they went too.
-//
-// The music itself is music-player.js, shared with Grammar Connect and loaded before this.
 //
 // `window.GameAudio`, not `const`: a const at the top level of a classic script is not a
 // property of window, and game-memory.js checks for window.GameAudio.
@@ -20,9 +17,8 @@ window.GameAudio = (function () {
     let masterGain = null;
     let sfxGain = null;
 
-    const music = window.createMusicPlayer({ tool: 'game' });
-    const sfxLevel = () => window.KhanAudio ? KhanAudio.level('game', 'sfx') : music.getLevel();
-    const sfxGain01 = () => window.KhanAudio ? KhanAudio.volume('game', 'sfx') / 100 : music.gain();
+    const sfxLevel = () => window.KhanAudio ? KhanAudio.level('game', 'sfx') : 3;
+    const sfxGain01 = () => window.KhanAudio ? KhanAudio.volume('game', 'sfx') / 100 : 1;
     function applySfxLevel() {
         ensureContext();
         if (!ctx) return;
@@ -108,19 +104,17 @@ window.GameAudio = (function () {
     }
 
     return {
-        // What the toolbar's speaker shows: the louder of the two, since it steps both.
-        getLevel: () => Math.max(music.getLevel(), sfxLevel()),
+        // What the toolbar's speaker shows: the sounds level, which it steps.
+        getLevel: sfxLevel,
         getSfxLevel: sfxLevel,
         getSfxGain: sfxGain01,
         cycleLevel() {
-            const now = Math.max(music.getLevel(), sfxLevel());
+            const now = sfxLevel();
             const next = now <= 0 ? 3 : now - 1;
-            music.setLevel(next);
             if (window.KhanAudio) KhanAudio.setLevel('game', 'sfx', next);
             applySfxLevel();
             return next;
         },
-        setLevelTrack: music.setTrack,
         win: sfxWin,
         timeUp: sfxTimeUp,
     };

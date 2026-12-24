@@ -39,8 +39,8 @@ Object.assign(window.I18N_STRINGS, {
     },
 
     'privacy.whatICollect.settings': {
-        en: '<strong>Your display settings</strong> — the site language, the darker-theme toggle, the reading-style choice, your sound choices (each tool’s volume and when its music plays) and which page tours you have already seen, so a second device starts the way you left the first one. Preferences only; nothing about what you studied. The microphone and speaker you choose stay on the device you chose them on.',
-        mn: '<strong>Таны харагдах байдлын тохиргоо</strong> — сайтын хэл, бараан загварын сонголт, уншлагын хэлбэр, дууны сонголт (хэрэгсэл тус бүрийн дуу, хөгжим хэзээ тоглох), мөн аль хуудасны танилцуулгыг үзсэн зэрэг. Ингэснээр хоёр дахь төхөөрөмж дээр та өмнөх байдлаараа үргэлжлүүлнэ. Зөвхөн тохиргоо; юу сурсан тухай мэдээлэл агуулахгүй. Сонгосон микрофон, чанга яригч нь сонгосон төхөөрөмж дээрээ л үлдэнэ.'
+        en: '<strong>Your display settings</strong> — the site language, the darker-theme toggle, the reading-style choice, your sound choices (each tool’s sound volume) and which page tours you have already seen, so a second device starts the way you left the first one. Preferences only; nothing about what you studied. The microphone and speaker you choose stay on the device you chose them on.',
+        mn: '<strong>Таны харагдах байдлын тохиргоо</strong> — сайтын хэл, бараан загварын сонголт, уншлагын хэлбэр, дууны сонголт (хэрэгсэл тус бүрийн дуу), мөн аль хуудасны танилцуулгыг үзсэн зэрэг. Ингэснээр хоёр дахь төхөөрөмж дээр та өмнөх байдлаараа үргэлжлүүлнэ. Зөвхөн тохиргоо; юу сурсан тухай мэдээлэл агуулахгүй. Сонгосон микрофон, чанга яригч нь сонгосон төхөөрөмж дээрээ л үлдэнэ.'
     },
     'privacy.whatICollect.picture': {
         en: "<strong>A profile picture, if you add one</strong> — shrunk on your own device to a small square before it is sent, kept with your account, and shown only to you: in the account menu, the bookmark and the dashboard. Remove it in Settings at any time.",

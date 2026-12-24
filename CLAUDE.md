@@ -23,7 +23,7 @@ Supabase (Postgres + Auth). Hosted on GitHub Pages. Git repo on `main`.
 | `dashboard.html` | Signed-in-only progress page — profile (avatar, editable display name), score vs. site average, per-tool level/text completion, and a link into the Settings modal for account management. `<main class="dash-main">` / `dashboard.css` (**"seal and wine" as of 2026-11-01** — the brand mark's own gold and wine on warm parchment, replacing a cool slate/blue scheme; see The dashboard wears the mark below). This is now the **only** page showing those bars — `index.html` carried a condensed copy until the 2026-10-11 hub rebuild removed it, along with `hub-home.js`, and `tests/progress-totals.spec.js` lost its three index.html placeholder rows at the same time. |
 | `settings.html` | **Settings, the account's own page (2026-11-19)**, three tabs cut like the masthead's: Language and display, Audio and speech, Account and contact. `<main class="settings-main">` / `settings.css` (the dashboard's seal-and-wine tokens) / `settings.js` (module) / `settings-i18n-strings.js`. `noindex`. Replaced the Settings and Account details pop-ups -- see Settings is a page below. |
 | `privacy.html`, `terms.html` | Legal pages, plain styling via `legal.css`. |
-| `credits.html` | Full data/photo/music credits for every tool, one page, `legal.css` styling like the pages above — the destination for every page's footer "Data & licensing" link. Sectioned with anchor ids (`#word-game-photos`, `#word-game-music`, `#grammar-connect-photos`, `#grammar-connect-music`) in case a page ever wants to deep-link to one part instead of the whole page. |
+| `credits.html` | Full data and photo credits for every tool, one page, `legal.css` styling like the pages above — the destination for every page's footer "Data & licensing" link. Sectioned with anchor ids (`#word-game-photos`; the two music sections went with the music on 2026-12-24) in case a page ever wants to deep-link to one part instead of the whole page. |
 | `reset-password.html` | Standalone, no shared header/footer. |
 
 ## The first visit (2026-12-20, the owner's request)
@@ -578,6 +578,28 @@ the right weight: it is the sentence explaining why the Log in button under it e
 **That probe only sees the SIGNED-OUT panel.** The signed-in items -- the profile header, the
 email line, the Dashboard/Account/Settings rows -- need a real session and are not covered. `about.html` mirrors this same ID contract (it shares `auth-shared.js`) but with its own
 compact `.about-account*` markup/CSS sized for its sidebar rail rather than a full drawer.
+
+**NO MUSIC ANYWHERE ON THE SITE** (2026-12-24, the owner: "just useless and unnecessary"). Every sound
+EFFECT stays. `sound/` (144MB of tracks) and `music-player.js` are gone; Word Match's and Grammar
+Connect's toolbar speakers step only their sounds level; Settings lost the two music rows and the music
+sliders; `KhanAudio` has no `selectMusic`/`flow` and its TOOLS list only `sfx`; the account sync no longer
+carries the three music keys (old values left on a device are never read); credits and privacy no longer
+name music. Where paragraphs below describe music, tracks or the music player, they are history. Do not
+add music back without the owner asking.
+
+**SETTINGS WAS REDRAWN** (2026-12-24, the owner's pick of the "Settings redesign" canvas artifact). The
+three sections are a list down the side (`.set-layout`, a row of three when the container is under
+760px, which is container queries because the same markup sits in the 860px pop-up), each with an icon
+and a line saying what it is set to now (`.set-tab-sum`, filled by `paintSummary()` in settings.js; the
+audio line is `set.sumAudio`, signed out `set.sumSignedOut`, both Claude drafts). Still a tablist with
+the same ids; arrow keys in both directions. Each block of rows is a `.set-group` panel on the ground.
+Day/night, the look and the furigana style are PICTURE cards (`.set-card`, `aria-pressed`): small
+literal-colour drawings of the theme or look, and 日本語 with each reading above it (the old sample line
+is gone). Darker is `.set-switch`, drawn around the text auth-shared.js writes into
+`#darker-toggle-btn`. Sounds are one block per tool in its seal colour; microphone and speaker sit side
+by side. Signed in, the profile is a wine strip; the danger zone an outlined block. `--font-jp` is
+declared only in dictionary.css, so elsewhere a `font:` shorthand naming it is dropped whole (the 日本語 samples rendered at
+16px for one build); the samples use `--font-display`, which carries the Japanese fallbacks.
 
 **SETTINGS IS A POP-UP AGAIN, AND STILL A PAGE** (2026-11-29, at the owner's direction, previewed
 first; this paragraph wins over the 11-19 one below where they disagree). In the side menu, Settings
@@ -1617,12 +1639,12 @@ A dead-code audit will flag both every time; this paragraph is the answer.
 (CC BY-SA 4.0) for kanji & phonetic-family data, KANJIDIC2 / EDRDG (CC BY-SA 4.0) for the
 dictionary's per-kanji readings, English meanings and stroke counts, Tatoeba (CC BY / CC0) for example sentences,
 scriptin/kanji-frequency (CC BY 4.0) for usage ranking, elzup/jlpt-word-list for vocabulary
-curation, Pixabay Music (Content License) and Wikimedia Commons (CC0/CC BY/CC BY-SA) for Word
-Game's background photos and both tools' soundtracks. **Grammar Connect no longer ships any
+curation, and Wikimedia Commons (CC0/CC BY/CC BY-SA) for Word
+Game's background photos (no music ships since 2026-12-24). **Grammar Connect no longer ships any
 photographs** (2026-10-24): its ground is a plain wash, the two Tokyo images were deleted, and
 `credits.html`'s `#grammar-connect-photos` section went with them -- an attribution is owed for
-what is distributed, and those files no longer are. `#grammar-connect-music` is untouched. Adding a new photo or music
-track to either tool means adding its credit to `credits.html` too — nothing else attributes
+what is distributed, and those files no longer are. Adding a new photo
+to either tool means adding its credit to `credits.html` too — nothing else attributes
 them anymore now that the old page-local disclosures are gone. Never republish curated
 third-party content beyond what these licenses allow — only derive from raw data.
 The repo's own `LICENSE` splits this in two: code is MIT, but **`game-words.js`,

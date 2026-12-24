@@ -41,7 +41,7 @@ window.KhanSettings = { openTab };
 tabBtns.forEach((b, i) => {
     b.addEventListener('click', () => openTab(TABS[i]));
     b.addEventListener('keydown', (e) => {
-        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : e.key === 'Home' ? -i : e.key === 'End' ? TABS.length - 1 - i : 0;
+        const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : e.key === 'Home' ? -i : e.key === 'End' ? TABS.length - 1 - i : 0;
         if (!step) return;
         e.preventDefault();
         openTab(TABS[(i + step + TABS.length) % TABS.length], true);
@@ -66,7 +66,7 @@ function relabel() {
     const toolName = { game: 'nav.wordGame', grammar: 'nav.grammarConnect', phonetics: 'nav.phoneticsFamily' };
     document.querySelectorAll('[data-vol]').forEach(g => {
         const [tool, kind] = g.dataset.vol.split(':');
-        g.setAttribute('aria-label', t(toolName[tool]) + ': ' + t(kind === 'music' ? 'set.music' : 'set.sounds'));
+        g.setAttribute('aria-label', t(toolName[tool]) + ': ' + t('set.sounds'));
     });
 }
 document.addEventListener('sitelangchange', () => { relabel(); paintAll(); renderAccount(window.getCurrentSession && window.getCurrentSession()); listDevices(); });
@@ -83,37 +83,16 @@ if (lookGroup) {
 }
 
 // ------------------------------------------------------------------ audio
-const flowNote = $('set-flow-note');
 // Each volume is a slider. Dragging it, the arrow keys, or the mouse wheel over it all set it; the
 // wheel moves it 5% a notch and keeps the page still while the pointer is on the slider.
 function showVol(input) {
     input.nextElementSibling.textContent = input.value + '%';
     input.style.setProperty('--pct', input.value + '%');
 }
-// PREVIEW: dragging a slider plays what it controls at the new level, so the level can be heard
-// while it is chosen -- a music slider plays that tool's own first track and fades it out 1.2s
-// after the hand stops; a sounds slider plays a short paper tick, at most every 90ms. Both go to
-// the speaker chosen below. (Any open tool tab follows too: see the storage listener in
-// audio-prefs.js.)
-const PREVIEW_TRACK = { game: 'sound/game-music/lofi-jazz-study.mp3', grammar: 'sound/grammar-music/n5-zen-drift.mp3' };
-const previewEls = {};
-let previewStop = null, tickCtx = null, lastTick = 0;
-function previewMusic(tool, pct) {
-    if (!PREVIEW_TRACK[tool]) return;
-    Object.keys(previewEls).forEach(k => { if (k !== tool) previewEls[k].pause(); });
-    let el = previewEls[tool];
-    if (!el) { el = previewEls[tool] = new Audio(PREVIEW_TRACK[tool]); el.loop = true; el.currentTime = 20; }
-    if (A.useSpeaker) A.useSpeaker(el);
-    el.volume = 0.35 * pct / 100;                       // the same ceiling music-player.js uses
-    if (pct > 0 && el.paused) el.play().catch(() => {});
-    if (pct === 0) el.pause();
-    clearTimeout(previewStop);
-    previewStop = setTimeout(() => {
-        const start = el.volume, t0 = performance.now();
-        const step = () => { const k = Math.min(1, (performance.now() - t0) / 500); el.volume = start * (1 - k); if (k < 1) requestAnimationFrame(step); else el.pause(); };
-        requestAnimationFrame(step);
-    }, 1200);
-}
+// PREVIEW: dragging a slider plays a short paper tick at the new level, at most every 90ms, on the
+// speaker chosen below. (Any open tool tab follows too: see the storage listener in audio-prefs.js.)
+// There is no music on the site any more (2026-12-24), so there is nothing else to preview.
+let tickCtx = null, lastTick = 0;
 function previewTick(pct) {
     const now = performance.now();
     if (pct === 0 || now - lastTick < 90) return;
@@ -133,7 +112,7 @@ document.querySelectorAll('input[data-vol]').forEach(input => {
     const [tool, kind] = input.dataset.vol.split(':');
     const save = () => {
         A.setVolume(tool, kind, +input.value); showVol(input);
-        if (kind === 'music') previewMusic(tool, +input.value); else previewTick(+input.value);
+        previewTick(+input.value);
     };
     input.addEventListener('input', save);
     input.addEventListener('wheel', (e) => {
@@ -143,19 +122,33 @@ document.querySelectorAll('input[data-vol]').forEach(input => {
         save();
     }, { passive: false });
 });
-onPick($('set-select'), (v) => { A.setSelectMusic(v); paint($('set-select'), v); });
-onPick($('set-flow'), (v) => { A.setFlow(v); paintAll(); });
 onPick($('set-tts'), (v) => { A.setTtsSpeed(v); paint($('set-tts'), v); });
 
+// The side list names what each section is set to now (2026-12-24 redesign).
+function paintSummary() {
+    const d = $('set-sum-display'), ac = $('set-sum-account');
+    if (d) {
+        const lang = (window.siteLang ? window.siteLang() : 'mn') === 'en' ? 'English' : 'Монгол';
+        const th = (window.getTheme && window.getTheme()) || '';
+        const theme = t(th === 'light' ? 'set.themeDay' : th === 'dark' ? 'set.themeNight' : 'set.themeDevice');
+        const look = t((window.getLook ? window.getLook() : 'bento') === 'glass' ? 'set.lookGlass' : 'set.lookBento');
+        d.textContent = [lang, theme, look].join(' · ');
+    }
+    if (ac) {
+        const s = window.getCurrentSession && window.getCurrentSession();
+        ac.textContent = s ? (($('set-name') && $('set-name').value.trim()) || s.user.email || '') : t('set.sumSignedOut');
+    }
+}
+document.addEventListener('themechange', paintSummary);
+document.addEventListener('displayprefchange', paintSummary);
+
 function paintAll() {
+    paintSummary();
     paint(langGroup, window.siteLang ? window.siteLang() : 'mn');
     paint(themeGroup, (window.getTheme && window.getTheme()) || '');
     if (lookGroup) paint(lookGroup, window.getLook ? window.getLook() : 'bento');
     if (!A) return;
     document.querySelectorAll('input[data-vol]').forEach(input => { const [tool, kind] = input.dataset.vol.split(':'); input.value = A.volume(tool, kind); showVol(input); });
-    paint($('set-select'), A.selectMusic());
-    paint($('set-flow'), A.flow());
-    flowNote.textContent = t(A.flow() === 'sparse' ? 'set.flowSparseNote' : 'set.flowLoopNote');
     paint($('set-tts'), A.ttsSpeed());
 }
 
@@ -236,6 +229,7 @@ $('set-login').addEventListener('click', () => window.openAuthModal && window.op
 
 async function renderAccount(session) {
     const signedIn = !!session;
+    paintSummary();
     $('set-signedout').hidden = signedIn;
     $('set-signedin').hidden = !signedIn;
     if (!signedIn) { uid = null; return; }
@@ -271,6 +265,7 @@ async function loadAccountRows() {
         const { data } = await sb.from('profiles').select('display_name').eq('id', uid).maybeSingle();
         $('set-name').value = (data && data.display_name) || '';
         paintAva();
+        paintSummary();
     } catch (e) { /* offline */ }
     try {
         const { data, error } = await sb.from('user_settings').select('phone').eq('user_id', uid).maybeSingle();

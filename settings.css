@@ -30,6 +30,8 @@ body:has(.settings-main),
     --wine: light-dark(#4a2c3a, #6b3f53);
     --on-wine: #fbf3e6;
     --gold: #e8bd6d;                         /* gold as a FILL, ink on it is --brand-ink */
+    --edge: #8a7880;                         /* a control's edge: 3:1 or more on both grounds */
+    --edge: light-dark(#8a7880, #85727a);
     --warn: #a53a4e;
     --warn: light-dark(#a53a4e, #f0a0b0);
 }
@@ -43,40 +45,35 @@ body:has(.settings-main) { background: var(--bg-page); }
 }
 .set-title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-title); margin: 0 0 18px; line-height: 1.2; }
 
-/* ---- the tabs: full trapezoids like the masthead's, the slant computed from the height so the
-   corners always land on it (the masthead learned this the hard way, 2026-11-19) ---- */
-@property --sth { syntax: "<length>"; inherits: false; initial-value: 40px; }
-.set-tabs { display: flex; gap: 2px; padding: 0 14px; box-shadow: inset 0 -4px 0 var(--wine); overflow-x: auto; scrollbar-width: none; }
-.set-tab {
-    --sth: 40px;
-    --slant: calc(var(--sth) * 0.32492);
-    position: relative;
-    isolation: isolate;
-    z-index: var(--i, 1);
-    flex: none;
-    align-self: flex-end;
-    height: var(--sth);
-    margin-bottom: 0;
-    padding: 0 22px 0 12px;
-    border: 0;
-    background: var(--surface);
-    color: var(--ink);
-    font: 600 var(--fs-14) var(--font-body);
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 var(--rule);
-    transition: --sth 0.18s var(--ease-out, ease);
-}
-.set-tab::before, .set-tab::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; width: calc(var(--slant) * 2); background: inherit; transform-origin: bottom; }
-.set-tab::before { right: calc(var(--slant) * -1); transform: skewX(18deg); box-shadow: inset -1px 0 0 var(--rule), inset 0 1px 0 var(--rule); }
-.set-tab::after { left: calc(var(--slant) * -1); transform: skewX(-18deg); box-shadow: inset 1px 0 0 var(--rule), inset 0 1px 0 var(--rule); }
-.set-tab:hover { --sth: 44px; }
-.set-tab[aria-selected="true"] { --sth: 48px; z-index: 9; background: var(--wine); color: var(--on-wine); box-shadow: none; }
-.set-tab[aria-selected="true"]::before, .set-tab[aria-selected="true"]::after { box-shadow: none; }
-.set-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -5px; }
+/* ---- 2026-12-24 redesign: the sections are a list down the side, each naming what it is set to
+   now; every block of rows is its own panel on the ground; the choices that change how the page
+   LOOKS are small drawings of it. Container queries, not media queries, because the same markup is
+   laid out in the page and in the 860px Settings pop-up. ---- */
+.settings-main, .settings-pop-body { container-type: inline-size; }
+.set-layout { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 28px; align-items: start; }
+.set-panels { position: relative; min-width: 0; }
+.set-tabs { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 88px; }
+.settings-pop-body .set-tabs { top: 0; }
+.set-tab { display: flex; gap: 14px; align-items: center; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer; transition: background-color var(--dur-1) ease; }
+.set-tab:hover { background: var(--sunk); }
+.set-tab[aria-selected="true"] { background: var(--wine); color: var(--on-wine); }
+.set-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.set-tab-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--surface); }
+.set-tab[aria-selected="true"] .set-tab-ic { background: rgba(251, 243, 230, 0.14); }
+.set-tab-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.set-tab-txt { min-width: 0; }
+.set-tab-name { display: block; font: 600 var(--fs-16)/1.3 var(--font-body); }
+.set-tab-sum { display: block; margin-top: 2px; font-size: var(--fs-14); line-height: 1.4; color: var(--ink-soft); }
+.set-tab[aria-selected="true"] .set-tab-sum { color: var(--on-wine); }
+.set-tab-sum:empty { display: none; }
 
-/* ---- panels and rows ---- */
-.set-panel { background: var(--surface); padding: 6px 24px 18px; box-shadow: inset 0 0 0 1px var(--rule); }
+/* ---- panels, groups and rows ---- */
+.set-panel { display: flex; flex-direction: column; gap: 20px; }
+.set-group { background: var(--surface); padding: 6px 24px; }
+.set-gh { margin: 18px 0 4px; font: 700 var(--fs-12) var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.set-row.set-stack { display: block; }
+.set-stack .set-cards { margin-top: 14px; }
+.set-note { margin: 0; color: var(--ink-soft); font-size: var(--fs-14); line-height: 1.5; }
 .set-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .set-panel[hidden] { display: none; }
 /* EVERY ENTRANCE HAS ITS EXIT. The panel coming in fades; the one going out fades too, lifted out
@@ -94,7 +91,6 @@ body:has(.settings-main) { background: var(--bg-page); }
     position: absolute;
     inset-inline: 0;
 }
-.set-h { margin: 22px 0 2px; font: 700 var(--fs-12) var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .set-danger-h { color: var(--warn); }
 .set-row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .set-row:last-child { border-bottom: 0; }
@@ -146,8 +142,6 @@ body:has(.settings-main) { background: var(--bg-page); }
 }
 .set-vol input[type="range"]::-moz-range-thumb { width: 18px; height: 22px; border: 0; border-radius: 0; background: var(--gold); box-shadow: inset 0 0 0 2px var(--wine); }
 .set-vol input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.set-mix { display: grid; grid-template-columns: auto auto; gap: 6px 12px; align-items: center; justify-items: start; }
-.set-mix > span:not(.set-seg) { font: 700 var(--fs-12) var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
 .set-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border: 0; background: var(--gold); color: var(--brand-ink, #4a2c3a); font: 600 var(--fs-14) var(--font-body); cursor: pointer; }
 .set-btn:hover { background: #f0cd87; }
 .set-btn:disabled { opacity: 0.55; cursor: default; }
@@ -163,34 +157,117 @@ label.set-btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); out
 .set-in { width: 220px; max-width: 100%; }
 .set-sel { max-width: 280px; font-weight: 600; }
 .set-code { width: 120px; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
-.set-dev { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .set-chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; font: 700 var(--fs-12) var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--rule); }
 .set-chip.is-on { color: var(--on-wine); background: var(--wine); box-shadow: none; }
-.set-meter { width: 240px; max-width: 100%; height: 8px; margin-top: 10px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--rule); }
 .set-meter i { display: block; width: 0; height: 100%; background: var(--wine); transition: width 0.08s linear; }
-.set-limit { margin: 14px 0 0; padding: 11px 14px; background: var(--sunk); box-shadow: inset 3px 0 0 var(--gold); color: var(--ink-soft); font-size: var(--fs-14); line-height: 1.5; }
-.set-sample { font-size: var(--fs-21) !important; color: var(--ink) !important; margin-top: 12px !important; }
-.set-sample rt { font-size: 0.5em; color: var(--ink-soft); }
 .set-ava { flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--gold) center / cover no-repeat; color: var(--brand-ink, #4a2c3a); font: 600 var(--fs-26)/1 var(--font-display); }
 .set-mfa-setup { margin-top: 12px; display: grid; gap: 10px; justify-items: start; }
 .set-mfa-setup[hidden] { display: none; }
 .set-mfa-setup img { background: #fff; padding: 8px; }
 .set-key code { font-size: var(--fs-14); word-break: break-all; color: var(--ink); }
-.set-signedout { padding: 22px 0; display: grid; gap: 12px; justify-items: start; }
 /* a display rule outranks the hidden attribute, so each half answers [hidden] itself */
 .set-signedout[hidden], #set-signedin[hidden] { display: none; }
 .set-signedout p { margin: 0; color: var(--ink-soft); }
-.set-danger { padding: 4px 0 6px; display: grid; gap: 10px; justify-items: start; }
 .set-danger.hidden { display: none; }
 .set-confirm { display: grid; gap: 8px; justify-items: start; }
 .set-sep { width: 100%; border: 0; border-top: 1px solid var(--rule); margin: 6px 0; }
 
+/* ---- picture choices: a card is quiet with an edge; the picked one is ringed and its label filled */
+.set-cards { display: grid; gap: 12px; }
+.set-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.set-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.set-card { display: flex; flex-direction: column; min-width: 0; padding: 6px 6px 0; border: 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink-soft); text-align: left; font: inherit; cursor: pointer; }
+.set-card-lab { display: block; margin: 6px -6px 0; padding: 10px 12px; font: 600 var(--fs-14)/1.3 var(--font-body); }
+.set-card:hover .set-card-lab { color: var(--ink); }
+.set-card[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--wine); }
+.set-card[aria-pressed="true"] .set-card-lab { background: var(--wine); color: var(--on-wine); }
+.set-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the drawings picture the themes, so their colours are literal and the same in either theme */
+.set-thumb { display: flex; flex-direction: column; gap: 5px; height: 86px; overflow: hidden; }
+.set-thumb b, .set-thumb s, .set-thumb u { display: block; flex: none; text-decoration: none; }
+.set-thumb b { height: 10px; background: #4a2c3a; }
+.set-thumb s { height: 20px; margin: 0 8px; background: #fffdf8; box-shadow: inset 0 0 0 1px #e3dac6; }
+.set-thumb u { width: 50%; height: 20px; margin: 0 8px; background: #e8bd6d; }
+.th-day { background: #f4efe4; }
+.th-night { background: #141017; }
+.th-night s { background: #1f1821; box-shadow: none; }
+.th-device { flex-direction: row; gap: 0; }
+.th-device i { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.th-bento, .th-glass { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5px; padding: 8px; box-sizing: border-box; }
+.th-bento { background: #f4efe4; }
+.th-bento s, .th-bento b, .th-glass s, .th-glass b { height: auto; margin: 0; }
+.th-bento s { box-shadow: inset 0 0 0 1px #d9cdb4; }
+.th-bento s:first-child, .th-glass s:nth-child(3) { grid-row: span 2; }
+.th-bento s:last-child, .th-glass s:last-child { grid-column: span 2; }
+.th-glass { position: relative; background: #efe3cf; }
+.th-glass em { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: #e8bd6d; left: 18%; top: -34px; }
+.th-glass em + em { left: auto; right: -20px; top: auto; bottom: -44px; background: #b98aa0; }
+.th-glass s, .th-glass b { position: relative; border-radius: 10px; }
+.th-glass s { background: rgba(255, 253, 248, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
+.th-glass b { background: rgba(74, 44, 58, 0.82); }
+.set-ruby { display: block; padding: 22px 4px 10px; text-align: center; font: 500 var(--fs-32)/1.3 var(--font-display); color: var(--ink); }
+.set-ruby rt { font: 400 0.42em var(--font-body); color: var(--ink-soft); }
+
+/* ---- the darker switch: auth-shared.js writes the button's text (On / Off), so the switch itself
+   is drawn around it, a flat track and a square knob that slides */
+.set-switch { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 var(--fs-14) var(--font-body); cursor: pointer; }
+.set-switch::before { content: ""; flex: none; width: 52px; height: 28px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--edge); }
+.set-switch::after { content: ""; position: absolute; left: 3px; top: 50%; width: 22px; height: 22px; margin-top: -11px; background: var(--edge); transition: transform var(--dur-1) ease, background-color var(--dur-1) ease; }
+.set-switch[aria-pressed="true"]::before { background: var(--wine); box-shadow: none; }
+.set-switch[aria-pressed="true"]::after { transform: translateX(24px); background: var(--gold); }
+.set-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---- sounds: one block per tool, struck with the tool's own colour (its seal on the home page) */
+.set-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; padding: 4px 0 20px; }
+.set-tool { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--bg-page); }
+.set-tool-h { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font: 600 var(--fs-16)/1.3 var(--font-body); color: var(--ink); }
+.set-tool-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--tool); color: #fff; box-shadow: inset 0 0 0 1px light-dark(transparent, rgba(255, 255, 255, 0.3)); }
+.set-tool-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.set-tool-k { margin: 0; font: 700 var(--fs-12) var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.set-tool .set-vol { display: flex; }
+.set-tool .set-vol input[type="range"] { flex: 1; width: auto; max-width: none; }
+.set-tool-note { margin: 0; color: var(--ink-soft); font-size: var(--fs-14); line-height: 1.45; }
+.set-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.set-group.set-dev { display: flex; flex-direction: column; gap: 10px; padding: 6px 24px 22px; }
+.set-dev .set-gh { margin-bottom: 2px; }
+.set-dev .set-sel { max-width: 100%; }
+.set-dev .set-status { font-size: var(--fs-14); line-height: 1.5; }
+.set-dev .set-line { margin-top: auto; padding-top: 4px; }
+.set-meter { width: 100%; height: 8px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--rule); }
+.set-limit { display: flex; gap: 12px; margin: 0; padding: 16px 0 18px; color: var(--ink-soft); font-size: var(--fs-14); line-height: 1.5; }
+.set-limit svg { flex: none; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* ---- account: the profile is a strip in the mark's wine; the danger zone its own outlined block */
+.set-signedin { display: flex; flex-direction: column; gap: 20px; }
+.set-signedout { padding: 24px; display: grid; gap: 14px; justify-items: start; }
+.set-profile { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 22px 24px; background: var(--wine); color: var(--on-wine); }
+.set-profile .set-label, .set-profile .set-text p, .set-profile .set-status { color: var(--on-wine) !important; }
+.set-profile .set-quiet { color: var(--on-wine); box-shadow: inset 0 0 0 1px rgba(251, 243, 230, 0.7); }
+.set-profile .set-quiet:hover { background: rgba(251, 243, 230, 0.12); }
+.set-profile :focus-visible, .set-profile label.set-btn:has(+ input:focus-visible) { outline-color: var(--gold) !important; }
+.set-group.set-danger { display: grid; gap: 10px; justify-items: start; padding: 6px 24px 22px; box-shadow: inset 0 0 0 1px var(--warn); }
+
 @media (max-width: 860px) {
     .settings-main { padding: 76px 16px calc(40px + var(--tabbar-h, 0px)); }
-    .set-panel { padding: 4px 16px 14px; }
-    .set-dev { align-items: flex-start; }
-    .set-tabs { padding: 0 10px; }
-    .set-tab { font-size: var(--fs-14); padding: 0 16px 0 10px; }
+}
+/* Narrow (a phone, or a narrow pop-up): the side list becomes a row of three over the sections. */
+@container (max-width: 760px) {
+    .set-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .set-tabs { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .set-tab { flex-direction: column; justify-content: flex-start; gap: 6px; min-height: 76px; padding: 10px 6px; text-align: center; }
+    .set-tab-ic { width: 32px; height: 32px; }
+    .set-tab-ic svg { width: 20px; height: 20px; }
+    .set-tab-name { font-size: var(--fs-14); line-height: 1.25; }
+    .set-tab-sum { display: none; }
+    .set-group, .set-group.set-dev, .set-group.set-danger { padding-inline: 16px; }
+    .set-profile { padding: 18px 16px; }
+    .set-cards { gap: 8px; }
+    .set-thumb { height: 64px; }
+}
+@container (max-width: 480px) {
+    .set-tab-name { font-size: var(--fs-12); }
+    .set-cards-3 .set-card-lab { padding: 8px; font-size: var(--fs-12); }
+    .set-ruby { font-size: var(--fs-26); padding-top: 18px; }
 }
 
 /* In the pop-up: the card supplies the padding, the heading is the dialog's title. */
@@ -198,25 +275,14 @@ label.set-btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); out
 .settings-pop-body .set-title { font-size: var(--fs-26); margin: 0 44px 14px 0; }
 /* style.css's `.modal-card h3` (26px, 20px under) outranks .set-label, which is an h3 in the
    audio and account rows; this puts the row headings back to their own size. */
-.settings-pop-body h3.set-label { margin: 0; font: 600 var(--fs-16) var(--font-body); color: var(--ink); }
-@media (max-width: 860px) {
-    .settings-pop-body .set-panel { padding: 4px 12px 14px; }
-}
+.settings-pop-body h3.set-label, .settings-pop-body h3.set-tool-h { margin: 0; font: 600 var(--fs-16) var(--font-body); color: var(--ink); }
+.settings-pop-body .set-group { box-shadow: inset 0 0 0 1px var(--rule); }
+.settings-pop-body .set-group.set-danger { box-shadow: inset 0 0 0 1px var(--warn); }
 
 /* 320px: the slider gives way, so its percentage stays on the screen. */
 @media (max-width: 400px) {
-    .set-vol input[type="range"] { width: 34vw; }
     .set-vol { gap: 6px; }
 }
-
-/* Phone (2026-12-23 audit, 390x844): the three tabs measured 514px in a 358px strip, so the third
-   ("Бүртгэл ба холбоо барих") was cut off at the edge with nothing to say the strip scrolls. On a
-   phone they share the row and their names take two lines; the slant follows the taller height.
-   The choice buttons were 40px and the action buttons 42px tall. */
 @media (max-width: 560px) {
-    .set-tabs { overflow-x: visible; padding: 0 8px; gap: 0; }
-    .set-tab { --sth: 54px; flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; padding: 0 9px; }
-    .set-tab:hover { --sth: 56px; }
-    .set-tab[aria-selected="true"] { --sth: 60px; }
-    .settings-main button:not(.set-tab), .settings-main select { min-height: 44px; }
+    .settings-main button, .settings-main select { min-height: 44px; }
 }

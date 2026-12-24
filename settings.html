@@ -329,130 +329,135 @@
         <main tabindex="-1" id="main" class="settings-main">
             <h1 class="set-title" data-i18n="account.settings">Тохиргоо</h1>
 
-            <!-- Three tabs, cut like the masthead's: a full trapezoid each, the slant computed from
-                 the height (settings.css). Arrow keys move between them; the URL hash remembers one. -->
+            <!-- 2026-12-24 redesign: the three sections are a list down the side (a row of three on a
+                 phone), each naming what it is set to now (settings.js fills .set-tab-sum). Still a
+                 tablist: arrow keys move between them; the URL hash remembers one. -->
+            <div class="set-layout">
             <div class="set-tabs" role="tablist" aria-labelledby="set-tablist-label">
                 <span id="set-tablist-label" class="sr-only" data-i18n="account.settings">Тохиргоо</span>
-                <button class="set-tab" role="tab" id="set-t-display" aria-controls="set-display" aria-selected="true" style="--i:3" data-i18n="set.tabDisplay">Хэл ба харагдах байдал</button>
-                <button class="set-tab" role="tab" id="set-t-audio" aria-controls="set-audio" aria-selected="false" tabindex="-1" style="--i:2" data-i18n="set.tabAudio">Дуу ба яриа</button>
-                <button class="set-tab" role="tab" id="set-t-account" aria-controls="set-account" aria-selected="false" tabindex="-1" style="--i:1" data-i18n="set.tabAccount">Бүртгэл ба холбоо барих</button>
+                <button class="set-tab" role="tab" id="set-t-display" aria-controls="set-display" aria-selected="true"><span class="set-tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"></rect><path d="M8 20h8M12 16v4"></path></svg></span><span class="set-tab-txt"><span class="set-tab-name" data-i18n="set.tabDisplay">Хэл ба харагдах байдал</span><span class="set-tab-sum" id="set-sum-display"></span></span></button>
+                <button class="set-tab" role="tab" id="set-t-audio" aria-controls="set-audio" aria-selected="false" tabindex="-1"><span class="set-tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path></svg></span><span class="set-tab-txt"><span class="set-tab-name" data-i18n="set.tabAudio">Дуу ба яриа</span><span class="set-tab-sum" id="set-sum-audio" data-i18n="set.sumAudio">Дуу, микрофон, чанга яригч</span></span></button>
+                <button class="set-tab" role="tab" id="set-t-account" aria-controls="set-account" aria-selected="false" tabindex="-1"><span class="set-tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span class="set-tab-txt"><span class="set-tab-name" data-i18n="set.tabAccount">Бүртгэл ба холбоо барих</span><span class="set-tab-sum" id="set-sum-account"></span></span></button>
             </div>
+            <div class="set-panels">
 
             <!-- ============================================================ Language and display -->
             <section class="set-panel" role="tabpanel" id="set-display" aria-labelledby="set-t-display" tabindex="0">
-                <div class="set-row">
-                    <div class="set-text"><h2 class="set-label" data-i18n="set.lang">Сайтын хэл</h2><p data-i18n="set.langNote">Толгой хэсгийн маркаас ч сольж болно.</p></div>
-                    <div class="set-seg" role="group" aria-labelledby="set-lang-l" id="set-lang">
-                        <span id="set-lang-l" class="sr-only" data-i18n="set.lang">Сайтын хэл</span>
-                        <button type="button" data-v="mn" lang="mn">Монгол</button><button type="button" data-v="en" lang="en">English</button>
+                <div class="set-group">
+                    <div class="set-row">
+                        <div class="set-text"><h2 class="set-label" data-i18n="set.lang">Сайтын хэл</h2><p data-i18n="set.langNote">Толгой хэсгийн маркаас ч сольж болно.</p></div>
+                        <div class="set-seg" role="group" aria-labelledby="set-lang-l" id="set-lang">
+                            <span id="set-lang-l" class="sr-only" data-i18n="set.lang">Сайтын хэл</span>
+                            <button type="button" data-v="mn" lang="mn">Монгол</button><button type="button" data-v="en" lang="en">English</button>
+                        </div>
                     </div>
                 </div>
-                <div class="set-row">
-                    <div class="set-text"><h2 class="set-label" data-i18n="set.theme">Өдөр эсвэл шөнө</h2><p data-i18n="set.themeNote">Төхөөрөмжийг дагавал утас, компьютерийнхээ тохиргоотой хамт солигдоно.</p></div>
-                    <div class="set-seg" role="group" aria-label="Өдөр эсвэл шөнө" data-aria="set.theme" id="set-theme">
-                        <button type="button" data-v="" data-i18n="set.themeDevice">Төхөөрөмжийг дагах</button><button type="button" data-v="light" data-i18n="set.themeDay">Өдөр</button><button type="button" data-v="dark" data-i18n="set.themeNight">Шөнө</button>
+                <div class="set-group">
+                    <!-- each choice is a small drawing of what it does; the drawings keep their own
+                         colours in either theme, since they picture the theme -->
+                    <div class="set-row set-stack">
+                        <div class="set-text"><h2 class="set-label" data-i18n="set.theme">Өдөр эсвэл шөнө</h2><p data-i18n="set.themeNote">Төхөөрөмжийг дагавал утас, компьютерийнхээ тохиргоотой хамт солигдоно.</p></div>
+                        <div class="set-cards set-cards-3" role="group" aria-label="Өдөр эсвэл шөнө" data-aria="set.theme" id="set-theme">
+                            <button type="button" class="set-card" data-v=""><span class="set-thumb th-device" aria-hidden="true"><i class="th-day"><b></b><s></s><s></s></i><i class="th-night"><b></b><s></s><s></s></i></span><span class="set-card-lab" data-i18n="set.themeDevice">Төхөөрөмжийг дагах</span></button>
+                            <button type="button" class="set-card" data-v="light"><span class="set-thumb th-day" aria-hidden="true"><b></b><s></s><u></u></span><span class="set-card-lab" data-i18n="set.themeDay">Өдөр</span></button>
+                            <button type="button" class="set-card" data-v="dark"><span class="set-thumb th-night" aria-hidden="true"><b></b><s></s><u></u></span><span class="set-card-lab" data-i18n="set.themeNight">Шөнө</span></button>
+                        </div>
+                    </div>
+                    <div class="set-row">
+                        <div class="set-text"><h2 class="set-label" id="set-darker-l" data-i18n="account.darkerLabel">Илүү бараан загвар</h2><p data-i18n="account.darkerNote">Бараан хуудсууд болон сайтын толгойг ижил өнгөнийх нь шөнийн хувилбар руу гүнзгийрүүлнэ. Аль хэдийн цайвар хуудсууд өөрийн өнгөө хадгална.</p></div>
+                        <!-- auth-shared.js drives this one by id and writes its text; the switch is drawn
+                             by settings.css around that text -->
+                        <button type="button" class="set-switch" id="darker-toggle-btn" aria-pressed="false" aria-labelledby="set-darker-l darker-toggle-btn" data-i18n="account.darkerOff">Унтраалттай</button>
+                    </div>
+                    <div class="set-row set-stack">
+                        <div class="set-text"><h2 class="set-label" data-i18n="set.look">Харагдах хэлбэр</h2><p data-i18n="set.lookNote">Бэнто хайрцаг загварт хэсэг бүр хатуу, дөрвөлжин байна. Шилэн бөмбөлөг загварт хэсгүүд зөөлөн, тунгалаг шил шиг болно. Өнгө, байршил хэвээрээ.</p></div>
+                        <div class="set-cards set-cards-2" role="group" aria-label="Харагдах хэлбэр" data-aria="set.look" data-aria="set.look" id="set-look">
+                            <button type="button" class="set-card" data-v="bento"><span class="set-thumb th-bento" aria-hidden="true"><s></s><s></s><b></b><s></s></span><span class="set-card-lab" data-i18n="set.lookBento">Бэнто хайрцаг</span></button>
+                            <button type="button" class="set-card" data-v="glass"><span class="set-thumb th-glass" aria-hidden="true"><em></em><em></em><s></s><s></s><b></b><s></s></span><span class="set-card-lab" data-i18n="set.lookGlass">Шилэн бөмбөлөг</span></button>
+                        </div>
                     </div>
                 </div>
-                <div class="set-row">
-                    <div class="set-text"><h2 class="set-label" data-i18n="set.look">Харагдах хэлбэр</h2><p data-i18n="set.lookNote">Бэнто хайрцаг загварт хэсэг бүр хатуу, дөрвөлжин байна. Шилэн бөмбөлөг загварт хэсгүүд зөөлөн, тунгалаг шил шиг болно. Өнгө, байршил хэвээрээ.</p></div>
-                    <div class="set-seg" role="group" aria-label="Харагдах хэлбэр" data-aria="set.look" data-aria="set.look" id="set-look">
-                        <button type="button" data-v="bento" data-i18n="set.lookBento">Бэнто хайрцаг</button><button type="button" data-v="glass" data-i18n="set.lookGlass">Шилэн бөмбөлөг</button>
+                <div class="set-group">
+                    <div class="set-row set-stack">
+                        <div class="set-text"><h2 class="set-label" data-i18n="account.readingLabel">Фуригана юугаар харагдах</h2><p data-i18n="account.readingNote">Ханзны дээр гарах жижиг уншлага. Кана сурч байгаа бол тустай — япон бичвэр өөрөө огт өөрчлөгдөхгүй.</p></div>
+                        <!-- auth-shared.js drives these by data-reading-style; each shows its own reading -->
+                        <div class="set-cards set-cards-3" role="group" aria-label="Фуригана юугаар харагдах" data-aria="account.readingLabel">
+                            <button type="button" class="set-card" data-reading-style="kana"><span class="set-ruby" lang="ja" aria-hidden="true"><ruby>日本語<rt>にほんご</rt></ruby></span><span class="set-card-lab" lang="ja">あい</span></button>
+                            <button type="button" class="set-card" data-reading-style="romaji"><span class="set-ruby" lang="ja" aria-hidden="true"><ruby>日本語<rt>nihongo</rt></ruby></span><span class="set-card-lab">romaji</span></button>
+                            <button type="button" class="set-card" data-reading-style="cyrillic"><span class="set-ruby" lang="ja" aria-hidden="true"><ruby>日本語<rt lang="mn">нихонго</rt></ruby></span><span class="set-card-lab">кирилл</span></button>
+                        </div>
                     </div>
-                </div>
-                <div class="set-row">
-                    <div class="set-text"><h2 class="set-label" data-i18n="account.darkerLabel">Илүү бараан загвар</h2><p data-i18n="account.darkerNote">Бараан хуудсууд болон сайтын толгойг ижил өнгөнийх нь шөнийн хувилбар руу гүнзгийрүүлнэ. Аль хэдийн цайвар хуудсууд өөрийн өнгөө хадгална.</p></div>
-                    <!-- auth-shared.js drives this one by id, as it did in the old pop-up -->
-                    <button type="button" class="set-btn set-quiet" id="darker-toggle-btn" aria-pressed="false" data-i18n="account.darkerOff">Унтраалттай</button>
-                </div>
-                <div class="set-row">
-                    <div class="set-text"><h2 class="set-label" data-i18n="account.readingLabel">Фуригана юугаар харагдах</h2><p data-i18n="account.readingNote">Ханзны дээр гарах жижиг уншлага. Кана сурч байгаа бол тустай — япон бичвэр өөрөө огт өөрчлөгдөхгүй.</p>
-                        <p class="set-sample" aria-hidden="true"><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>する</p></div>
-                    <!-- auth-shared.js drives these by data-reading-style, as it did in the old pop-up -->
-                    <div class="set-seg" role="group" aria-label="Фуригана юугаар харагдах" data-aria="account.readingLabel">
-                        <button type="button" data-reading-style="kana" lang="ja">あい</button><button type="button" data-reading-style="romaji">romaji</button><button type="button" data-reading-style="cyrillic">кирилл</button>
+                    <div class="set-row">
+                        <div class="set-text"><h2 class="set-label" data-i18n="account.tutorialsLabel">Хуудасны заавар</h2><p data-i18n="account.tutorialsNote">Хэрэгсэл бүр дээр анх ороход гарч ирдэг заавар. Дахин үзвэл тэмдэглэгээний тайлбар ч мөн эргэж гарна.</p></div>
+                        <button type="button" class="set-btn set-quiet" id="tutorial-reset-btn" data-i18n="account.tutorialsReset">Дахин үзүүлэх</button>
                     </div>
-                </div>
-                <div class="set-row">
-                    <div class="set-text"><h2 class="set-label" data-i18n="account.tutorialsLabel">Хуудасны заавар</h2><p data-i18n="account.tutorialsNote">Хэрэгсэл бүр дээр анх ороход гарч ирдэг заавар. Дахин үзвэл тэмдэглэгээний тайлбар ч мөн эргэж гарна.</p></div>
-                    <button type="button" class="set-btn" id="tutorial-reset-btn" data-i18n="account.tutorialsReset">Дахин үзүүлэх</button>
                 </div>
             </section>
 
             <!-- ============================================================ Audio and speech -->
+            <!-- No music anywhere on the site since 2026-12-24 (the owner's call): only the sounds. -->
             <section class="set-panel" role="tabpanel" id="set-audio" aria-labelledby="set-t-audio" tabindex="0" hidden>
-                <h2 class="set-h" data-i18n="set.volByTool">Хэрэгсэл тус бүрийн дуу</h2>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label" data-i18n="nav.wordGame">Үг холбох дасгал</h3><p data-i18n="set.gameNote">Хөгжим ба картын дууг тусад нь тохируулна.</p></div>
-                    <div class="set-mix">
-                        <span data-i18n="set.music">Хөгжим</span><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="game:music" aria-label="Үг холбох дасгал: Хөгжим"><output>100%</output></span>
-                        <span data-i18n="set.sounds">Дуу</span><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="game:sfx" aria-label="Үг холбох дасгал: Дуу"><output>100%</output></span>
-                    </div>
-                </div>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label" data-i18n="nav.grammarConnect">Дүрэм нөхцөл</h3><p data-i18n="set.grammarNote">Хөгжим ба ширээний дууг тусад нь тохируулна.</p></div>
-                    <div class="set-mix">
-                        <span data-i18n="set.music">Хөгжим</span><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="grammar:music" aria-label="Дүрэм нөхцөл: Хөгжим"><output>100%</output></span>
-                        <span data-i18n="set.sounds">Дуу</span><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="grammar:sfx" aria-label="Дүрэм нөхцөл: Дуу"><output>100%</output></span>
-                    </div>
-                </div>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label" data-i18n="nav.phoneticsFamily">Дуудлагаар цээжлэхүй</h3><p data-i18n="set.phonNote">Зөвхөн ширээний дуу; энэ хэрэгсэлд хөгжим байхгүй.</p></div>
-                    <div class="set-mix">
-                        <span data-i18n="set.sounds">Дуу</span><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="phonetics:sfx" aria-label="Дуудлагаар цээжлэхүй: Дуу"><output>100%</output></span>
-                    </div>
-                </div>
-
-                <h2 class="set-h" data-i18n="set.musicH">Хөгжим</h2>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label" data-i18n="set.select">Түвшин сонгох үед</h3><p data-i18n="set.selectNote">Түвшин сонгох дэлгэцийг чимээгүй байлгаж, хөгжмийг түвшин эхлэхэд эхлүүлнэ.</p></div>
-                    <div class="set-seg" role="group" aria-label="Түвшин сонгох үед" data-aria="set.select" id="set-select">
-                        <button type="button" data-v="play" data-i18n="set.selectPlay">Тоглуулах</button><button type="button" data-v="mute" data-i18n="set.selectMute">Чимээгүй</button>
-                    </div>
-                </div>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label" data-i18n="set.flow">Түвшний үеэр</h3><p id="set-flow-note" data-i18n="set.flowLoopNote">Аяыг эхнээс нь дуустал тоглуулаад дахин эхлүүлнэ.</p></div>
-                    <div class="set-seg" role="group" aria-label="Түвшний үеэр" data-aria="set.flow" id="set-flow">
-                        <button type="button" data-v="loop" data-i18n="set.flowLoop">Үргэлж</button><button type="button" data-v="sparse" data-i18n="set.flowSparse">Хааяа</button>
+                <div class="set-group">
+                    <h2 class="set-gh" data-i18n="set.volByTool">Хэрэгсэл тус бүрийн дуу</h2>
+                    <div class="set-tools">
+                        <div class="set-tool" style="--tool: #5a55b0">
+                            <h3 class="set-tool-h"><span class="set-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="3.5"></circle><circle cx="16.5" cy="12" r="3.5"></circle></svg></span><span data-i18n="nav.wordGame">Үг холбох дасгал</span></h3>
+                            <p class="set-tool-k" data-i18n="set.sounds">Дуу</p><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="game:sfx" aria-label="Үг холбох дасгал: Дуу"><output>100%</output></span>
+                            <p class="set-tool-note" data-i18n="set.gameNote">Карт эргүүлэх, авах үеийн дуу.</p>
+                        </div>
+                        <div class="set-tool" style="--tool: #b0432f">
+                            <h3 class="set-tool-h"><span class="set-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M8 19h8"></path></svg></span><span data-i18n="nav.grammarConnect">Дүрэм нөхцөл</span></h3>
+                            <p class="set-tool-k" data-i18n="set.sounds">Дуу</p><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="grammar:sfx" aria-label="Дүрэм нөхцөл: Дуу"><output>100%</output></span>
+                            <p class="set-tool-note" data-i18n="set.grammarNote">Товчлуур, цаас, тамганы дуу.</p>
+                        </div>
+                        <div class="set-tool" style="--tool: #1f6b52">
+                            <h3 class="set-tool-h"><span class="set-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 13v8M12 13 5 5M12 13l7-8"></path><circle cx="12" cy="13" r="2"></circle></svg></span><span data-i18n="nav.phoneticsFamily">Дуудлагаар цээжлэхүй</span></h3>
+                            <p class="set-tool-k" data-i18n="set.sounds">Дуу</p><span class="set-vol"><input type="range" min="0" max="100" step="5" value="100" data-vol="phonetics:sfx" aria-label="Дуудлагаар цээжлэхүй: Дуу"><output>100%</output></span>
+                            <p class="set-tool-note" data-i18n="set.phonNote">Хариулт бүрт гарах ширээний дуу.</p>
+                        </div>
                     </div>
                 </div>
 
-                <h2 class="set-h" data-i18n="set.micH">Микрофон (оролт)</h2>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label"><label for="set-mic" data-i18n="set.mic">Микрофон</label></h3><p data-i18n="set.micNote">Чанга уншихад тань Унших дадлага сонсох микрофон. Хөтөч микрофон ашиглахыг зөвшөөрсний дараа төхөөрөмжүүдийн нэр гарч ирнэ.</p>
-                        <div class="set-meter" aria-hidden="true"><i id="set-meter"></i></div>
-                        <p class="set-status" id="set-mic-msg" aria-live="polite" data-i18n="set.micIdle">Шалгах товчийг дараад ярина уу. Заагч нь сонгосон микрофонд орж буй дууг харуулна.</p></div>
-                    <div class="set-dev">
+                <div class="set-pair">
+                    <div class="set-group set-dev">
+                        <h2 class="set-gh" data-i18n="set.micH">Микрофон (оролт)</h2>
+                        <h3 class="set-label"><label for="set-mic" data-i18n="set.mic">Микрофон</label></h3>
+                        <p class="set-note" data-i18n="set.micNote">Чанга уншихад тань Унших дадлага сонсох микрофон. Хөтөч микрофон ашиглахыг зөвшөөрсний дараа төхөөрөмжүүдийн нэр гарч ирнэ.</p>
                         <select class="set-sel" id="set-mic"><option value="" data-i18n="set.deviceDefault">Төхөөрөмжийн үндсэн</option></select>
-                        <span class="set-line"><button type="button" class="set-btn set-quiet" id="set-mic-allow" data-i18n="set.showDevices">Төхөөрөмжүүдээ харуулах</button><button type="button" class="set-btn" id="set-mic-test" data-i18n="set.test">Шалгах</button></span>
+                        <div class="set-meter" aria-hidden="true"><i id="set-meter"></i></div>
+                        <p class="set-status" id="set-mic-msg" aria-live="polite" data-i18n="set.micIdle">Шалгах товчийг дараад ярина уу. Заагч нь сонгосон микрофонд орж буй дууг харуулна.</p>
+                        <span class="set-line"><button type="button" class="set-btn" id="set-mic-test" data-i18n="set.test">Шалгах</button><button type="button" class="set-btn set-quiet" id="set-mic-allow" data-i18n="set.showDevices">Төхөөрөмжүүдээ харуулах</button></span>
                     </div>
-                </div>
-                <h2 class="set-h" data-i18n="set.spkH">Чанга яригч (гаралт)</h2>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label"><label for="set-spk" data-i18n="set.spk">Чанга яригч эсвэл чихэвч</label></h3><p data-i18n="set.spkNote">Хөгжим болон Үг холбох дасгал, Дүрэм нөхцөл, Дуудлагаар цээжлэхүй хэсгийн дуу аль төхөөрөмжөөс гарахыг энд сонгоно.</p>
-                        <p class="set-status" id="set-spk-msg" aria-live="polite"></p></div>
-                    <div class="set-dev">
+                    <div class="set-group set-dev">
+                        <h2 class="set-gh" data-i18n="set.spkH">Чанга яригч (гаралт)</h2>
+                        <h3 class="set-label"><label for="set-spk" data-i18n="set.spk">Чанга яригч эсвэл чихэвч</label></h3>
+                        <p class="set-note" data-i18n="set.spkNote">Үг холбох дасгал, Дүрэм нөхцөл, Дуудлагаар цээжлэхүй хэсгийн дуу аль төхөөрөмжөөс гарахыг энд сонгоно.</p>
                         <select class="set-sel" id="set-spk"><option value="" data-i18n="set.deviceDefault">Төхөөрөмжийн үндсэн</option></select>
-                        <button type="button" class="set-btn" id="set-ping" data-i18n="set.ping">Туршилтын дуу тоглуулах</button>
+                        <p class="set-status" id="set-spk-msg" aria-live="polite"></p>
+                        <span class="set-line"><button type="button" class="set-btn" id="set-ping" data-i18n="set.ping">Туршилтын дуу тоглуулах</button></span>
                     </div>
                 </div>
-                <p class="set-limit" data-i18n="set.limit">Сайт биш, хөтөч шийддэг хоёр зүйл бий: Уншлагын дадлагын чанга унших дуу үргэлж компьютерийн үндсэн чанга яригчаас гарна; микрофон сонгоход компьютер дээрх Chrome эсвэл Edge-ийн шинэ хувилбар хэрэгтэй, бусад хөтөч дээр үндсэн микрофоныг ашиглана.</p>
-                <div class="set-row">
-                    <div class="set-text"><h3 class="set-label" data-i18n="set.tts">Чанга унших хурд</h3><p data-i18n="set.ttsNote">Өгүүлбэрийг сонсох үед Унших дадлага ямар хурдтай уншихыг энд тохируулна.</p></div>
-                    <div class="set-seg" role="group" aria-label="Чанга унших хурд" data-aria="set.tts" id="set-tts">
-                        <button type="button" data-v="slow" data-i18n="set.ttsSlow">Удаан</button><button type="button" data-v="normal" data-i18n="set.ttsNormal">Хэвийн</button><button type="button" data-v="fast" data-i18n="set.ttsFast">Хурдан</button>
+
+                <div class="set-group">
+                    <div class="set-row">
+                        <div class="set-text"><h3 class="set-label" data-i18n="set.tts">Чанга унших хурд</h3><p data-i18n="set.ttsNote">Өгүүлбэрийг сонсох үед Унших дадлага ямар хурдтай уншихыг энд тохируулна.</p></div>
+                        <div class="set-seg" role="group" aria-label="Чанга унших хурд" data-aria="set.tts" id="set-tts">
+                            <button type="button" data-v="slow" data-i18n="set.ttsSlow">Удаан</button><button type="button" data-v="normal" data-i18n="set.ttsNormal">Хэвийн</button><button type="button" data-v="fast" data-i18n="set.ttsFast">Хурдан</button>
+                        </div>
                     </div>
+                    <p class="set-limit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span data-i18n="set.limit">Сайт биш, хөтөч шийддэг хоёр зүйл бий: Уншлагын дадлагын чанга унших дуу үргэлж компьютерийн үндсэн чанга яригчаас гарна; микрофон сонгоход компьютер дээрх Chrome эсвэл Edge-ийн шинэ хувилбар хэрэгтэй, бусад хөтөч дээр үндсэн микрофоныг ашиглана.</span></p>
                 </div>
             </section>
 
             <!-- ============================================================ Account and contact -->
             <section class="set-panel" role="tabpanel" id="set-account" aria-labelledby="set-t-account" tabindex="0" hidden>
-                <div class="set-signedout" id="set-signedout">
+                <div class="set-group set-signedout" id="set-signedout">
                     <p data-i18n="set.signedOut">Профайл, нэвтрэлт, аюулгүй байдлын тохиргоогоо харахын тулд нэвтэрнэ үү.</p>
                     <button type="button" class="set-btn" id="set-login" data-i18n="auth.logIn">Нэвтрэх</button>
                 </div>
-                <div id="set-signedin" hidden>
-                    <h2 class="set-h" data-i18n="set.profileH">Профайл</h2>
-                    <div class="set-row">
+                <div id="set-signedin" class="set-signedin" hidden>
+                    <h2 class="sr-only" data-i18n="set.profileH">Профайл</h2>
+                    <div class="set-profile">
                         <div class="set-text set-pic"><span class="set-ava" id="set-ava" aria-hidden="true"></span>
                             <div><h3 class="set-label" data-i18n="set.pic">Профайл зураг</h3><p data-i18n="set.picNote">Хажуугийн цэс, хавчуурга, хянах самбарт харагдана. Дөрвөлжин зураг хамгийн тохиромжтой.</p>
                                 <p class="set-status" id="set-pic-msg" aria-live="polite"></p></div></div>
@@ -462,13 +467,16 @@
                             <button type="button" class="set-btn set-quiet" id="set-pic-rm" data-i18n="set.picRemove">Устгах</button>
                         </span>
                     </div>
+                    <div class="set-group">
                     <div class="set-row">
                         <div class="set-text"><h3 class="set-label"><label for="set-name" data-i18n="set.name">Дэлгэцийн нэр</label></h3><p data-i18n="set.nameNote">Хянах самбар таныг ингэж дуудна. Өөр хэн ч үүнийг харахгүй.</p>
                             <p class="set-status" id="set-name-msg" aria-live="polite"></p></div>
                         <span class="set-line"><input class="set-in" id="set-name" maxlength="40" autocomplete="nickname"><button type="button" class="set-btn" id="set-name-save" data-i18n="dash.save">Хадгалах</button></span>
                     </div>
 
-                    <h2 class="set-h" data-i18n="set.signInH">Нэвтрэлт</h2>
+                    </div>
+                    <div class="set-group">
+                    <h2 class="set-gh" data-i18n="set.signInH">Нэвтрэлт</h2>
                     <div class="set-row">
                         <div class="set-text"><h3 class="set-label" data-i18n="auth.email">И-мэйл</h3><p class="set-strong" id="set-email-now"></p><p data-i18n="set.emailNote">Шинэ хаягаасаа баталгаажуулсны дараа өөрчлөлт хүчинтэй болно.</p>
                             <p class="set-status" id="set-email-msg" aria-live="polite"></p></div>
@@ -488,7 +496,9 @@
                         <span class="set-line" id="set-linked"></span>
                     </div>
 
-                    <h2 class="set-h" data-i18n="set.contactH">Холбоо барих ба аюулгүй байдал</h2>
+                    </div>
+                    <div class="set-group">
+                    <h2 class="set-gh" data-i18n="set.contactH">Холбоо барих ба аюулгүй байдал</h2>
                     <div class="set-row">
                         <div class="set-text"><h3 class="set-label"><label for="set-phone" data-i18n="set.phone">Утасны дугаар</label></h3><p data-i18n="set.phoneNote">Заавал биш. Зөвхөн бүртгэлтэй тань холбоотой асуудлаар холбогдоход хадгална. Өөр хэн ч харахгүй.</p>
                             <p class="set-status" id="set-phone-msg" aria-live="polite"></p></div>
@@ -506,10 +516,11 @@
                         <span class="set-line"><span class="set-chip" id="set-mfa-state" data-i18n="set.mfaOff">Унтраалттай</span><button type="button" class="set-btn" id="set-mfa-toggle" data-i18n="set.mfaTurnOn">Асаах</button></span>
                     </div>
 
+                    </div>
                     <!-- The danger zone keeps the ids auth-shared.js has always driven; it is shown only
                          for a real session, so a destructive control is never what shows by default. -->
-                    <div class="account-danger-zone set-danger hidden" id="account-danger-zone">
-                        <h2 class="set-h set-danger-h" data-i18n="account.dangerZone">Аюултай бүс</h2>
+                    <div class="account-danger-zone set-group set-danger hidden" id="account-danger-zone">
+                        <h2 class="set-gh set-danger-h" data-i18n="account.dangerZone">Аюултай бүс</h2>
                         <p data-i18n="account.resetWarning">Явцаа тэглэвэл Үг холбох дасгалын хугацаа, Дүрэм нөхцөл дасгалын дүн, уншиж дуусгасан бичвэрүүд, Дуудлагаар цээжлэхүй хэсэгт нээсэн бүлгүүд, Кана үсэг хэсгийн оноо, суралцсан өдрүүд, мөн хянах самбарт харагдах үгийн оролдлого бүр арилна. Бүртгэл, нэр, хавчуурга тань хэвээр үлдэнэ. Үүнийг буцаах боломжгүй.</p>
                         <button id="progress-reset-start-btn" class="set-btn set-quiet" type="button" data-i18n="account.resetProgress">Сурсан явцаа тэглэх</button>
                         <div id="progress-reset-confirm" class="hidden">
@@ -530,6 +541,8 @@
                     </div>
                 </div>
             </section>
+            </div>
+            </div>
         </main>
     </div>
 

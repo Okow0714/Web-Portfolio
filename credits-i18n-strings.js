@@ -8,8 +8,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: "Энэ сайтын код MIT лицензтэй. Долоон өгөгдлийн файл — <code>game-words.js</code>, <code>phonetics-data.js</code>, <code>phonetics-kanji-index.js</code>, <code>kanji-index.js</code>, <code>reading-alts.js</code>, <code>verb-index.js</code>, <code>mnjp-senses.js</code> — Kanjium, KANJIDIC2 ба JMdict-ээс гаралтай мэдээлэл агуулдаг тул тэдгээртэй ижил <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a> лицензээр тархаана. Бүрэн нөхцөл, гуравдагч талын мэдэгдлүүдийг <a href=\"https://github.com/Okow0714/Web-Portfolio/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">LICENSE файлаас</a> үзнэ үү.",
     },
     'credits.intro': {
-        en: "Every dataset, photo, and music track used across this site's tools, credited in one place — the short version lives in every page's footer, this is the full version.",
-        mn: 'Энэ сайтын хэрэгслүүдэд ашигласан өгөгдөл, гэрэл зураг, хөгжмийн эх сурвалж бүрийг нэг дор жагсаав — товч хувилбар нь хуудас бүрийн хөл хэсэгт байдаг, энэ бол бүрэн хувилбар юм.',
+        en: "Every dataset and photo used across this site's tools, credited in one place — the short version lives in every page's footer, this is the full version.",
+        mn: 'Энэ сайтын хэрэгслүүдэд ашигласан өгөгдөл, гэрэл зургийн эх сурвалж бүрийг нэг дор жагсаав — товч хувилбар нь хуудас бүрийн хөл хэсэгт байдаг, энэ бол бүрэн хувилбар юм.',
     },
 
     'credits.dataSources.h': { en: 'Dictionary & language data', mn: 'Толь бичиг ба хэлний өгөгдөл' },
@@ -43,16 +43,5 @@ Object.assign(window.I18N_STRINGS, {
     'credits.wgNight.note': {
         en: 'Shown in place of the daytime photographs above when the site is in dark mode. Sourced from Wikimedia Commons, resized and re-compressed for use here; no other changes made. No night photograph of Hikone Castle exists on Commons, so that level shows Hirosaki Castle instead.',
         mn: 'Сайт бараан загвартай үед дээрх өдрийн зургуудын оронд харагдана. Wikimedia Commons-оос авсан бөгөөд энд ашиглахын тулд хэмжээг өөрчилж, дахин шахсанаас өөр өөрчлөлт ороогүй. Commons дээр Хиконэ цайзын шөнийн зураг байхгүй тул тэр шатанд Хиросаки цайзыг харуулна.'
-    },
-    'credits.wgMusic.h': { en: 'Word Match — background music', mn: 'Үг холбох дасгал — дэвсгэр хөгжим' },
-    'credits.wgMusic.note': {
-        en: 'All 31 tracks via Pixabay Music, used under the Pixabay Content License (free for commercial use, no attribution required — credited here anyway). Re-encoded to 112kbps for file size; no other changes made. Soul jazz plays on N1, jazz-study on N2, smooth jazz on N3, and lofi jazz on N4 & N5 (shared pool), cycling by level within each tier; the 30 tier tracks are by Alex-Beats (Alex Morgan), except Jazzy Pop Piano / Japan City by WELC0MEИ0, which plays on the level-select screen while browsing between levels.',
-        mn: 'Бүх 31 хөгжмийн бичлэг Pixabay Music-аас, Pixabay-ийн контентийн зөвшөөрлийн дагуу (арилжааны зориулалтаар үнэгүй ашиглаж болно, эх сурвалж заавал дурдах шаардлагагүй ч энд заасан болно). Файлын хэмжээг багасгахын тулд 112kbps болгож дахин кодлосноос өөр өөрчлөлт ороогүй. N1 дээр soul jazz, N2 дээр jazz-study, N3 дээр smooth jazz, N4 ба N5 дээр (нэг сан хуваалцдаг) lofi jazz ээлжлэн тоглоно; дээрх 30 бичлэгийг Alex-Beats (Alex Morgan) хийсэн бол Jazzy Pop Piano / Japan City-г WELC0MEИ0 хийсэн бөгөөд энэ нь шат сонгох дэлгэц дээр тоглоно.',
-    },
-
-    'credits.gcMusic.h': { en: 'Grammar Connect — background music', mn: 'Дүрэм нөхцөл — дэвсгэр хөгжим' },
-    'credits.gcMusic.note': {
-        en: 'All 16 tracks via Pixabay Music, used under the Pixabay Content License (free for commercial use, no attribution required — credited here anyway). Three tracks cycle per JLPT tier (N5 through N1); Zen Garden Beats by eggshy plays on the level-select screen while browsing between levels.',
-        mn: 'Бүх 16 хөгжмийн бичлэг Pixabay Music-аас, Pixabay-ийн контентийн зөвшөөрлийн дагуу (арилжааны зориулалтаар үнэгүй ашиглаж болно, эх сурвалж заавал дурдах шаардлагагүй ч энд заасан болно). JLPT түвшин (N5-аас N1 хүртэл) тутамд гурван бичлэг ээлжлэн тоглоно; eggshy хийсэн Zen Garden Beats нь шат сонгох дэлгэц дээр тоглоно.',
     },
 });

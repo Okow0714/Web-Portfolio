@@ -97,17 +97,11 @@ function beginLevel(level) {
     window.clearTimeout(bonusTimer);
 
     // A review board has no level number to cycle from, and (0 - 1) % n is -1 in JavaScript,
-    // not n-1 — which indexed past the start of both the photo array and the music pool and
+    // not n-1 — which indexed past the start of the photo array and
     // asked the server for a file literally named "undefined".
     const cycleIndex = level.review ? 0 : level.level - 1;
     boardBgDayPath = BOARD_BG_IMAGES[cycleIndex % BOARD_BG_IMAGES.length];
     applyBoardBg();
-
-    // Music is per JLPT tier (N4/N5 share one pool); cycle by position WITHIN the tier so N4
-    // and N5 each start their own pass through the shared pool rather than picking up wherever
-    // the other left off.
-    const pool = MUSIC_POOLS[level.jlpt];
-    GameAudio.setLevelTrack(pool[(cycleIndex % levelsPerTier()) % pool.length], 'level');
 
     document.getElementById('board-level-label').textContent = levelTitle(level);
     resetLastPair();
@@ -134,7 +128,6 @@ function backToLevels() {
     hideEl(document.getElementById('board-section'));
     showEl(document.getElementById('level-select-section'));
     document.body.classList.remove('game-playing');
-    GameAudio.setLevelTrack(LEVEL_SELECT_TRACK);
     renderGate();
     resizeCanvases();
 }
@@ -514,7 +507,7 @@ async function startReviewRun(session) {
 
     startLevel({
         level: 0,
-        jlpt: WORD_LEVELS[0].jlpt,   // only used to pick a music pool; a review belongs to no tier
+        jlpt: WORD_LEVELS[0].jlpt,   // a review belongs to no tier; this only fills the field
         review: true,
         sets: [words],
     });
@@ -531,7 +524,6 @@ renderGate();
 const params = new URLSearchParams(window.location.search);
 const requestedLevel = WORD_LEVELS.find(l => l.level === parseInt(params.get('level'), 10));
 if (params.get('review') === '1') {
-    GameAudio.setLevelTrack(LEVEL_SELECT_TRACK);
     let started = false;
     window.onAuthChange((session) => {
         if (!session || started) return;
@@ -540,8 +532,6 @@ if (params.get('review') === '1') {
     });
 } else if (requestedLevel) {
     startLevel(requestedLevel);
-} else {
-    GameAudio.setLevelTrack(LEVEL_SELECT_TRACK);
 }
 
 // A section shown with showEl starts at the top of the page (see showEl in auth-shared.js);
