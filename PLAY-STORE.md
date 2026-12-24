@@ -127,3 +127,18 @@ bubblewrap build      # asks for the keystore password, writes app-release-bundl
 Check `twa-manifest.json` afterwards: `monochromeIconUrl` should now be set. While there,
 `navigationColor` is `#000000`; `#4A2C3A` makes Android's own navigation bar match the tab bar
 the site now draws above it. Then upload the new `.aab` in Play Console as a new release.
+
+### Version 4 is prepared (2026-12-24)
+
+`bubblewrap merge` and `bubblewrap update` were run: `monochromeIconUrl` is set, the version is 4,
+the launcher name is now "Khan Japanese" (it was "KhanJapanese"), and the splash and the
+notification icon came out right (round seal; white mark on transparent).
+**`bubblewrap update` did NOT fix the launcher icon**, and that was the broken masking. Its template
+lays the maskable icon 8.5dp inside a WHITE layer, so every launcher's mask cut a white ring round
+the gold, and it writes no `<monochrome>` element even with `monochromeIconUrl` set. Both are fixed
+by hand in `khan-japanese-android/app/src/main/res`: `ic_launcher.xml` is one background layer
+(`@mipmap/ic_maskable`) plus `<monochrome android:drawable="@mipmap/ic_monochrome"/>`, and
+`mipmap-*/ic_maskable.png` / `ic_monochrome.png` are redrawn at 108dp, the gold filling the whole layer and
+the mark at Bubblewrap's own 91/108. **Running `bubblewrap update` again overwrites these**; redo
+them after. What is left is `bubblewrap build` (it asks for the keystore password) and uploading
+`app-release-bundle.aab` as a new release.
