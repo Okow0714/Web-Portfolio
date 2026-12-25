@@ -6,7 +6,7 @@
 
    The accent was a warm copper (#b35f2f, 22deg) until 2026-11-07, which put it in the
    9-38deg band six of the site's eight surfaces were sitting in, and 138deg away from the
-   #1f6b52 seal that index.html gives this tool and that the masthead above it already wears.
+   #067650 seal that index.html gives this tool and that the masthead above it already wears.
    You pressed a teal button on the home page and arrived somewhere entirely copper. The
    accent is now derived from that seal, so the page is operated in the colour it is
    presented in.
@@ -59,7 +59,7 @@ body:has(.phonetics-main),
        below is solved at hue 160, the seal's own hue, against this page's three real grounds
        (--bg-surface #f7fbf8, --bg-page #eaf1ec, --bg-surface-alt #dde9e0 in light; #17201a,
        #101613, #1e2a22 in dark). */
-    --accent: #1f6b52;
+    --accent: #067650;
     --accent-light: #35b68b;
     /* --accent-light is a FILL and never text: on this page's pale grounds it measures under
        2:1. Text takes --accent-dark, which is used in 39 places here. */
@@ -253,7 +253,7 @@ body:has(.phonetics-main) {
     color: var(--text-secondary);
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 0;
 }
 
 .phon-chip:hover { color: var(--text-primary); border-color: var(--hue, var(--accent)); }
@@ -452,7 +452,7 @@ body:has(.phonetics-main) {
     color: var(--text-primary);
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: 0;
     transition: border-color 0.15s ease, opacity var(--dur-2) ease, visibility var(--dur-2);
 }
 .phon-gate-back:hover { border-color: var(--accent); }
@@ -948,7 +948,7 @@ body:has(.phonetics-main) {
 .d-verdict .ex-r b { color: color-mix(in srgb, var(--right) 70%, var(--text-primary)); }
 
 .d-vk { position: relative; font-family: var(--font-jp); font-size: var(--fs-18); line-height: 1.3; padding: 0 2px 5px; color: var(--text-primary); }
-.d-vk::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 9px; height: 2.5px; border-radius: 2px; background: var(--lv); }
+.d-vk::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 9px; height: 2.5px; border-radius: 0; background: var(--lv); }
 
 /* The word arrives with the answer: the moment you have just tried to produce a reading is the
    moment a word that uses it is worth seeing. Shares .ex-* with the node panel above. */
@@ -990,7 +990,7 @@ body:has(.phonetics-main) {
         flex-direction: row;
         justify-content: flex-start;
         gap: 12px;
-        border-radius: 3px;
+        border-radius: 0;
         padding: 10px 14px;
         opacity: 1;
     }
@@ -1135,7 +1135,7 @@ body:has(.phonetics-main) {
 
 /* ---------------------------------------------------------------------------------------------
    Masthead and footer carry this tool's own colour: exactly the seal index.html gives this page
-   (#1f6b52), so the button pressed on the home page and the page it opens are the same colour.
+   (#067650), so the button pressed on the home page and the page it opens are the same colour.
    This used to be that seal DEEPENED to 68%, which is precisely what made them not match.
 
    The ground is therefore fixed now, so everything set on it had to move instead. --header-accent
@@ -1152,11 +1152,11 @@ body:has(.phonetics-main) {
    --------------------------------------------------------------------------------------------- */
 .site-header-wrap,
 .site-footer {
-    --header-bg: #1f6b52;
+    --header-bg: #067650;
     --header-bg-elevated: #317760;
-    --header-accent: #f1d5a3;
+    --header-accent: #f7e6c8;
     --header-accent-dark: #cfb78c;
-    --header-text-muted: #e4e4db;
+    --header-text-muted: #e9e9e1;
     --header-accent-tint: rgba(241, 213, 163, 0.18);
     --header-border: rgba(241, 213, 163, 0.36);
 }
@@ -1164,7 +1164,7 @@ body:has(.phonetics-main) {
 html[data-contrast="darker"] .site-header-wrap,
 html[data-contrast="darker"] .site-footer {
     --header-bg: #123e30;
-    --header-bg-elevated: #1f6b52;
+    --header-bg-elevated: #067650;
 }
 
 /* tutorial.js inserts its help button straight after #phonetics-title-trigger, which is a flex
@@ -1320,7 +1320,7 @@ html[data-contrast="darker"] .site-footer {
 
     /* A member's labels sit on the spoke that runs to the chip above them (the top member's gloss
        was struck through by the vertical line); a patch of the page ground lifts them off it. */
-    .tmn, .ton { background: var(--bg-page); padding: 0 4px; border-radius: 3px; }
+    .tmn, .ton { background: var(--bg-page); padding: 0 4px; border-radius: 0; }
 }
 
 /* The masthead's open tab is this page's ground, so the two read as one piece (style.css,

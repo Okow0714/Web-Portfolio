@@ -9,6 +9,10 @@ window.I18N_STRINGS = {
     // single page, every single time.
     'a11y.brandHome': { en: 'Khan Japanese, Japanese study tools: home', mn: 'Khan Japanese, Япон хэл сурах хэрэгсэл: нүүр хуудас' },
     'brand.role': { en: 'Japanese study tools', mn: 'Япон хэл сурах хэрэгсэл' },
+
+    // The title row above each tool (frame.js): the learner's stage chip and the tool's progress meter.
+    'frame.stage': { en: '{mark} stage', mn: '{mark} шат' },
+    'frame.progress': { en: 'Overall progress', mn: 'Нийт явц' },
     'a11y.footerHome': { en: 'Khan Japanese - home', mn: 'Khan Japanese — нүүр хуудас' },
     'a11y.mainNav': { en: 'Main', mn: 'Үндсэн цэс' },
     'a11y.accountMenu': { en: 'Account menu', mn: 'Бүртгэлийн цэс' },

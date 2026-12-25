@@ -28,9 +28,9 @@ body:has(.dictionary-main) {
     --sumi: light-dark(#262421, #f0ebdd);
     --sumi-tint: #eae6de;
     --sumi-tint: light-dark(#eae6de, #262117);
-    /* the Phonetics family part in a stroke drawing: that tool's seal green (#1f6b52), lifted at night */
-    --stroke-shared: #1f6b52;
-    --stroke-shared: light-dark(#1f6b52, #5cc59e);
+    /* the Phonetics family part in a stroke drawing: that tool's seal green (#067650), lifted at night */
+    --stroke-shared: #067650;
+    --stroke-shared: light-dark(#067650, #5cc59e);
     --terracotta: #a94b2b; /* was #b5502e: 4.14:1 on its own surface, under AA */
     --terracotta: light-dark(#a94b2b, #e0906c);  /* dark: lifted well past the light value, which measured under 3:1 on the dark card */
     --terracotta-tint: #f6e8de;
@@ -259,7 +259,7 @@ body:has(.dictionary-main) {
     min-height: 40px;
     padding: 0 16px;
     border: 1px solid color-mix(in srgb, var(--ink-soft) 45%, transparent);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--card);
     color: var(--sumi);
     font: inherit;
@@ -1166,7 +1166,7 @@ body:has(.dictionary-main) {
 
 /* ---------------------------------------------------------------------------------------------
    Masthead and footer carry this tool's own colour: exactly the seal index.html gives this page
-   (#222939, sumi ink since 2026-11-20; it was navy #23405f, CIEDE2000 15 from Word Match's violet
+   (#242e40, sumi ink since 2026-11-20; it was navy #23405f, CIEDE2000 15 from Word Match's violet
    and 12 in the night header), so the button pressed on the home page and the page it opens match.
    This used to be that seal DEEPENED to 68%, which is precisely what made them not match.
 
@@ -1184,7 +1184,7 @@ body:has(.dictionary-main) {
    --------------------------------------------------------------------------------------------- */
 .site-header-wrap,
 .site-footer {
-    --header-bg: #222939;
+    --header-bg: #242e40;
     --header-bg-elevated: #696d78;
     --header-accent: #e8bd6d;
     --header-accent-dark: #c8a35e;
@@ -1193,7 +1193,7 @@ body:has(.dictionary-main) {
 html[data-contrast="darker"] .site-header-wrap,
 html[data-contrast="darker"] .site-footer {
     --header-bg: #141821;
-    --header-bg-elevated: #222939;
+    --header-bg-elevated: #242e40;
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -1281,8 +1281,8 @@ html[data-contrast="darker"] .site-footer {
     color: var(--xl-c);
 }
 
-.xl-wordmatch { --xl-c: light-dark(#5a55b0, #8f8be0); }
-.xl-phonetics { --xl-c: light-dark(#1f6b52, #4fae8b); }
+.xl-wordmatch { --xl-c: light-dark(#5d53ae, #8f8be0); }
+.xl-phonetics { --xl-c: light-dark(#067650, #4fae8b); }
 .xl-reader    { --xl-c: light-dark(#5f6b1f, #9bac3e); }
 
 .xl-pop {
@@ -1372,7 +1372,7 @@ body:has(.dictionary-main) .container {
     letter-spacing: 0.04em;
     line-height: 1;
     padding: 4px 7px;
-    border-radius: 4px;
+    border-radius: 0;
     font-variant-numeric: tabular-nums;
     /* A tier is never translated and never wraps, even when it is a range. */
     white-space: nowrap;

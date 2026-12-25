@@ -33,7 +33,7 @@ html[data-welcome] .path-inner > :not(.wl) { display: none; }
     box-sizing: border-box;
     padding: 8px 22px;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: 0;
     font: inherit;
     font-size: var(--fs-16);
     font-weight: 600;
@@ -63,7 +63,7 @@ html[data-look="glass"] :is(.wl-go, .wl-quiet) { border-radius: 999px; }
     text-align: left;
     background: var(--paper-raised);
     border: 2px solid var(--edge-strong);
-    border-radius: 5px;
+    border-radius: 0;
     color: var(--ink);
     font: inherit;
     cursor: pointer;
@@ -86,10 +86,10 @@ html[data-look="glass"] :is(.wl-go, .wl-quiet) { border-radius: 999px; }
     margin-bottom: 8px;
     background: url("images/hub/bg-day.jpg") center bottom / cover;
 }
-.wl-mini > span { background: var(--seal); border-radius: 2px; }
+.wl-mini > span { background: var(--seal); border-radius: 0; }
 .wl-card-glass, .wl-card-glass .wl-mini { border-radius: 18px; }
 .wl-card-glass .wl-mini > span {
-    border-radius: 12px;
+    border-radius: 0;
     background: color-mix(in srgb, var(--seal) 62%, transparent);
     border: 1px solid rgba(255, 255, 255, 0.75);
     box-shadow: 0 6px 14px -6px rgba(30, 18, 26, 0.5), inset 0 8px 12px -8px rgba(255, 255, 255, 0.9);
@@ -122,7 +122,7 @@ button.path-stop { padding: 0; border: 0; background: none; font: inherit; curso
     align-items: center;
     gap: 8px;
     padding: 6px 12px 6px 8px;
-    border-radius: 4px;
+    border-radius: 0;
     background: var(--seal);
     color: #fff;
     font-size: var(--fs-14);
@@ -151,7 +151,7 @@ html[data-look="glass"] .wl-chips li { border-radius: 14px; }
     box-sizing: border-box;
     padding: 18px 20px 20px;
     border: 1px solid var(--wl-rule);
-    border-radius: 5px;
+    border-radius: 0;
     box-shadow: 0 18px 40px light-dark(rgba(30, 18, 26, 0.28), rgba(0, 0, 0, 0.65));
     animation: wlUp var(--dur-3) var(--ease-out);
 }
@@ -212,12 +212,12 @@ html.wl-sheet-open { overflow: hidden; }
 .wl-sheet-body .wl-lead { font-size: var(--fs-18); font-weight: 500; line-height: 1.45; color: var(--wl-ink); }
 .wl-sheet-body h3 { margin: 4px 0 8px; font-size: var(--fs-14); font-weight: 600; color: var(--wl-ink); }
 .wl-where { margin: 4px 0 18px; padding: 14px 16px 2px; background: var(--wl-sunk); border-left: 4px solid var(--seal); }
-.wl-shot { display: block; width: 100%; height: auto; border: 1px solid var(--wl-rule); box-sizing: border-box; border-radius: 5px; }
+.wl-shot { display: block; width: 100%; height: auto; border: 1px solid var(--wl-rule); box-sizing: border-box; border-radius: 0; }
 .wl-list { margin: 0; padding: 0; list-style: none; }
 .wl-list li { display: flex; gap: 14px; padding: 14px 0 0; border-top: 1px solid var(--wl-rule); }
 .wl-list strong, .wl-at { display: block; }
 .wl-at { margin-bottom: 4px; font-size: var(--fs-14); color: var(--wl-soft); }
-.wl-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--seal); color: #fff; }
+.wl-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 0; background: var(--seal); color: #fff; }
 .wl-ico svg { width: 28px; height: 28px; fill: currentColor; }
 .wl-sheet-act {
     position: sticky;

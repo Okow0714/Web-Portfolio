@@ -581,7 +581,7 @@ body:has(.grammar-main) {
     align-items: center;
     gap: 9px;
     border: 1px solid var(--card-edge);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--rec-surface);
     color: var(--ink);
     font: 600 var(--fs-14) var(--font-body);
@@ -1628,7 +1628,7 @@ html[data-contrast="darker"] body:has(.grammar-main) {
 
 /* ---------------------------------------------------------------------------------------------
    Masthead and footer carry this tool's own colour: exactly the seal index.html gives this page
-   (#b0432f), so the button pressed on the home page and the page it opens are the same colour.
+   (#a43d29), so the button pressed on the home page and the page it opens are the same colour.
    This used to be that seal DEEPENED to 68%, which is precisely what made them not match.
 
    The ground is therefore fixed now, so everything set on it had to move instead. --header-accent
@@ -1645,7 +1645,7 @@ html[data-contrast="darker"] body:has(.grammar-main) {
    --------------------------------------------------------------------------------------------- */
 .site-header-wrap,
 .site-footer {
-    --header-bg: #b0432f;
+    --header-bg: #a43d29;
     --header-bg-elevated: #b34b37;
     --header-accent: #f5e3c0;
     --header-accent-dark: #d3c3a5;
@@ -1657,7 +1657,7 @@ html[data-contrast="darker"] body:has(.grammar-main) {
 html[data-contrast="darker"] .site-header-wrap,
 html[data-contrast="darker"] .site-footer {
     --header-bg: #66271b;
-    --header-bg-elevated: #b0432f;
+    --header-bg-elevated: #a43d29;
 }
 
 

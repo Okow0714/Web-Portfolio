@@ -46,6 +46,8 @@
 
 const APP_SHELL = [
     './index.html',
+    './palette.css',
+    './frame.css',
     './depth.css',
     './glass.css',
     './path.html',
@@ -157,6 +159,7 @@ const APP_SHELL = [
     './hub-i18n-strings.js',
     './welcome.css',
     './welcome.js',
+    './frame.js',
     './welcome-i18n-strings.js',
     './game-i18n-strings.js',
     './phonetics-i18n-strings.js',

@@ -25,7 +25,7 @@ body:has(.origins-main),
     --ink: light-dark(#14232b, #e9eef0);
     --muted: light-dark(#4f5f66, #aab6bb);
     --faint: light-dark(#5f6e74, #93a1a6);
-    --hira: light-dark(#0e6c83, #6ea7b5);
+    --hira: light-dark(#026e89, #6ea7b5);
     --kata: light-dark(#6a3fa0, #b49ae0);
     --hira-tint: light-dark(#e1eef1, #133139);
     --kata-tint: light-dark(#eee8f6, #34264a);
@@ -33,22 +33,22 @@ body:has(.origins-main),
     --other: light-dark(#dfe5e7, #313a3e);
     /* the pad's ink and its two verdicts; a canvas reads them through a probe */
     --pen: light-dark(#14232b, #e9eef0);
-    --ok: light-dark(#1f6b52, #7fcfae);
+    --ok: light-dark(#067650, #7fcfae);
     --miss: light-dark(#b23a3a, #f08a8a);
     /* the open script; .on-h / .on-a / .on-k on #op set these through --sc */
-    --accent: #0e6c83;
+    --accent: #026e89;
     --accent-ink: #0a5163;
-    --accent-text: light-dark(#0e6c83, #6ea7b5);
+    --accent-text: light-dark(#026e89, #6ea7b5);
     --accent-tint: light-dark(#e1eef1, #133139);
     --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
 }
 
 /* The open script: its fill (under white text), its colour as text, and its tint. #op carries
    .on-h / .on-a / .on-k, and an origin page the script its source kanji became. */
-.on-h { --sc: #0e6c83; --sc-ink: #0a5163; --sc-text: var(--hira); --sc-tint: var(--hira-tint); }
+.on-h { --sc: #026e89; --sc-ink: #0a5163; --sc-text: var(--hira); --sc-tint: var(--hira-tint); }
 .on-a { --sc: #6a3fa0; --sc-ink: #55307f; --sc-text: var(--kata); --sc-tint: var(--kata-tint); }
 .on-k { --sc: light-dark(#14232b, #3a4c56); --sc-ink: light-dark(#000, #2c3a42); --sc-text: var(--ink); --sc-tint: var(--kanji-tint); }
-.ko { --accent: var(--sc, #0e6c83); --accent-ink: var(--sc-ink, #0a5163); --accent-text: var(--sc-text, var(--hira)); --accent-tint: var(--sc-tint, var(--hira-tint)); }
+.ko { --accent: var(--sc, #026e89); --accent-ink: var(--sc-ink, #0a5163); --accent-text: var(--sc-text, var(--hira)); --accent-tint: var(--sc-tint, var(--hira-tint)); }
 
 body:has(.origins-main) { background: var(--ground); }
 body:has(.origins-main) .background-animation { display: none; }
@@ -87,7 +87,7 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
 .ko-scripts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 960px; }
 .ko-script { aspect-ratio: 1; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px;
     cursor: pointer; animation: khanjpRiseSm var(--dur-3) var(--d, 0ms) backwards; transition: filter var(--dur-1); }
-.ko-script.s-h { background: #0e6c83; } .ko-script.s-a { background: #6a3fa0; } .ko-script.s-k { background: light-dark(#14232b, #3a4c56); }
+.ko-script.s-h { background: #026e89; } .ko-script.s-a { background: #6a3fa0; } .ko-script.s-k { background: light-dark(#14232b, #3a4c56); }
 .ko-script:hover { filter: brightness(.88); }
 .ko-script .g { font-family: var(--font-jp); font-size: 96px; line-height: 1; }
 .ko-script .n { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-26); }
@@ -314,7 +314,7 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
 
 /* ---------------------------------------------------------------------------------------------
    Masthead and footer carry this tool's own colour: exactly the seal index.html gives this page
-   (#0e6c83), so the button pressed on the home page and the page it opens are the same colour.
+   (#026e89), so the button pressed on the home page and the page it opens are the same colour.
    This used to be that seal DEEPENED to 68%, which is precisely what made them not match.
 
    The ground is therefore fixed now, so everything set on it had to move instead. --header-accent
@@ -323,7 +323,7 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
    it clears 4.5. --header-accent-dark deliberately stays BELOW accent: it is the far stop of the
    brand seal's gradient and a border colour, never text, so 3:1 is its bar, and lifting it on its
    own inverted that gradient on four of the six pages.
-   The teal was deepened from the #11809c first proposed to #0e6c83 for exactly this: on the lighter
+   The teal was deepened from the #11809c first proposed to #026e89 for exactly this: on the lighter
    one even white reached only 4.57:1, so no gold could clear it.
    Measured here: cream 5.29:1, accent 4.53:1, muted 4.52:1, cream on the elevated fill 4.59:1.
 
@@ -333,11 +333,11 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
    --------------------------------------------------------------------------------------------- */
 .site-header-wrap,
 .site-footer {
-    --header-bg: #0e6c83;
+    --header-bg: #026e89;
     --header-bg-elevated: #1f768c;
-    --header-accent: #f3ddb3;
+    --header-accent: #f5e3c1;
     --header-accent-dark: #d1be9a;
-    --header-text-muted: #e9ddd6;
+    --header-text-muted: #ede2dd;
     --header-accent-tint: rgba(243, 221, 179, 0.18);
     --header-border: rgba(243, 221, 179, 0.36);
 }
@@ -345,7 +345,7 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
 html[data-contrast="darker"] .site-header-wrap,
 html[data-contrast="darker"] .site-footer {
     --header-bg: #083f4c;
-    --header-bg-elevated: #0e6c83;
+    --header-bg-elevated: #026e89;
 }
 
 /* Phone (2026-12-23 audit, 390x844): eleven kana columns left each tile 30x30 with its reading

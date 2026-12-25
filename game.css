@@ -1281,7 +1281,7 @@ body.game-playing .game-main {
 
 /* ---------------------------------------------------------------------------------------------
    Masthead and footer carry this tool's own colour: exactly the seal index.html gives this page
-   (#5a55b0), so the button pressed on the home page and the page it opens are the same colour.
+   (#5d53ae), so the button pressed on the home page and the page it opens are the same colour.
    This used to be that seal DEEPENED to 68%, which is precisely what made them not match.
 
    The ground is therefore fixed now, so everything set on it had to move instead. --header-accent
@@ -1298,7 +1298,7 @@ body.game-playing .game-main {
    --------------------------------------------------------------------------------------------- */
 .site-header-wrap,
 .site-footer {
-    --header-bg: #5a55b0;
+    --header-bg: #5d53ae;
     --header-bg-elevated: #6763b6;
     --header-accent: #f1d8a9;
     --header-accent-dark: #cfba91;
@@ -1310,7 +1310,7 @@ body.game-playing .game-main {
 html[data-contrast="darker"] .site-header-wrap,
 html[data-contrast="darker"] .site-footer {
     --header-bg: #343166;
-    --header-bg-elevated: #5a55b0;
+    --header-bg-elevated: #5d53ae;
 }
 
 
@@ -1401,7 +1401,7 @@ body:has(.game-main) {
     --mod-ink-secondary: light-dark(#4d4436, #d4cab6);
     --mod-ink-muted: light-dark(#675e4e, #a69c89);
     --mod-accent: light-dark(#8c6209, #f4ce7a);
-    --mod-accent-dark: light-dark(#5a55b0, #d4a64b);
+    --mod-accent-dark: light-dark(#5d53ae, #d4a64b);
     --mod-accent-tint: light-dark(rgba(192, 138, 30, 0.14), rgba(212, 166, 75, 0.14));
     --mod-page: light-dark(#f6f1e3, #15131c);
 }

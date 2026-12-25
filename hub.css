@@ -276,7 +276,7 @@ body:has(.hub-main) .header-nav {
 .hub-seal {
     position: relative;
     aspect-ratio: 1;
-    border-radius: 5px;
+    border-radius: 0;
     overflow: hidden;
     display: block;
     min-width: 0;
@@ -624,7 +624,7 @@ body:has(.hub-main) .header-nav {
         margin: 0;
         padding: 19px;
         box-sizing: border-box;
-        border-radius: 22px;
+        border-radius: 0;
         background: linear-gradient(158deg, var(--seal), color-mix(in srgb, var(--seal) 78%, #1b1319) 100%);
         opacity: 1;
         filter: none;

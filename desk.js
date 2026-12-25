@@ -24,18 +24,18 @@
 
     // The six tools, each in its own seal colour (the same literals as the masthead's tabs).
     const TOOLS = [
-        { id: 'origins', href: 'origins.html', seal: '#0e6c83', ico: 't-origins', small: 'i-origins' },
-        { id: 'game', href: 'game.html', seal: '#5a55b0', ico: 't-wordmatch', small: 'i-wordmatch' },
-        { id: 'phonetics', href: 'phonetics.html', seal: '#1f6b52', ico: 't-phonetics', small: 'i-phonetics' },
-        { id: 'grammar', href: 'grammar.html', seal: '#b0432f', ico: 't-grammar', small: 'i-grammar' },
-        { id: 'reading', href: 'reading.html', seal: '#6b1f52', ico: 't-reader', small: 'i-reader' },
-        { id: 'dictionary', href: 'dictionary.html', seal: '#222939', ico: 't-vocabulary', small: 'i-vocabulary' },
+        { id: 'origins', href: 'origins.html', seal: '#026e89', ico: 't-origins', small: 'i-origins' },
+        { id: 'game', href: 'game.html', seal: '#5d53ae', ico: 't-wordmatch', small: 'i-wordmatch' },
+        { id: 'phonetics', href: 'phonetics.html', seal: '#067650', ico: 't-phonetics', small: 'i-phonetics' },
+        { id: 'grammar', href: 'grammar.html', seal: '#a43d29', ico: 't-grammar', small: 'i-grammar' },
+        { id: 'reading', href: 'reading.html', seal: '#954074', ico: 't-reader', small: 'i-reader' },
+        { id: 'dictionary', href: 'dictionary.html', seal: '#242e40', ico: 't-vocabulary', small: 'i-vocabulary' },
     ];
     const CATALOG = {
         progress: { title: 'desk.progress', def: [2, 1], small: 'i-dashboard', seal: '#4a2c3a' },
-        recent: { title: 'desk.recent', def: [2, 1], small: 'i-vocabulary', seal: '#222939' },
-        skipped: { title: 'desk.skipped', def: [2, 1], small: 'i-reader', seal: '#6b1f52' },
-        weak: { title: 'desk.weak', def: [2, 1], small: 'i-grammar', seal: '#b0432f' },
+        recent: { title: 'desk.recent', def: [2, 1], small: 'i-vocabulary', seal: '#242e40' },
+        skipped: { title: 'desk.skipped', def: [2, 1], small: 'i-reader', seal: '#954074' },
+        weak: { title: 'desk.weak', def: [2, 1], small: 'i-grammar', seal: '#a43d29' },
     };
     // The stage chosen on Study Path (welcome.js): its tools and where to start in each.
     const Stage = window.KhanStage;

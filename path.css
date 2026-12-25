@@ -411,7 +411,7 @@ html[data-contrast="darker"] .path-stage-main {
     color: var(--ink);
 }
 
-.path-stop:focus-visible { outline: 2px solid var(--saffron); outline-offset: 6px; border-radius: 6px; }
+.path-stop:focus-visible { outline: 2px solid var(--saffron); outline-offset: 6px; border-radius: 0; }
 
 /* The disc is the icon slot: the level mark stands in until an icon is dropped in here. */
 .path-stop-disc {

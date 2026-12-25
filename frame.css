@@ -1,0 +1,126 @@
+/* The screen frame's title row (frame.js), measured from the Integrated UI design:
+   eyebrow 12px caps + a 32px Literata title on the left; then the stage chip, the progress meter
+   (192px) and a 44px "?" on the right, all on one baseline row. Colours are the generic --k-*
+   tokens palette.css declares on every tool page. */
+.kf-head {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 24px;
+    padding: 8px 0 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    color: var(--k-ink);
+    animation: khanjpRiseSm var(--dur-3, .42s) cubic-bezier(.2, .7, .3, 1) backwards;
+}
+.kf-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.kf-eyebrow {
+    font: 600 var(--fs-12)/1.2 var(--font-body);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--k-soft);
+}
+.kf-h1 {
+    margin: 0;
+    font: 700 var(--fs-32)/1.15 var(--font-display);
+    color: var(--k-ink);
+    text-wrap: balance;
+}
+.kf-h1-btn { all: unset; cursor: pointer; }
+.kf-h1-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.kf-h1-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.kf-h1-info { font: 400 var(--fs-18)/1 var(--font-body); color: var(--k-soft); vertical-align: middle; }
+.kf-h1:empty::before { content: "\00a0"; }
+.kf-h1.kf-swap { animation: khanjpFadeIn var(--dur-2, .22s) cubic-bezier(.2, .7, .3, 1) backwards; }
+.kf-chip {
+    flex: none;
+    height: 32px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    background: var(--k-chip);
+    color: var(--k-ink);
+    font: 600 var(--fs-14)/1 var(--font-body);
+}
+.kf-meter { flex: none; width: 192px; display: flex; flex-direction: column; gap: 8px; }
+.kf-meter-top { display: flex; justify-content: space-between; gap: 8px; font: 400 var(--fs-14)/1.2 var(--font-body); color: var(--k-soft); }
+.kf-meter-val { font-weight: 600; color: var(--k-ink); }
+.kf-bar { display: block; height: 8px; background: var(--k-chip); }
+.kf-fill { display: block; height: 8px; width: 0; background: var(--k-seal); transform-origin: 0 50%; }
+.kf-fill.kf-grow { animation: kfGrow var(--dur-3, .42s) cubic-bezier(.2, .7, .3, 1) 80ms backwards; }
+@keyframes kfGrow { from { transform: scaleX(0); } }
+.kf-help {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--k-control);
+    background: var(--k-surface);
+    color: var(--k-ink);
+    font: 600 var(--fs-18)/1 var(--font-body);
+    cursor: pointer;
+    box-shadow: var(--e1, none);
+    transition: background-color var(--dur-1, .12s) ease, box-shadow var(--dur-1, .12s) ease, transform var(--dur-1, .12s) ease;
+}
+.kf-help:hover { background: var(--k-chip-h); }
+.kf-help:active { transform: translateY(1px); box-shadow: var(--press, inset 1px 2px 4px rgba(0, 0, 0, .22)); }
+.kf-help:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.kf-head [hidden], .kf-head[hidden] { display: none; }
+
+/* The heading the row copies stays in the page as the real heading, out of sight; and the page's
+   own "?" gives way to the row's. */
+/* While a page is being customised (modules.js) the original comes back, so its block can be moved. */
+.kf-on main .kf-src:not(.is-mod-editing *) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+.kf-on main .tour-help-btn { display: none !important; }
+
+/* The main panel: the screen each tool opens on sits on one surface, as in the design. The
+   tools' own shapes and motion inside it are untouched. */
+.kf-on :is(.game-main > #level-select-section, .phonetics-main > .phon-gate, .phonetics-main > .phon-app, .grammar-main > #gc-select-section, .reading-stage > .rd-gate, .dictionary-main > .dict-dial) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 24px;
+    min-height: calc(100dvh - 64px - 200px);
+    background: var(--k-surface);
+    box-shadow: var(--e1, none);
+}
+/* Kana Origins draws its screens itself: the screen box becomes the panel, under the breadcrumb bar */
+.origins-main .kf-head { max-width: 1120px; padding-top: 16px; }
+.kf-on .ko-screen { max-width: 1120px; margin-top: 24px; margin-bottom: 40px; padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
+/* Grammar Connect's drill: the board is the main panel and the cleared list the 360px side panel */
+.kf-on .gc-match-body { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
+.kf-on .gc-match-main { box-sizing: border-box; min-height: calc(100dvh - 64px - 290px); padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
+.kf-on .gc-match-side { box-sizing: border-box; min-height: calc(100dvh - 64px - 290px); padding: 24px; background: var(--k-surface); border: 0; box-shadow: var(--e1, none); }
+/* the reader's customise switch sat where the row's ? now is: it moves below the row */
+.kf-on .reading-stage > .mod-toggle { top: 182px; }
+@media (max-width: 860px) { .kf-on .reading-stage > .mod-toggle { top: 222px; } }
+
+/* Word Match's board fills the window while a hand is in play; the row steps aside with the masthead. */
+body.game-playing .kf-head { display: none; }
+
+@media (max-width: 860px) {
+    .kf-head { flex-wrap: wrap; gap: 12px 16px; margin-bottom: 16px; }
+    .kf-titles { flex: 1 1 calc(100% - 60px); order: 0; }
+    .kf-help { order: 1; align-self: flex-start; }
+    .kf-chip { order: 2; }
+    .kf-meter { order: 3; }
+    .kf-h1 { font-size: var(--fs-26); }
+    .kf-meter { flex: 1; width: auto; min-width: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kf-head, .kf-h1.kf-swap, .kf-fill.kf-grow { animation: none; }
+}

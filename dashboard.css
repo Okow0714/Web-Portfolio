@@ -133,7 +133,7 @@ body:has(.dash-main) {
 }
 .dash-name-form input:focus { outline: none; }
 .dash-name-save-btn, .dash-name-cancel-btn {
-    font-family: inherit; font-size: var(--fs-14); font-weight: 700; border-radius: 4px; border: none;
+    font-family: inherit; font-size: var(--fs-14); font-weight: 700; border-radius: 0; border: none;
     padding: 6px 12px; cursor: pointer;
 }
 .dash-name-save-btn { background: var(--accent); color: #fff; }
@@ -144,7 +144,7 @@ body:has(.dash-main) {
 
 /* ---- score hero ---- */
 .dash-score-card {
-    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 0;
     padding: 28px 32px;
 }
 .dash-score-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -154,10 +154,10 @@ body:has(.dash-main) {
 .dash-score-bars { display: flex; flex-direction: column; gap: 10px; }
 .dash-score-bar-row { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 12px; }
 .dash-score-bar-label { font-size: var(--fs-14); font-weight: 600; color: var(--ink-soft); }
-.dash-score-bar-track { height: 10px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.dash-score-bar-track { height: 10px; border-radius: 0; background: var(--rule); overflow: hidden; }
 /* box-sizing is already border-box sitewide, so the 1px edge eats into the 10px track rather
    than making the bar taller than the groove it sits in. */
-.dash-score-bar-fill { height: 100%; border-radius: 999px; border: 1px solid var(--bar-edge); transition: width 0.6s var(--ease-out); }
+.dash-score-bar-fill { height: 100%; border-radius: 0; border: 1px solid var(--bar-edge); transition: width 0.6s var(--ease-out); }
 .dash-score-bar-fill.mine { background: var(--accent-light); }
 .dash-score-bar-fill.avg { background: var(--average); border-color: var(--average); }
 .dash-score-bar-num { font-size: var(--fs-14); font-variant-numeric: tabular-nums; color: var(--ink-faint); text-align: right; }
@@ -166,7 +166,7 @@ body:has(.dash-main) {
 /* ---- tool progress cards ---- */
 .dash-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .dash-tool-card {
-    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 0;
     padding: 22px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit;
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -180,18 +180,18 @@ body:has(.dash-main) {
 }
 
 .dash-tool-glyph {
-    width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 0; display: flex; align-items: center; justify-content: center;
     flex: none; background: var(--accent-tint); color: var(--accent-dark);
 }
 .dash-tool-name { font-family: var(--font-display); font-size: var(--fs-18); font-weight: 700; margin: 0; }
 .dash-tool-fraction { font-size: var(--fs-14); color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-.dash-tool-track { height: 8px; border-radius: 999px; background: var(--rule); overflow: hidden; }
-.dash-tool-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.6s var(--ease-out); }
+.dash-tool-track { height: 8px; border-radius: 0; background: var(--rule); overflow: hidden; }
+.dash-tool-fill { height: 100%; background: var(--accent); border-radius: 0; transition: width 0.6s var(--ease-out); }
 .dash-tool-cta { font-size: var(--fs-14); font-weight: 600; color: var(--accent-dark); margin-top: auto; }
 
 /* ---- account settings ---- */
 .dash-account-card {
-    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 0;
     padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
 .dash-account-card h2 { font-family: var(--font-display); font-size: var(--fs-16); margin: 0 0 4px; }
@@ -210,7 +210,7 @@ body:has(.dash-main) {
 /* Study streak. The number leads, with the last 14 days as a strip underneath so the card says
    something on day one rather than showing a bare zero. */
 .dash-streak {
-    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 0;
     padding: 20px 24px; display: flex; flex-direction: column; gap: 14px;
 }
 .dash-streak-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -220,7 +220,7 @@ body:has(.dash-main) {
     color: var(--accent-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dash-streak.is-cold .dash-streak-num { color: var(--ink-faint); }
 .dash-streak-strip { display: flex; gap: 5px; flex-wrap: wrap; }
-.dash-streak-day { width: 100%; max-width: 26px; flex: 1 1 18px; height: 26px; border-radius: 5px;
+.dash-streak-day { width: 100%; max-width: 26px; flex: 1 1 18px; height: 26px; border-radius: 0;
     background: var(--rule); border: 1px solid transparent; }
 .dash-streak-day.on { background: var(--accent); }
 .dash-streak-day.today { border-color: var(--accent-dark); }
@@ -229,7 +229,7 @@ body:has(.dash-main) {
    (it says when the next word comes due) but steps back visually. */
 .dash-due {
     background: var(--surface); border: 1px solid var(--surface-edge); border-left: 4px solid var(--accent);
-    border-radius: 10px; padding: 20px 24px;
+    border-radius: 0; padding: 20px 24px;
     display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px;
 }
 .dash-due.is-clear { border-left-color: var(--rule); }
@@ -246,14 +246,14 @@ body:has(.dash-main) {
        the bright brand gold in dark. Dark takes --brand-ink, the wine the masthead's own seal
        puts on this exact gold, rather than a cold near-black: 5.16 light, 6.97 dark. */
     color: #fff; color: light-dark(#fff, #4a2c3a); background: var(--accent);
-    padding: 10px 18px; border-radius: 8px; text-decoration: none; }
+    padding: 10px 18px; border-radius: 0; text-decoration: none; }
 .dash-main .dash-due-btn:hover { background: var(--accent-dark); }
 .dash-due-btn:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
 @media (max-width: 640px) { .dash-due { grid-template-columns: auto 1fr; } .dash-due-btn { grid-column: 1 / -1; text-align: center; } }
 .dash-missed {
     background: var(--surface);
     border: 1px solid var(--surface-edge);
-    border-radius: 10px;
+    border-radius: 0;
     padding: 22px 24px;
 }
 
@@ -284,7 +284,7 @@ body:has(.dash-main) {
     gap: 1px;
     background: var(--rule);
     border: 1px solid var(--rule);
-    border-radius: 6px;
+    border-radius: 0;
     overflow: hidden;
 }
 

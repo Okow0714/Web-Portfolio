@@ -33,7 +33,7 @@
     min-height: 44px;
     padding: 0 16px;
     border: none;
-    border-radius: 5px;
+    border-radius: 0;
     background: var(--hub-cta-a);
     color: var(--hub-cta-fg);
     font: inherit;
@@ -60,7 +60,7 @@
     background: var(--hub-paper);
     color: var(--hub-ink);
     border: 1px solid var(--hub-rule);
-    border-radius: 5px;
+    border-radius: 0;
     box-shadow: 0 18px 40px light-dark(rgba(30, 18, 26, 0.22), rgba(0, 0, 0, 0.6));
     transform-origin: top right;
     transition: opacity var(--dur-2) ease, transform var(--dur-2) var(--ease-out), display var(--dur-2) allow-discrete;
@@ -86,7 +86,7 @@
     text-align: left;
     background: transparent;
     border: 1px solid var(--hub-rule);
-    border-radius: 5px;
+    border-radius: 0;
     color: var(--hub-ink);
     font: inherit;
     font-size: var(--fs-14);
@@ -101,7 +101,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
+    border-radius: 0;
     background: var(--seal, var(--hub-cta-a));
     color: #fff;
 }
@@ -133,7 +133,7 @@
     box-sizing: border-box;
     min-width: 0;
     overflow: hidden;
-    border-radius: 5px;
+    border-radius: 0;
     background: var(--hub-paper);
     color: var(--hub-ink);
     border: 1px solid var(--hub-rule);
@@ -165,7 +165,7 @@
     align-items: center;
     justify-content: center;
     border: none;
-    border-radius: 4px;
+    border-radius: 0;
     background: transparent;
     color: inherit;
     font: inherit;
@@ -314,7 +314,7 @@ html.desk-sizing, html.desk-sizing * { cursor: nwse-resize !important; user-sele
 .desk-prow { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .desk-pname { font-size: var(--fs-14); font-weight: 500; }
 .desk-pval { font-size: var(--fs-12); color: var(--hub-soft); letter-spacing: 0.04em; }
-.desk-bar-track { display: block; height: 8px; border-radius: 4px; background: var(--hub-sunk); border: 1px solid var(--hub-rule); overflow: hidden; }
+.desk-bar-track { display: block; height: 8px; border-radius: 0; background: var(--hub-sunk); border: 1px solid var(--hub-rule); overflow: hidden; }
 .desk-bar-fill { display: block; height: 100%; width: 0; background: var(--seal); transition: width var(--dur-3) var(--ease-out); }
 @container (max-height: 120px) and (max-width: 520px) { .desk-prow:nth-child(n+2) { display: none; } }
 
@@ -324,7 +324,7 @@ html.desk-sizing, html.desk-sizing * { cursor: nwse-resize !important; user-sele
     align-items: center;
     min-height: 40px;
     padding: 0 16px;
-    border-radius: 5px;
+    border-radius: 0;
     background: var(--hub-cta-a);
     color: var(--hub-cta-fg);
     font-size: var(--fs-14);
@@ -337,7 +337,7 @@ html.desk-sizing, html.desk-sizing * { cursor: nwse-resize !important; user-sele
     align-self: flex-start;
     min-height: 36px;
     padding: 0 12px;
-    border-radius: 5px;
+    border-radius: 0;
     border: 1px solid var(--hub-rule);
     background: transparent;
     color: var(--hub-ink);
@@ -359,13 +359,13 @@ html.desk-sizing, html.desk-sizing * { cursor: nwse-resize !important; user-sele
     gap: 12px;
     padding: 0 12px 0 8px;
     border: 1px solid var(--hub-rule);
-    border-radius: 4px;
+    border-radius: 0;
     background: var(--hub-sunk);
     color: var(--hub-ink);
     text-decoration: none;
 }
 .desk-rows a:hover { border-color: var(--hub-soft); }
-.desk-row-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--seal); color: #fff; }
+.desk-row-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 0; background: var(--seal); color: #fff; }
 .desk-row-ico svg { width: 22px; height: 22px; fill: currentColor; }
 .desk-row-txt { min-width: 0; line-height: 1.25; }
 .desk-row-txt strong { display: block; font-size: var(--fs-14); font-weight: 600; }
@@ -383,7 +383,7 @@ html.desk-sizing, html.desk-sizing * { cursor: nwse-resize !important; user-sele
     gap: 6px;
     min-height: 32px;
     padding: 0 10px;
-    border-radius: 4px;
+    border-radius: 0;
     background: var(--hub-sunk);
     border: 1px solid var(--hub-rule);
     color: var(--hub-ink);

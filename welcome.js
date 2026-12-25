@@ -20,12 +20,12 @@
     const LEAVE_MS = 230;
 
     const TOOLS = {
-        origins: { seal: '#0e6c83', ico: 'i-origins', shot: 'origins-timeline' },
-        game: { seal: '#5a55b0', ico: 'i-wordmatch', shot: 'game-match' },
-        phonetics: { seal: '#1f6b52', ico: 'i-phonetics', shot: 'phonetics-tree' },
-        grammar: { seal: '#b0432f', ico: 'i-grammar', shot: 'grammar-swap' },
-        reading: { seal: '#6b1f52', ico: 'i-reader', shot: 'reading-enter' },
-        dictionary: { seal: '#222939', ico: 'i-vocabulary', shot: 'dictionary-search' },
+        origins: { seal: '#026e89', ico: 'i-origins', shot: 'origins-timeline' },
+        game: { seal: '#5d53ae', ico: 'i-wordmatch', shot: 'game-match' },
+        phonetics: { seal: '#067650', ico: 'i-phonetics', shot: 'phonetics-tree' },
+        grammar: { seal: '#a43d29', ico: 'i-grammar', shot: 'grammar-swap' },
+        reading: { seal: '#954074', ico: 'i-reader', shot: 'reading-enter' },
+        dictionary: { seal: '#242e40', ico: 'i-vocabulary', shot: 'dictionary-search' },
     };
     // Each stage's tools and where to start in them are the ones its own Study Path page gives:
     // [tool, the row's number in path.sN.wK / dK, a query the tool understands].

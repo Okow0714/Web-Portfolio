@@ -35,11 +35,11 @@ html[data-look="glass"] {
 }
 
 /* ---- each page's own two colours: its home-page seal and one partner already on that page */
-html[data-look="glass"] body:has(.origins-main)    { --glass-c1: #0e6c83; --glass-c2: #6a3fa0; }
-html[data-look="glass"] body:has(.game-main)       { --glass-c1: #5a55b0; --glass-c2: #c99a45; }
-html[data-look="glass"] body:has(.phonetics-main)  { --glass-c1: #1f6b52; --glass-c2: #2f8fa0; }
-html[data-look="glass"] body:has(.grammar-main)    { --glass-c1: #b0432f; --glass-c2: #c99a45; }
-html[data-look="glass"] body:has(.reading-main)    { --glass-c1: #6b1f52; --glass-c2: #b0577f; }
+html[data-look="glass"] body:has(.origins-main)    { --glass-c1: #026e89; --glass-c2: #6a3fa0; }
+html[data-look="glass"] body:has(.game-main)       { --glass-c1: #5d53ae; --glass-c2: #c99a45; }
+html[data-look="glass"] body:has(.phonetics-main)  { --glass-c1: #067650; --glass-c2: #2f8fa0; }
+html[data-look="glass"] body:has(.grammar-main)    { --glass-c1: #a43d29; --glass-c2: #c99a45; }
+html[data-look="glass"] body:has(.reading-main)    { --glass-c1: #954074; --glass-c2: #b0577f; }
 html[data-look="glass"] body:has(.dictionary-main) { --glass-c1: #2a4d73; --glass-c2: #b5502e; }
 html[data-look="glass"] body:has(.path-main),
 html[data-look="glass"] body:has(.path-stage-main) { --glass-c1: #b07a1f; --glass-c2: #4a2c3a; }

@@ -63,7 +63,7 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
     align-items: center;
     gap: 12px;
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: 0;
     background: var(--mod-surface-alt, var(--bg-surface-alt));
     opacity: 0;
     transition: opacity var(--dur-2, 0.22s);
@@ -74,7 +74,7 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
     flex: none;
     padding: 7px 12px;
     border: 1px solid var(--mod-border-strong, var(--border-strong));
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--mod-surface, var(--bg-surface));
     color: var(--mod-ink-primary, var(--text-primary));
     font-size: var(--fs-12);
@@ -95,7 +95,7 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
     min-height: 32px;
     padding: 4px 12px 4px 9px;
     border: 1px dashed var(--mod-border-strong, var(--border-strong));
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--mod-surface, var(--bg-surface));
     color: var(--mod-ink-primary, var(--text-primary));
     font-size: var(--fs-12);
@@ -130,7 +130,7 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
     color: var(--mod-ink-secondary, var(--text-secondary));
     box-shadow: 0 2px 6px light-dark(rgba(60, 20, 50, 0.12), rgba(0, 0, 0, 0.4));
 }
-.mod-chip { display: flex; gap: 2px; padding: 2px; border-radius: 9px; }
+.mod-chip { display: flex; gap: 2px; padding: 2px; border-radius: 0; }
 .mod-chip button, .mod-size {
     display: grid;
     place-items: center;
@@ -141,7 +141,7 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
     width: 30px;
     height: 28px;
     border: 0;
-    border-radius: 7px;
+    border-radius: 0;
     background: none;
     color: inherit;
 }
@@ -151,10 +151,10 @@ html.mod-grabbing, html.mod-grabbing * { cursor: grabbing !important; }
 .mod-chip .mod-grip { cursor: grab; touch-action: none; }
 .mod-chip .mod-fold[aria-pressed="true"] svg { transform: rotate(-90deg); }
 .mod-chip .mod-remove:hover { color: light-dark(#a3242c, #ff9a9a); }
-.mod-size { width: 22px; height: 46px; border-radius: 11px; cursor: ew-resize; touch-action: none; }
+.mod-size { width: 22px; height: 46px; border-radius: 0; cursor: ew-resize; touch-action: none; }
 .mod-size.is-h { width: 46px; height: 22px; cursor: ns-resize; }
 .mod-size[hidden] { display: none; }
-.mod-size.is-wh { width: 26px; height: 26px; border-radius: 8px; cursor: nwse-resize; }
+.mod-size.is-wh { width: 26px; height: 26px; border-radius: 0; cursor: nwse-resize; }
 .mod-size.is-pane { height: 56px; }
 html.mod-sizing, html.mod-sizing * { user-select: none; }
 html.mod-sizing-w, html.mod-sizing-w * { cursor: ew-resize !important; }
@@ -162,7 +162,7 @@ html.mod-sizing-h, html.mod-sizing-h * { cursor: ns-resize !important; }
 html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
 .mod-readout {
     position: absolute; top: 0; left: 0;
-    padding: 3px 8px; border-radius: 6px;
+    padding: 3px 8px; border-radius: 0;
     background: var(--mod-ink-primary, var(--text-primary)); color: var(--mod-surface, var(--bg-surface));
     font: 600 var(--fs-12) / 1.4 var(--font-body, inherit);
     font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap;
@@ -226,7 +226,7 @@ html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
 .mod-slot {
     position: absolute; top: 0; left: 0;
     border: 2px dashed var(--mod-accent, var(--accent));
-    border-radius: 10px;
+    border-radius: 0;
     background: color-mix(in srgb, var(--mod-accent, var(--accent)) 10%, transparent);
     pointer-events: none;
     box-sizing: border-box;
@@ -289,7 +289,7 @@ body.nav-drawer-open .mod-fab { display: none; }
 /* While the floating bar and button are up, the page can scroll its last block clear of them:
    they are fixed over the bottom corner, where the last block keeps its resize handle. */
 /* With removed blocks listed under the hint, the pill becomes a rounded card. */
-.mod-bar.is-floating.has-tray { border-radius: 18px; padding: 8px 8px 10px 16px; row-gap: 8px; }
+.mod-bar.is-floating.has-tray { border-radius: 0; padding: 8px 8px 10px 16px; row-gap: 8px; }
 body:has(> .mod-bar.is-floating) { padding-bottom: calc(var(--tabbar-h, 0px) + 96px); }
 /* ... and to the left edge while a block's control is under it (modules.js dodgeBar). */
 .mod-bar.is-floating.is-left { right: auto; left: 22px; }
@@ -302,7 +302,7 @@ body:has(> .mod-bar.is-floating) { padding-bottom: calc(var(--tabbar-h, 0px) + 9
     min-height: 46px;
     box-sizing: border-box;
     padding: 6px 6px 6px 16px;
-    border-radius: 999px;
+    border-radius: 0;
     border: 1px solid var(--mod-border, var(--border));
     background: var(--mod-surface, var(--bg-surface));
     box-shadow: 0 4px 14px light-dark(rgba(40, 20, 30, 0.16), rgba(0, 0, 0, 0.5));
