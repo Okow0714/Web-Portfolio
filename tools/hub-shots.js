@@ -22,7 +22,7 @@ const SHOTS = {
     }],
     phonetics: ['phonetics-tree', 'phonetics.html?level=N5', 365, async p => { await p.tap('#phonetics-field .tile'); await W(1500); }],
     grammar: ['grammar-swap', 'grammar.html', p => topOf(p, '.gc-sentence-card', 14), async p => {
-        await p.tap('.gc-gate-tri.gc-band-n4'); await W(1700); await p.tap('.gc-tri-slot:nth-child(2) .gc-tri'); await W(500);
+        await W(1600); await p.tap('.gc-gate-tri.gc-band-n4'); await W(1700); await p.tap('.gc-tri-slot:nth-child(2) .gc-tri'); await W(500);
         await p.tap('.gc-rec-cta'); await W(900); await p.tap('#gc-start-modal-btn'); await W(1300);
     }],
     reading: ['reading-enter', 'reading.html?text=foundation-l1-1', 200, async () => {}],

@@ -91,7 +91,7 @@ const SITE = [
   ] },
 
   { n: 'Grammar Connect', f: 'grammar.html, grammar.css, grammar.js, grammar-data.js (rules: .claude/rules/grammar.md)', c: [
-    { n: 'Level select', c: ['Pyramid (four bands)', 'Level tiles', 'Record triangle', 'Sprout / flower marks', 'Open / close band animation'] },
+    { n: 'Level select', c: ['Pyramid (four bands)', 'Arrival burst (one triangle into the four)', '"All levels" button', 'Level tiles', 'Record triangle', 'Sprout / flower marks', 'Open / close band animation'] },
     { n: 'Start pop-up' },
     { n: 'Match board', c: ['Sentence card & furigana', 'Answer tiles', 'Clock', 'Cleared list', 'Explanations'] },
     { n: 'Result pop-up' },
@@ -99,16 +99,16 @@ const SITE = [
   ] },
 
   { n: 'Dokkai Reader', f: 'reading.html, reading.css, reading.js, reading-i18n-strings.js', c: [
-    { n: 'Side rail', c: ['Progress', 'Context block', 'Skipped words'] },
-    { n: 'Track select', c: ['Track cards'] },
-    { n: 'Level select', c: ['Pentagons', 'Texts panel'] },
+    { n: 'Side rail (reading view; a side panel on the select screens)', c: ['Progress', 'Context block', 'Skipped words'] },
+    { n: 'Track select', c: ['Track pentagons', 'Track burst into the levels'] },
+    { n: 'Level select', c: ['Pentagons', 'Texts panel', '"All tracks" button', '"Skipped words" button'] },
     { n: 'Reading view', c: ['Passage text', 'Word highlight', 'Bottom bar (Start / Skip)', 'Hear-the-word button', 'Microphone & voice check'] },
     { n: 'Finished text / level complete' },
     { n: 'Texts themselves', f: 'reading-texts.js (large -- never opened whole)' },
   ] },
 
   { n: 'Dictionary', f: 'dictionary.html, dictionary.css, dictionary.js, dictionary-i18n-strings.js', c: [
-    { n: 'Section dial (first screen)', c: ['Three section stars', 'Arrival burst (middle star into the three)', 'Pick animation (swell and burst)'] },
+    { n: 'Section dial (first screen)', c: ['Three section rhombuses', 'Arrival burst (middle rhombus into the three)', 'Pick animation (swell and burst)'] },
     { n: 'Tab buttons', c: ['"All sections" button', 'The three tabs'] },
     { n: 'Монгол ⇄ 日本語 tab', c: ['Search field', 'Results list', 'Recently searched', 'Detail panel', 'Meanings list', 'Kanji breakdown cards', 'Stroke-order drawing', 'Verb forms table', 'Example sentences', 'Word data (mnjp-data.js, mnjp-senses.js)'] },
     { n: '漢語 ⇄ 和語 tab', c: ['Search field', 'Part-of-speech filter', 'Results list', 'Detail panel'] },

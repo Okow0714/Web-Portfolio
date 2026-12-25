@@ -24,8 +24,8 @@ const SHOTS = [
     {
         out: 'reading', url: 'reading.html', y: 200,
         enter: async page => {
-            await page.locator('.track-card').first().click();      // Суурь
-            await page.waitForTimeout(900);
+            await page.locator('.track-pent').first().click();      // Суурь
+            await page.waitForTimeout(2200);
             // .level-card is GONE -- the 2026-10-29 rebuild made the level select twelve
             // pentagons. This click had been timing out silently ever since, so regenerating
             // the reader's share card produced nothing.

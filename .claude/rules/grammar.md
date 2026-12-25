@@ -248,3 +248,13 @@ triangle has swung into its shape. The `.is-gate ... { display: none }` rules ca
 NOT an arrival: the grid gets `.gc-settled` so the ten do not rise again, and `swapLevelRecord()`
 keeps the triangle still and cross-fades only its words (`.gc-rec-ghost`). `scratchpad/ko/gc-close.js`
 and `gc-pick.js`.
+
+**THE SHARED FRAME AND THE ARRIVAL** (2026-12-25, the owner's call). Both steps carry one centred head (h1, help button,
+one subline) with the figure centred in the room left, as Word Match and Phonetics do. A band open: the h1 is the band's
+name and range, set by `renderLevelSelect()`, which removes `data-i18n` while a band is open and puts it back on the gate;
+"← Бүх түвшин" (`#gc-band-back`) is centred under it; the band chip and its CSS are gone. On arrival `gateArrival()`
+swells one `.gc-gate-hub` triangle (`--shu`, the tool's name, `aria-hidden`) and springs the four pieces out of the
+pyramid's centroid (pieces `inert` until they land): once per load, never after a `?track=` link or a band was opened,
+skipped under reduced motion. `renderDiffTabs()` relabels the SAME pyramid in place when its size is unchanged (it is
+rerun when progress loads and on a language switch, and a rebuild cut the arrival off and dropped focus). A script that
+clicks a piece on load must wait ~1.5s for the arrival.

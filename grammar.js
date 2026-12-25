@@ -95,8 +95,9 @@ let activeBand = 0;          // the band picked, meaningful once bandOpen
 let bandOpen = false;        // false: the pyramid alone. true: that band's levels and triangle
 let focusedLevel = null;     // the real 1-20 level whose record the side panel shows
 // The pyramid's arrival (gateArrival) plays once per page load, and not at all after a deep link
-// has landed on a band: the pyramid that link's Back draws is a return, not an arrival.
-let gateArrived = false;
+// has landed on a band: the pyramid that link's Back draws is a return, not an arrival. Read from
+// the URL here, because the account callback can draw the select before the link is handled below.
+let gateArrived = /^(foundation|advanced)$/.test(new URLSearchParams(location.search).get('track') || '');
 
 // Which band a real (track, level) belongs to -- used by the ?track= deep link and after a win.
 function bandOf(track, levelNum) {

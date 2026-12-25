@@ -92,12 +92,12 @@ const VIEWS = {
 
     'gc-select': { url: 'grammar.html', go: async () => W(900) },
     'gc-band': { url: 'grammar.html', go: async p => { await W(800); await p.click('.gc-gate-tri.gc-band-n4'); await W(1600); } },
-    'gc-start': { url: 'grammar.html', go: async p => { await W(800); await p.click('.gc-gate-tri.gc-band-n4'); await W(1600); await p.click('.gc-tri-slot:nth-child(2) .gc-tri'); await W(400); await p.click('.gc-rec-cta'); await W(900); } },
-    'gc-board': { url: 'grammar.html', go: async p => { await W(800); await p.click('.gc-gate-tri.gc-band-n4'); await W(1600); await p.click('.gc-tri-slot:nth-child(2) .gc-tri'); await W(400); await p.click('.gc-rec-cta'); await W(900); await p.click('#gc-start-modal-btn'); await W(1200); } },
+    'gc-start': { url: 'grammar.html', go: async p => { await W(1800); await p.click('.gc-gate-tri.gc-band-n4'); await W(1600); await p.click('.gc-tri-slot:nth-child(2) .gc-tri'); await W(400); await p.click('.gc-rec-cta'); await W(900); } },
+    'gc-board': { url: 'grammar.html', go: async p => { await W(1800); await p.click('.gc-gate-tri.gc-band-n4'); await W(1600); await p.click('.gc-tri-slot:nth-child(2) .gc-tri'); await W(400); await p.click('.gc-rec-cta'); await W(900); await p.click('#gc-start-modal-btn'); await W(1200); } },
 
     'rd-track': { url: 'reading.html', go: async () => W(800) },
-    'rd-levels': { url: 'reading.html', go: async p => { await W(600); await p.click('.track-card'); await W(1300); await p.click('a.pent'); await W(1000); } },
-    'rd-reader': { url: 'reading.html', go: async p => { await W(600); await p.click('.track-card'); await W(1300); await p.click('a.pent'); await W(1000); await p.click('.text-item'); await W(1600); } },
+    'rd-levels': { url: 'reading.html', go: async p => { await W(600); await p.click('.track-pent'); await W(2200); await p.click('a.pent'); await W(1000); } },
+    'rd-reader': { url: 'reading.html', go: async p => { await W(600); await p.click('.track-pent'); await W(2200); await p.click('a.pent'); await W(1000); await p.click('.text-item'); await W(1600); } },
 
     'dc-dial': { url: 'dictionary.html', go: async () => W(1800) },
     'dc-mn': { url: 'dictionary.html?q=ус', go: async p => { await W(700); await p.click('.mnjp-entry-main'); await W(900); } },
@@ -223,26 +223,28 @@ put(PH, 'ph-deck', { 'Pop-ups': '.modal-overlay:not(.hidden) .modal-card', 'Pop-
 put(PH, 'ph-help', { 'Pop-ups › Help pop-up': '.phonetics-info-card' });
 
 const GC = 'Grammar Connect';
-put(GC, 'gc-select', { '': 'ALL', 'Level select': '#gc-select-section', 'Level select › Pyramid (four bands)': '#gc-diff-tabs' });
-put(GC, 'gc-band', { 'Level select › Level tiles': '#gc-level-grid', 'Level select › Record triangle': '#gc-level-record',
+put(GC, 'gc-select', { '': 'ALL', 'Level select': '#gc-select-section', 'Level select › Pyramid (four bands)': '#gc-diff-tabs',
+    'Level select › Arrival burst (one triangle into the four)': '#gc-diff-tabs' });
+put(GC, 'gc-band', { 'Level select › "All levels" button': '#gc-band-back', 'Level select › Level tiles': '#gc-level-grid', 'Level select › Record triangle': '#gc-level-record',
     'Level select › Sprout / flower marks': '.gc-rec-marks', 'Level select › Open / close band animation': '#gc-level-grid' });
 put(GC, 'gc-start', { 'Start pop-up': '#gc-start-modal .modal-card' });
 put(GC, 'gc-board', { 'Match board': '#gc-match-section', 'Match board › Sentence card & furigana': '.gc-sentence-card', 'Match board › Answer tiles': '#gc-tile-bank',
     'Match board › Clock': '.gc-stat-timer', 'Match board › Cleared list': '.gc-match-side', 'Match board › Explanations': '.gc-match-side' });
 
 const RD = 'Dokkai Reader';
-put(RD, 'rd-track', { '': 'ALL', 'Side rail': '.reading-rail', 'Side rail › Progress': '.reading-rail .rail-block:not(.rail-skipped)',
-    'Side rail › Skipped words': '.rail-skipped', 'Track select': '#track-select-section', 'Track select › Track cards': '.track-card' });
-put(RD, 'rd-levels', { 'Side rail › Context block': '#rail-context', 'Level select': '#level-select-section', 'Level select › Pentagons': '#reading-level-grid',
-    'Level select › Texts panel': '#text-panel' });
-put(RD, 'rd-reader', { 'Reading view': '#reader-section, .reader-controls', 'Reading view › Passage text': '#reader-passage',
+put(RD, 'rd-track', { '': 'ALL', 'Track select': '#track-select-section', 'Track select › Track pentagons': '.track-pent', 'Track select › Track burst into the levels': '.track-pent' });
+put(RD, 'rd-levels', { 'Level select': '#level-select-section', 'Level select › Pentagons': '#reading-level-grid',
+    'Level select › Texts panel': '#text-panel', 'Level select › "All tracks" button': '#level-select-back-btn', 'Level select › "Skipped words" button': '#skipped-open-btn' });
+put(RD, 'rd-reader', { 'Side rail (reading view; a side panel on the select screens)': '.reading-rail', 'Side rail (reading view; a side panel on the select screens) › Progress': '.reading-rail .rail-block:not(.rail-skipped)',
+    'Side rail (reading view; a side panel on the select screens) › Skipped words': '.rail-skipped', 'Side rail (reading view; a side panel on the select screens) › Context block': '#rail-context',
+    'Reading view': '#reader-section, .reader-controls', 'Reading view › Passage text': '#reader-passage',
     'Reading view › Word highlight': '.reader-word.is-current, .reader-word.current, .reader-word:first-child',
     'Reading view › Bottom bar (Start / Skip)': '.reader-controls', 'Reading view › Microphone & voice check': '#reader-mic-btn',
     'Reading view › Hear-the-word button': '#hint-speak-btn' });
 
 const DC = 'Dictionary';
-put(DC, 'dc-dial', { '': 'ALL', 'Section dial (first screen)': '#dict-dial', 'Section dial (first screen) › Three section stars': '#dict-stars',
-    'Section dial (first screen) › Arrival burst (middle star into the three)': '#dict-stars', 'Section dial (first screen) › Pick animation (swell and burst)': '#dict-stars' });
+put(DC, 'dc-dial', { '': 'ALL', 'Section dial (first screen)': '#dict-dial', 'Section dial (first screen) › Three section rhombuses': '#dict-stars',
+    'Section dial (first screen) › Arrival burst (middle rhombus into the three)': '#dict-stars', 'Section dial (first screen) › Pick animation (swell and burst)': '#dict-stars' });
 put(DC, 'dc-mn', { 'Tab buttons': '#dict-tabbar', 'Tab buttons › "All sections" button': '#dict-back', 'Tab buttons › The three tabs': '.dict-tabs', 'Монгол ⇄ 日本語 tab': '#dict-panel-mnjp', 'Монгол ⇄ 日本語 tab › Search field': '#dict-panel-mnjp .dict-search-field',
     'Монгол ⇄ 日本語 tab › Results list': '#mnjp-list', 'Монгол ⇄ 日本語 tab › Recently searched': '#dict-panel-mnjp .dict-recent',
     'Монгол ⇄ 日本語 tab › Detail panel': '#mnjp-detail', 'Монгол ⇄ 日本語 tab › Kanji breakdown cards': '#mnjp-detail .kj-grid',
