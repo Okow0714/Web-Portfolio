@@ -76,6 +76,7 @@ const TABS = ['mnjp', 'wakan', 'grammar'];
 
 function switchTab(tab) {
     activeTab = tab;
+    if (!document.getElementById('dict-tabbar').classList.contains('hidden')) setTitle(tab);
     // A loop rather than a pair of named consts: this was written for two tabs and read three
     // lines per tab, so adding a third meant editing six places and it was easy to set `active`
     // without `aria-selected`. A tablist has exactly one selected tab, so derive both from one
@@ -140,6 +141,30 @@ function setStarsBusy(on) {
     TABS.forEach(n => { starOf(n).inert = on; });
 }
 
+// The heading names the open section, the way Phonetics Family's heading names the level picked
+// (2026-12-24). The two Japanese-pair names are the same in both languages; Grammar is translated
+// by i18n.js through its data-i18n, so a language switch relabels it in place with no handler here.
+const SECTION_TITLE = {
+    mnjp: () => 'Монгол ⇄ <span lang="ja">日本語</span>',
+    wakan: () => '<span lang="ja">漢語 ⇄ 和語</span>',
+    grammar: () => escapeHtml(window.t('dict.tabGrammar')),
+};
+function setTitle(name, fade = true) {
+    const dial = document.getElementById('dict-title-dial');
+    const sec = document.getElementById('dict-title-section');
+    const h1 = document.getElementById('dict-title');
+    const draw = () => {
+        if (name) {
+            sec.innerHTML = SECTION_TITLE[name]();
+            if (name === 'grammar') sec.setAttribute('data-i18n', 'dict.tabGrammar'); else sec.removeAttribute('data-i18n');
+        }
+        sec.hidden = !name;
+        dial.hidden = !!name;
+    };
+    if (fade && h1.offsetParent && (sec.hidden ? !!name : !name || sec.dataset.for !== name)) ghostSwap(h1, draw, 200); else draw();
+    sec.dataset.for = name || '';
+}
+
 function clearStar(el) { el.classList.remove('packed', 'popping', 'inflating', 'bursting', 'reforming', 'fading'); }
 
 // Arrival: the hub star is a decoration (aria-hidden) that exists only for its own burst.
@@ -170,6 +195,7 @@ function openSection(name, { animate = true } = {}) {
         setStarsBusy(false);
         hideEl(dialEl);
         showEl(tabbarEl);
+        setTitle(name, animate);
         switchTab(name);
         history.replaceState(null, '', '#' + name);
         // only a click moves focus: on a deep link it would open a phone's keyboard unasked
@@ -190,6 +216,7 @@ function backToDial() {
     TABS.forEach(n => document.getElementById('dict-panel-' + n).classList.add('hidden'));
     hideEl(tabbarEl);
     showEl(dialEl);
+    setTitle(null);
     history.replaceState(null, '', location.pathname);
     if (!stillMotion()) {
         setStarsBusy(true);
