@@ -300,14 +300,16 @@ body:has(.reading-main) {
    and for the same reason: --accent LIGHTENS in dark mode, so a token-driven gradient there
    puts a pale pink under a white label. The lightest stop is the one the floor has to clear --
    white on #8f2b63 is 6.56:1 -- and a fixed pair clears it in both themes at once. */
+/* 2026-12-25: the fixed pair is the design's own seal and seal-hover (#954074 / #863367), the same
+   in both themes; white on the seal measures 6.43:1. */
 body:has(.reading-main) .auth-btn {
-    background: linear-gradient(135deg, #8f2b63, #6b1f4a);
-    color: #fdfaf6;
+    background: linear-gradient(135deg, var(--k-seal, #954074), var(--k-seal, #954074));
+    color: #ffffff;
     border-color: transparent;
 }
 
 body:has(.reading-main) .auth-btn:hover {
-    background: linear-gradient(135deg, #a1356f, #7c2655);
+    background: linear-gradient(135deg, var(--k-seal-h, #863367), var(--k-seal-h, #863367));
 }
 
 body:has(.reading-main) .auth-btn-outline:hover {
@@ -406,7 +408,7 @@ body:has(.reading-main) .auth-btn-outline:hover {
 }
 
 .text-item-check {
-    color: var(--game-en-accent, #0e8a7d);
+    color: var(--k-accent, var(--accent));
     font-weight: 700;
     margin-right: 8px;
 }
@@ -1127,11 +1129,14 @@ html[data-contrast="darker"] .site-footer {
     --rd-on: #ffffff;
     --rd-on-gold: #2a1622;
 }
-.reading-main .hue-n5 { --hue: var(--rd-n5); --hue-ink: var(--rd-on); }
-.reading-main .hue-n4 { --hue: var(--rd-n4); --hue-ink: var(--rd-on-gold); }
-.reading-main .hue-n3 { --hue: var(--rd-n3); --hue-ink: var(--rd-on); }
-.reading-main .hue-n2 { --hue: var(--rd-n2); --hue-ink: var(--rd-on); }
-.reading-main .hue-n1 { --hue: var(--rd-n1); --hue-ink: var(--rd-on); }
+/* 2026-12-25: the design colours a tool in its own hue only, so the five levels are the five
+   level shades palette.css generates from the reader's scale (N5 lightest by day), each with the
+   ink the generator solved for it. The old spectrum above stays as the fallback. */
+.reading-main .hue-n5 { --hue: var(--k-lv5, var(--rd-n5)); --hue-ink: var(--k-on-lv5, var(--rd-on)); }
+.reading-main .hue-n4 { --hue: var(--k-lv4, var(--rd-n4)); --hue-ink: var(--k-on-lv4, var(--rd-on-gold)); }
+.reading-main .hue-n3 { --hue: var(--k-lv3, var(--rd-n3)); --hue-ink: var(--k-on-lv3, var(--rd-on)); }
+.reading-main .hue-n2 { --hue: var(--k-lv2, var(--rd-n2)); --hue-ink: var(--k-on-lv2, var(--rd-on)); }
+.reading-main .hue-n1 { --hue: var(--k-lv1, var(--rd-n1)); --hue-ink: var(--k-on-lv1, var(--rd-on)); }
 
 .rd-gate { text-align: center; padding-top: 12px; }
 #level-select-section.rd-gate { padding-top: 27px; }

@@ -89,25 +89,23 @@ body:has(.phonetics-main),
     --tile-bg: light-dark(#d7e5db, #23312a);
     --tile-ink: #1c2f25;
     --tile-ink: light-dark(#1c2f25, #e8f1ea);
-    --tile-hit-bg: #2f7d4f;
-    --tile-hit-bg: light-dark(#2f7d4f, #5ab57e);
-    --tile-hit-ink: #f7fbf8;
-    --tile-hit-ink: light-dark(#f7fbf8, #0f1613);
-    --tile-miss-bg: #9c2f20;
-    --tile-miss-bg: light-dark(#9c2f20, #c4543c);
-    --tile-miss-ink: #f7e7e3;
+    /* THE DESIGN'S ONE HUE (2026-12-25): known / missed / not asked are three lightnesses of the
+       tool's own green rather than green and red: the seal with white, the ink end of the scale
+       with the surface on it, and the chip with ink. The --k-* roles are palette.css's. */
+    --tile-hit-bg: var(--k-seal);
+    --tile-hit-ink: #ffffff;
+    --tile-miss-bg: var(--k-ink);
+    --tile-miss-ink: var(--k-surface);
     /* Right/wrong, used by the drill's own feedback AND by the board, which colours a family's
        rank stripe by what the drill last asked. Deliberately not the copper accent: the accent
        means "common", and these mean "you knew it" / "you did not", which is a different axis.
        Both are stripes and chips rather than text, so 3:1 against the surface is the floor. */
-    --right: #2f7d4f;
-    --right: light-dark(#2f7d4f, #6cc38c);
-    --right-tint: #e3f0e8;
-    --right-tint: light-dark(#e3f0e8, #16271c);
-    --wrong: #9c2f20;
-    --wrong: light-dark(#9c2f20, #e0775f);
-    --wrong-tint: #f7e7e3;
-    --wrong-tint: light-dark(#f7e7e3, #2e1915);
+    /* right is the accent, wrong the ink: the words on each ("Зөв" / "Буруу") carry the meaning,
+       and the two stay apart by lightness on every ground */
+    --right: var(--k-soft);   /* the accent measured 4.49 on --right-tint in light; the soft step clears it */
+    --right-tint: var(--k-chip);
+    --wrong: var(--k-ink);
+    --wrong-tint: var(--k-chip-h);
 }
 
 body:has(.phonetics-main) {
@@ -136,9 +134,8 @@ body:has(.phonetics-main) {
     /* The top wash was a dark olive (#2c3327) that only made sense against the old near-black
        ground — on the pale jade it would read as a dirty smear. Same gesture, rebuilt as a
        faint warm copper haze off the page's own accent. */
-    background:
-        radial-gradient(ellipse 90% 50% at 50% -8%, rgba(31, 107, 82, 0.10) 0%, transparent 60%),
-        var(--bg-page);
+    /* flat, as the design's ground is (the copper-then-jade haze at the top went 2026-12-25) */
+    background: var(--bg-page);
     color: var(--text-primary);
 }
 
@@ -269,8 +266,8 @@ body:has(.phonetics-main) {
     font-size: var(--fs-12);
     /* A ring in the level's hue and an ink mixed from it, as the gate's discs have: pale text on
        the bare hue measured 3.86:1 on N5 and far less on N4's yellow. */
-    color: color-mix(in srgb, var(--hue, var(--accent)) 55%, var(--text-primary));
-    background: var(--bg-surface);
+    color: var(--hue-ink, var(--text-primary));
+    background: var(--hue, var(--bg-surface));
     box-shadow: inset 0 0 0 2px var(--hue, var(--accent));
 }
 
@@ -396,9 +393,10 @@ body:has(.phonetics-main) {
     padding: 0;
     font: inherit;
     cursor: pointer;
-    background: var(--bg-surface);
+    /* a solid disc of the level's own shade with the ink that reads on it (palette.css) */
+    background: var(--hue);
     border: 2.5px solid var(--hue);
-    color: var(--hue);
+    color: var(--hue-ink, var(--text-primary));
     transition: left 0.55s cubic-bezier(.22, .61, .36, 1), top 0.55s cubic-bezier(.22, .61, .36, 1),
                 opacity 0.3s ease, transform 0.25s ease;
 }
@@ -479,7 +477,7 @@ body:has(.phonetics-main) {
     opacity: 0;
     background: var(--bg-surface);
     border: 2.5px solid var(--hue);
-    color: var(--hue);
+    color: var(--text-primary);
     /* The spring stays on left/top, which is the pop-out's travel. transform does NOT ride it:
        transform is also what the hover lift uses, and on a 0.5s overshoot curve that lift swelled
        slowly and went past its target, which reads as the node growing by itself rather than
@@ -528,7 +526,7 @@ body:has(.phonetics-main) {
     color: var(--text-primary);
 }
 
-.phon-h1 em { font-style: normal; color: var(--hue, var(--accent-dark)); }
+.phon-h1 em { font-style: normal; color: var(--accent-dark); }
 .phon-h1-info { color: var(--accent-dark); font-size: var(--fs-12); }
 .phon-h1-trigger:hover .phon-h1 { color: var(--accent-dark); }
 .phon-h1-trigger:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
@@ -945,7 +943,7 @@ body:has(.phonetics-main) {
 .d-vm { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
 /* The example's sound, on the verdict's tint rather than the card: the bare green measured
    4.19:1 on the wrong-answer pink. */
-.d-verdict .ex-r b { color: color-mix(in srgb, var(--right) 70%, var(--text-primary)); }
+.d-verdict .ex-r b { color: var(--right); }
 
 .d-vk { position: relative; font-family: var(--font-jp); font-size: var(--fs-18); line-height: 1.3; padding: 0 2px 5px; color: var(--text-primary); }
 .d-vk::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 9px; height: 2.5px; border-radius: 0; background: var(--lv); }
@@ -1267,7 +1265,7 @@ html[data-contrast="darker"] .site-footer {
 /* Disc text is the hue mixed toward the ink, not the bare hue (axe scan, 2026-11-18): N4 gold
    measured 2.03:1 by day and N1 1.74:1 at night. 55% is the most hue that clears 4.5 for all
    five levels in both themes (worst: N4 by day, 4.87). The ring keeps the full colour. */
-.lv-n, .lv-t { color: color-mix(in srgb, var(--hue) 55%, var(--text-primary)); }
+.lv-n, .lv-t { color: var(--hue-ink, var(--text-primary)); }
 .lv-t { opacity: 1; }
 
 /* The deck pop-up's h2 had no rule and took the browser's 24px. */

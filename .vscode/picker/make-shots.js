@@ -88,7 +88,7 @@ const VIEWS = {
     'ph-round': { url: 'phonetics.html?level=N5', go: async p => { await W(800); await p.click('#phonetics-quick'); await W(1000); await p.click('.deck'); await W(1400); } },
     'ph-answer': { url: 'phonetics.html?level=N5', go: async p => { await W(800); await p.click('#phonetics-quick'); await W(1000); await p.click('.deck'); await W(1400);
         const inp = await p.$('#phonetics-drill-view input'); if (inp) { await inp.fill('か'); await inp.press('Enter'); await W(900); } } },
-    'ph-help': { url: 'phonetics.html?level=N5', go: async p => { await W(800); await p.click('#phonetics-info-btn'); await W(800); } },
+    'ph-help': { url: 'phonetics.html?level=N5', go: async p => { await W(800); await p.click('.kf-h1-btn');  /* the frame's title opens the explainer; #phonetics-info-btn is hidden under it */ await W(800); } },
 
     'gc-select': { url: 'grammar.html', go: async () => W(900) },
     'gc-band': { url: 'grammar.html', go: async p => { await W(800); await p.click('.gc-gate-tri.gc-band-n4'); await W(1600); } },

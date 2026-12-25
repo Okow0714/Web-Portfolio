@@ -28,7 +28,7 @@ ground is the board's straw `rgb(228,220,199)` and not the paper the token was p
 Solving it by hand from an assumed ground returned 4.78:1 -- a pass for a colour that fails --
 so the solver now reads the composited ground off the running board. `#675e4e`, 4.69:1.
 
-**A MASK, not an `<img>`**: the mark is gold on the daylight board and wisteria at night, and
+**A MASK, not an `<img>`**: the mark is a pale step of the scale on the seal-coloured card back (2026-12-25; it was gold by day), and
 an `<img>` paints the file's own ink. Masked, the element's `background` shows through and the
 existing `light-dark()` rule does all the work. `sizeTile()` therefore sets a WIDTH, not a
 font size — **0.45 of the tile** since 2026-11-02, asked for half again as big. It has the

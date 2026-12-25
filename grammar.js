@@ -176,6 +176,23 @@ function gcFxLoop(t) {
 }
 requestAnimationFrame(gcFxLoop);
 
+// A design colour (a var() or light-dark() the page's CSS owns) resolved to rgb() where it is
+// used: a probe inside `scope` takes the theme and the tool's tokens from there. Read at the moment
+// of the effect, so it follows a theme switch. gcRgb() gives the "r,g,b" triplet GrammarFx takes.
+function gcColour(scope, value) {
+    const p = document.createElement('i');
+    p.style.cssText = 'position:absolute;display:none';
+    p.style.color = value;
+    (scope || document.querySelector('.grammar-main') || document.body).appendChild(p);
+    const c = getComputedStyle(p).color;
+    p.remove();
+    return c;
+}
+function gcRgb(value) {
+    const m = gcColour(null, value).match(/[\d.]+/g) || ['0', '0', '0'];
+    return m.slice(0, 3).map(v => Math.round(+v)).join(',');
+}
+
 function gcCenterOf(el) {
     const r = el.getBoundingClientRect();
     const sectionRect = gcMatchSection.getBoundingClientRect();
@@ -324,7 +341,7 @@ function gateArrival(gate, S, SH) {
 // Element.animate(), so it is asked here.
 function openBand(i, piece) {
     const from = piece.getBoundingClientRect();
-    const colour = getComputedStyle(piece).getPropertyValue('--bt-solid-b').trim();
+    const colour = gcColour(piece, 'var(--bt-solid-b)');
     const upright = !piece.classList.contains('is-inverted');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const row = document.querySelector('.gc-select-row');
@@ -440,7 +457,7 @@ function closeBand() {
     });
 
     const to = piece.getBoundingClientRect();
-    const colour = getComputedStyle(piece).getPropertyValue('--bt-solid-b').trim();
+    const colour = gcColour(piece, 'var(--bt-solid-b)');
     const upright = !piece.classList.contains('is-inverted');
     const x = to.left + to.width / 2;
     const y = to.top + to.height / 2;
@@ -1028,7 +1045,7 @@ function onTileClick(btn, opt, s) {
         // then, once the underlined text actually morphs, a sparkle burst there too, so the
         // effect visibly travels from where you tapped to where the sentence actually changed.
         const tileC = gcCenterOf(btn);
-        gcFx.spawnRing(tileC.x, tileC.y, { shape: 'stamp', r0: 4, r1: 46, width: 3, color: '127,191,158', life: 0.45 });
+        gcFx.spawnRing(tileC.x, tileC.y, { shape: 'stamp', r0: 4, r1: 46, width: 3, color: gcRgb('var(--k-accent)'), life: 0.45 });
         gcFloatText(tileC.x, tileC.y - 20, '+' + TIME_BONUS_PER_SENTENCE + 's');
 
         const og = document.getElementById('gc-old-grammar');
@@ -1039,7 +1056,7 @@ function onTileClick(btn, opt, s) {
         window.setTimeout(() => {
             og.innerHTML = s.new;
             const wordC = gcCenterOf(og);
-            gcFx.spawnSparkle(wordC.x, wordC.y, { count: 12, color: '236,229,211', size: 10, spread: 36, life: 0.6 });
+            gcFx.spawnSparkle(wordC.x, wordC.y, { count: 12, color: gcRgb('var(--k-lv4)'), size: 10, spread: 36, life: 0.6 });
         }, 180);
 
         if (window.recordWordAttempt) {
@@ -1057,7 +1074,7 @@ function onTileClick(btn, opt, s) {
         // section before a burst spawned there ever got to play.
         if (currentSentenceIndex >= currentLevel.sentences.length - 1) {
             const cardC = gcCenterOf(document.querySelector('.gc-sentence-card'));
-            gcFx.spawnBurst(cardC.x, cardC.y, { count: 50, speed: 240, life: 1.1, lift: 40, gravity: 380, grain: 2.4, colors: ['127,191,158', '224,112,90', '236,229,211'] });
+            gcFx.spawnBurst(cardC.x, cardC.y, { count: 50, speed: 240, life: 1.1, lift: 40, gravity: 380, grain: 2.4, colors: [gcRgb('var(--k-accent)'), gcRgb('var(--k-seal)'), gcRgb('var(--k-lv4)')] });
         }
 
         window.setTimeout(() => advanceSentence(), 900);
@@ -1078,7 +1095,7 @@ function onTileClick(btn, opt, s) {
         // Embers falling from the tapped tile -- the wrong-tap family's own signature, distinct
         // from the correct tap's upward stamp+sparkle by falling instead of rising.
         const tileC = gcCenterOf(btn);
-        gcFx.spawnDust(tileC.x, tileC.y - 10, { count: 12, colors: ['188,68,48', '150,66,58'], spread: 28, speed: 55, life: 0.6 });
+        gcFx.spawnDust(tileC.x, tileC.y - 10, { count: 12, colors: [gcRgb('var(--k-ink)'), gcRgb('var(--k-control)')], spread: 28, speed: 55, life: 0.6 });
         gcFloatText(tileC.x, tileC.y - 20, '-' + TIME_PENALTY_PER_MISTAKE + 's', true);
 
         btn.classList.add('gc-tile-wrong');

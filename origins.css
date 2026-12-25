@@ -26,15 +26,15 @@ body:has(.origins-main),
     --muted: light-dark(#4f5f66, #aab6bb);
     --faint: light-dark(#5f6e74, #93a1a6);
     --hira: light-dark(#026e89, #6ea7b5);
-    --kata: light-dark(#6a3fa0, #b49ae0);
+    --kata: light-dark(#035c72, #d3f3ff);
     --hira-tint: light-dark(#e1eef1, #133139);
-    --kata-tint: light-dark(#eee8f6, #34264a);
+    --kata-tint: light-dark(#c3e0ea, #1e2e34);
     --kanji-tint: light-dark(#e8ecee, #2a3236);
     --other: light-dark(#dfe5e7, #313a3e);
     /* the pad's ink and its two verdicts; a canvas reads them through a probe */
     --pen: light-dark(#14232b, #e9eef0);
-    --ok: light-dark(#067650, #7fcfae);
-    --miss: light-dark(#b23a3a, #f08a8a);
+    --ok: light-dark(#026e89, #76d3f2);
+    --miss: light-dark(#08262f, #d3f3ff);
     /* the open script; .on-h / .on-a / .on-k on #op set these through --sc */
     --accent: #026e89;
     --accent-ink: #0a5163;
@@ -45,10 +45,12 @@ body:has(.origins-main),
 
 /* The open script: its fill (under white text), its colour as text, and its tint. #op carries
    .on-h / .on-a / .on-k, and an origin page the script its source kanji became. */
-.on-h { --sc: #026e89; --sc-ink: #0a5163; --sc-text: var(--hira); --sc-tint: var(--hira-tint); }
-.on-a { --sc: #6a3fa0; --sc-ink: #55307f; --sc-text: var(--kata); --sc-tint: var(--kata-tint); }
-.on-k { --sc: light-dark(#14232b, #3a4c56); --sc-ink: light-dark(#000, #2c3a42); --sc-text: var(--ink); --sc-tint: var(--kanji-tint); }
-.ko { --accent: var(--sc, #026e89); --accent-ink: var(--sc-ink, #0a5163); --accent-text: var(--sc-text, var(--hira)); --accent-tint: var(--sc-tint, var(--hira-tint)); }
+/* The Integrated UI design's teal scale (2026-12-25): hiragana the seal, katakana and kanji two
+   darker steps by day and two greyer ones at night, all three under white at 5:1 or better. */
+.on-h { --sc: #026e89; --sc-ink: #006078; --sc-text: var(--hira); --sc-tint: var(--hira-tint); }
+.on-a { --sc: light-dark(#035c72, #4c7482); --sc-ink: light-dark(#08262f, #2e4a53); --sc-text: var(--kata); --sc-tint: var(--kata-tint); }
+.on-k { --sc: light-dark(#08262f, #253940); --sc-ink: light-dark(#000, #1e2e34); --sc-text: var(--ink); --sc-tint: var(--kanji-tint); }
+.ko { --accent: var(--sc, #026e89); --accent-ink: var(--sc-ink, #006078); --accent-text: var(--sc-text, var(--hira)); --accent-tint: var(--sc-tint, var(--hira-tint)); }
 
 body:has(.origins-main) { background: var(--ground); }
 body:has(.origins-main) .background-animation { display: none; }
@@ -87,7 +89,7 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
 .ko-scripts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 960px; }
 .ko-script { aspect-ratio: 1; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px;
     cursor: pointer; animation: khanjpRiseSm var(--dur-3) var(--d, 0ms) backwards; transition: filter var(--dur-1); }
-.ko-script.s-h { background: #026e89; } .ko-script.s-a { background: #6a3fa0; } .ko-script.s-k { background: light-dark(#14232b, #3a4c56); }
+.ko-script.s-h { background: #026e89; } .ko-script.s-a { background: light-dark(#035c72, #4c7482); } .ko-script.s-k { background: light-dark(#08262f, #253940); }
 .ko-script:hover { filter: brightness(.88); }
 .ko-script .g { font-family: var(--font-jp); font-size: 96px; line-height: 1; }
 .ko-script .n { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-26); }

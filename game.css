@@ -45,18 +45,21 @@ body:has(.game-main) {
     --ink: #231c2d;
     --ink-soft: light-dark(#675d4c, #5a4f3d);
 
-    --gold: light-dark(#c08a1e, #d4a64b);
-    --gold-text: light-dark(#8c6209, #f4ce7a);
-    --spark: light-dark(#ffd45e, #f4ce7a);
-    --crimson: light-dark(#b32d3d, #c0435a);
-    --crimson-text: light-dark(#a3202f, #e07a8c);
-    --pine-fill: light-dark(#2a8f66, #3d7a5c);
-    --pine-text: light-dark(#11674a, #6fb894);
-    --wisteria: light-dark(#4c3f86, #5b57a6);
+    /* The Integrated UI design's colours (2026-12-25): the old gold / pine / crimson set is
+       gone; every state is a step of the tool's own violet scale (palette.css's --k-* roles and
+       level shades). Names kept so the rules below did not have to move. */
+    --gold: var(--k-seal);
+    --gold-text: var(--k-accent);
+    --spark: light-dark(#d7d7f4, #bdbcfe);
+    --crimson: light-dark(#4d478e, #69698e);
+    --crimson-text: var(--k-ink);
+    --pine-fill: light-dark(#1f1e36, #333346);
+    --pine-text: var(--k-accent);
+    --wisteria: var(--k-seal, #5d53ae);   /* a card's back is the seal, day and night (the design) */
     --wisteria-weave: light-dark(#574a92, #6c66b8);
     /* The bonus face: the one dark surface on a light page, and darker still on a dark one. It
        has to be a colour no state uses, because gold/green/red all still have to read on it. */
-    --lacquer: light-dark(#221a30, #0b0812);
+    --lacquer: light-dark(#1f1e36, #0e0e11);
 
     --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
     --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
@@ -91,6 +94,9 @@ body:has(.game-main) {
     opacity: 0.07;
     z-index: 0;
     pointer-events: none;
+    /* The design's ground is flat: the photograph is no longer painted (2026-12-25). The images
+       and their credits stay; BOARD_BG_IMAGES still sets the variable. */
+    background-image: none;
 }
 
 /* Full-screen "playing" mode, on only while a board is up: the site header hides and .game-main
@@ -232,7 +238,7 @@ body.game-playing .game-main {
     cursor: pointer;
     text-align: center;
     line-height: 1.15;
-    color: #fff;
+    color: var(--node-ink, #fff);
     background: var(--node-fill, var(--wisteria));
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     /* A silhouette, not a border: an inset shadow follows the border box and the clip-path then
@@ -254,12 +260,10 @@ body.game-playing .game-main {
     font-size: var(--fs-12);
     letter-spacing: .1em;
     text-transform: uppercase;
-    opacity: .88;
 }
 .hexnode-count {
     font-size: var(--fs-12);
     font-variant-numeric: tabular-nums;
-    opacity: .9;
 }
 
 /* The chosen tier travels to the middle of the dial and then swells, and those are two
@@ -371,13 +375,15 @@ body.game-playing .game-main {
     to { opacity: 1; transform: translate(0, 0) scale(1); }
 }
 
-.hexnode.level-done { --node-fill: var(--pine-fill); }
+/* A cleared level turns face up, like a found card: the raised paper with the accent ink, a
+   colour none of the five tier shades uses. */
+.hexnode.level-done { --node-fill: var(--k-raised); --node-ink: var(--k-accent); }
 .hexnode-check {
     position: absolute;
     top: 14%;
     right: 20%;
     font-size: var(--fs-12);
-    color: #fff;
+    color: inherit;
 }
 .hexnode-num {
     font-size: var(--fs-21);
@@ -387,7 +393,6 @@ body.game-playing .game-main {
 .hexnode-theme {
     font-size: var(--fs-12);
     line-height: 1.2;
-    opacity: .9;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -396,7 +401,6 @@ body.game-playing .game-main {
 .hexnode-best {
     font-size: var(--fs-12);
     letter-spacing: .06em;
-    opacity: .82;
     font-variant-numeric: tabular-nums;
 }
 
@@ -538,7 +542,7 @@ body.game-playing .game-main {
 }
 .hand-step.now {
     background: var(--gold);
-    color: light-dark(#1b1626, #15131c);
+    color: #fff;
     box-shadow: none;
     transform: scale(1.18);
 }
@@ -707,9 +711,10 @@ body.game-playing .game-main {
 /* The back: a hanafuda card back, two solid violets woven at 135deg -- a printed pattern, not
    a sheen -- so a hidden tile still reads as a playing piece rather than a hole in the board.
    The gold rule that used to run round it is gone; .mem-slot's cast is the edge now. */
+/* Flat, as the Integrated UI design draws a card's back (2026-12-25): the seal, the mark on it.
+   The weave of the seal over its hover shade is gone. */
 .mem-tile.down {
-    background: repeating-linear-gradient(135deg,
-        var(--wisteria-weave) 0 7px, var(--wisteria) 7px 14px);
+    background: var(--wisteria);
 }
 
 /* (The 2px hexagonal rim that lived here is gone with the gold. It was drawn as two clipped
@@ -738,7 +743,7 @@ body.game-playing .game-main {
    text. `inset: 0; margin: auto` with the width and height sizeTile() sets, rather than a
    translate -- no transform, so nothing here can become a containing block for anything else. */
 .mem-tile.down .t-mark {
-    background: light-dark(#b59a5e, #9a84c9);
+    background: light-dark(#b6b6e1, #bdbcfe);
     -webkit-mask-image: url('icons/brand-mark.svg');
     mask-image: url('icons/brand-mark.svg');
     -webkit-mask-repeat: no-repeat;
@@ -781,16 +786,18 @@ body.game-playing .game-main {
 /* The bonus face is declared BEFORE the state classes: .mem-tile.bonus and .mem-tile.peek carry
    the same specificity, so source order is the only thing deciding which background a picked
    bonus tile shows. */
-.mem-tile.bonus { background: var(--lacquer); color: var(--paper); }
-.mem-tile.bonus .t-read { color: #c0ad87; }
+.mem-tile.bonus { background: var(--lacquer); color: light-dark(#f9fafe, #eaebff); }
+.mem-tile.bonus .t-read { color: light-dark(#cacaec, #bdbcfe); }
 
 .mem-tile.flip { transform: scaleX(.04); }
-.mem-tile.peek { background: var(--gold); color: #1b1626; }
-.mem-tile.peek .t-read { color: #4a3708; }
-.mem-tile.hit { background: var(--pine-fill); color: #fff; }
-.mem-tile.hit .t-read { color: #d4f0e2; }
+/* Design steps, one per state, none of them the backs' violet: picked is pale with the ink,
+   found is the design's found tile (chip and accent by day), a miss a darker violet under white. */
+.mem-tile.peek { background: light-dark(#b6b6e1, #bdbcfe); color: light-dark(#1f1e36, #0e0e11); }
+.mem-tile.peek .t-read { color: light-dark(#1f1e36, #0e0e11); }
+.mem-tile.hit { background: light-dark(#e1e2f8, #333346); color: light-dark(#1f1e36, #fff); }
+.mem-tile.hit .t-read { color: light-dark(#4d478e, #bdbcfe); }
 .mem-tile.miss { background: var(--crimson); color: #fff; }
-.mem-tile.miss .t-read { color: #f6d7da; }
+.mem-tile.miss .t-read { color: #fff; }
 .mem-tile.gone { opacity: .22; pointer-events: none; animation: none; }
 
 /* THE HAND LEAVES THE WAY IT CAME (gatherBoard in game-memory.js): every card, socket, halo and
@@ -822,8 +829,8 @@ body.game-playing .game-main {
     100% { transform: rotate(-3deg) scale(.96); }
 }
 @keyframes glow {
-    0%, 100% { filter: drop-shadow(0 0 2px rgba(150, 102, 12, .35)); }
-    50% { filter: drop-shadow(0 0 10px rgba(176, 120, 18, .8)); }
+    0%, 100% { filter: drop-shadow(0 0 2px rgba(93, 83, 174, .35)); }
+    50% { filter: drop-shadow(0 0 10px rgba(108, 100, 193, .8)); }
 }
 
 /* Sparks are siblings of the tile, never children: a child would be clipped away by the same
@@ -832,9 +839,9 @@ body.game-playing .game-main {
 .mem-sparks { position: absolute; pointer-events: none; z-index: 3; }
 .mem-sparks i {
     position: absolute;
-    background: #fff7df;
+    background: #f6dca6;
     clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
-    filter: drop-shadow(0 0 4px rgba(255, 196, 46, .95)) drop-shadow(0 0 9px rgba(214, 148, 20, .6));
+    filter: drop-shadow(0 0 4px rgba(232, 194, 122, .95)) drop-shadow(0 0 9px rgba(201, 154, 69, .6));
     opacity: 0;
     animation: twinkle 1.5s ease-in-out infinite;
 }
@@ -897,7 +904,7 @@ body.game-playing .game-main {
     font-weight: 700;
     background: var(--gold);
     border: 1px solid var(--gold);
-    color: light-dark(#1b1626, #15131c);
+    color: #fff;
 }
 .go-btn:hover { filter: brightness(1.08); }
 .go-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
@@ -909,7 +916,7 @@ body.game-playing .game-main {
 .bonus-head span { font-size: var(--fs-12); color: var(--text-muted); }
 .bonus-timer {
     height: 5px;
-    background: light-dark(#cdbf9d, #2c2640);
+    background: var(--k-sep);
     overflow: hidden;
     margin-bottom: 10px;
 }
@@ -988,9 +995,9 @@ body.game-playing .game-main {
    wrapper, not a descendant — so they declare the few they need again. */
 #hand-modal .modal-card,
 #result-modal .modal-card {
-    --gold-text: light-dark(#8c6209, #f4ce7a);
-    --pine-text: light-dark(#11674a, #6fb894);
-    --crimson-text: light-dark(#a3202f, #e07a8c);
+    --gold-text: var(--k-accent);
+    --pine-text: var(--k-accent);
+    --crimson-text: var(--k-ink);
     text-align: center;
 }
 
@@ -1001,8 +1008,8 @@ body.game-playing .game-main {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: light-dark(#c08a1e, #d4a64b);
-    color: #1b1626;
+    background: var(--k-seal);
+    color: #fff;
     font-family: var(--font-jp, serif);
     font-size: var(--fs-32);
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
@@ -1131,14 +1138,14 @@ body.game-playing .game-main {
     text-align: left;
     cursor: pointer;
     background: transparent;
-    border: 1px solid light-dark(#c6b997, #2c2640);
+    border: 1px solid var(--k-sep);
     color: inherit;
 }
-.mode-toggle:hover { border-color: light-dark(#c08a1e, #d4a64b); }
-.mode-toggle:focus-visible { outline: 2px solid light-dark(#8c6209, #f4ce7a); outline-offset: 2px; }
+.mode-toggle:hover { border-color: var(--k-seal); }
+.mode-toggle:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
 .mode-toggle.on {
-    border-color: light-dark(#c08a1e, #d4a64b);
-    background: light-dark(#f7eed6, #2a2238);
+    border-color: var(--k-seal);
+    background: var(--k-chip);
 }
 
 .mode-mark {
@@ -1149,14 +1156,14 @@ body.game-playing .game-main {
     place-items: center;
     font-family: var(--font-jp, serif);
     font-size: var(--fs-18);
-    background: light-dark(#ded0ae, #2c2640);
-    color: light-dark(#4a3a0e, #c7bda8);
+    background: var(--k-chip);
+    color: var(--k-soft);
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     transition: background-color .2s, color .2s;
 }
 .mode-toggle.on .mode-mark {
-    background: light-dark(#c08a1e, #d4a64b);
-    color: light-dark(#1b1626, #15131c);
+    background: var(--k-seal);
+    color: #fff;
 }
 
 .mode-copy { flex: 1 1 auto; min-width: 0; }
@@ -1170,18 +1177,18 @@ body.game-playing .game-main {
     flex: none;
     width: 18px;
     height: 18px;
-    border: 2px solid light-dark(#c6b997, #3a3350);
+    border: 2px solid var(--k-control);
     border-radius: 50%;
     transition: background-color .2s, border-color .2s;
 }
 /* On simply fills the ring. The first version drew a black X inside it, which reads as "closed"
    or "remove" far more readily than as "chosen". */
 .mode-toggle.on .mode-state {
-    border-color: light-dark(#c08a1e, #d4a64b);
+    border-color: var(--k-seal);
     /* background-color, not the `background` shorthand: measured, the shorthand resolved to
        transparent here while the same light-dark() inside box-shadow resolved fine. */
-    background-color: light-dark(#c08a1e, #d4a64b);
-    box-shadow: inset 0 0 0 2px light-dark(#fffdf7, #1e1a2a);
+    background-color: var(--k-seal);
+    box-shadow: inset 0 0 0 2px var(--k-surface);
 }
 
 /* --- the rail's mode figures --- */
@@ -1217,30 +1224,31 @@ body.game-playing .game-main {
     text-transform: uppercase;
 }
 .pop-mark.timeAttack {
-    background: light-dark(#e8f0ff, #1e2740);
-    color: light-dark(#1b3a6b, #9fc2ff);
-    box-shadow: inset 0 0 0 1px light-dark(#9db7e0, #33456b);
+    background: var(--k-chip);
+    color: var(--k-accent);
+    box-shadow: inset 0 0 0 1px var(--k-control);
 }
 .pop-mark.perfectionist {
-    background: linear-gradient(135deg, #f7dd92, #c9962b);
-    color: #2b2107;
+    background: linear-gradient(135deg, #e8c27a, #c99a45);
+    color: #1f1a14;
 }
 .pop-seal.is-fail {
-    background: light-dark(#b32d3d, #8e2533);
-    color: #fff;
+    background: var(--k-lv1);
+    color: var(--k-on-lv1);
 }
 
 /* ===================================================================== level marks
    How a level was beaten, shown on its node. Perfectionist repaints the face in gold;
    Time Attack sets sparks going inside it. They stack. */
 .hexnode.mode-perfect {
-    background: linear-gradient(150deg, #f7dd92 0%, #d8a53a 34%, #a97c16 70%, #7a5608 100%);
-    color: #2b2107;
+    /* The brand gold of the masthead mark, the one gold the design keeps. */
+    background: linear-gradient(150deg, #f6dca6 0%, #e8c27a 34%, #c99a45 70%, #b8862f 100%);
+    color: #1f1a14;
 }
 .hexnode.mode-perfect .hexnode-sub,
 .hexnode.mode-perfect .hexnode-theme,
 .hexnode.mode-perfect .hexnode-best,
-.hexnode.mode-perfect .hexnode-check { color: #3a2c08; opacity: .95; }
+.hexnode.mode-perfect .hexnode-check { color: #1f1a14; opacity: .95; }
 
 /* Children, not siblings: a hexnode is clipped to its own hexagon, so a child is clipped with
    it -- which is exactly what an INNER effect needs, and it is also what keeps the sparks from
@@ -1254,10 +1262,10 @@ body.game-playing .game-main {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #fffdf2;
+    background: #fff;
     box-shadow:
-        0 0 3px 1px rgba(255, 221, 150, .95),
-        0 0 8px 3px rgba(255, 138, 18, .7);
+        0 0 3px 1px rgba(246, 220, 166, .95),
+        0 0 8px 3px rgba(201, 154, 69, .7);
     opacity: 0;
     pointer-events: none;
     animation: weldSpark var(--spark-dur, .62s) linear infinite;

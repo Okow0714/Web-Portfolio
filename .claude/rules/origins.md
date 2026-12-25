@@ -20,7 +20,7 @@ History: grep `.claude/archive/CLAUDE-history.md` for "KANA ORIGINS".
   kanji filed exactly once), Efficiency, Phonetics. Saved in `khanjp-origins-ksort`. Typing redraws
   `#ko-kbody` only. Search goes through `kanaOfTyped` + `kanaKey` in `shared-utils.js`.
 - `KANA_ROWS` is the printed table; `tests/stroke-order.spec.js` reads it by regex: keep its name and shape.
-- Script colours: hiragana teal (`--hira`, the seal), katakana `#6a3fa0`, kanji ink. **Nothing on the
+- Script colours: hiragana teal (`--hira`, the seal), katakana the scale's deep step (`--kata`, day step 9), kanji ink: all three from the tool's own scale (2026-12-25). **Nothing on the
   page is orange.** The open script colours the page (`--sc`).
 - No statistics on the page (removed at the owner's request). The typing drill is gone from the page
   but `khanjp-origins-typing` still syncs.

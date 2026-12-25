@@ -70,6 +70,7 @@ function renderTierDial() {
         // dropdown link appears. Reusing it here means a tier is the same colour on this page
         // as it is in the nav and on the dashboard.
         node.style.setProperty('--node-fill', `var(--jlpt-${jlpt.toLowerCase()})`);
+        node.style.setProperty('--node-ink', `var(--k-on-lv${jlpt.slice(1)})`);
         const s = dialSlot(i, JLPT_TIERS.length);
         node.style.left = s.left.toFixed(3) + '%';
         node.style.top = s.top.toFixed(3) + '%';
@@ -197,7 +198,10 @@ function showLevelField(jlpt) {
         node.style.width = s.w.toFixed(3) + '%';
         node.style.height = (s.h / totalH * 100).toFixed(3) + '%';
         node.style.animationDelay = (0.04 + i * 0.045).toFixed(3) + 's';
-        if (!done) node.style.setProperty('--node-fill', `var(--jlpt-${jlpt.toLowerCase()})`);
+        if (!done) {
+            node.style.setProperty('--node-fill', `var(--jlpt-${jlpt.toLowerCase()})`);
+            node.style.setProperty('--node-ink', `var(--k-on-lv${jlpt.slice(1)})`);
+        }
 
         const theme = level.themeKey ? window.t(level.themeKey) : '';
         const how = [gotPerfect && window.t('game.mode.perfectionist'),

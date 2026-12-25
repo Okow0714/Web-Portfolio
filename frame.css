@@ -258,9 +258,6 @@ body.game-playing .kf-head { display: none; }
 .kf-on .nd-k { grid-row: 1 / 3; display: grid; place-items: center; width: 120px; height: 120px; background: var(--k-seal); color: #fff; font-size: calc(var(--fs-40) * 1.8); box-shadow: var(--e2, none); }
 .kf-on .nd-mn { font-size: var(--fs-18); color: var(--k-ink); align-self: end; }
 .kf-on .nd-lv { justify-self: start; align-self: start; }
-/* the level badge's ink, per hue: the gold and the orange take black (8.8 and 4.9:1), the other
-   three the page's pale ink. The pale ink measured 4.09:1 on the orange (N3). */
-.nd-lv[data-lv="N4"], .nd-lv[data-lv="N3"] { color: #000; }
 .kf-on .nd-readings { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--k-sep); font-size: var(--fs-18); }
 .kf-on .nd-verdict { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--k-sep); font-size: var(--fs-14); }
 .kf-on .nd-ex { margin-top: 12px; }

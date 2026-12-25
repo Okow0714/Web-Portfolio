@@ -47,9 +47,7 @@ body:has(.grammar-main) {
        just under the floor for 9px text; 0.68 clears it at 4.99:1. The dark half is untouched
        (7.29:1 there). */
     --ink-faint: light-dark(rgba(29, 39, 64, 0.68), rgba(241, 237, 224, 0.66));
-    --good: #4f8a68;
-    --good-bright: #7fbf9e;
-    --good-bright: light-dark(#2d7d57, #7fbf9e);
+    --good-bright: var(--k-accent);
 
     --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -205,14 +203,14 @@ body:has(.grammar-main) {
     /* On paper the shadow is the only thing separating one tile from the next, so it carries
        more weight in light than in dark, where the fill already contrasts with the ground. */
     --tri-shadow: rgba(6, 9, 18, 0.55);
-    --tri-shadow: light-dark(rgba(84, 62, 28, 0.42), rgba(6, 9, 18, 0.55));
+    --tri-shadow: light-dark(rgba(52, 25, 19, 0.42), rgba(0, 0, 0, 0.55));
     /* The keyboard ring. Doubling the shadow is what makes a filter read as a ring -- there is no
        spread parameter -- and it follows the clipped silhouette, which an outline does not. The
        colour is neutral rather than an accent so it shows on all four band hues. */
     --focus-halo: drop-shadow(0 0 2px #fff6e8) drop-shadow(0 0 2px #fff6e8) drop-shadow(0 0 1px #fff6e8);
-    --focus-halo: drop-shadow(0 0 2px light-dark(#17171f, #fff6e8))
-                  drop-shadow(0 0 2px light-dark(#17171f, #fff6e8))
-                  drop-shadow(0 0 1px light-dark(#17171f, #fff6e8));
+    --focus-halo: drop-shadow(0 0 2px var(--k-ink))
+                  drop-shadow(0 0 2px var(--k-ink))
+                  drop-shadow(0 0 1px var(--k-ink));
     /* The ring that actually paints. Neutral for the same reason --focus-halo was: it has to
        show on all four band hues, on the cleared and picked fills, and against the three
        neighbours a gate piece shares an edge with. */
@@ -313,14 +311,12 @@ body:has(.grammar-main) {
        clipped to a lozenge, and a clip-path slices a border off at the angled ends. Each is
        solved so its own ink clears 4.5 on it and the fill stands clear of the resting tile:
        correct 4.94 light / 4.90 dark, wrong 4.88 / 4.94. */
-    --tile-good: #23694f;
-    --tile-good: light-dark(#b3d0c3, #23694f);
-    --tile-good-ink: #cde5db;
-    --tile-good-ink: light-dark(#225942, #cde5db);
-    --tile-bad: #893329;
-    --tile-bad: light-dark(#e1c2bc, #893329);
-    --tile-bad-ink: #e1c2bc;
-    --tile-bad-ink: light-dark(#8d311f, #e1c2bc);
+    /* THE DESIGN'S ONE HUE (2026-12-25): right is the seal with white, wrong the ink end of the
+       scale with the surface on it -- two lightnesses of the tool's red, not green and red. */
+    --tile-good: var(--k-seal);
+    --tile-good-ink: #ffffff;
+    --tile-bad: var(--k-ink);
+    --tile-bad-ink: var(--k-surface);
 }
 
 /* Only where it can actually be done. Below about 980px the row cannot keep gate, trail and
@@ -355,57 +351,61 @@ body:has(.grammar-main) {
 /* The band's hue, aliased onto one set of names so the gate piece and the ten tiles can share
    every rule below. CSS cannot build a custom-property name out of a variable, so the mapping is
    four rules here rather than a template in grammar.js -- which only has to add the class. */
+/* THE DESIGN'S LEVEL SHADES (Integrated UI, 2026-12-25): each band is one of the tool's own five
+   lightnesses of its red (palette.css --k-lv5..1) with the ink that reads on it (--k-on-lv5..1),
+   so the gate and the ten tiles are flat fills of one hue, not four hues in gradients. The old
+   --band-n*-* stops above are no longer read. */
 .gc-band-n4 {
-    --bt-a: var(--band-n4-a);
-    --bt-b: var(--band-n4-b);
-    --bt-a-hot: var(--band-n4-a-hot);
-    --bt-b-hot: var(--band-n4-b-hot);
-    --bt-ink: var(--band-n4-ink);
-    --bt-solid-a: var(--band-n4-solid-a);
-    --bt-solid-b: var(--band-n4-solid-b);
-    --bt-on-solid: var(--band-n4-on-solid);
-    --bt-dim-a: var(--band-n4-dim-a);
-    --bt-dim-b: var(--band-n4-dim-b);
-    --bt-on-dim: var(--band-n4-on-dim);
+    --bt-a: var(--k-lv4);
+    --bt-b: var(--k-lv4);
+    --bt-a-hot: var(--k-lv4);
+    --bt-b-hot: var(--k-lv4);
+    --bt-ink: var(--k-on-lv4);
+    --bt-solid-a: var(--k-lv4);
+    --bt-solid-b: var(--k-lv4);
+    --bt-on-solid: var(--k-on-lv4);
+    --bt-dim-a: var(--k-lv4);
+    --bt-dim-b: var(--k-lv4);
+    --bt-on-dim: var(--k-on-lv4);
 }
 .gc-band-n3 {
-    --bt-a: var(--band-n3-a);
-    --bt-b: var(--band-n3-b);
-    --bt-a-hot: var(--band-n3-a-hot);
-    --bt-b-hot: var(--band-n3-b-hot);
-    --bt-ink: var(--band-n3-ink);
-    --bt-solid-a: var(--band-n3-solid-a);
-    --bt-solid-b: var(--band-n3-solid-b);
-    --bt-on-solid: var(--band-n3-on-solid);
-    --bt-dim-a: var(--band-n3-dim-a);
-    --bt-dim-b: var(--band-n3-dim-b);
-    --bt-on-dim: var(--band-n3-on-dim);
+    --bt-a: var(--k-lv3);
+    --bt-b: var(--k-lv3);
+    --bt-a-hot: var(--k-lv3);
+    --bt-b-hot: var(--k-lv3);
+    --bt-ink: var(--k-on-lv3);
+    --bt-solid-a: var(--k-lv3);
+    --bt-solid-b: var(--k-lv3);
+    --bt-on-solid: var(--k-on-lv3);
+    --bt-dim-a: var(--k-lv3);
+    --bt-dim-b: var(--k-lv3);
+    --bt-on-dim: var(--k-on-lv3);
 }
 .gc-band-n2 {
-    --bt-a: var(--band-n2-a);
-    --bt-b: var(--band-n2-b);
-    --bt-a-hot: var(--band-n2-a-hot);
-    --bt-b-hot: var(--band-n2-b-hot);
-    --bt-ink: var(--band-n2-ink);
-    --bt-solid-a: var(--band-n2-solid-a);
-    --bt-solid-b: var(--band-n2-solid-b);
-    --bt-on-solid: var(--band-n2-on-solid);
-    --bt-dim-a: var(--band-n2-dim-a);
-    --bt-dim-b: var(--band-n2-dim-b);
-    --bt-on-dim: var(--band-n2-on-dim);
+    --bt-a: var(--k-lv2);
+    --bt-b: var(--k-lv2);
+    --bt-a-hot: var(--k-lv2);
+    --bt-b-hot: var(--k-lv2);
+    --bt-ink: var(--k-on-lv2);
+    --bt-solid-a: var(--k-lv2);
+    --bt-solid-b: var(--k-lv2);
+    --bt-on-solid: var(--k-on-lv2);
+    --bt-dim-a: var(--k-lv2);
+    --bt-dim-b: var(--k-lv2);
+    --bt-on-dim: var(--k-on-lv2);
 }
 .gc-band-n1 {
-    --bt-a: var(--band-n1-a);
-    --bt-b: var(--band-n1-b);
-    --bt-a-hot: var(--band-n1-a-hot);
-    --bt-b-hot: var(--band-n1-b-hot);
-    --bt-ink: var(--band-n1-ink);
-    --bt-solid-a: var(--band-n1-solid-a);
-    --bt-solid-b: var(--band-n1-solid-b);
-    --bt-on-solid: var(--band-n1-on-solid);
-    --bt-dim-a: var(--band-n1-dim-a);
-    --bt-dim-b: var(--band-n1-dim-b);
-    --bt-on-dim: var(--band-n1-on-dim);
+    --bt-a: var(--k-lv1);
+    --bt-b: var(--k-lv1);
+    --bt-a-hot: var(--k-lv1);
+    --bt-b-hot: var(--k-lv1);
+    --bt-ink: var(--k-on-lv1);
+    --bt-solid-a: var(--k-lv1);
+    --bt-solid-b: var(--k-lv1);
+    --bt-on-solid: var(--k-on-lv1);
+    --bt-dim-a: var(--k-lv1);
+    --bt-dim-b: var(--k-lv1);
+    --bt-on-dim: var(--k-on-lv1);
 }
 
 .gc-gate-tri {
@@ -476,7 +476,7 @@ body:has(.grammar-main) {
     padding: 0 16% 13%;
     box-sizing: border-box;
     clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    background: var(--shu);
+    background: var(--k-seal);
     color: #fff;
     pointer-events: none;
     transform-origin: 50% 66.7%;
@@ -668,20 +668,20 @@ body:has(.grammar-main) {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    border: 1.5px dashed light-dark(rgba(29, 39, 64, 0.3), rgba(241, 237, 224, 0.26));
+    border: 1.5px dashed var(--k-control);
     transition: border-color var(--dur-2, 0.22s) ease, background var(--dur-2, 0.22s) ease;
 }
 
 /* Cleared is the green of the sprout; flawless is the page's shu, because the second seal is
    the award and red is what an award is struck in here. */
 .gc-award-sprout.is-got .gc-award-seal {
-    border: 2px solid light-dark(#2f6b4a, #a8d0ac);
-    background: light-dark(rgba(47, 107, 74, 0.09), rgba(168, 208, 172, 0.1));
+    border: 2px solid var(--k-control);
+    background: var(--k-chip);
 }
 
 .gc-award-bloom.is-got .gc-award-seal {
-    border: 2px solid light-dark(#a8341f, #e0705a);
-    background: light-dark(rgba(168, 52, 31, 0.09), rgba(224, 112, 90, 0.12));
+    border: 2px solid var(--k-seal);
+    background: var(--k-chip-h);
 }
 
 
@@ -718,8 +718,8 @@ body:has(.grammar-main) {
    surface rather than the page -- without this it keeps punching a page-coloured hole. */
 .gc-stepmark .gc-mark-eye { fill: var(--rec-surface); }
 
-.gc-stepmark-sprout { color: light-dark(#2f6b4a, #a8d0ac); }
-.gc-stepmark-bloom { color: light-dark(#1d2740, #f1ede0); }
+.gc-stepmark-sprout { color: var(--k-control); }
+.gc-stepmark-bloom { color: var(--k-ink); }
 
 /* THE PETALS ARE SAKURA; the branch and the leaf stay sumi ink. The whole mark used to be one
    ink colour, which on the tile reads as a brush painting and in the seal read as a grey smudge.
@@ -727,27 +727,26 @@ body:has(.grammar-main) {
    circles outranks it (0,2,0 against 0,1,1) and the halo still comes from the group's stroke. */
 .gc-mark .gc-petal,
 .gc-stepmark .gc-petal {
-    fill: light-dark(#cf5f82, #f0a2bd);
+    fill: var(--k-seal);
 }
 
 /* An unearned seal mutes the drawing, and the petals have to be muted WITH it or the one shape
    that is allowed to be loud is the one not yet won. */
 .gc-award:not(.is-got) .gc-stepmark .gc-petal {
-    fill: light-dark(rgba(207, 95, 130, 0.42), rgba(240, 162, 189, 0.4));
+    fill: var(--k-sep);
 }
 
 /* Quiet, but still recognisably a flower: the comparison only works if you can see WHAT you
    would be getting. At 0.3 the shape dissolved into a smudge and it stopped making its point. */
 .gc-award:not(.is-got) .gc-stepmark {
-    color: light-dark(rgba(29, 39, 64, 0.46), rgba(241, 237, 224, 0.44));
+    color: var(--k-control);
 }
 
 /* The outline is the page's own ground, which is what lets one fill work on the tile the mark
    starts from AND on the ground it grows onto -- the shape is separated from both by its edge. */
 .gc-mark g {
     fill: currentColor;
-    stroke: #12192b;
-    stroke: light-dark(#ddd3b8, #12192b);
+    stroke: var(--k-ground);
     stroke-width: 2.2;
     stroke-linejoin: round;
     /* THE HALO MUST NOT EAT THE SHAPE. A stroke is centred on the outline, so 2.2px covers
@@ -765,8 +764,7 @@ body:has(.grammar-main) {
     height: 44px;
     /* Green, so a cleared level is never mistaken for a flawless one at a glance -- the two
        marks differ in hue AND in shape, not in shape alone. */
-    color: #a8d0ac;
-    color: light-dark(#2f6b4a, #a8d0ac);
+    color: var(--k-control);
 }
 
 .gc-mark-bloom {
@@ -774,14 +772,12 @@ body:has(.grammar-main) {
     top: -6px;
     width: 46px;
     height: 46px;
-    color: #f1ede0;
-    color: light-dark(#1d2740, #f1ede0);
+    color: var(--k-ink);
 }
 
 /* The blossom's bitten-out centre: the ground showing through, not a colour of its own. */
 .gc-mark-eye {
-    fill: #12192b;
-    fill: light-dark(#ddd3b8, #12192b);
+    fill: var(--k-ground);
 }
 
 
@@ -913,7 +909,7 @@ body:has(.grammar-main) {
 .gc-rec-tri {
     position: relative;
     height: 400px;
-    filter: drop-shadow(0 10px 18px light-dark(rgba(84, 62, 28, 0.22), rgba(6, 9, 18, 0.5)));
+    filter: drop-shadow(0 10px 18px light-dark(rgba(52, 25, 19, 0.22), rgba(0, 0, 0, 0.5)));
 }
 .gc-rec-bg {
     position: absolute;
@@ -1032,13 +1028,13 @@ body:has(.grammar-main) {
     border: 0;
     cursor: pointer;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
-    background: linear-gradient(135deg, #b3412e, #8f3122);
+    background: var(--k-seal);
     color: #fff;
     font: 700 var(--fs-16)/1.25 var(--font-body);
 }
 /* One word to a line: two short lines are what fit in a point. */
 .gc-rec-cta > span { width: min-content; text-align: center; }
-.gc-rec-cta:hover { background: linear-gradient(135deg, #a03727, #7d2a1d); }
+.gc-rec-cta:hover { background: var(--k-seal-h); }
 .gc-rec-cta:focus-visible { outline: 0; }
 .gc-rec-cta:focus-visible::before,
 .gc-rec-cta:focus-visible::after {
@@ -1047,7 +1043,7 @@ body:has(.grammar-main) {
     pointer-events: none;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
-.gc-rec-cta:focus-visible::before { inset: 0; z-index: -2; background: #fff6e8; }
+.gc-rec-cta:focus-visible::before { inset: 0; z-index: -2; background: #ffffff; }
 .gc-rec-cta:focus-visible::after { inset: 4px 7px 9px; z-index: -1; background: inherit; }
 
 /* ---------------------------------------------------------------------
@@ -1084,14 +1080,14 @@ body:has(.grammar-main) {
     font-weight: 700;
     font-size: var(--fs-18);
     color: var(--good-bright);
-    text-shadow: 0 0 18px rgba(127, 191, 158, 0.55), 0 2px 6px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 10px var(--k-surface), 0 0 4px var(--k-surface);
     white-space: nowrap;
     animation: gc-float-up 1.1s var(--ease-out) forwards;
 }
 
+/* The penalty is the ink end, not a second red: in dark the accent and --shu-light are one value. */
 .gc-float-text.penalty {
-    color: var(--shu-light);
-    text-shadow: 0 0 18px rgba(224, 112, 90, 0.55), 0 2px 6px rgba(0, 0, 0, 0.5);
+    color: var(--k-ink);
 }
 
 @keyframes gc-float-up {
@@ -1180,13 +1176,12 @@ body:has(.grammar-main) {
 .gc-progress-dots span {
     width: 7px;
     height: 7px;
-    background: #6c707d;
-    background: light-dark(#757677, #6c707d);
+    background: var(--k-control);
     transition: background 0.2s var(--ease-out);
 }
 
 .gc-progress-dots span.done { background: var(--good-bright); }
-.gc-progress-dots span.now { background: var(--shu-light); }
+.gc-progress-dots span.now { background: var(--k-ink); }
 
 /* --rec-surface, not --card: at #241f38 against a #12192b page --card is nearly the same
    value, so the card read as a hole punched in the page instead of a sheet lying on it. Same
@@ -1224,7 +1219,7 @@ body:has(.grammar-main) {
 }
 
 .gc-old-grammar {
-    border-bottom: 2px solid var(--shu-light);
+    border-bottom: 2px solid var(--k-control);
     padding-bottom: 3px;
     transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
@@ -1460,8 +1455,7 @@ body:has(.grammar-main) {
     --ink: light-dark(#1d2740, #f1ede0);
     --ink-soft: rgba(241, 237, 224, 0.82);
     --ink-soft: light-dark(rgba(29, 39, 64, 0.82), rgba(241, 237, 224, 0.82));
-    --good-bright: #7fbf9e;
-    --good-bright: light-dark(#2d7d57, #7fbf9e);
+    --good-bright: var(--k-accent);
     --rec-surface: #322a52;
     --rec-surface: light-dark(#fffdf6, #322a52);
 }
@@ -1484,7 +1478,7 @@ body:has(.grammar-main) {
     background: var(--rec-surface);
     border: 1px solid var(--card-edge);
     border-top: 3px solid var(--shu);
-    box-shadow: 0 24px 60px light-dark(rgba(84, 62, 28, 0.3), rgba(6, 9, 18, 0.6));
+    box-shadow: 0 24px 60px light-dark(rgba(52, 25, 19, 0.3), rgba(0, 0, 0, 0.6));
     color: var(--ink);
 }
 
@@ -1560,14 +1554,14 @@ body:has(.grammar-main) {
    put a white label on a pale pink. The cream label clears 4.5 on the lighter stop. */
 #gc-start-modal .auth-btn,
 #gc-result-modal .auth-btn {
-    background: linear-gradient(135deg, #b3412e, #8f3122);
-    border: 1px solid #8f3122;
-    color: var(--washi);
+    background: var(--k-seal);
+    border: 1px solid var(--k-seal-h);
+    color: #ffffff;
 }
 
 #gc-start-modal .auth-btn:hover,
 #gc-result-modal .auth-btn:hover {
-    background: linear-gradient(135deg, #8f3122, #b3412e);
+    background: var(--k-seal-h);
 }
 
 /* The outline button's LABEL is ink, not the dye: --shu measures 2.52 on the dark card. The
@@ -1575,14 +1569,14 @@ body:has(.grammar-main) {
 #gc-start-modal .auth-btn-outline,
 #gc-result-modal .auth-btn-outline {
     background: transparent;
-    color: light-dark(#8f2d1a, #f1ede0);
-    border: 1px solid var(--shu-light);
+    color: var(--k-ink);
+    border: 1px solid var(--k-control);
 }
 
 #gc-start-modal .auth-btn-outline:hover,
 #gc-result-modal .auth-btn-outline:hover {
-    background: light-dark(rgba(143, 45, 26, 0.1), rgba(224, 112, 90, 0.16));
-    color: light-dark(#8f2d1a, #f1ede0);
+    background: var(--k-chip);
+    color: var(--k-ink);
 }
 
 /* ---------------------------------------------------------------------

@@ -34,6 +34,21 @@ body:has(.origins-main),
     --accent-ink: #006078;
     --accent-text: light-dark(#026e89, #76d3f2);
     --accent-tint: light-dark(#d2e8f1, #1a262a);
+    --k-lv5: light-dark(#dfeff5, #d3f3ff);
+    --k-on-lv5: light-dark(#08262f, #0c0f10);
+    --jlpt-n5: light-dark(#dfeff5, #d3f3ff);
+    --k-lv4: light-dark(#b2d4e1, #76d3f2);
+    --k-on-lv4: light-dark(#08262f, #0c0f10);
+    --jlpt-n4: light-dark(#b2d4e1, #76d3f2);
+    --k-lv3: light-dark(#026e89, #4c7482);
+    --k-on-lv3: light-dark(#ffffff, #ffffff);
+    --jlpt-n3: light-dark(#026e89, #4c7482);
+    --k-lv2: light-dark(#035c72, #2e4a53);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#035c72, #2e4a53);
+    --k-lv1: light-dark(#08262f, #1e2e34);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#08262f, #1e2e34);
 }
 html[data-contrast="darker"] body:has(.origins-main),
 html[data-contrast="darker"] .origins-main {
@@ -90,6 +105,21 @@ body:has(.game-main),
     --mod-ink-secondary: light-dark(#4d478e, #bdbcfe);
     --mod-ink-muted: light-dark(#4d478e, #bdbcfe);
     --mod-page: light-dark(#f3f3fe, #141419);
+    --k-lv5: light-dark(#eaeafb, #eaebff);
+    --k-on-lv5: light-dark(#1f1e36, #0e0e11);
+    --jlpt-n5: light-dark(#eaeafb, #eaebff);
+    --k-lv4: light-dark(#cacaec, #bdbcfe);
+    --k-on-lv4: light-dark(#1f1e36, #0e0e11);
+    --jlpt-n4: light-dark(#cacaec, #bdbcfe);
+    --k-lv3: light-dark(#b6b6e1, #69698e);
+    --k-on-lv3: light-dark(#1f1e36, #ffffff);
+    --jlpt-n3: light-dark(#b6b6e1, #69698e);
+    --k-lv2: light-dark(#5d53ae, #42425b);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#5d53ae, #42425b);
+    --k-lv1: light-dark(#1f1e36, #2a2a39);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#1f1e36, #2a2a39);
 }
 html[data-contrast="darker"] body:has(.game-main),
 html[data-contrast="darker"] .game-main {
@@ -152,6 +182,21 @@ body:has(.phonetics-main),
     --mod-ink-secondary: light-dark(#006242, #87d8b1);
     --mod-ink-muted: light-dark(#006242, #87d8b1);
     --mod-page: light-dark(#eef7f2, #121614);
+    --k-lv5: light-dark(#e2f0e8, #d7f5e5);
+    --k-on-lv5: light-dark(#0e271c, #0c0f0e);
+    --jlpt-n5: light-dark(#e2f0e8, #d7f5e5);
+    --k-lv4: light-dark(#b7d7c6, #87d8b1);
+    --k-on-lv4: light-dark(#0e271c, #0c0f0e);
+    --jlpt-n4: light-dark(#b7d7c6, #87d8b1);
+    --k-lv3: light-dark(#067650, #527764);
+    --k-on-lv3: light-dark(#ffffff, #ffffff);
+    --jlpt-n3: light-dark(#067650, #527764);
+    --k-lv2: light-dark(#006242, #334b3f);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#006242, #334b3f);
+    --k-lv1: light-dark(#0e271c, #212f28);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#0e271c, #212f28);
 }
 html[data-contrast="darker"] body:has(.phonetics-main),
 html[data-contrast="darker"] .phonetics-main {
@@ -212,6 +257,21 @@ html[data-contrast="darker"] body:has(.phonetics-main) .site-header-wrap { --tab
     --mod-ink-secondary: light-dark(#863525, #feac9a);
     --mod-ink-muted: light-dark(#863525, #feac9a);
     --mod-page: light-dark(#fef1ee, #191312);
+    --k-lv5: light-dark(#fbe7e3, #fee7e1);
+    --k-on-lv5: light-dark(#341913, #110d0d);
+    --jlpt-n5: light-dark(#fbe7e3, #fee7e1);
+    --k-lv4: light-dark(#ebc3ba, #feac9a);
+    --k-on-lv4: light-dark(#341913, #110d0d);
+    --jlpt-n4: light-dark(#ebc3ba, #feac9a);
+    --k-lv3: light-dark(#dfada1, #8c6157);
+    --k-on-lv3: light-dark(#341913, #ffffff);
+    --jlpt-n3: light-dark(#dfada1, #8c6157);
+    --k-lv2: light-dark(#a43d29, #5a3d36);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#a43d29, #5a3d36);
+    --k-lv1: light-dark(#341913, #382623);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#341913, #382623);
 }
 html[data-contrast="darker"] .grammar-main,
 html[data-contrast="darker"] #gc-start-modal,
@@ -276,6 +336,21 @@ body:has(.reading-main),
     --mod-ink-secondary: light-dark(#7a3760, #f6a8d4);
     --mod-ink-muted: light-dark(#7a3760, #f6a8d4);
     --mod-page: light-dark(#fbf1f6, #181316);
+    --k-lv5: light-dark(#f7e7ef, #ffe4f2);
+    --k-on-lv5: light-dark(#301926, #100d0f);
+    --jlpt-n5: light-dark(#f7e7ef, #ffe4f2);
+    --k-lv4: light-dark(#e4c3d4, #f6a8d4);
+    --k-on-lv4: light-dark(#301926, #100d0f);
+    --jlpt-n4: light-dark(#e4c3d4, #f6a8d4);
+    --k-lv3: light-dark(#d6acc3, #856174);
+    --k-on-lv3: light-dark(#301926, #ffffff);
+    --jlpt-n3: light-dark(#d6acc3, #856174);
+    --k-lv2: light-dark(#954074, #553c4a);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#954074, #553c4a);
+    --k-lv1: light-dark(#301926, #35262e);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#301926, #35262e);
 }
 html[data-contrast="darker"] body:has(.reading-main),
 html[data-contrast="darker"] .reading-main {
@@ -330,6 +405,21 @@ body:has(.dictionary-main),
     --mod-ink-secondary: light-dark(#4a5363, #bac5d7);
     --mod-ink-muted: light-dark(#4a5363, #bac5d7);
     --mod-page: light-dark(#f2f4f8, #141517);
+    --k-lv5: light-dark(#e9ecf2, #e9edf5);
+    --k-on-lv5: light-dark(#1f2227, #0e0e0f);
+    --jlpt-n5: light-dark(#e9ecf2, #e9edf5);
+    --k-lv4: light-dark(#b2bbcb, #bac5d7);
+    --k-on-lv4: light-dark(#1f2227, #0e0e0f);
+    --jlpt-n4: light-dark(#b2bbcb, #bac5d7);
+    --k-lv3: light-dark(#4a5363, #666e7b);
+    --k-on-lv3: light-dark(#ffffff, #ffffff);
+    --jlpt-n3: light-dark(#4a5363, #666e7b);
+    --k-lv2: light-dark(#242e40, #40454f);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#242e40, #40454f);
+    --k-lv1: light-dark(#1f2227, #282b31);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#1f2227, #282b31);
 }
 html[data-contrast="darker"] body:has(.dictionary-main),
 html[data-contrast="darker"] .dictionary-main {
@@ -383,6 +473,21 @@ body:has(.dash-main),
     --mod-ink-secondary: light-dark(#5f4c55, #d4bdc7);
     --mod-ink-muted: light-dark(#5f4c55, #d4bdc7);
     --mod-page: light-dark(#f8f3f5, #161415);
+    --k-lv5: light-dark(#f1eaed, #d4bdc7);
+    --k-on-lv5: light-dark(#261f22, #0f0e0e);
+    --jlpt-n5: light-dark(#f1eaed, #d4bdc7);
+    --k-lv4: light-dark(#c8b4bd, #78686f);
+    --k-on-lv4: light-dark(#261f22, #ffffff);
+    --jlpt-n4: light-dark(#c8b4bd, #78686f);
+    --k-lv3: light-dark(#5f4c55, #705963);
+    --k-on-lv3: light-dark(#ffffff, #ffffff);
+    --jlpt-n3: light-dark(#5f4c55, #705963);
+    --k-lv2: light-dark(#4a2c3a, #4a2c3a);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#4a2c3a, #4a2c3a);
+    --k-lv1: light-dark(#261f22, #30292c);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#261f22, #30292c);
 }
 html[data-contrast="darker"] body:has(.dash-main),
 html[data-contrast="darker"] .dash-main {
@@ -422,6 +527,21 @@ body:has(.settings-main),
     --ink: light-dark(#261f22, #f3eaee);
     --ink-soft: light-dark(#5f4c55, #d4bdc7);
     --edge: light-dark(#957d87, #78686f);
+    --k-lv5: light-dark(#f1eaed, #d4bdc7);
+    --k-on-lv5: light-dark(#261f22, #0f0e0e);
+    --jlpt-n5: light-dark(#f1eaed, #d4bdc7);
+    --k-lv4: light-dark(#c8b4bd, #78686f);
+    --k-on-lv4: light-dark(#261f22, #ffffff);
+    --jlpt-n4: light-dark(#c8b4bd, #78686f);
+    --k-lv3: light-dark(#5f4c55, #705963);
+    --k-on-lv3: light-dark(#ffffff, #ffffff);
+    --jlpt-n3: light-dark(#5f4c55, #705963);
+    --k-lv2: light-dark(#4a2c3a, #4a2c3a);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#4a2c3a, #4a2c3a);
+    --k-lv1: light-dark(#261f22, #30292c);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#261f22, #30292c);
 }
 html[data-contrast="darker"] body:has(.settings-main),
 html[data-contrast="darker"] .settings-main {
@@ -457,6 +577,21 @@ html[data-contrast="darker"] body:has(.settings-main) .site-header-wrap { --tab-
     --ink: light-dark(#261f22, #f3eaee);
     --ink-soft: light-dark(#5f4c55, #d4bdc7);
     --edge: light-dark(#957d87, #78686f);
+    --k-lv5: light-dark(#f1eaed, #d4bdc7);
+    --k-on-lv5: light-dark(#261f22, #0f0e0e);
+    --jlpt-n5: light-dark(#f1eaed, #d4bdc7);
+    --k-lv4: light-dark(#c8b4bd, #78686f);
+    --k-on-lv4: light-dark(#261f22, #ffffff);
+    --jlpt-n4: light-dark(#c8b4bd, #78686f);
+    --k-lv3: light-dark(#5f4c55, #705963);
+    --k-on-lv3: light-dark(#ffffff, #ffffff);
+    --jlpt-n3: light-dark(#5f4c55, #705963);
+    --k-lv2: light-dark(#4a2c3a, #4a2c3a);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#4a2c3a, #4a2c3a);
+    --k-lv1: light-dark(#261f22, #30292c);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#261f22, #30292c);
 }
 html[data-contrast="darker"] .settings-pop-body {
     --k-ground: light-dark(#f8f3f5, #0f0e0e);
@@ -487,6 +622,21 @@ body:has(.hub-main),
     --hub-soft: light-dark(#5f4c55, #d4bdc7);
     --hub-rule: light-dark(#d8c9cf, #3b3336);
     --hub-sunk: light-dark(#fcf9fa, #1f1c1d);
+    --k-lv5: light-dark(#f1eaed, #d4bdc7);
+    --k-on-lv5: light-dark(#261f22, #0f0e0e);
+    --jlpt-n5: light-dark(#f1eaed, #d4bdc7);
+    --k-lv4: light-dark(#c8b4bd, #78686f);
+    --k-on-lv4: light-dark(#261f22, #ffffff);
+    --jlpt-n4: light-dark(#c8b4bd, #78686f);
+    --k-lv3: light-dark(#5f4c55, #705963);
+    --k-on-lv3: light-dark(#ffffff, #ffffff);
+    --jlpt-n3: light-dark(#5f4c55, #705963);
+    --k-lv2: light-dark(#4a2c3a, #4a2c3a);
+    --k-on-lv2: light-dark(#ffffff, #ffffff);
+    --jlpt-n2: light-dark(#4a2c3a, #4a2c3a);
+    --k-lv1: light-dark(#261f22, #30292c);
+    --k-on-lv1: light-dark(#ffffff, #ffffff);
+    --jlpt-n1: light-dark(#261f22, #30292c);
 }
 html[data-contrast="darker"] body:has(.hub-main),
 html[data-contrast="darker"] .hub-main {

@@ -50,12 +50,17 @@ const Sfx = (function () {
 
 const toHira = s => (s || '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
-// The JLPT hues are declared once, on :root in style.css. Reading them here keeps a level the
-// same colour on the dial, on its chip and on every member's level dot.
+// A level's colour is one of the tool's own five level shades (palette.css, --k-lv5..1, from the
+// Integrated UI design, 2026-12-25), with the ink that reads on it (--k-on-lv5..1). Returned as
+// var() references rather than read once from :root: :root holds the old five hues, and a value
+// read in JS would not follow a theme switch. Same colour on the dial, its chip and every dot.
 function hueFor(levelKey) {
-    const v = getComputedStyle(document.documentElement)
-        .getPropertyValue('--jlpt-' + String(levelKey).toLowerCase()).trim();
-    return v || 'var(--border-strong)';
+    const n = String(levelKey).replace(/\D/g, '');
+    return n ? 'var(--k-lv' + n + ')' : 'var(--border-strong)';
+}
+function inkFor(levelKey) {
+    const n = String(levelKey).replace(/\D/g, '');
+    return n ? 'var(--k-on-lv' + n + ')' : 'var(--text-primary)';
 }
 
 function levelChunks(levelKey) {
@@ -256,6 +261,7 @@ function renderGateDial(opt) {
         btn.className = 'lv';
         btn.dataset.level = level.key;
         btn.style.setProperty('--hue', hueFor(level.key));
+        btn.style.setProperty('--hue-ink', inkFor(level.key));
         btn.style.left = x.toFixed(2) + '%';
         btn.style.top = y.toFixed(2) + '%';
         // nav.n5Beginner already reads "N5 · Beginner" and the disc prints the key itself, so
@@ -367,6 +373,7 @@ function popStages(levelKey, cps) {
         btn.className = 'stage';
         btn.dataset.stage = String(i + 1);
         btn.style.setProperty('--hue', hueFor(levelKey));
+        btn.style.setProperty('--hue-ink', inkFor(levelKey));
         btn.style.left = '50%';
         btn.style.top = '50%';
         btn.innerHTML = stageHTML(levelKey, i, cps);
@@ -506,6 +513,7 @@ function enterLevel(levelKey, checkpoint) {
     document.getElementById('phonetics-drill-view').hidden = true;
     app.hidden = false;
     app.style.setProperty('--hue', hueFor(levelKey));
+    app.style.setProperty('--hue-ink', inkFor(levelKey));
     document.getElementById('phonetics-chip-dot').textContent = levelKey;
 
     drawTitle();
@@ -779,7 +787,7 @@ function showNode(family, m, btn) {
 
     let html = '<div class="nd-head">'
         + '<span class="nd-k">' + escapeHtml(m.k) + '</span>'
-        + '<span class="nd-lv" data-lv="' + escapeHtml(m.lv) + '" style="background:' + hueFor(m.lv) + '">' + escapeHtml(m.lv) + '</span>'
+        + '<span class="nd-lv" data-lv="' + escapeHtml(m.lv) + '" style="background:' + hueFor(m.lv) + ';color:' + inkFor(m.lv) + '">' + escapeHtml(m.lv) + '</span>'
         + '<span class="nd-mn">' + escapeHtml(m.mn || '') + '</span>'
         + '</div>'
         + '<p class="nd-readings"><span class="nd-on">'

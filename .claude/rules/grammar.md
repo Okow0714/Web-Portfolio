@@ -42,8 +42,8 @@ Halving each track is the one cut that is both equal and climbing: foundation 1-
 11-20 (N4 46%/N2 31%), advanced 1-10 (N2 39%), 11-20 (N1 57%). Each band's label therefore says
 what it is **mostly**; none claims a single JLPT level. Redo the audit with
 `scratchpad/jlpt-bands.js` before changing the bands.
-**Each band wears its JLPT colour**, taken from the same `--jlpt-n4..--jlpt-n1` hues Word
-Match's gate uses: band 1 n4, band 2 n3, band 3 n2, band 4 n1. N5 is absent because no band is
+**Each band wears its level shade**, `--k-lv4..--k-lv1` with ink `--k-on-lv*` (2026-12-25: shades of
+Grammar's own hue, one flat fill at rest, hover and cleared; the per-band hue notes above are history): band 1 n4, band 2 n3, band 3 n2, band 4 n1. N5 is absent because no band is
 mostly N5 (one level of the forty). `grammar.js` only adds a `gc-band-n4` class -- a custom
 property name cannot be built from a variable, so `grammar.css` holds the four-rule mapping onto
 one `--bt-*` set that the gate piece and the ten tiles then share.
