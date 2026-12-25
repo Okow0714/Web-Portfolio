@@ -891,6 +891,10 @@ let queue = [], at = 0, right = 0, wrong = 0, answered = false, deckNameKey = ''
 function startRound(kind, nameKey) {
     closeDeckModal();
     deckNameKey = nameKey;
+    // the round's heading is the deck's name: the frame's title row shows it, and i18n.js
+    // relabels it in place on a language switch (data-i18n)
+    const title = document.getElementById('phonetics-drill-title');
+    if (title) { title.setAttribute('data-i18n', nameKey); title.textContent = window.t(nameKey); }
     queue = pool(kind).slice().sort(() => Math.random() - 0.5).slice(0, ROUND);
     at = 0; right = 0; wrong = 0; answered = false;
     document.getElementById('phonetics-app').hidden = true;
