@@ -121,29 +121,26 @@ body:has(.grammar-main) {
     border-color: var(--shu-light);
 }
 
+/* Word Match's speaker (2026-12-25): a 42px square on the page's own surface, square corners,
+   one edge, the accent only on hover. It was a 38px circle in a salmon wash, the one round
+   control among the tools' square ones. */
 .sound-toggle {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    /* The salmon these four were written in is the DARK board's dye; on the cream page it is
-       the wrong half of --shu. Only the colour goes through light-dark() -- a whole box-shadow
-       cannot, which is why the geometry below sits outside it. */
-    border: 1px solid light-dark(rgba(143, 45, 26, 0.42), rgba(224, 112, 90, 0.4));
-    background: light-dark(rgba(143, 45, 26, 0.09), rgba(224, 112, 90, 0.1));
-    color: var(--shu-light);
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--card-edge);
+    background: var(--rec-surface);
+    color: var(--ink);
     font-size: var(--fs-16);
     line-height: 1;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    transition: background 0.2s ease, transform 0.2s var(--ease-pop), box-shadow 0.2s ease;
+    transition: border-color var(--dur-1, 0.12s) var(--ease-out, ease);
 }
 
-.sound-toggle:hover { background: light-dark(rgba(143, 45, 26, 0.18), rgba(224, 112, 90, 0.2)); transform: translateY(-1px); }
+.sound-toggle:hover { border-color: var(--shu-light); }
 .sound-toggle:focus-visible { outline: 2px solid var(--shu-light); outline-offset: 2px; }
-.sound-toggle.on { box-shadow: 0 0 0 2px light-dark(rgba(143, 45, 26, 0.3), rgba(224, 112, 90, 0.28)); }
 /* The speaker button is a four-step volume control, not a toggle. The level is carried on the
    button as data-vol and the bars respond to it, so nothing has to swap the icon out. Unlit
    bars hold at 24% instead of disappearing: the silhouette then stays identical across all
@@ -159,9 +156,12 @@ body:has(.grammar-main) {
 .sound-toggle[data-vol="2"] .b3 { opacity: 0.24; }
 @media (prefers-reduced-motion: reduce) { .sound-icon .bar { transition: none; } }
 
+/* One small line ABOVE the heading, as on Word Match's gate (2026-12-25); it sat between the
+   help button and the pyramid. */
 .gc-guest-hint {
-    margin: 16px 0 0;
-    font-size: var(--fs-14);
+    margin: 0 0 2px;
+    font-size: var(--fs-12);
+    text-align: center;
     /* Was --ink-faint, which measured 2.52:1 here with every pixel under the floor. This is a
        real message telling a visitor their results will not be kept -- it should read as one. */
     color: var(--ink-soft);
@@ -510,15 +510,22 @@ body:has(.grammar-main) {
 /* Customisation (modules.js): the heading's two lines travel together, and the pyramid sits in a
    wrapper that takes the row's width, so renderDiffTabs() measures the same room it always has. */
 /* It hugs its lines, so its controls sit by the heading and not over the speaker in the corner. */
-.gc-head { display: flex; flex-direction: column; align-self: flex-start; max-width: 100%; }
-#gc-select-section.is-gate .gc-head { align-self: center; align-items: center; }
+/* THE SHARED FRAME (2026-12-25), Word Match's and Phonetics': both steps carry one centred head
+   -- the h1, the help button under it, one subline -- and the step's figure centred below it. The
+   band's step used to set its heading flush left with a back button and band chip under it. */
+.gc-head { display: flex; flex-direction: column; align-self: center; align-items: center; max-width: 100%; }
 .gc-gate-wrap { flex: none; display: flex; justify-content: center; min-width: 0; }
 
-#gc-select-section.is-gate .gc-title { align-self: center; text-align: center; }
-#gc-select-section.is-gate .tour-help-btn { align-self: center; margin-left: 0; }
-#gc-select-section.is-gate .gc-pick-hint,
-#gc-select-section.is-gate .gc-guest-hint { text-align: center; }
+#gc-select-section .gc-title { align-self: center; text-align: center; margin-right: 0; }
+#gc-select-section .tour-help-btn { align-self: center; margin-left: 0; }
+#gc-select-section .gc-pick-hint { text-align: center; }
 #gc-select-section.is-gate .gc-select-row { margin-top: 18px; }
+/* The pyramid sits in the middle of the room left under the head, as Phonetics' dial does. */
+#gc-select-section.is-gate .gc-select-row { align-items: center; align-content: center; }
+/* The band's step is the same: its ten tiles and its triangle are one figure, centred as one in
+   the room under the head, the tiles level with the triangle's middle rather than its top edge. */
+#gc-select-section:not(.is-gate) .gc-select-row { align-items: center; align-content: center; column-gap: 56px; }
+#gc-select-section:not(.is-gate) .gc-level-grid:not(.gc-band-ghost) { margin-top: 0; }
 #gc-select-section.is-gate .gc-gate { animation: khanjpFadeIn var(--dur-2, 0.22s) var(--ease-out, ease) both; }
 
 /* closeBand() draws the pyramid back itself, piece by piece, so the plain fade stands down. */
@@ -541,30 +548,26 @@ body:has(.grammar-main) {
     pointer-events: none;
 }
 
+/* The way back is Phonetics' centred pill (2026-12-25). The band chip that rode on it is gone:
+   the heading above now names the band. */
 .gc-band-back {
-    align-self: flex-start;
-    margin: 12px 0 4px;
+    align-self: center;
+    margin: 14px 0 4px;
     min-height: 40px;
-    padding: 0 0 0 14px;
+    padding: 0 18px;
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    overflow: hidden;
     border: 1px solid var(--card-edge);
+    border-radius: 999px;
     background: var(--rec-surface);
     color: var(--ink);
     font: 600 var(--fs-14) var(--font-body);
     cursor: pointer;
+    transition: border-color var(--dur-1, 0.12s) var(--ease-out, ease);
 }
+.gc-band-back:hover { border-color: var(--shu-light); }
 .gc-band-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.gc-band-chip {
-    align-self: stretch;
-    display: inline-flex;
-    align-items: center;
-    padding: 0 12px;
-    background: var(--bt-dim-b);
-    color: var(--bt-on-dim);
-}
 
 /* At 320px the inverted piece is too narrow by its third line; pull the three lines up. */
 @media (max-width: 359px) {
@@ -581,7 +584,9 @@ body:has(.grammar-main) {
         z-index: 2;
     }
     #gc-select-section .gc-title { padding-inline: 56px; }
-    #gc-select-section:not(.is-gate) .gc-title { padding-left: 0; }
+    /* Word Match's offsets: the speaker's top at 101px, the heading's at 116 with the sign-in
+       line above it. The section's own 40px put both 28px lower. */
+    #gc-select-section { padding-top: 12px; }
 }
 
 /* The wrapper is the flex item; the tile sits inside it and the mark beside it. It exists
@@ -1714,8 +1719,9 @@ html[data-contrast="darker"] .site-footer {
         z-index: 2;
     }
 
-    .gc-title {
-        padding-right: 56px;
+    /* Both sides, so the centred heading stays on the page's middle and clear of the speaker. */
+    #gc-select-section .gc-title {
+        padding-inline: 56px;
     }
 }
 

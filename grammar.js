@@ -643,11 +643,19 @@ function renderLevelSelect() {
     const guestHint = document.getElementById('gc-guest-hint');
     // Not showEl: that one scrolls to the top, and this runs on every re-render.
     guestHint.classList.toggle('hidden', !!window.getCurrentSession());
+    // The h1 names the step, as Phonetics' stage dial does ("N3 · Дунд шат"): the pyramid's own
+    // instruction on the gate, the band's name and range once one is open. The key comes off
+    // while a band is open, or i18n.js would write the gate's instruction back on a language
+    // switch; this function runs on that switch and says the band again.
+    const title = document.getElementById('gc-pick-title');
     if (bandOpen) {
-        const band = BANDS[activeBand];
-        const chip = document.getElementById('gc-band-chip');
-        chip.className = 'gc-band-chip gc-band-' + band.hue;
-        chip.textContent = `${bandLabel(activeBand)} ${window.t(band.note)}`;
+        title.removeAttribute('data-i18n');
+        title.textContent = `${bandLabel(activeBand)} · ${window.t(BANDS[activeBand].note)}`;
+    } else {
+        title.setAttribute('data-i18n', 'grammar.pickBandTitle');
+        title.textContent = window.t('grammar.pickBandTitle');
+    }
+    if (bandOpen) {
         renderLevelGrid();
         renderLevelRecord();
     } else {
