@@ -94,6 +94,9 @@ let gcFlawlessColumn = true;
 let activeBand = 0;          // the band picked, meaningful once bandOpen
 let bandOpen = false;        // false: the pyramid alone. true: that band's levels and triangle
 let focusedLevel = null;     // the real 1-20 level whose record the side panel shows
+// The pyramid's arrival (gateArrival) plays once per page load, and not at all after a deep link
+// has landed on a band: the pyramid that link's Back draws is a return, not an arrival.
+let gateArrived = false;
 
 // Which band a real (track, level) belongs to -- used by the ?track= deep link and after a win.
 function bandOf(track, levelNum) {
@@ -218,7 +221,6 @@ function roomBelow(el, floor) {
 
 function renderDiffTabs() {
     const container = document.getElementById('gc-diff-tabs');
-    container.innerHTML = '';
     // Sized to the room it has, not to a constant: at 390px a fixed 330 leaves nothing either
     // side, and the page clips rather than scrolls, so anything past the edge is simply gone.
     // Height matters as much as width now that the gate shares a row with the trail.
@@ -238,6 +240,23 @@ function renderDiffTabs() {
     // The labels step up the type scale with the pieces (grammar.css).
     container.classList.toggle('is-large', S >= 380);
 
+    // Named by what it shows plus a spoken count, not by an aria-label that hid the visible
+    // words from voice control (WCAG 2.5.3).
+    const label = (i) => `<span class="gt-lab"><span class="gt-n">${escapeHtml(BANDS[i].key)}</span>`
+        + `<span class="gt-name">${escapeHtml(bandLabel(i))}</span>`
+        + `<span class="gt-note">${escapeHtml(window.t(BANDS[i].note))}</span></span>`
+        + `<span class="sr-only">, ${escapeHtml(window.tf('grammar.levelsCount', { n: BAND_SIZE }))}</span>`;
+    // The same pyramid at the same size is relabelled where it stands, never rebuilt: this runs
+    // again when progress loads and on a language switch, and a rebuild would cut the arrival off
+    // half way and drop the focus.
+    const kept = container.querySelectorAll(':scope > .gc-gate-tri');
+    if (kept.length === BANDS.length && container.dataset.s === String(S)) {
+        kept.forEach((btn, i) => { btn.innerHTML = label(i); });
+        return;
+    }
+    container.innerHTML = '';
+    container.dataset.s = String(S);
+
     BANDS.forEach((band, i) => {
         const slot = SLOT[i];
         const btn = document.createElement('button');
@@ -248,14 +267,52 @@ function renderDiffTabs() {
         btn.style.top = slot[1] + 'px';
         btn.style.width = (S / 2) + 'px';
         btn.style.height = (SH / 2) + 'px';
-        // Named by what it shows plus a spoken count, not by an aria-label that hid the visible
-        // words from voice control (WCAG 2.5.3).
-        btn.innerHTML = `<span class="gt-lab"><span class="gt-n">${escapeHtml(band.key)}</span>`
-            + `<span class="gt-name">${escapeHtml(bandLabel(i))}</span>`
-            + `<span class="gt-note">${escapeHtml(window.t(band.note))}</span></span>`
-            + `<span class="sr-only">, ${escapeHtml(window.tf('grammar.levelsCount', { n: BAND_SIZE }))}</span>`;
+        btn.innerHTML = label(i);
         btn.addEventListener('click', () => openBand(i, btn));
         container.appendChild(btn);
+    });
+    if (!gateArrived) { gateArrived = true; gateArrival(container, S, SH); }
+}
+
+// THE ARRIVAL (2026-12-25, the owner's request): one triangle in the page's red, carrying the
+// tool's name, swells where the pyramid will stand and bursts into the four band pieces, which
+// spring out of its middle to their places in climbing order -- the Dictionary's and Phonetics
+// Family's arrival, in this page's shape and with their timings. The motion is on the pieces and
+// the decoration only (leaves). Element.animate() is out of reach of style.css's reduced-motion
+// rule, so that is asked here, and a gate not on screen has nothing to arrive.
+const GATE_SWELL_MS = 700, GATE_BURST_MS = 300;
+function gateArrival(gate, S, SH) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !gate.offsetParent) return;
+    const pieces = [...gate.querySelectorAll(':scope > .gc-gate-tri')];
+    const hub = document.createElement('span');
+    hub.className = 'gc-gate-hub';
+    hub.setAttribute('aria-hidden', 'true');
+    hub.innerHTML = `<span class="gt-name">${escapeHtml(window.t('nav.grammarConnect'))}</span>`;
+    // A piece-sized triangle whose centroid is the pyramid's centroid.
+    hub.style.left = (S / 4) + 'px';
+    hub.style.top = (SH / 3) + 'px';
+    hub.style.width = (S / 2) + 'px';
+    hub.style.height = (SH / 2) + 'px';
+    gate.appendChild(hub);
+    hub.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.38)', offset: 0.55 },
+        { transform: 'scale(1.26)' },
+    ], { duration: GATE_SWELL_MS, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'forwards' }).onfinish = () => {
+        hub.animate([{ transform: 'scale(1.26)', opacity: 1 }, { transform: 'scale(2.1)', opacity: 0 }],
+            { duration: GATE_BURST_MS, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'forwards' })
+            .onfinish = () => hub.remove();
+    };
+    const cx = S / 2, cy = SH * 2 / 3;
+    pieces.forEach((btn, i) => {
+        btn.inert = true;
+        const bx = parseFloat(btn.style.left) + S / 4, by = parseFloat(btn.style.top) + SH / 4;
+        btn.animate([
+            { transform: `translate(${cx - bx}px, ${cy - by}px) scale(0.2)`, opacity: 0 },
+            { opacity: 1, offset: 0.4 },
+            { transform: 'none', opacity: 1 },
+        ], { duration: 500, delay: GATE_SWELL_MS + 40 + i * 70, easing: 'cubic-bezier(.34, 1.56, .64, 1)', fill: 'backwards' })
+            .onfinish = () => { btn.inert = false; };
     });
 }
 
@@ -287,6 +344,7 @@ function openBand(i, piece) {
 
     Sfx.tap();
     bandOpen = true;
+    gateArrived = true;
     activeBand = i;
     activeTrack = BANDS[i].track;
     focusedLevel = BANDS[i].from;
@@ -643,11 +701,19 @@ function renderLevelSelect() {
     const guestHint = document.getElementById('gc-guest-hint');
     // Not showEl: that one scrolls to the top, and this runs on every re-render.
     guestHint.classList.toggle('hidden', !!window.getCurrentSession());
+    // The h1 names the step, as Phonetics' stage dial does ("N3 · Дунд шат"): the pyramid's own
+    // instruction on the gate, the band's name and range once one is open. The key comes off
+    // while a band is open, or i18n.js would write the gate's instruction back on a language
+    // switch; this function runs on that switch and says the band again.
+    const title = document.getElementById('gc-pick-title');
     if (bandOpen) {
-        const band = BANDS[activeBand];
-        const chip = document.getElementById('gc-band-chip');
-        chip.className = 'gc-band-chip gc-band-' + band.hue;
-        chip.textContent = `${bandLabel(activeBand)} ${window.t(band.note)}`;
+        title.removeAttribute('data-i18n');
+        title.textContent = `${bandLabel(activeBand)} · ${window.t(BANDS[activeBand].note)}`;
+    } else {
+        title.setAttribute('data-i18n', 'grammar.pickBandTitle');
+        title.textContent = window.t('grammar.pickBandTitle');
+    }
+    if (bandOpen) {
         renderLevelGrid();
         renderLevelRecord();
     } else {
@@ -1327,6 +1393,7 @@ if (requestedTrack === 'foundation' || requestedTrack === 'advanced') {
     // A track is now two bands; the link lands on the first of them.
     activeBand = bandOf(requestedTrack, 1);
     bandOpen = true;
+    gateArrived = true;
     focusedLevel = BANDS[activeBand].from;
 }
 // grammar.html?review=1 -- needs a session and a round trip, so the level select stays up until the

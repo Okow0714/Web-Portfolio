@@ -381,11 +381,14 @@
                     <!-- The page's h1, and the tour's help anchor -- it keeps the .gc-title
                          class for that reason, though it no longer carries the old wordmark's
                          styling. A missing HELP_ANCHOR is skipped without a word. -->
+                    <!-- Above the heading, as on Word Match's gate (2026-12-25). -->
+                    <p id="gc-guest-hint" class="gc-guest-hint hidden" data-i18n="auth.loginHint">Явцаа хадгалахын тулд нэвтэрнэ үү.</p>
+                    <!-- In the band's step the h1 names the band (renderLevelSelect), as Phonetics'
+                         stage dial names its level. -->
                     <div class="gc-head" data-mod="head" data-mod-name="mod.gc.head" data-mod-can="hide">
                         <h1 class="gc-title" id="gc-pick-title" data-i18n="grammar.pickBandTitle">Хаанаас эхлэхээ сонгоно уу</h1>
                         <p class="gc-pick-hint" data-i18n="grammar.pickBand">10 шат бүхий дөрвөн түвшин.</p>
                     </div>
-                    <p id="gc-guest-hint" class="gc-guest-hint hidden" data-i18n="auth.loginHint">Явцаа хадгалахын тулд нэвтэрнэ үү.</p>
                     <!-- The gate keeps the id #gc-diff-tabs: tutorial.js points a tour step at it,
                          and a step whose selector is missing is dropped without a word. -->
                     <!-- Two steps (2026-11-22): the pyramid alone, then the picked band's ten levels and
@@ -393,7 +396,6 @@
                     <button type="button" class="gc-band-back" id="gc-band-back">
                         <span aria-hidden="true">&larr;</span>
                         <span data-i18n="grammar.allBands">Бүх түвшин</span>
-                        <span class="gc-band-chip" id="gc-band-chip"></span>
                     </button>
                     <div class="gc-select-row" data-mod-host="gc-select" data-mod-chip="above" data-mod-grid="48" data-mod-screen>
                         <!-- The pyramid is wrapped because renderDiffTabs() sizes #gc-diff-tabs itself;
