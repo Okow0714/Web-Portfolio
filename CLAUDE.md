@@ -152,6 +152,18 @@ under the wordmark goes below 1200px. All measured: `scratchpad/menu/check.js` (
 widths x 2 languages x 4 theme states, equal slots, open tab = body ground, contrast, hover moves
 nothing, focus ring). The `--h`/`--slant`/clip-path machinery is gone.
 
+**THE SITE IS SHADED** (2026-12-25, the "Integrated UI" design's shading and small motions; before
+that the site was deliberately flat). `depth.css`, linked on every page but About after the page's own CSS
+and before `glass.css` (which still wins on panes), in `APP_SHELL`. Light from above left; layered
+shadows `--e1` (panel) / `--e2` (raised) / `--e3` (under the pointer, dialogs), `--bevel`-style primary
+buttons that press in, `--well` for fields, all in the tool's own dark hue by day (`--sh-day` per page)
+and black at night. Clipped or masked shapes are NOT shaded here (they already carry a filter on their
+wrapper); the bookmark's shadow is `.account-menu::before`, because `.account-menu` holds the fixed panel
+and may take no filter. Lifts restate the element's whole transition list. A hand-switched theme
+cross-fades for 320ms (`html.theme-fading`, set by `display-prefs.js`'s `fadeTheme()`). Probe:
+`scratchpad/depth/check.js` (shadows resolve in both themes, sticky bar and account panel unmoved, the
+fade passes through a mid value).
+
 **THE MASTHEAD NAV IS NOW SIX TOOL TABS** (2026-11-16, at the owner's direction, after five
 previews: folder tabs, then per-section, then named, then one row, then the shape). The two groups,
 their drop-downs and the tap-to-open script are gone; the paragraph below is history. One

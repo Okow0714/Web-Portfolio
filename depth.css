@@ -1,0 +1,213 @@
+/* ============================================================================================
+   depth.css -- the shading and the small motions of the "Integrated UI" design (2026-12-25).
+
+   Linked on every page AFTER the page's own stylesheet and BEFORE glass.css, so it outranks a
+   page's base rule at equal weight and the Glass-sphere look still has the last word on panes.
+
+   LIGHT COMES FROM ABOVE LEFT. A shadow is a stack of layers, layer i at y = 2^i, written
+   (y/2)px ypx ypx, so it falls down and a little right and softens with distance. The shade is
+   the open tool's own dark hue by day (--sh-day, per page below) and black at night. Three
+   heights:
+     --e1  a panel resting on the page        (3 layers)
+     --e2  a piece standing up from it        (top highlight + 4 layers)
+     --e3  a piece under the pointer, a dialog (top highlight + 5 layers)
+   plus --bevel for a primary button, --well for a field sunk into its panel.
+   At night a raised thing also catches a 1px light line along its top.
+
+   Rules this file keeps:
+   - box-shadow only on rectangles. A clip-path or mask takes the element's own shadow AND its
+     filter with it, so a clipped shape is shaded by a filter on its WRAPPER (that is how Word
+     Match's tiles, Grammar Connect's triangles and the dictionary's rhombuses already do it,
+     and they are left alone here).
+   - Never a filter or a transform on an ancestor of a fixed element: the account panel lives
+     inside .account-menu, so the bookmark's shadow is a pseudo-element, not a filter.
+   - Where a lift is added, the element's own transition list is restated whole, since a second
+     `transition` replaces the first rather than adding to it. Panels with an exit fade
+     (opacity + display) are given a shadow and no transition at all.
+   - Reduced motion: style.css already cuts every transition and animation sitewide.
+   ============================================================================================ */
+
+body {
+    --sh: var(--sh-day, 62 45 53);
+    --a1: .10; --a2: .085; --a3: .07;
+    --top-hl: inset 0 1px 0 rgba(255, 255, 255, .2);
+    --night-hl: inset 0 0 0 transparent;
+    --e1: var(--night-hl),
+          .5px 1px 1px rgb(var(--sh) / var(--a1)), 1px 2px 2px rgb(var(--sh) / var(--a1)), 2px 4px 4px rgb(var(--sh) / var(--a1));
+    --e2: var(--top-hl),
+          .5px 1px 1px rgb(var(--sh) / var(--a2)), 1px 2px 2px rgb(var(--sh) / var(--a2)),
+          2px 4px 4px rgb(var(--sh) / var(--a2)), 4px 8px 8px rgb(var(--sh) / var(--a2));
+    --e3: var(--top-hl),
+          .5px 1px 1px rgb(var(--sh) / var(--a3)), 1px 2px 2px rgb(var(--sh) / var(--a3)),
+          2px 4px 4px rgb(var(--sh) / var(--a3)), 4px 8px 8px rgb(var(--sh) / var(--a3)),
+          8px 16px 16px rgb(var(--sh) / var(--a3));
+    --stack3: .5px 1px 1px rgb(var(--sh) / .12), 1px 2px 2px rgb(var(--sh) / .12), 2px 4px 4px rgb(var(--sh) / .12);
+    --press: inset 1px 2px 4px rgba(0, 0, 0, .22);
+    --well: inset 1px 2px 3px rgb(var(--sh) / .12);
+    --lift-ease: cubic-bezier(.2, .7, .3, 1);
+}
+html[data-theme="dark"] body {
+    --sh: 0 0 0; --a1: .30; --a2: .28; --a3: .26;
+    --top-hl: inset 0 1px 0 rgba(255, 255, 255, .1);
+    --night-hl: inset 0 1px 0 rgba(255, 255, 255, .06);
+    --press: inset 1px 2px 4px rgba(0, 0, 0, .3);
+    --well: inset 1px 2px 3px rgb(0 0 0 / .5);
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme]) body {
+        --sh: 0 0 0; --a1: .30; --a2: .28; --a3: .26;
+        --top-hl: inset 0 1px 0 rgba(255, 255, 255, .1);
+        --night-hl: inset 0 1px 0 rgba(255, 255, 255, .06);
+        --press: inset 1px 2px 4px rgba(0, 0, 0, .3);
+        --well: inset 1px 2px 3px rgb(0 0 0 / .5);
+    }
+}
+
+/* Each tool's shade: its own seal colour taken down to a deep shadow of the same hue. */
+body:has(.origins-main)    { --sh-day: 9 57 70; }
+body:has(.game-main)       { --sh-day: 48 46 81; }
+body:has(.phonetics-main)  { --sh-day: 20 59 42; }
+body:has(.grammar-main)    { --sh-day: 78 38 29; }
+body:has(.reading-main)    { --sh-day: 72 38 58; }
+body:has(.dictionary-main) { --sh-day: 46 51 59; }
+
+/* --------------------------------------------------------------------------------------------
+   Shared: dialogs, the primary button, fields, the masthead's three controls, the brand mark.
+   -------------------------------------------------------------------------------------------- */
+.modal-card { box-shadow: var(--e3); }
+.modal-card :is(input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input:not([type]), textarea) {
+    box-shadow: var(--well);
+}
+
+.auth-btn { box-shadow: var(--top-hl), inset 0 -1px 0 rgb(0 0 0 / .18), var(--stack3); }
+.auth-btn:hover { box-shadow: var(--top-hl), inset 0 -1px 0 rgb(0 0 0 / .22), var(--e2); }
+.auth-btn:active { transform: translateY(1px); box-shadow: var(--press); transition-duration: .06s; }
+
+.tour-help-btn { box-shadow: var(--e1); transition: box-shadow var(--dur-1) var(--lift-ease), background-color var(--dur-1), border-color var(--dur-1), color var(--dur-1); }
+.tour-help-btn:hover { box-shadow: var(--e2); }
+
+.brand-seal { box-shadow: inset 0 1px 0 #f6dca6, inset 0 -1px 0 #c99a45, .5px 1px 1px rgb(0 0 0 / .18); }
+
+@media (min-width: 861px) {
+    /* The stamp is masked to its perforation, so its shadow is a filter on .lang-stamp, after the
+       light-mode outline filter where that one applies. */
+    .lang-stamp { filter: drop-shadow(1px 2px 1.5px rgba(0, 0, 0, .28)); }
+    :root[data-theme="light"] .lang-stamp { filter: url(#stamp-outline) drop-shadow(1px 2px 1.5px rgba(0, 0, 0, .28)); }
+    .theme-switch .im { filter: drop-shadow(1px 2px 1.5px rgba(0, 0, 0, .28)); }
+    /* The bookmark is clipped to its V, and .account-menu holds the fixed panel, so neither can
+       carry the filter: its shadow is a blurred copy of the ribbon laid behind it. */
+    .account-menu::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 58px; height: 84px;
+        background: rgba(0, 0, 0, .3);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%);
+        transform: translate(1px, 2px);
+        filter: blur(1.5px);
+        pointer-events: none;
+        transition: height 0.2s cubic-bezier(0.3, 0.7, 0.4, 1.2);
+    }
+    .account-menu:has(.account-menu-trigger:hover, .account-menu-trigger:focus-visible)::before,
+    .account-menu.open::before { height: 94px; }
+}
+@media (min-width: 861px) and (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .lang-stamp { filter: url(#stamp-outline) drop-shadow(1px 2px 1.5px rgba(0, 0, 0, .28)); }
+}
+
+/* --------------------------------------------------------------------------------------------
+   Kana Origins
+   -------------------------------------------------------------------------------------------- */
+.ko-bar { box-shadow: var(--e1); }
+.ko-blk { box-shadow: var(--e1); }
+.ko-era { box-shadow: var(--e1); }
+.ko-padbox { box-shadow: var(--well); }
+.ko-model { box-shadow: var(--well); }
+.ko-q input { box-shadow: var(--well); }
+
+.ko-script { box-shadow: var(--e2); transition: filter var(--dur-1), transform var(--dur-2) var(--lift-ease), box-shadow var(--dur-2) var(--lift-ease); }
+.ko-script:hover { transform: translateY(-2px); box-shadow: var(--e3); }
+.ko-script:active { transform: translateY(0); box-shadow: var(--e1); }
+
+.ko-t { box-shadow: var(--e1); transition: border-color var(--dur-1), background-color var(--dur-1), transform var(--dur-2) var(--lift-ease), box-shadow var(--dur-2) var(--lift-ease); }
+.ko-t:hover { transform: translateY(-2px); box-shadow: var(--e3); z-index: 1; }
+.ko-t:active { transform: translateY(0); box-shadow: var(--e1); }
+.ko-t.gap { box-shadow: none; }
+
+.ko-src { box-shadow: var(--e1); transition: border-color var(--dur-1), background-color var(--dur-1), transform var(--dur-2) var(--lift-ease), box-shadow var(--dur-2) var(--lift-ease); }
+.ko-src:hover { transform: translateY(-2px); box-shadow: var(--e3); }
+.ko-src:active { transform: translateY(0); box-shadow: var(--e1); }
+
+.ko-btn { box-shadow: var(--e1); transition: border-color var(--dur-1), background-color var(--dur-1), box-shadow var(--dur-1); }
+.ko-btn:hover:not(:disabled) { background: var(--accent-tint); }
+.ko-btn:active:not(:disabled) { box-shadow: var(--press); }
+.ko-btn:disabled { box-shadow: none; }
+
+.ko-play { box-shadow: var(--top-hl), inset 0 -1px 0 rgb(0 0 0 / .25), var(--stack3); transition: background-color var(--dur-1), transform .06s, box-shadow var(--dur-1); }
+.ko-play:active { transform: translateY(1px); box-shadow: var(--press); }
+
+/* --------------------------------------------------------------------------------------------
+   Phonetics Family
+   -------------------------------------------------------------------------------------------- */
+.lv { box-shadow: var(--e2); }
+.lv:hover { box-shadow: var(--e3); }
+.node-detail { box-shadow: var(--e1); }
+
+/* --------------------------------------------------------------------------------------------
+   Grammar Connect (its triangles already lift by filter on their own wrappers)
+   -------------------------------------------------------------------------------------------- */
+.gc-sentence-card { box-shadow: var(--e2); }
+.gc-tile { box-shadow: var(--e1); }
+.gc-tile:hover:not(.gc-tile-wrong):not(.gc-tile-disabled) { box-shadow: var(--e3); }
+.gc-tile:active:not(.gc-tile-wrong):not(.gc-tile-disabled) { transform: translateY(0); box-shadow: var(--press); }
+.gc-band-back { box-shadow: var(--e1); }
+.gc-band-back:hover { box-shadow: var(--e2); }
+
+/* --------------------------------------------------------------------------------------------
+   Dokkai Reader
+   -------------------------------------------------------------------------------------------- */
+.text-panel { box-shadow: var(--e2); }
+.text-item { box-shadow: var(--e1); }
+.text-item:hover { box-shadow: var(--e2); }
+.reader-passage-wrap { box-shadow: var(--e1); }
+.reader-controls { box-shadow: var(--e3); }
+
+/* --------------------------------------------------------------------------------------------
+   Dictionary
+   -------------------------------------------------------------------------------------------- */
+.dict-tabs { box-shadow: var(--well); }
+.dict-tab.active { box-shadow: var(--e2); }
+.dict-search { box-shadow: var(--well); }
+.dict-detail, .dict-recent { box-shadow: var(--e1); }
+.mnjp-entry, .dict-entry, .gr-entry { box-shadow: var(--e1); }
+.mnjp-entry-main { transition: background-color var(--dur-1); }
+.mnjp-entry-main:hover { background: color-mix(in srgb, var(--sumi) 5%, transparent); }
+.dict-back { box-shadow: var(--e1); transition: border-color 0.15s ease, box-shadow var(--dur-1); }
+.dict-back:hover { box-shadow: var(--e2); }
+
+/* --------------------------------------------------------------------------------------------
+   Dashboard and Settings
+   -------------------------------------------------------------------------------------------- */
+.dash-score-card, .dash-account-card, .dash-streak, .dash-due, .dash-missed { box-shadow: var(--e1); }
+.dash-tool-card { box-shadow: var(--e1); transition: border-color 0.2s ease, transform var(--dur-2) var(--lift-ease), box-shadow var(--dur-2) var(--lift-ease); }
+.dash-tool-card:hover { box-shadow: var(--e3); }
+.is-mod-editing > .dash-tool-card:hover { box-shadow: var(--e1); }
+
+.set-group { box-shadow: var(--e1); }
+.set-group.set-danger { box-shadow: inset 0 0 0 1px var(--warn), var(--e1); }
+.settings-pop-body .set-group { box-shadow: inset 0 0 0 1px var(--rule); }
+.settings-pop-body .set-group.set-danger { box-shadow: inset 0 0 0 1px var(--warn); }
+.set-card { box-shadow: inset 0 0 0 1px var(--edge), var(--e1); transition: transform var(--dur-2) var(--lift-ease), box-shadow var(--dur-2) var(--lift-ease); }
+.set-card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--edge), var(--e3); }
+.set-card:active { transform: translateY(0); }
+.set-tab[aria-selected="true"] { box-shadow: var(--e2); }
+
+/* --------------------------------------------------------------------------------------------
+   Theme change: surfaces cross-fade instead of snapping (html.theme-fading is set for one
+   moment by display-prefs.js). The masthead and footer are left out: they do not change.
+   -------------------------------------------------------------------------------------------- */
+html.theme-fading body :not(.site-header-wrap, .site-header-wrap *, .site-footer, .site-footer *) {
+    transition: background-color var(--dur-2) ease, color var(--dur-2) ease, border-color var(--dur-2) ease,
+                box-shadow var(--dur-2) ease, fill var(--dur-2) ease, stroke var(--dur-2) ease !important;
+}
+html.theme-fading body { transition: background-color var(--dur-2) ease, color var(--dur-2) ease; }

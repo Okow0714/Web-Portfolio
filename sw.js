@@ -46,6 +46,7 @@
 
 const APP_SHELL = [
     './index.html',
+    './depth.css',
     './glass.css',
     './path.html',
     './path-kana.html',

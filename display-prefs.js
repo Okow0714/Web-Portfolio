@@ -50,6 +50,19 @@
     applyTheme(read(THEME_KEY));
     applyDarker(read(DARKER_KEY) === '1');
 
+    // A theme switched by hand cross-fades the page's surfaces over --dur-2 (depth.css's
+    // html.theme-fading) instead of snapping. The class goes on and the styles are flushed
+    // BEFORE the theme changes, or there is no old value for the transition to start from.
+    let fadeTimer = 0;
+    function fadeTheme() {
+        const root = document.documentElement;
+        if (!document.body || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        root.classList.add('theme-fading');
+        void getComputedStyle(document.body).backgroundColor;
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(() => root.classList.remove('theme-fading'), 320);
+    }
+
     // null = follow the device
     window.getTheme = () => {
         const v = read(THEME_KEY);
@@ -64,6 +77,7 @@
     window.setTheme = function (mode) {
         const next = (mode === 'light' || mode === 'dark') ? mode : null;
         write(THEME_KEY, next);
+        fadeTheme();
         applyTheme(next);
         document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next, effective: window.getEffectiveTheme() } }));
     };
