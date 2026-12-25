@@ -25,7 +25,7 @@ measured by `node tools/check-design.js`.
   things and assert the consequence; screenshot key states. A regression is proved only by two
   builds side by side (`git worktree add --detach <old>` on a second port). Distrust your own probes.
   Render images through the server, never `file://` (fonts fail CORS silently).
-- **Tests:** `node tests/run-all.js` (21 specs) before a commit. Skill `verify` before a commit of code.
+- **Tests:** `node tests/run-all.js` (22 specs) before a commit. Skill `verify` before a commit of code.
 - **Measure, don't review**: contrast against the real composited pixels, numeric copy claims against
   the data files with `node -e`, in all FOUR theme states (light, dark, follow-the-device, and
   Darker on each).
@@ -136,6 +136,10 @@ Test: `tests/welcome.spec.js`.
   view's heading copied, stage chip, progress meter, `?` that presses the tour button) and the opening
   screens on one raised panel. A heading inside a button hands its button to the row; an `.sr-only`
   heading hides the row (Origins' letter pages). The tools' own menus, shapes and motion are untouched.
+  **A tool's main is not painted until the row is in** (`frame.css`, a 4s fail-safe): `frame.js` runs after
+  the data files, and painting before it cut each tool's own entrance and replayed it. The masthead's
+  `.site-brand` has a fixed width per language so the tabs never move when the fonts swap in
+  (`tests/masthead.spec.js`).
 - **Corners are square** (the design has none); only true circles keep `50%`. Glass-sphere keeps its own radii.
 - **Both themes everywhere** via `light-dark()`; `display-prefs.js` sets `data-theme` before first
   paint. **`light-dark()` takes colours only**: never a gradient, `url()`, opacity or a whole

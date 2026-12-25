@@ -94,6 +94,33 @@
 .kf-help:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .kf-head [hidden], .kf-head[hidden] { display: none; }
 
+/* NOTHING OF A TOOL IS PAINTED BEFORE ITS FRAME IS IN. frame.js runs after the page's data files
+   (Word Match's words are 1.4MB, the dictionary's ~3MB), and the browser paints what it has
+   meanwhile: the tool's own centred heading ran its entrance and was then cut for the row's copy at
+   the left, the content jumped down under the inserted row, and Word Match's first level hexagon
+   rose, vanished and rose again (filmed frame by frame, 2026-12-25). So the tool's main shows from
+   the frame's first state; its entrances start there. If frame.js never runs, it shows after 4s. */
+html:not(.kf-on) :is(.origins-main, .game-main, .phonetics-main, .grammar-main, .reading-main, .dictionary-main) {
+    visibility: hidden;
+    animation: kfShowAnyway 0s 4s forwards;
+}
+@keyframes kfShowAnyway { to { visibility: visible; } }
+/* and it arrives the way a screen does, by fading (the pieces drawn while it was hidden had run
+   their own fades already, so the panel and the Reader's pentagons appeared in one frame) */
+html.kf-on :is(.origins-main, .game-main, .phonetics-main, .grammar-main, .reading-main, .dictionary-main) {
+    animation: khanjpFadeIn var(--dur-2, .22s) var(--ease-out, ease);
+}
+/* the site's floating squares lie under every tool's opaque ground (Origins hides them outright);
+   with the tool hidden, then fading, they showed through: an empty page of squares, then a ghost box
+   under the panel. Kept out until the tool has arrived. */
+html:not(.kf-on) body:has(:is(.origins-main, .game-main, .phonetics-main, .grammar-main, .reading-main, .dictionary-main)) .background-animation {
+    visibility: hidden;
+}
+html.kf-on body:has(:is(.origins-main, .game-main, .phonetics-main, .grammar-main, .reading-main, .dictionary-main)) .background-animation {
+    animation: kfDecorAfter 0s var(--dur-2, .22s) backwards;
+}
+@keyframes kfDecorAfter { from { visibility: hidden; } }
+
 /* The heading the row copies stays in the page as the real heading, out of sight; and the page's
    own "?" gives way to the row's. */
 /* While a page is being customised (modules.js) the original comes back, so its block can be moved. */

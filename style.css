@@ -2326,6 +2326,19 @@ body:has(.khanjp-loader) .container {
 @media (min-width: 861px) and (max-width: 1199px) {
     .brand-role { display: none; }
 }
+/* THE TABS DO NOT WAIT FOR THE FONTS. The fonts swap in (font-display: swap) about 200ms after the
+   first paint, and the fallback set the wordmark 7-12px wider, so on every page load all six tabs
+   slid left by that much (measured 2026-12-25: MN 271.7 -> 263.3, EN 244.4 -> 232.8, without the role
+   line 163.6 -> 156.4). The brand block therefore has the width the real fonts give it, per language
+   and layout; the fallback overflows into the gap before the tabs for those 200ms instead of moving
+   them. tests/masthead.spec.js fails when the real text no longer fits (a changed brand.role). */
+@media (min-width: 861px) {
+    html[lang="mn"] .site-brand { width: 264px; }
+    html[lang="en"] .site-brand { width: 234px; }
+}
+@media (min-width: 861px) and (max-width: 1199px) {
+    html[lang] .site-brand { width: 157px; }
+}
 @media (min-width: 861px) and (max-width: 1319px) {
     html[lang="mn"] .header-nav .nav-tool { flex-direction: column; gap: 3px; padding: 0 4px; line-height: 1.15; }
     html[lang="mn"] .header-nav .nav-tool .nav-ico { width: 16px; height: 16px; }
