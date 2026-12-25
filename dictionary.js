@@ -123,7 +123,7 @@ TABS.forEach(name => document.getElementById('dict-tab-' + name).addEventListene
 }));
 
 // ---------------------------------------------------------------------------
-// The section dial (2026-12-13): the page opens on three four-point stars. On arrival a star in
+// The section dial (2026-12-13): the page opens on three rhombuses (four-point stars until 2026-12-25). On arrival a star in
 // the middle swells and bursts into the three, the way Phonetics Family's JLPT disc does; picking
 // one swells and bursts it into its tab, and "All sections" runs that backwards -- the star
 // re-forms out of its burst and the other two come back. Positions live in CSS (`.dict-star`

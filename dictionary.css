@@ -121,7 +121,7 @@ body:has(.dictionary-main) {
 
 /* ---------------------------------------------------------------------------------------
    The section dial (2026-12-13, owner's request): the first screen, like the other tools'.
-   Three four-point stars, each one section in that section's own ink. The star is the FACE's
+   Three rhombuses (four-point stars until 2026-12-25), each one section in that section's own ink. The shape is the FACE's
    clip-path; the button around it stays a plain box, so the keyboard outline is never clipped
    and the shadow (a filter) follows the star's silhouette. Everything moves by transform and
    opacity on the stars alone -- nothing here is an ancestor of a fixed or sticky element.
@@ -193,12 +193,12 @@ body:has(.dictionary-main) {
     justify-content: center;
     gap: 2px;
     background: var(--star);
-    /* four points joined by smooth inward arcs (2026-12-13, owner's request), a mask because a
-       clip-path path() is in pixels and would not follow the star's size. Each arc runs tip to tip
-       on a circle of radius 58.1 (of 100), so its deepest point sits at 47% of the radius from the
-       middle -- room for a two-word label on three lines. A mask that resolves to nothing paints
-       NOTHING, so the arrival probe shoots the star rather than trusting computed style. */
-    --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0A58.1 58.1 0 0 0 100 50A58.1 58.1 0 0 0 50 100A58.1 58.1 0 0 0 0 50A58.1 58.1 0 0 0 50 0Z'/%3E%3C/svg%3E");
+    /* a rhombus with softly rounded corners (2026-12-25, owner's request; it was a four-point
+       star with inward arcs), a mask because a clip-path path() is in pixels and would not follow
+       the face's size. The class names still say "star": the ids are hooks for the page script, the
+       tour and the tests. A mask that resolves to nothing paints NOTHING, so the arrival probe
+       shoots the face rather than trusting computed style. */
+    --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M54.24 4.24L95.76 45.76Q100 50 95.76 54.24L54.24 95.76Q50 100 45.76 95.76L4.24 54.24Q0 50 4.24 45.76L45.76 4.24Q50 0 54.24 4.24Z'/%3E%3C/svg%3E");
     -webkit-mask: var(--star-mask) center / 100% 100% no-repeat;
     mask: var(--star-mask) center / 100% 100% no-repeat;
     font-family: var(--font-display);
@@ -285,7 +285,7 @@ body:has(.dictionary-main) {
     #dict-star-grammar { left: 50%; top: 83%; }
     .dict-star-l { font-size: var(--fs-16); }
     .dict-star-l:only-child { font-size: var(--fs-18); }
-    /* the curved sides narrow the top and bottom lines, so the three lines sit closer */
+    /* the slanted sides narrow the top and bottom lines, so the lines sit closer */
     .dict-star-face { gap: 0; line-height: 1.02; }
 }
 /* a short phone (360x740): three 176px stars and the tab bar do not both fit */
