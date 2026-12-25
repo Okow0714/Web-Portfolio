@@ -269,8 +269,14 @@
             'row-gap', 'column-gap', 'grid-template-columns', 'grid-template-rows',
             'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
             'background-color', 'background-image', 'box-shadow'];
+        // A piece that leaves WITH a view without being hidden itself: the reader's rail is put away by
+        // a ':has(#reader-section:not(.hidden))' rule, so no record ever names it. Its exit rule still
+        // sends it to left 0 / top 0 -- where the rail stood before the frame moved it to the right --
+        // so it crossed the page to the top-left corner and faded there. It is pinned with its view.
+        const WITH = { 'reader-section': '.reading-rail' };
+        const companion = (v) => (v.id && WITH[v.id] ? main.querySelector(WITH[v.id]) : null);
         function noteViews() {
-            main.querySelectorAll(VIEWS).forEach((v) => {
+            main.querySelectorAll(VIEWS + ', ' + Object.values(WITH).join(', ')).forEach((v) => {
                 if (away(v) || 'kfPinned' in v.dataset) return;
                 const r = v.getBoundingClientRect();
                 if (r.width < 1) return;
@@ -298,6 +304,7 @@
             v.style.top = (b.y - c.top - scrollY - cb.clientTop - parseFloat(cs.marginTop)) + 'px';
             v.style.right = 'auto';
             v.style.width = b.w + 'px';                              // border-box sitewide (style.css)
+            v.style.minWidth = v.style.maxWidth = b.w + 'px';        // the rail's exit rule caps it at 340
             v.style.height = b.h + 'px';                             // out of the flow it loses a stretched height and its content re-centres
             v.dataset.kfPinned = '';
             const dur = parseFloat(cs.transitionDuration) || 0;
@@ -313,7 +320,7 @@
         function unpin(v) {
             release(v);
             if (!('kfPinned' in v.dataset)) return;
-            ['left', 'top', 'right', 'width', 'height'].forEach((p) => v.style.removeProperty(p));
+            ['left', 'top', 'right', 'width', 'min-width', 'max-width', 'height'].forEach((p) => v.style.removeProperty(p));
             delete v.dataset.kfPinned;
         }
         document.addEventListener('pointerdown', noteViews, true);
@@ -325,9 +332,16 @@
             const seen = new Set();
             recs.forEach((r) => {
                 const v = r.target;
-                if (r.type !== 'attributes' || seen.has(v) || !v.matches || !v.matches(VIEWS)) return;
+                if (r.type !== 'attributes' || seen.has(v) || !v.matches || (v !== main && !v.matches(VIEWS))) return;
                 seen.add(v);
-                if (away(v)) pin(v); else unpin(v);
+                if (v === main) {
+                    // the rail opened as the select screens' side panel takes its own place (fixed)
+                    if (main.classList.contains('show-rail')) Object.values(WITH).forEach((sel) => { const c = main.querySelector(sel); if (c) unpin(c); });
+                    return;
+                }
+                if (!v.matches(VIEWS)) return;
+                const c = companion(v);
+                if (away(v)) { pin(v); if (c) pin(c); } else { unpin(v); if (c) unpin(c); }
             });
             if (recs.every((r) => head.contains(r.target))) return;
             queue();
