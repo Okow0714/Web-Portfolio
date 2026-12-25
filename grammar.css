@@ -465,6 +465,28 @@ body:has(.grammar-main) {
 /* No opacity: at 0.82 the note fell under 4.5 on the lighter stops. */
 .gc-gate-tri .gt-note { font-size: var(--fs-12); letter-spacing: 0.04em; }
 
+/* The arrival's decoration (gateArrival in grammar.js): a piece-sized triangle in the page's red
+   with the tool's name, gone once it has burst. White on --shu clears 4.5 in both themes. */
+.gc-gate-hub {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 16% 13%;
+    box-sizing: border-box;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    background: var(--shu);
+    color: #fff;
+    pointer-events: none;
+    transform-origin: 50% 66.7%;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.15;
+}
+.gc-gate-hub .gt-name { font-size: var(--fs-14); }
+.gc-gate.is-large .gc-gate-hub .gt-name { font-size: var(--fs-18); }
+
 /* One row, and the section is a column the height of the window so the row has something to
    measure against -- the same arrangement phonetics.html's field uses. The footer stays below
    the fold, as it does there and on the hub. */
