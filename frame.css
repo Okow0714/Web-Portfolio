@@ -281,6 +281,17 @@ html.kf-on body.game-playing .kf-head { display: flex; }
 }
 .kf-on .board-wrap { box-sizing: border-box; padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
 .kf-on .board-wrap .mem-board { max-width: min(560px, 100%); }
+/* The hand and its Start button fit the window (2026-12-25, the owner: "you shouldn't have to
+   scroll to click on start"). The board's height is its width times 0.834 (memLayout's 3/4/3/2
+   field), and 265px sit above it (masthead, row, panel padding, hand track) and 121px below it
+   (the preview's Start and its margin), so the width is solved from the height left over.
+   Measured by scratchpad/pal/wm-fit.js at nine window sizes. Phones scroll as before. */
+@media (min-width: 861px) {
+    .kf-on .board-layout { --wm-board: min(560px, max(300px, calc((100dvh - 386px) / 0.834))); }
+    .kf-on .board-wrap .mem-board { max-width: min(var(--wm-board), 100%); }
+    /* and the board's panel follows it, so the counters stay beside the tiles */
+    .kf-on .board-layout:not(.is-mod-grid) { grid-template-columns: minmax(0, calc(var(--wm-board) + 48px)) 360px; }
+}
 .kf-on .board-side { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
 .kf-on .board-side > .board-stats { order: 9; margin: auto 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .kf-on .board-side .stat-cell:not([hidden]) { display: flex; flex-direction: column; gap: 6px; min-height: 82px; box-sizing: border-box; padding: 16px; background: var(--k-chip); }
