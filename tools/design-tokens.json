@@ -1,0 +1,433 @@
+{
+  "source": "Integrated UI design artifact (slug ce25e73d-3533-4aee-aba1-08cb020f9839, version 1798122362-b0c1), project/Main.dc.html",
+  "note": "steps: the 12-step scale per tool and theme; roles: what each step is used for. seal = day[8] in both themes, hover = day[9].",
+  "tools": {
+    "origins": {
+      "shadow": "#093946",
+      "seal": "#026e89",
+      "sealHover": "#006078",
+      "day": {
+        "steps": [
+          "#f5fbfe",
+          "#ecf6fa",
+          "#dfeff5",
+          "#d2e8f1",
+          "#c3e0ea",
+          "#b2d4e1",
+          "#96c3d3",
+          "#508fa4",
+          "#026e89",
+          "#006078",
+          "#035c72",
+          "#08262f"
+        ],
+        "roles": {
+          "ground": "#ecf6fa",
+          "surface": "#f5fbfe",
+          "raised": "#f5fbfe",
+          "field": "#f5fbfe",
+          "chip": "#d2e8f1",
+          "chipHover": "#c3e0ea",
+          "separator": "#b2d4e1",
+          "control": "#508fa4",
+          "soft": "#035c72",
+          "ink": "#08262f"
+        }
+      },
+      "night": {
+        "steps": [
+          "#0c0f10",
+          "#111618",
+          "#161e21",
+          "#1a262a",
+          "#1e2e34",
+          "#253940",
+          "#2e4a53",
+          "#4c7482",
+          "#026e89",
+          "#03809e",
+          "#76d3f2",
+          "#d3f3ff"
+        ],
+        "roles": {
+          "ground": "#111618",
+          "surface": "#161e21",
+          "raised": "#1a262a",
+          "field": "#111618",
+          "chip": "#1a262a",
+          "chipHover": "#1e2e34",
+          "separator": "#253940",
+          "control": "#4c7482",
+          "soft": "#76d3f2",
+          "ink": "#d3f3ff"
+        }
+      }
+    },
+    "game": {
+      "shadow": "#302e51",
+      "seal": "#5d53ae",
+      "sealHover": "#5146a0",
+      "day": {
+        "steps": [
+          "#f9fafe",
+          "#f3f3fe",
+          "#eaeafb",
+          "#e1e2f8",
+          "#d7d7f4",
+          "#cacaec",
+          "#b6b6e1",
+          "#7f7eb5",
+          "#5d53ae",
+          "#5146a0",
+          "#4d478e",
+          "#1f1e36"
+        ],
+        "roles": {
+          "ground": "#f3f3fe",
+          "surface": "#f9fafe",
+          "raised": "#f9fafe",
+          "field": "#f9fafe",
+          "chip": "#e1e2f8",
+          "chipHover": "#d7d7f4",
+          "separator": "#cacaec",
+          "control": "#7f7eb5",
+          "soft": "#4d478e",
+          "ink": "#1f1e36"
+        }
+      },
+      "night": {
+        "steps": [
+          "#0e0e11",
+          "#141419",
+          "#1c1c24",
+          "#23232e",
+          "#2a2a39",
+          "#333346",
+          "#42425b",
+          "#69698e",
+          "#5d53ae",
+          "#6c64c1",
+          "#bdbcfe",
+          "#eaebff"
+        ],
+        "roles": {
+          "ground": "#141419",
+          "surface": "#1c1c24",
+          "raised": "#23232e",
+          "field": "#141419",
+          "chip": "#23232e",
+          "chipHover": "#2a2a39",
+          "separator": "#333346",
+          "control": "#69698e",
+          "soft": "#bdbcfe",
+          "ink": "#eaebff"
+        }
+      }
+    },
+    "phonetics": {
+      "shadow": "#143b2a",
+      "seal": "#067650",
+      "sealHover": "#056745",
+      "day": {
+        "steps": [
+          "#f6fcf9",
+          "#eef7f2",
+          "#e2f0e8",
+          "#d5eadf",
+          "#c7e1d3",
+          "#b7d7c6",
+          "#9dc6b0",
+          "#5b9277",
+          "#067650",
+          "#056745",
+          "#006242",
+          "#0e271c"
+        ],
+        "roles": {
+          "ground": "#eef7f2",
+          "surface": "#f6fcf9",
+          "raised": "#f6fcf9",
+          "field": "#f6fcf9",
+          "chip": "#d5eadf",
+          "chipHover": "#c7e1d3",
+          "separator": "#b7d7c6",
+          "control": "#5b9277",
+          "soft": "#006242",
+          "ink": "#0e271c"
+        }
+      },
+      "night": {
+        "steps": [
+          "#0c0f0e",
+          "#121614",
+          "#171f1b",
+          "#1c2721",
+          "#212f28",
+          "#283a31",
+          "#334b3f",
+          "#527764",
+          "#067650",
+          "#08885d",
+          "#87d8b1",
+          "#d7f5e5"
+        ],
+        "roles": {
+          "ground": "#121614",
+          "surface": "#171f1b",
+          "raised": "#1c2721",
+          "field": "#121614",
+          "chip": "#1c2721",
+          "chipHover": "#212f28",
+          "separator": "#283a31",
+          "control": "#527764",
+          "soft": "#87d8b1",
+          "ink": "#d7f5e5"
+        }
+      }
+    },
+    "grammar": {
+      "shadow": "#4e261d",
+      "seal": "#a43d29",
+      "sealHover": "#952f1b",
+      "day": {
+        "steps": [
+          "#fef9f7",
+          "#fef1ee",
+          "#fbe7e3",
+          "#f8ddd7",
+          "#f3d1ca",
+          "#ebc3ba",
+          "#dfada1",
+          "#b17264",
+          "#a43d29",
+          "#952f1b",
+          "#863525",
+          "#341913"
+        ],
+        "roles": {
+          "ground": "#fef1ee",
+          "surface": "#fef9f7",
+          "raised": "#fef9f7",
+          "field": "#fef9f7",
+          "chip": "#f8ddd7",
+          "chipHover": "#f3d1ca",
+          "separator": "#ebc3ba",
+          "control": "#b17264",
+          "soft": "#863525",
+          "ink": "#341913"
+        }
+      },
+      "night": {
+        "steps": [
+          "#110d0d",
+          "#191312",
+          "#241a18",
+          "#2e201d",
+          "#382623",
+          "#452f2a",
+          "#5a3d36",
+          "#8c6157",
+          "#a43d29",
+          "#b64e39",
+          "#feac9a",
+          "#fee7e1"
+        ],
+        "roles": {
+          "ground": "#191312",
+          "surface": "#241a18",
+          "raised": "#2e201d",
+          "field": "#191312",
+          "chip": "#2e201d",
+          "chipHover": "#382623",
+          "separator": "#452f2a",
+          "control": "#8c6157",
+          "soft": "#feac9a",
+          "ink": "#fee7e1"
+        }
+      }
+    },
+    "reading": {
+      "shadow": "#48263a",
+      "seal": "#954074",
+      "sealHover": "#863367",
+      "day": {
+        "steps": [
+          "#fef8fb",
+          "#fbf1f6",
+          "#f7e7ef",
+          "#f3dde8",
+          "#edd1e0",
+          "#e4c3d4",
+          "#d6acc3",
+          "#a7728f",
+          "#954074",
+          "#863367",
+          "#7a3760",
+          "#301926"
+        ],
+        "roles": {
+          "ground": "#fbf1f6",
+          "surface": "#fef8fb",
+          "raised": "#fef8fb",
+          "field": "#fef8fb",
+          "chip": "#f3dde8",
+          "chipHover": "#edd1e0",
+          "separator": "#e4c3d4",
+          "control": "#a7728f",
+          "soft": "#7a3760",
+          "ink": "#301926"
+        }
+      },
+      "night": {
+        "steps": [
+          "#100d0f",
+          "#181316",
+          "#221a1e",
+          "#2b2026",
+          "#35262e",
+          "#412f39",
+          "#553c4a",
+          "#856174",
+          "#954074",
+          "#a75084",
+          "#f6a8d4",
+          "#ffe4f2"
+        ],
+        "roles": {
+          "ground": "#181316",
+          "surface": "#221a1e",
+          "raised": "#2b2026",
+          "field": "#181316",
+          "chip": "#2b2026",
+          "chipHover": "#35262e",
+          "separator": "#412f39",
+          "control": "#856174",
+          "soft": "#f6a8d4",
+          "ink": "#ffe4f2"
+        }
+      }
+    },
+    "dictionary": {
+      "shadow": "#2e333b",
+      "seal": "#242e40",
+      "sealHover": "#313b4d",
+      "day": {
+        "steps": [
+          "#f9fafc",
+          "#f2f4f8",
+          "#e9ecf2",
+          "#dfe4ec",
+          "#d4dae5",
+          "#c7cedb",
+          "#b2bbcb",
+          "#7a8599",
+          "#242e40",
+          "#313b4d",
+          "#4a5363",
+          "#1f2227"
+        ],
+        "roles": {
+          "ground": "#f2f4f8",
+          "surface": "#f9fafc",
+          "raised": "#f9fafc",
+          "field": "#f9fafc",
+          "chip": "#dfe4ec",
+          "chipHover": "#d4dae5",
+          "separator": "#c7cedb",
+          "control": "#7a8599",
+          "soft": "#4a5363",
+          "ink": "#1f2227"
+        }
+      },
+      "night": {
+        "steps": [
+          "#0e0e0f",
+          "#141517",
+          "#1b1d20",
+          "#222428",
+          "#282b31",
+          "#32363c",
+          "#40454f",
+          "#666e7b",
+          "#485366",
+          "#566175",
+          "#bac5d7",
+          "#e9edf5"
+        ],
+        "roles": {
+          "ground": "#141517",
+          "surface": "#1b1d20",
+          "raised": "#222428",
+          "field": "#141517",
+          "chip": "#222428",
+          "chipHover": "#282b31",
+          "separator": "#32363c",
+          "control": "#666e7b",
+          "soft": "#bac5d7",
+          "ink": "#e9edf5"
+        }
+      }
+    },
+    "brand": {
+      "shadow": "#3e2d35",
+      "seal": "#4a2c3a",
+      "sealHover": "#5a3a49",
+      "day": {
+        "steps": [
+          "#fcf9fa",
+          "#f8f3f5",
+          "#f1eaed",
+          "#ebe1e5",
+          "#e3d6db",
+          "#d8c9cf",
+          "#c8b4bd",
+          "#957d87",
+          "#4a2c3a",
+          "#5a3a49",
+          "#5f4c55",
+          "#261f22"
+        ],
+        "roles": {
+          "ground": "#f8f3f5",
+          "surface": "#fcf9fa",
+          "raised": "#fcf9fa",
+          "field": "#fcf9fa",
+          "chip": "#ebe1e5",
+          "chipHover": "#e3d6db",
+          "separator": "#d8c9cf",
+          "control": "#957d87",
+          "soft": "#5f4c55",
+          "ink": "#261f22"
+        }
+      },
+      "night": {
+        "steps": [
+          "#0f0e0e",
+          "#161415",
+          "#1f1c1d",
+          "#272225",
+          "#30292c",
+          "#3b3336",
+          "#4d4146",
+          "#78686f",
+          "#4a2c3a",
+          "#705963",
+          "#d4bdc7",
+          "#f3eaee"
+        ],
+        "roles": {
+          "ground": "#161415",
+          "surface": "#1f1c1d",
+          "raised": "#272225",
+          "field": "#161415",
+          "chip": "#272225",
+          "chipHover": "#30292c",
+          "separator": "#3b3336",
+          "control": "#78686f",
+          "soft": "#d4bdc7",
+          "ink": "#f3eaee"
+        }
+      }
+    }
+  }
+}
