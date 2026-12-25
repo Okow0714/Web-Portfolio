@@ -60,25 +60,33 @@ body:has(.dictionary-main) {
     color: var(--ink);
 }
 
+/* THE SHARED FRAME (2026-12-24): the heading centred, the ? centred straight under it, at Word
+   Match's offsets (heading top 116px, the ? 6px under it, at 1440x900). tutorial.js puts the ?
+   after the h1, so this row is a centred column holding the two. */
 .dict-hud-row {
+    position: relative;
     max-width: 1100px;
     margin: 0 auto;
+    padding-top: 27px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
 }
+.dict-hud-row .tour-help-btn { align-self: center; margin-left: 0; }
 
-/* The h1 is a label for the search field now, not a masthead for the page -- the display title
-   and the 91-word description are gone, so the field and the first results are above the fold.
-   It is still an h1 and still the tour's help anchor; .tour-help-btn is injected after it. */
+/* Still an h1 and still the tour's help anchor. On the dial it says what the page is for; with a
+   section open it names that section (#dict-title-section, set by openSection). */
 .dict-title {
     font-family: var(--font-display);
     font-size: var(--fs-title);
     margin: 0;
     color: var(--sumi);
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 10px;
     font-weight: 700;
     line-height: 1.2;
 }
+.dict-title [hidden] { display: none; }
 
 /* Segmented control, not pills -- reads as "one dictionary, two lenses" sharing a border,
    rather than two competing destinations. */
@@ -113,7 +121,7 @@ body:has(.dictionary-main) {
 
 /* ---------------------------------------------------------------------------------------
    The section dial (2026-12-13, owner's request): the first screen, like the other tools'.
-   Three four-point stars, each one section in that section's own ink. The star is the FACE's
+   Three rhombuses (four-point stars until 2026-12-25), each one section in that section's own ink. The shape is the FACE's
    clip-path; the button around it stays a plain box, so the keyboard outline is never clipped
    and the shadow (a filter) follows the star's silhouette. Everything moves by transform and
    opacity on the stars alone -- nothing here is an ancestor of a fixed or sticky element.
@@ -125,11 +133,29 @@ body:has(.dictionary-main) {
 .dict-dial.hidden, .dict-tabbar.hidden { opacity: 0; pointer-events: none; position: absolute; inset-inline: 0; }
 .dict-tabbar:not(.hidden) { animation: khanjpFadeIn var(--dur-3, 0.42s) var(--ease-out, ease); }
 
+/* The dial takes the rest of the first screen and holds the stars in its middle, as Phonetics
+   Family's dial sits in the middle of what its heading leaves. The page's bottom padding goes
+   while the dial shows, so "the rest" ends at the window's bottom edge. */
+.dictionary-main:has(> .dict-dial:not(.hidden)) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+}
+.dictionary-main:has(> .dict-dial:not(.hidden)) > .dict-hud-row { width: 100%; }
+.dictionary-main > .dict-dial:not(.hidden) {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 0;
+}
+
 .dict-stars {
     position: relative;
+    width: 100%;
     max-width: 820px;
     height: 320px;
-    margin: 34px auto 0;
+    margin: 0 auto;
 }
 
 /* Sized by the visitor (modules.js): the dial keeps its proportions and the stars grow with it,
@@ -167,12 +193,12 @@ body:has(.dictionary-main) {
     justify-content: center;
     gap: 2px;
     background: var(--star);
-    /* four points joined by smooth inward arcs (2026-12-13, owner's request), a mask because a
-       clip-path path() is in pixels and would not follow the star's size. Each arc runs tip to tip
-       on a circle of radius 58.1 (of 100), so its deepest point sits at 47% of the radius from the
-       middle -- room for a two-word label on three lines. A mask that resolves to nothing paints
-       NOTHING, so the arrival probe shoots the star rather than trusting computed style. */
-    --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0A58.1 58.1 0 0 0 100 50A58.1 58.1 0 0 0 50 100A58.1 58.1 0 0 0 0 50A58.1 58.1 0 0 0 50 0Z'/%3E%3C/svg%3E");
+    /* a rhombus with softly rounded corners (2026-12-25, owner's request; it was a four-point
+       star with inward arcs), a mask because a clip-path path() is in pixels and would not follow
+       the face's size. The class names still say "star": the ids are hooks for the page script, the
+       tour and the tests. A mask that resolves to nothing paints NOTHING, so the arrival probe
+       shoots the face rather than trusting computed style. */
+    --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M54.24 4.24L95.76 45.76Q100 50 95.76 54.24L54.24 95.76Q50 100 45.76 95.76L4.24 54.24Q0 50 4.24 45.76L45.76 4.24Q50 0 54.24 4.24Z'/%3E%3C/svg%3E");
     -webkit-mask: var(--star-mask) center / 100% 100% no-repeat;
     mask: var(--star-mask) center / 100% 100% no-repeat;
     font-family: var(--font-display);
@@ -215,48 +241,56 @@ body:has(.dictionary-main) {
 .dict-star.returning { animation: dictStarReturn 0.45s ease-out; }
 @keyframes dictStarReturn { from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } }
 
+/* A section open: the way back centred under the heading in Phonetics Family's pill, then the
+   three sections as one centred segmented control, then the search field. */
 .dict-tabbar {
     max-width: 1100px;
-    margin: 26px auto 0;
+    margin: 12px auto 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    gap: 10px 16px;
+    gap: 16px;
 }
 .dict-tabbar .dict-tabs { margin: 0; }
 .dict-back {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 0 14px 0 10px;
-    border: 1px solid var(--card-edge);
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid color-mix(in srgb, var(--ink-soft) 45%, transparent);
+    border-radius: 999px;
     background: var(--card);
     color: var(--sumi);
     font: inherit;
     font-size: var(--fs-14);
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
+    transition: border-color 0.15s ease;
 }
-.dict-back:hover { border-color: var(--ink-soft); }
-.dict-back:focus-visible { outline: 2px solid var(--khukh); outline-offset: 2px; }
-.dict-back-star { width: 16px; height: 16px; fill: currentColor; }
+.dict-back:hover { border-color: var(--sumi); }
+.dict-back:focus-visible { outline: 3px solid var(--khukh); outline-offset: 3px; }
+@media (max-width: 860px) { .dict-back { min-height: 44px; } }
 
 /* A phone: one column, the stars smaller, centred over each other. */
 @media (max-width: 640px) {
-    .dict-stars { height: 540px; margin-top: 18px; }
+    /* the rest of the screen ends at the tab bar, not the window: the bottom star sat on it */
+    .dictionary-main:has(> .dict-dial:not(.hidden)) { min-height: calc(100dvh - var(--tabbar-h, 0px)); }
+    .dict-hud-row { padding-top: 0; }
+    .dictionary-main > .dict-dial:not(.hidden) { padding: 12px 0; }
+    .dict-stars { height: 540px; }
     .dict-star { width: 176px; left: 50%; }
     #dict-star-mnjp { left: 50%; top: 17%; }
     #dict-star-wakan { top: 50%; }
     #dict-star-grammar { left: 50%; top: 83%; }
     .dict-star-l { font-size: var(--fs-16); }
     .dict-star-l:only-child { font-size: var(--fs-18); }
-    /* the curved sides narrow the top and bottom lines, so the three lines sit closer */
+    /* the slanted sides narrow the top and bottom lines, so the lines sit closer */
     .dict-star-face { gap: 0; line-height: 1.02; }
 }
 /* a short phone (360x740): three 176px stars and the tab bar do not both fit */
 @media (max-width: 640px) and (max-height: 780px) {
-    .dict-stars { height: 486px; margin-top: 10px; }
+    .dict-stars { height: 486px; }
     .dict-star { width: 160px; }
     .dict-star-l { font-size: var(--fs-14); }
     .dict-star-l:only-child { font-size: var(--fs-16); }

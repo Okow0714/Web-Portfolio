@@ -366,16 +366,16 @@
         <!-- /chrome:header -->
 
         <main tabindex="-1" id="main" class="dictionary-main">
-            <!-- No display title and no description paragraph: the search field IS the heading
-                 here, and the page's explanation lives behind the tour's ? button, the way
-                 phonetics.html has always worked. .dict-hud-row keeps the h1 the page still
-                 needs -- it is the tour's help anchor, so deleting it takes the ? with it. -->
+            <!-- The heading, centred with the ? under it, as on Word Match and Phonetics Family
+                 (2026-12-24). On the dial it says what the page is for; once a section is open it
+                 names that section, the way Phonetics' heading names the level picked. One h1 with
+                 two spans, because the h1 is the tour's help anchor (.dict-title) and must stay. -->
             <div class="dict-hud-row">
-                <h1 class="dict-title" data-i18n="dict.lookup">Үг хайх</h1>
+                <h1 class="dict-title" id="dict-title"><span id="dict-title-dial" data-i18n="dict.lookup">Үг хайх</span><span id="dict-title-section" hidden></span></h1>
             </div>
 
             <!-- The first screen is a dial, like the other tools' (2026-12-13, owner's request): a
-                 star in the middle bursts into the three sections, each a four-point star, and the
+                 star in the middle bursts into the three sections, each a rhombus (a star until 2026-12-25), and the
                  one picked swells and bursts into its tab. dictionary.html?q= and #mnjp / #wakan /
                  #grammar skip it, since those already name a section. -->
             <section class="dict-dial" id="dict-dial" aria-labelledby="dict-dial-title" data-mod-host="dict-dial" data-mod-chip="above">
@@ -388,7 +388,7 @@
             </section>
 
             <div class="dict-tabbar hidden" id="dict-tabbar">
-                <button type="button" class="dict-back" id="dict-back"><svg class="dict-back-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 0A11.62 11.62 0 0 0 20 10A11.62 11.62 0 0 0 10 20A11.62 11.62 0 0 0 0 10A11.62 11.62 0 0 0 10 0Z"/></svg><span data-i18n="dict.allSections">Бүх хэсэг</span></button>
+                <button type="button" class="dict-back" id="dict-back"><span aria-hidden="true">&larr;</span> <span data-i18n="dict.allSections">Бүх хэсэг</span></button>
                 <div class="dict-tabs" role="tablist" aria-label="Толь бичгийн хэсэг" data-i18n-aria="a11y.dictSections">
                     <button type="button" class="dict-tab active" id="dict-tab-mnjp" role="tab" aria-selected="true">Монгол ⇄ 日本語</button>
                     <button type="button" class="dict-tab" id="dict-tab-wakan" role="tab" aria-selected="false">漢語 ⇄ 和語</button>
