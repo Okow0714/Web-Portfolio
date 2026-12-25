@@ -1678,7 +1678,8 @@ html[data-contrast="darker"] .site-footer {
     transition: opacity var(--dur-2) ease-in, display var(--dur-2) allow-discrete;
 }
 .gc-section.hidden,
-#gc-select-section.hidden {
+#gc-select-section.hidden,
+#gc-match-section.hidden {   /* its own rule sets position: relative at an id's weight: without this the drill stayed in the flow and fell below the select as it faded */
     opacity: 0;
     pointer-events: none;
     position: absolute;

@@ -288,6 +288,9 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     .kf-on .board-wrap .mem-board { max-width: min(var(--wm-board), 100%); }
     /* and the board's panel follows it, so the counters stay beside the tiles */
     .kf-on .board-layout:not(.is-mod-grid) { grid-template-columns: minmax(0, calc(var(--wm-board) + 48px)) 360px; }
+    /* Start pressed, the preview goes but keeps its room: hidden outright it took 42px off the board's
+       column and the counters beside it hopped up, then down again at the next hand's preview */
+    .kf-on .board-wrap .mem-preview[hidden] { display: flex !important; visibility: hidden; }
 }
 .kf-on .board-side { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
 .kf-on .board-side > .board-stats { order: 9; margin: auto 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

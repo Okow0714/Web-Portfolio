@@ -154,7 +154,9 @@ Test: `tests/welcome.spec.js`.
 - **Motion**: `--dur-1/2/3` (.12/.22/.42s). A view arriving FADES (opacity only); pieces may rise 6px
   (`khanjpRiseSm`). **Every entrance has its exit**, every scripted motion its reverse
   (`transition-behavior: allow-discrete` on `display`; no `both` fill on view fades; a leaving view goes
-  `position: absolute`). Content a script replaces uses `ghostSwap()`. A re-render is not an arrival.
+  `position: absolute`, and `frame.js` pins it to its last box and holds its layout until the fade
+  ends: a new view class goes in its `VIEWS`, and no id-weighted `position` may outrank the view's
+  `.hidden` rule). Content a script replaces uses `ghostSwap()`. A re-render is not an arrival.
   **Never a transform or filter on an ancestor of a fixed element.** Reduced motion is cut sitewide
   in `style.css`; script motion checks it itself.
 - **Every view that sets `display` must also answer `[hidden]`/`.hidden`.**

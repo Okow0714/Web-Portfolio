@@ -249,15 +249,93 @@
             help.title = t('tour.help');
         }
 
+        // A LEAVING VIEW KEEPS ITS BOX. Each tool fades a leaving view out with position: absolute and
+        // inset-inline: 0 (its CSS: "the leaving view is taken out of the flow at once"), and that does
+        // not leave it where it was: inset-inline: 0 spans main's PADDING box, so it slid 40-48px left
+        // and widened, its content reflowing mid-fade; and top: auto is its static position, which
+        // going BACK is below the view now shown, so it dropped 600-700px while still visible (the
+        // reader 179 -> 888, Grammar's drill 179 -> 815). Measured with the Layout Instability API, on
+        // the build before the frame as well. So the box of every shown view is kept (before each
+        // press or key, and on every refresh) and a view that goes away is pinned to it until it is
+        // shown again. Mutation records arrive before the next paint, so the wrong box is never drawn.
+        // Its OWN LAYOUT is held too, until its fade ends: rules written ':not(.hidden)' (the panel's
+        // padding and surface, the dial's flex centring) let go the instant it starts to leave, and
+        // its content jumped inside the fading box (the dictionary's rhombuses 175px up).
+        const VIEWS = '.game-section, .gc-section, .reading-section, .dict-panel, .dict-dial, .dict-tabbar, ' +
+            '.phon-gate, .field-view, .tree-view, .drill-view';
+        const away = (v) => v.hidden || v.classList.contains('hidden');
+        const boxes = new WeakMap();
+        const HELD = ['display', 'flex-direction', 'flex-wrap', 'justify-content', 'align-items', 'align-content',
+            'row-gap', 'column-gap', 'grid-template-columns', 'grid-template-rows',
+            'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+            'background-color', 'background-image', 'box-shadow'];
+        function noteViews() {
+            main.querySelectorAll(VIEWS).forEach((v) => {
+                if (away(v) || 'kfPinned' in v.dataset) return;
+                const r = v.getBoundingClientRect();
+                if (r.width < 1) return;
+                const cs = getComputedStyle(v);
+                boxes.set(v, { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, held: HELD.map((p) => [p, cs.getPropertyValue(p)]) });
+            });
+        }
+        // the held layout goes once the view is invisible: its opacity transition ending, or a fallback
+        // for reduced motion (no transition runs) and for a view shown again first (unpin clears it)
+        function release(v) {
+            if (!v._kfHeld) return;
+            v._kfHeld.forEach(([p]) => v.style.removeProperty(p));
+            v._kfHeld = null;
+            clearTimeout(v._kfT);
+            v.removeEventListener('transitionend', v._kfEnd);
+            v.removeEventListener('transitioncancel', v._kfEnd);
+        }
+        function pin(v) {
+            const b = boxes.get(v), cb = v.offsetParent;
+            if (!b || !cb) return;                                   // never shown, or already display: none
+            const cs = getComputedStyle(v);
+            if (cs.position !== 'absolute') return;
+            const c = cb.getBoundingClientRect();
+            v.style.left = (b.x - c.left - scrollX - cb.clientLeft - parseFloat(cs.marginLeft)) + 'px';
+            v.style.top = (b.y - c.top - scrollY - cb.clientTop - parseFloat(cs.marginTop)) + 'px';
+            v.style.right = 'auto';
+            v.style.width = b.w + 'px';                              // border-box sitewide (style.css)
+            v.style.height = b.h + 'px';                             // out of the flow it loses a stretched height and its content re-centres
+            v.dataset.kfPinned = '';
+            const dur = parseFloat(cs.transitionDuration) || 0;
+            if (dur > 0) {
+                b.held.forEach(([p, val]) => v.style.setProperty(p, val));
+                v._kfHeld = b.held;
+                v._kfEnd = (e) => { if (e.target === v && e.propertyName === 'opacity') release(v); };
+                v.addEventListener('transitionend', v._kfEnd);
+                v.addEventListener('transitioncancel', v._kfEnd);
+                v._kfT = setTimeout(() => release(v), 1000);
+            }
+        }
+        function unpin(v) {
+            release(v);
+            if (!('kfPinned' in v.dataset)) return;
+            ['left', 'top', 'right', 'width', 'height'].forEach((p) => v.style.removeProperty(p));
+            delete v.dataset.kfPinned;
+        }
+        document.addEventListener('pointerdown', noteViews, true);
+        document.addEventListener('keydown', noteViews, true);
+
         let queued = false;
-        const queue = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; refresh(); }); };
+        const queue = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; refresh(); noteViews(); }); };
         new MutationObserver((recs) => {
+            const seen = new Set();
+            recs.forEach((r) => {
+                const v = r.target;
+                if (r.type !== 'attributes' || seen.has(v) || !v.matches || !v.matches(VIEWS)) return;
+                seen.add(v);
+                if (away(v)) pin(v); else unpin(v);
+            });
             if (recs.every((r) => head.contains(r.target))) return;
             queue();
         }).observe(main, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
         document.addEventListener('sitelangchange', queue);
         window.addEventListener('storage', queue);
         refresh();
+        noteViews();
         // tutorial.js adds its button after load; progress arrives with the account
         setTimeout(queue, 600);
         setTimeout(queue, 2500);
