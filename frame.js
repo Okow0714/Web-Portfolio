@@ -22,6 +22,18 @@
         'origins-main': { before: '#op' },
         'game-main': {
             before: '#level-select-section',
+            // in play: the way back joins the eyebrow and the speaker the row; the board's level
+            // label is the title ([data-frame-title]); the bar counts this hand's pairs
+            layout: [
+                { el: '#board-back-btn', to: 'crumb', when: '#board-section' },
+                { el: '#board-sound-toggle', to: 'tools', when: '#board-section' },
+            ],
+            local() {
+                const sec = document.getElementById('board-section'), v = document.getElementById('st-pairs');
+                if (!sec || sec.classList.contains('hidden') || !v) return null;
+                const m = /(\d+)\s*\/\s*(\d+)/.exec(v.textContent);
+                return m ? [t('game.pairs'), +m[1], +m[2]] : null;
+            },
             meter() {
                 if (!has('progressCache') || !window.KhanProgress) return null;
                 const done = Object.values(eval('progressCache')).filter((p) => p && p.completed).length;
@@ -30,6 +42,14 @@
         },
         'phonetics-main': {
             first: true,
+            // the board's level chip and the tree's way back become the eyebrow's crumbs, the
+            // speaker joins the row; the explainer is the title itself (the row's h1 is its button)
+            layout: [
+                { el: '#phonetics-chip', to: 'crumb', when: '#phonetics-app' },
+                { el: '#phonetics-tree-back', to: 'crumb', when: '#phonetics-tree-view' },
+                // the round draws its own speaker: the board's leaves with the board
+                { el: '#phonetics-sound-toggle', to: 'tools', when: '#phonetics-app' },
+            ],
             meter() {
                 // phonetics.js is a module, so its set is out of reach: read what it keeps on this device
                 if (!has('PHONETICS_QUIZ')) return null;
@@ -42,6 +62,22 @@
         },
         'grammar-main': {
             first: true,
+            // the drill: its sound control joins the row, its back link and instruction head the
+            // board, its timer and mistakes become the side panel's two tiles
+            layout: [
+                { el: '#gc-board-sound-toggle', to: 'tools', when: '#gc-match-section' },
+                { el: '#gc-back-btn', to: 'crumb', when: '#gc-match-section' },
+                { el: '#gc-tile-hint', to: '.gc-match-main', before: '.gc-progress-dots' },
+                { el: '.gc-topbar-stats', to: '.gc-match-side' },
+            ],
+            // while a level is open the bar is that level's sentences, as in the design
+            local() {
+                const sec = document.getElementById('gc-match-section');
+                const c = document.getElementById('gc-cleared-count');
+                if (!sec || sec.classList.contains('hidden') || !c) return null;
+                const m = /(\d+)\s*\/\s*(\d+)/.exec(c.textContent);
+                return m ? [t('grammar.cleared'), +m[1], +m[2]] : null;
+            },
             meter() {
                 // grammar.js is a module: read the levels it marks cleared on this device
                 if (!window.KhanProgress) return null;
@@ -52,13 +88,29 @@
             },
         },
         'reading-main': {
-            into: '.reading-stage',
+            // across the top of the page, over the stage and the rail both (reading.css's flex row)
+            first: true,
+            layout: [
+                { el: '#reader-back-btn', to: 'crumb', when: '#reader-section' },
+                { el: '.reading-stage > .mod-toggle', to: 'tools' },
+            ],
+            // reading a text: the bar is its words, "Уншсан үг", the reader's own label for that count
+            local() {
+                const sec = document.getElementById('reader-section'), v = document.getElementById('reader-progress');
+                if (!sec || sec.classList.contains('hidden') || !v) return null;
+                const m = /(\d+)\s*\/\s*(\d+)/.exec(v.textContent);
+                return m ? [t('mod.rd.progress'), +m[1], +m[2]] : null;
+            },
             meter() {
                 const d = document.getElementById('rail-done'), n = document.getElementById('rail-total');
                 return d && n ? [parseInt(d.textContent, 10) || 0, parseInt(n.textContent, 10) || 0] : null;
             },
         },
-        'dictionary-main': { before: '.dict-hud-row' },
+        'dictionary-main': {
+            before: '.dict-hud-row',
+            // with a section open, the way back to the dial joins the eyebrow
+            layout: [{ el: '#dict-back', to: 'crumb', when: '#dict-tabbar' }],
+        },
     };
 
     function init() {
@@ -71,10 +123,11 @@
         const head = document.createElement('div');
         head.className = 'kf-head';
         head.innerHTML =
-            '<div class="kf-titles"><span class="kf-eyebrow"></span><p class="kf-h1" aria-hidden="true"></p></div>' +
+            '<div class="kf-titles"><span class="kf-crumbs"><span class="kf-eyebrow"></span></span><p class="kf-h1" aria-hidden="true"></p></div>' +
             '<span class="kf-chip" hidden></span>' +
             '<div class="kf-meter" hidden><span class="kf-meter-top"><span class="kf-meter-label"></span><b class="kf-meter-val"></b></span>' +
             '<span class="kf-bar"><span class="kf-fill"></span></span></div>' +
+            '<span class="kf-tools"></span>' +
             '<button type="button" class="kf-help" hidden><span aria-hidden="true">?</span></button>';
         let host = main, ref = null;
         if (cfg.into) host = main.querySelector(cfg.into) || main;
@@ -98,16 +151,40 @@
             if (own) own.click();
         });
 
+        // Pieces of a tool's own screen that the design puts elsewhere (its sound control in the
+        // row, its stats as the side panel's tiles...). They are MOVED, never copied, so every id
+        // and listener the tool holds still works; re-run on each change, since some screens are
+        // drawn late, and a piece already in place is left alone.
+        const tools = head.querySelector('.kf-tools'), crumbs = head.querySelector('.kf-crumbs');
+        function place() {
+            (cfg.layout || []).forEach((r) => {
+                const el = main.querySelector(r.el);
+                const to = r.to === 'tools' ? tools : r.to === 'crumb' ? crumbs : main.querySelector(r.to);
+                if (!el || !to || el.contains(to)) return;
+                const ref = r.before ? to.querySelector(':scope > ' + r.before) : null;
+                if (ref) { if (el.nextElementSibling !== ref) to.insertBefore(el, ref); return; }
+                if (el.parentElement !== to) to.appendChild(el);
+            });
+            // a piece moved out of its view no longer leaves with it: it goes while that view is away
+            (cfg.layout || []).forEach((r) => {
+                if (!r.when) return;
+                const el = main.querySelector(r.el), w = main.querySelector(r.when);
+                if (el) el.classList.toggle('kf-off', !(w && visible(w)));
+            });
+        }
+
         let lastTitle = null, lastPct = null, lastTrig = null;
         function visible(el) {
             return el.checkVisibility ? el.checkVisibility() : !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
         }
         function refresh() {
+            place();
             // The heading of the view on screen. kf-src marks one we have taken; it stays a heading
             // but is hidden from sight, so the copy above is the only one seen.
             const cand = [...main.querySelectorAll('h1, [data-frame-title]')].filter((el) => !head.contains(el));
             cand.forEach((el) => el.classList.add('kf-src'));
-            const src = cand.find(visible);
+            // a [data-frame-title] names the screen more exactly than the page's h1 when both show
+            const src = cand.find((el) => el.hasAttribute('data-frame-title') && visible(el)) || cand.find(visible);
             // A screen whose heading the page itself keeps out of sight (Kana Origins' letter and
             // kanji pages, where the big glyph card says it) gets no title row either: the row would
             // only push the page's own content down.
@@ -149,11 +226,15 @@
                 chip.hidden = false;
             } else chip.hidden = true;
 
-            let m = null;
-            try { m = cfg.meter ? cfg.meter() : null; } catch (e) { m = null; }
+            // the screen's own count where it has one (a level's sentences), else the tool's total
+            let m = null, label = t('frame.progress');
+            try {
+                const l = cfg.local ? cfg.local() : null;
+                if (l) { label = l[0]; m = [l[1], l[2]]; } else m = cfg.meter ? cfg.meter() : null;
+            } catch (e) { m = null; }
             if (m && m[1] > 0) {
                 const pct = Math.round(100 * Math.min(m[0], m[1]) / m[1]);
-                head.querySelector('.kf-meter-label').textContent = t('frame.progress');
+                head.querySelector('.kf-meter-label').textContent = label;
                 head.querySelector('.kf-meter-val').textContent = m[0] + ' / ' + m[1];
                 const fill = head.querySelector('.kf-fill');
                 fill.style.width = pct + '%';

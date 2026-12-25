@@ -25,7 +25,7 @@ const PAGES = [
   ['phonetics', 'phonetics.html', 'phonetics', null],
   ['grammar', 'grammar.html?track=foundation', 'grammar', '.gc-band-back'],
   ['reading', 'reading.html', 'reading', null],
-  ['dictionary', 'dictionary.html?q=mizu', 'dictionary', '.mnjp-entry'],
+  ['dictionary', 'dictionary.html?q=mizu', 'dictionary', '.dict-aside'],
   ['settings', 'settings.html', 'brand', '.set-group'],
   ['dashboard', 'dashboard.html', 'brand', null],
 ];

@@ -7,7 +7,6 @@
     z-index: 1;
     box-sizing: border-box;
     width: 100%;
-    max-width: 1200px;
     margin: 0 auto 24px;
     padding: 8px 0 0;
     display: flex;
@@ -52,6 +51,31 @@
 .kf-fill { display: block; height: 8px; width: 0; background: var(--k-seal); transform-origin: 0 50%; }
 .kf-fill.kf-grow { animation: kfGrow var(--dur-3, .42s) cubic-bezier(.2, .7, .3, 1) 80ms backwards; }
 @keyframes kfGrow { from { transform: scaleX(0); } }
+.kf-tools { flex: none; display: flex; gap: 8px; align-items: center; }
+.kf-tools:empty { display: none; }
+/* a tool's own control moved into the row takes the ?'s 44px square */
+.kf-tools > button { box-sizing: border-box; width: 44px; height: 44px; min-width: 44px; margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--k-control); border-radius: 0; background: var(--k-surface); color: var(--k-ink); box-shadow: var(--e1, none); }
+.kf-tools > button:hover { background: var(--k-chip-h); }
+.kf-tools > button svg { width: 20px; height: 20px; }
+/* the eyebrow line doubles as the way back: a tool's own back button sits after its name */
+.kf-crumbs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 15px; }
+.kf-crumbs > button, .kf-crumbs > a {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    margin: -5px 0;
+    padding: 0 8px;
+    border-left: 1px solid var(--k-sep);
+    font: 600 var(--fs-12)/1.2 var(--font-body);
+    letter-spacing: .04em;
+    color: var(--k-accent);
+    cursor: pointer;
+}
+.kf-crumbs > button:hover, .kf-crumbs > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.kf-crumbs > button:focus-visible, .kf-crumbs > a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .kf-help {
     flex: none;
     width: 44px;
@@ -86,12 +110,62 @@
 }
 .kf-on main .tour-help-btn { display: none !important; }
 
+/* THE WIDTH (2026-12-25, second pass): the design runs the frame across the window with 48px
+   margins, a 960px main panel and a 360px side panel at 1440. The site's 1200px .container and
+   each tool's own narrower wrapper are lifted on the tool pages, and the frame sets the gutters. */
+.kf-on .container { max-width: none; }
+@media (min-width: 861px) {
+    .kf-on :is(.game-main, .phonetics-main, .grammar-main, .dictionary-main) { padding-left: 48px; padding-right: 48px; box-sizing: border-box; max-width: none; }
+}
+
+/* THE WORKING SCREEN: a main panel and a 360px side panel, the design's two surfaces. The side
+   panel is built from three pieces every tool shares: a small-caps heading over a rule, ruled
+   rows (the thing on the left, its gloss on the right), and two stat tiles at the foot. */
+.kf-tiles, .kf-on .gc-match-side .gc-topbar-stats {
+    margin-top: auto;
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.kf-tile, .kf-on .gc-match-side .gc-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 82px;
+    box-sizing: border-box;
+    padding: 16px;
+    background: var(--k-chip);
+    text-align: left;
+}
+.kf-tile .k, .kf-on .gc-match-side .gc-stat .k { font: 400 var(--fs-12)/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--k-soft); }
+.kf-tile .v, .kf-on .gc-match-side .gc-stat .v { font: 700 var(--fs-26)/1 var(--font-display); color: var(--k-ink); }
+.kf-side-h, .kf-on .gc-side-label {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--k-sep);
+    font: 600 var(--fs-12)/1.2 var(--font-body);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--k-accent);
+}
+.kf-hint, .kf-on .gc-match-main .gc-tile-hint {
+    align-self: stretch;
+    margin: 0 0 24px;
+    font: 400 var(--fs-14)/1.5 var(--font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    color: var(--k-soft);
+}
+
 /* The main panel: the screen each tool opens on sits on one surface, as in the design. The
    tools' own shapes and motion inside it are untouched. */
 .kf-on :is(.game-main > #level-select-section, .phonetics-main > .phon-gate, .phonetics-main > .phon-app, .grammar-main > #gc-select-section, .reading-stage > .rd-gate, .dictionary-main > .dict-dial) {
     box-sizing: border-box;
     width: 100%;
-    max-width: 1200px;
+    max-width: none;
     margin-inline: auto;
     padding: 24px;
     min-height: calc(100dvh - 64px - 200px);
@@ -99,15 +173,33 @@
     box-shadow: var(--e1, none);
 }
 /* Kana Origins draws its screens itself: the screen box becomes the panel, under the breadcrumb bar */
-.origins-main .kf-head { max-width: 1120px; padding-top: 16px; }
-.kf-on .ko-screen { max-width: 1120px; margin-top: 24px; margin-bottom: 40px; padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
-/* Grammar Connect's drill: the board is the main panel and the cleared list the 360px side panel */
-.kf-on .gc-match-body { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
-.kf-on .gc-match-main { box-sizing: border-box; min-height: calc(100dvh - 64px - 290px); padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
-.kf-on .gc-match-side { box-sizing: border-box; min-height: calc(100dvh - 64px - 290px); padding: 24px; background: var(--k-surface); border: 0; box-shadow: var(--e1, none); }
-/* the reader's customise switch sat where the row's ? now is: it moves below the row */
-.kf-on .reading-stage > .mod-toggle { top: 182px; }
-@media (max-width: 860px) { .kf-on .reading-stage > .mod-toggle { top: 222px; } }
+.origins-main .kf-head { box-sizing: border-box; padding: 16px 48px 0; }
+.kf-on .ko-screen { max-width: none; margin: 24px 48px 48px; min-height: max(480px, calc(100dvh - 330px)); padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
+.kf-on .ko-bar { background: var(--k-ground); border-bottom: 1px solid var(--k-sep); box-shadow: none; }
+.kf-on .ko-bar-in { max-width: none; padding: 0 40px; }
+/* the kana grid in the design's flat tiles: chip fill, no outline, the glyph in ink */
+.kf-on .ko-kana { max-width: 960px; }
+.kf-on .ko-t { border: 0; background: var(--k-chip); }
+.kf-on .ko-t:hover { background: var(--k-chip-h); }
+.kf-on .ko-t .g { color: var(--k-ink); }
+.kf-on .ko-t small { color: var(--k-soft); }
+.kf-on .ko-lead { color: var(--k-soft); font-size: var(--fs-14); }
+/* Grammar Connect's drill: the board is the main panel, the cleared list the side panel. The old
+   top bar is emptied by frame.js (sound to the row, back link and hint to the board, timer and
+   mistakes to the side's tiles); the dots repeat the row's meter and go. */
+.kf-on #gc-select-section, .kf-on #gc-match-section { max-width: none; }
+.kf-on #gc-match-section .gc-topbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: -1px; padding: 0; border: 0; }
+.kf-on #gc-progress-dots { display: none; }
+.kf-on .gc-match-body { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: stretch; }
+.kf-on .gc-match-main, .kf-on .gc-match-side { box-sizing: border-box; min-height: calc(100dvh - 64px - 200px); padding: 24px; background: var(--k-surface); border: 0; box-shadow: var(--e1, none); }
+.kf-on .gc-match-main { justify-content: flex-start; padding-bottom: 48px; }
+.kf-on .gc-match-main > .gc-sentence-card { margin-top: auto; }
+.kf-on .gc-match-main > .gc-tile-bank { margin-bottom: auto; }
+.kf-on .gc-match-side { display: flex; flex-direction: column; max-height: none; }
+.kf-on .gc-match-side .gc-cleared-list { padding-top: 12px; }
+.kf-on .gc-match-side .gc-stat:has(#gc-cleared-count) { display: none; }
+.kf-on .gc-sentence-card { background: var(--k-raised); border: 0; box-shadow: var(--e2, none); }
+.kf-on .gc-tile-bank { margin-top: 24px; }
 
 /* Word Match's board fills the window while a hand is in play; the row steps aside with the masthead. */
 body.game-playing .kf-head { display: none; }
@@ -124,3 +216,253 @@ body.game-playing .kf-head { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .kf-head, .kf-h1.kf-swap, .kf-fill.kf-grow { animation: none; }
 }
+
+/* a piece frame.js moved out of a view stays out of sight while that view is away */
+.kf-off { display: none !important; }
+
+/* PHONETICS FAMILY. The board keeps its panel; with a family open the panel splits into the
+   design's two: the tree is the main panel, the member the side one. The explainer button goes
+   (the title opens it), and the tree loses the extras the design leaves out (meaning under each
+   chip, the level dot): both are in the member panel, a click away. */
+/* an id: the panel rule above takes an id's weight from its :is() list */
+.kf-on #phonetics-app:has(> .tree-view:not([hidden])) { padding: 0; background: none; box-shadow: none; }
+.kf-on #phonetics-info-btn { display: none; }
+.kf-on .app-top:not(:has(> :not(.kf-off))) { display: none; }
+.kf-on #phonetics-app:has(> .tree-view:not([hidden])) > .phon-sub { display: none; }
+.kf-on .phon-h1-info { display: none; }
+.kf-on .phon-sub { margin: 0 0 16px; text-align: left; font-size: var(--fs-14); color: var(--k-soft); }
+@media (min-width: 900px) {
+    .kf-on .tree-view { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr); gap: 0 24px; padding-top: 0; }
+    /* one surface under the head and the tree (::before), one for the side until a kanji is picked (::after) */
+    .kf-on .tree-view { height: max(480px, calc(100dvh - 276px)); min-height: 0; }
+    .kf-on .tree-view::before { content: ""; grid-column: 1; grid-row: 1 / 3; background: var(--k-surface); box-shadow: var(--e1, none); }
+    .kf-on .tree-view > .tree-head { position: relative; grid-column: 1; grid-row: 1; padding: 24px 24px 0; }
+    .kf-on .tree-view > .tree-room { position: relative; grid-column: 1; grid-row: 2; padding: 16px 24px 24px; }
+    .kf-on .tree-view > .node-detail { grid-column: 2; grid-row: 1 / 3; }
+    /* the side panel is there before a kanji is picked, empty, as the design's is */
+    .kf-on .tree-view::after { content: ""; grid-column: 2; grid-row: 1 / 3; background: var(--k-surface); box-shadow: var(--e1, none); }
+    .kf-on .tree-view:has(> .node-detail:not([hidden]))::after { display: none; }
+}
+.kf-on .tree-head:not(:has(> :not(.kf-src):not([hidden]))) { padding-top: 0; }
+.kf-on .tree-adrift { font-size: var(--fs-14); color: var(--k-soft); }
+.kf-on .tmn, .kf-on .tdot { display: none; }
+.kf-on .troot { background: var(--k-seal); color: #fff; box-shadow: var(--e2, none); }
+.kf-on .tface { border: 1.5px solid var(--k-control); background: var(--k-raised); }
+.kf-on .tchip.active .tface { background: var(--k-seal); border-color: var(--k-seal); }
+.kf-on .tchip.active .tchip-k { color: #fff; }
+.kf-on .ton { color: var(--k-accent); }
+/* the member: the design's selected-kanji panel. The kanji is a seal-coloured square, the rest are
+   ruled rows. */
+.kf-on .node-detail { box-sizing: border-box; padding: 24px; border: 0; background: var(--k-surface); box-shadow: var(--e1, none); }
+.kf-on .nd-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px 16px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--k-sep); }
+.kf-on .nd-k { grid-row: 1 / 3; display: grid; place-items: center; width: 120px; height: 120px; background: var(--k-seal); color: #fff; font-size: calc(var(--fs-40) * 1.8); box-shadow: var(--e2, none); }
+.kf-on .nd-mn { font-size: var(--fs-18); color: var(--k-ink); align-self: end; }
+.kf-on .nd-lv { justify-self: start; align-self: start; }
+/* the level badge's ink, per hue: the gold and the orange take black (8.8 and 4.9:1), the other
+   three the page's pale ink. The pale ink measured 4.09:1 on the orange (N3). */
+.nd-lv[data-lv="N4"], .nd-lv[data-lv="N3"] { color: #000; }
+.kf-on .nd-readings { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--k-sep); font-size: var(--fs-18); }
+.kf-on .nd-verdict { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--k-sep); font-size: var(--fs-14); }
+.kf-on .nd-ex { margin-top: 12px; }
+
+/* WORD MATCH IN PLAY. The design keeps the masthead and the row while a hand is played: the board
+   is the main panel, the side column the side panel with the counters as tiles at its foot. The
+   page no longer goes edge to edge for it (and loses the transform that did that, which sat on
+   an ancestor of fixed elements). */
+.kf-on body.game-playing .site-header-wrap, html.kf-on body.game-playing .site-header-wrap { display: block; }
+html.kf-on body.game-playing .game-main { left: auto; width: auto; transform: none; padding: 89px 48px 48px; }
+html.kf-on body.game-playing .kf-head { display: flex; }
+.kf-on .board-toolbar:not(:has(> :not(.kf-src))) { display: none; }
+@media (min-width: 861px) {
+    /* the board's panel is the board's width, not the window's: the counters and the last pair
+       stay beside the tiles (word-match.spec: under 80px), and the pair of panels is centred */
+    .kf-on .board-layout { display: grid; grid-template-columns: minmax(0, 608px) 360px; justify-content: center; gap: 24px; align-items: stretch; }
+    .kf-on .board-layout:not(.is-mod-grid) > .board-wrap, .kf-on .board-layout:not(.is-mod-grid) > .board-side { min-height: max(480px, calc(100dvh - 276px)); }
+}
+.kf-on .board-wrap { box-sizing: border-box; padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
+.kf-on .board-wrap .mem-board { max-width: min(560px, 100%); }
+.kf-on .board-side { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
+.kf-on .board-side > .board-stats { order: 9; margin: auto 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kf-on .board-side .stat-cell:not([hidden]) { display: flex; flex-direction: column; gap: 6px; min-height: 82px; box-sizing: border-box; padding: 16px; background: var(--k-chip); }
+.kf-on .board-side .stat-k { font: 400 var(--fs-12)/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--k-soft); }
+.kf-on .board-side .stat-v { font: 700 var(--fs-26)/1 var(--font-display); color: var(--k-ink); }
+.kf-on .board-side .rules { margin: 0; padding: 12px 0 0 18px; border-top: 1px solid var(--k-sep); font-size: var(--fs-14); color: var(--k-soft); }
+.kf-on .board-side .say { margin: 0; font-size: var(--fs-14); color: var(--k-soft); }
+.kf-on .board-side .last-pair h3 { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--k-sep); font: 600 var(--fs-12)/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--k-accent); }
+
+/* DOKKAI READER. The row runs across the page over both columns; the stage is the main panel and
+   the rail (shown only while reading, as before) the side panel on the right. The rail's own
+   wordmark and total repeat the row's eyebrow and meter, and go. Start and Skip leave the fixed
+   bar for the foot of the passage panel, sticky so a long text keeps them in reach. */
+/* a wrapping flex row shares spare height among its lines: the row's line must not take any */
+.kf-on .reading-main { align-content: flex-start; }
+.kf-on .reading-main > .kf-head { flex: 1 1 100%; order: -1; box-sizing: border-box; margin: 0 0 24px; padding: 97px 48px 0; }
+.kf-on .reading-stage { padding: 0 48px 48px; }
+.kf-on .reading-rail > .rail-head, .kf-on .reading-rail > [data-mod="progress"] { display: none; }
+@media (min-width: 901px) {
+    .kf-on .reading-main:has(#reader-section:not(.hidden)) > .reading-stage { padding-right: 24px; }
+    .kf-on .reading-main:has(#reader-section:not(.hidden)) > .reading-rail,
+    .kf-on .reading-main.show-rail > .reading-rail {
+        order: 2; flex: 0 0 360px; max-width: 360px; min-width: 0;
+        align-self: flex-start;
+        min-height: max(480px, calc(100dvh - 276px));
+        margin: 0 48px 48px 0; padding: 24px;
+        border: 0; background: var(--k-surface); box-shadow: var(--e1, none);
+    }
+}
+.kf-on .reading-rail .rail-k { font: 600 var(--fs-12)/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--k-accent); }
+.kf-on .reading-rail > .rail-block { border-top: 0; padding-top: 0; }
+.kf-on .reading-rail > .rail-skipped > .rail-k { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--k-sep); }
+.kf-on .reader-toolbar:not(:has(> :not(.kf-src):not(.reader-progress))) { display: none; }
+.kf-on .reader-progress { display: none; }
+.kf-on #reader-section:not(.hidden) {
+    display: flex; flex-direction: column;
+    box-sizing: border-box; min-height: max(480px, calc(100dvh - 276px));
+    padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none);
+}
+.kf-on .reader-body { flex: 1 1 auto; max-width: none; margin-bottom: 24px; }
+.kf-on .reader-passage-wrap { padding: 0; border: 0; background: none; box-shadow: none; }
+.kf-on .reader-controls {
+    position: sticky; left: auto; bottom: 0; transform: none; z-index: 4;
+    width: auto; margin: 0 -24px -24px; padding: 16px 24px;
+    border: 0; border-top: 1px solid var(--k-sep); box-shadow: none; background: var(--k-surface);
+}
+.kf-on .kf-tools > .mod-toggle { position: static; border-radius: 0; }
+
+/* DICTIONARY. The heading's own row (now only the hidden h1 and the page's hidden ?) takes no
+   room; the three sections stay a segmented control, under the row on the left; a section is the
+   design's two panels: the search and its list on the main one, the picked word on the side. The
+   rows are ruled lines, not boxed cards, and the picked one is tinted. */
+.kf-on .dict-hud-row { padding: 0; gap: 0; }
+.kf-on .dict-tabbar { max-width: none; margin: 0 0 24px; align-items: flex-start; }
+.kf-on .dict-tabs { margin: 0; }
+.kf-on .dict-layout { max-width: none; margin: 0; gap: 0 24px; align-items: stretch; }
+.kf-on .dict-layout::before { content: ""; grid-column: 1; grid-row: 1 / -1; background: var(--k-surface); box-shadow: var(--e1, none); }
+.kf-on .dict-layout > :not(.dict-aside) { position: relative; z-index: 0; margin-left: 24px; margin-right: 24px; }
+.kf-on .dict-layout > .dict-controls { padding-top: 24px; }
+.kf-on .dict-layout > :last-child:not(.dict-aside), .kf-on .dict-layout > .dict-empty { margin-bottom: 24px; }
+.kf-on .dict-layout .dict-list { margin-top: 16px; margin-bottom: 24px; gap: 0; border-top: 1px solid var(--k-sep); }
+.kf-on .dict-layout .dict-idle { margin-top: 16px; }
+.kf-on .dict-layout { min-height: max(480px, calc(100dvh - 330px)); }
+.kf-on .dict-aside {
+    align-self: stretch; box-sizing: border-box; padding: 24px; gap: 24px;
+    background: var(--k-surface); box-shadow: var(--e1, none);
+}
+.kf-on .dict-aside .dict-detail { padding: 0; border: 0; background: none; }
+.kf-on .dict-search-wrap { max-width: none; }
+.kf-on :is(.mnjp-entry, .dict-entry, .gr-entry) { border: 0; border-bottom: 1px solid var(--k-sep); background: none; box-shadow: none; }
+.kf-on .mnjp-entry-head { background: none; }
+.kf-on .mnjp-entry .mnjp-entry-main, .kf-on .mnjp-entry .mnjp-entry-main:hover { background: none; }
+.kf-on .mnjp-entry:hover { background: var(--k-chip); }
+.kf-on .mnjp-entry.is-picked { background: var(--k-chip); box-shadow: none; }
+.kf-on .mnjp-side .label { display: none; }
+.kf-on #dict-panel-wakan:not(.hidden) { box-sizing: border-box; min-height: max(480px, calc(100dvh - 330px)); padding: 0 24px 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
+.kf-on #dict-panel-wakan > .dict-controls { max-width: none; padding-top: 24px; margin-top: 0; }
+.kf-on #dict-panel-wakan > .dict-list { max-width: none; }
+
+/* === PHONE (agent) start === */
+/* The frame on a phone (390 and 360 wide). The row: the title alone on its first line, then the
+   chip, the meter, the moved controls and the ? on one line. The working screens drop to one
+   column, the desktop's 48px gutters give way to the tools' own phone margins, and anything that
+   sits at the foot of the window clears the tab bar. */
+@media (max-width: 860px) {
+    .kf-head { flex-wrap: wrap; align-items: center; gap: 12px; }
+    .kf-titles { flex: 1 1 100%; order: 0; }
+    .kf-chip { order: 1; }
+    .kf-meter { order: 2; flex: 1 1 0; min-width: 96px; width: auto; }
+    .kf-tools { order: 3; }
+    .kf-help { order: 4; align-self: center; }
+    /* the crumbs are buttons: on a phone they take their own line under the tool's name, at a
+       44px target, rather than wrapping after it with a rule hanging at the line's start */
+    .kf-crumbs { gap: 0 8px; }
+    .kf-crumbs > .kf-eyebrow { flex: 1 1 100%; }
+    .kf-crumbs > button, .kf-crumbs > a { min-height: 44px; margin: 0 0 -8px; padding: 0 8px; border-left: 0; }
+    .kf-crumbs > :is(button, a):nth-child(2) { margin-left: -8px; }
+    .kf-crumbs > :is(button, a) + :is(button, a) { border-left: 1px solid var(--k-sep); }
+
+    /* Grammar Connect's drill: one column, the board first, the side panel below it */
+    .kf-on .gc-match-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .kf-on .gc-match-main, .kf-on .gc-match-side { min-height: 0; padding: 16px; }
+    .kf-on .gc-match-main { padding-bottom: 24px; }
+    .kf-on .gc-match-main > .gc-sentence-card { margin-top: 0; }
+
+    /* Word Match in play: the tools' phone margins, so the board keeps its width */
+    html.kf-on body.game-playing .game-main { padding: 70px 12px 96px; }
+    .kf-on .board-wrap { padding: 12px; }
+    .kf-on .board-side { padding: 16px; }
+    .kf-on .hand-track { gap: 8px; flex-wrap: wrap; }
+
+    /* Phonetics: the tree and the member as two panels, one under the other */
+    .kf-on #phonetics-app:has(> .tree-view:not([hidden])) > .tree-view { padding: 16px; background: var(--k-surface); box-shadow: var(--e1, none); }
+    .kf-on .tree-view > .node-detail { margin: 16px -16px -16px; box-shadow: none; border-top: 1px solid var(--k-sep); }
+    .kf-on .nd-head { grid-template-columns: 88px minmax(0, 1fr); }
+    .kf-on .nd-k { width: 88px; height: 88px; font-size: var(--fs-40); }
+    /* phonetics.css patches a member's labels with the page ground to lift them off the spokes;
+       on the panel the patch has to be the panel's own surface */
+    .kf-on .tree-view .ton { background: var(--k-surface); }
+
+    /* the panels' inner margins */
+    .kf-on :is(.game-main > #level-select-section, .phonetics-main > .phon-gate, .phonetics-main > .phon-app, .grammar-main > #gc-select-section, .reading-stage > .rd-gate, .dictionary-main > .dict-dial) { padding: 16px; min-height: 0; }
+    .kf-on .ko-screen { margin: 16px 16px 24px; padding: 16px; min-height: 0; }
+    .origins-main .kf-head { padding: 12px 16px 0; }
+    .kf-on .ko-bar-in { padding: 0 8px; }
+    .kf-on .dict-layout > :not(.dict-aside) { margin-left: 16px; margin-right: 16px; }
+    .kf-on .dict-layout > .dict-controls { padding-top: 16px; }
+    .kf-on .dict-layout { min-height: 0; }
+    .kf-on #dict-panel-wakan:not(.hidden) { min-height: 0; padding: 0 16px 16px; }
+    .kf-on #dict-panel-wakan > .dict-controls { padding-top: 16px; }
+}
+/* the reader goes to one column below 900px, its own breakpoint */
+@media (max-width: 900px) {
+    .kf-on .reading-main > .kf-head { padding: 70px 16px 0; margin-bottom: 16px; }
+    .kf-on .reading-stage { padding: 0 16px 24px; }
+    .kf-on #reader-section:not(.hidden) { min-height: 0; padding: 16px; }
+    .kf-on .reader-controls { bottom: var(--tabbar-h, 0px); margin: 0 -16px -16px; padding: 12px 16px; gap: 8px 12px; }
+    .kf-on .reading-main:has(#reader-section:not(.hidden)) > .reading-rail { margin: 0 16px 24px; padding: 16px; background: var(--k-surface); box-shadow: var(--e1, none); border: 0; }
+}
+/* === PHONE (agent) end === */
+/* === SCREENS (agent) start === */
+/* The tools' secondary screens in the same frame (desktop only; the phone has its own block):
+   no boxed card or extra shadow inside a panel, ruled rows, chip tiles, small-caps headings. */
+@media (min-width: 861px) {
+    /* Grammar Connect's result: its two figures as the side panel's tiles */
+    .kf-on #gc-result-modal .result-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: none; border: 0; }
+    .kf-on #gc-result-modal .result-stat { min-height: 82px; box-sizing: border-box; padding: 16px; background: var(--k-chip); gap: 6px; }
+    .kf-on #gc-result-modal .result-label { letter-spacing: 0; text-transform: none; color: var(--k-soft); }
+    .kf-on #gc-result-modal .result-value { font: 700 var(--fs-26)/1 var(--font-display); color: var(--k-ink); }
+    /* the cleared list's rows: the accent arrow is the only colour, the rest ink and soft */
+    .kf-on .gc-match-side .gc-cleared-item { padding: 12px 0; border-bottom-color: var(--k-sep); }
+
+    /* Phonetics' round: the round is the main panel, the card loses its own box and grows */
+    .kf-on .phonetics-main > .drill-view:not([hidden]) { box-sizing: border-box; min-height: max(480px, calc(100dvh - 276px)); padding: 24px; background: var(--k-surface); box-shadow: var(--e1, none); }
+    .kf-on .drill-card { width: min(640px, 100%); padding: 0; border: 0; background: none; box-shadow: none; }
+
+    /* Dokkai's level pack: the texts beside it are ruled rows on the panel, not cards in a card */
+    .kf-on .level-row > .text-panel { border: 0; border-left: 1px solid var(--k-sep); background: none; box-shadow: none; padding: 0 0 0 24px; }
+    .kf-on .text-panel .text-panel-title { margin: 0 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--k-sep); }
+    .kf-on .text-panel .text-list { gap: 0; }
+    .kf-on .text-panel .text-item { border: 0; border-bottom: 1px solid var(--k-sep); background: none; box-shadow: none; padding: 16px 8px; }
+    .kf-on .text-panel .text-item:hover { background: var(--k-chip); }
+
+    /* Dictionary: the picked item sits on the side panel itself, with no box of its own */
+    .kf-on .dict-aside > .dict-detail, .kf-on .dict-aside .dict-recent { box-shadow: none; border: 0; background: none; }
+    .kf-on .dict-detail .gr-example, .kf-on .dict-detail .mnjp-example { box-shadow: none; }
+
+    /* Kana Origins' letter and origin pages are blocks: there the blocks ARE the panels, so the
+       screen box gives up its own surface rather than nesting them in a card */
+    .kf-on .ko-screen:is(.ko-letter, .ko-origin) { padding: 0; background: none; box-shadow: none; }
+    .kf-on .ko-screen.ko-origin > .ko-lead { margin: 0 0 24px; }
+    .kf-on .ko-blocks { gap: 24px; }
+    .kf-on .ko-origin .ko-blk { margin-bottom: 24px; }
+    .kf-on .ko-blk { padding: 24px; border: 0; background: var(--k-surface); box-shadow: var(--e1, none); }
+    .kf-on .ko-blk.b-hero { background: var(--k-chip); }
+    .kf-on .ko-bh h2 { font: 600 var(--fs-12)/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--k-accent); }
+    .kf-on .ko-bh { padding-bottom: 12px; border-bottom: 1px solid var(--k-sep); }
+    .kf-on .ko-src { border: 0; background: var(--k-chip); box-shadow: none; }
+    .kf-on .ko-src:hover { background: var(--k-chip-h); }
+    .kf-on .ko-chain li { border: 0; background: var(--k-chip); }
+    .kf-on .ko-chain li.end { box-shadow: inset 0 0 0 2px var(--k-seal); }
+    .kf-on .ko-era { background: var(--k-chip); }
+    .kf-on .ko-padbox, .kf-on .ko-replay { border-color: var(--k-control); }
+}
+/* === SCREENS (agent) end === */

@@ -779,7 +779,7 @@ function showNode(family, m, btn) {
 
     let html = '<div class="nd-head">'
         + '<span class="nd-k">' + escapeHtml(m.k) + '</span>'
-        + '<span class="nd-lv" style="background:' + hueFor(m.lv) + '">' + escapeHtml(m.lv) + '</span>'
+        + '<span class="nd-lv" data-lv="' + escapeHtml(m.lv) + '" style="background:' + hueFor(m.lv) + '">' + escapeHtml(m.lv) + '</span>'
         + '<span class="nd-mn">' + escapeHtml(m.mn || '') + '</span>'
         + '</div>'
         + '<p class="nd-readings"><span class="nd-on">'
