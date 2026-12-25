@@ -348,64 +348,185 @@ function railMicNote() {
 // ---------------------------------------------------------------------------
 // Track select -> level select -> text list
 // ---------------------------------------------------------------------------
+// THE SHARED FRAME (2026-12-25). The select screens open the way Word Match's and Phonetics
+// Family's do: a centred heading, the ? under it, one short line, and the chooser alone in the
+// room left. The two tracks are two solid pentagons -- the tool's own shape -- and picking one
+// sends it to the middle, swells it and bursts it into its twelve levels, the motion Phonetics'
+// stage dial makes. "Бүх зам" runs it backwards: the levels gather, the pentagon re-forms and
+// goes home. All of it is skipped under reduced motion and on a phone, as Phonetics does.
+const TRACK_HUE = { foundation: 'n5', advanced: 'n1' };
+// The level's own JLPT colour, from its hint ("N5" ... "N1").
+function levelHue(level) { return /^N[1-5]$/.test(level.hint) ? level.hint.toLowerCase() : 'n3'; }
+
+// One regular pentagon, point up, scaled to a 100-wide box: the track buttons' face.
+const TRACK_PENT = (() => {
+    const xs = PENT_UP.map(v => v[0]), ys = PENT_UP.map(v => -v[1]);
+    const mx = Math.min.apply(null, xs), my = Math.min.apply(null, ys);
+    const s = 100 / (Math.max.apply(null, xs) - mx);
+    const h = +((Math.max.apply(null, ys) - my) * s).toFixed(2);
+    const d = 'M' + PENT_UP.map(v => [((v[0] - mx) * s).toFixed(2), ((-v[1] - my) * s).toFixed(2)].join(' ')).join(' L') + ' Z';
+    return { d, vb: `-3 -3 106 ${h + 6}` };
+})();
+
+let gateBusy = false;   // an animation is running: a second press waits for it
+function gateStill() { return window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 620px)').matches; }
+const gateWait = ms => new Promise(r => setTimeout(r, ms));
+const twoFrames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
 function renderTrackSelect() {
     const container = document.getElementById('track-grid');
-    // Only the volumes are rebuilt: the margin note beside them is static markup.
-    container.querySelectorAll('.track-card').forEach(n => n.remove());
-    const notes = container.querySelector('.track-notes');
+    container.querySelectorAll('.track-pent').forEach(n => n.remove());
     READING_TRACKS.forEach(track => {
-        const { done, total } = trackCompletion(track);
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'track-card';
-        // A block the visitor can arrange (modules.js): it keeps its name, range and count when
-        // folded, and loses its miniature pack and bar.
-        card.dataset.mod = track.id;
-        card.dataset.modFold = '';
-        card.dataset.modResize = 'wh';
-        card.dataset.modW = '170 420';
-        card.dataset.modTitle = trackTitle(track);
-        // "Суурь · N5 → N3": the name and the range are the owner's one string, split at the dot.
-        const range = (trackTitle(track).split('·')[1] || '').trim();
-        card.innerHTML = `
-            <h2 class="track-name">${escapeHtml(trackTitleShort(track))}</h2>
-            <span class="track-range">${escapeHtml(range)}</span>
-            ${trackMini(track)}
-            <span class="track-progress" aria-hidden="true"><span style="width:${total ? (100 * done / total).toFixed(1) : 0}%"></span></span>
-            <span class="track-meta">${escapeHtml(window.tf('reading.textsComplete', { done, total }))}</span>
-        `;
-        card.addEventListener('click', () => showLevelSelect(track));
-        container.insertBefore(card, notes);
+        const node = document.createElement('button');
+        node.type = 'button';
+        node.className = 'track-pent hue-' + TRACK_HUE[track.id];
+        node.dataset.track = track.id;
+        // A block the visitor can move (modules.js); a pentagon has nothing to fold or resize.
+        node.dataset.mod = track.id;
+        node.dataset.modCan = 'move';
+        node.innerHTML =
+            `<svg class="tp-face" viewBox="${TRACK_PENT.vb}" aria-hidden="true" focusable="false"><path d="${TRACK_PENT.d}"/></svg>` +
+            '<span class="tp-label"><span class="tp-name"></span><span class="tp-range"></span><span class="tp-count"></span></span>';
+        labelTrackPent(node, track);
+        node.addEventListener('click', () => pickTrack(track, node));
+        container.appendChild(node);
     });
 
-    const guestHint = document.getElementById('reading-guest-hint');
-    if (window.getCurrentSession()) hideEl(guestHint); else showEl(guestHint);
+    // Kept in the flow (visibility, not display) so the heading under it never moves.
+    document.getElementById('reading-guest-hint').classList.toggle('is-away', !!window.getCurrentSession());
     renderRail(null);
     railMicNote();
 }
 
-// The track's own level select in miniature: the same packing and the same four states, so the
-// volume says where you are in it before it is opened. Decorative -- the card's text says it.
-function levelStates(track) {
-    let next = -1;
-    track.levels.forEach((lv, i) => { if (next < 0 && pentState(track, lv, i) === 'open') next = i; });
-    return track.levels.map((lv, i) => (i === next ? 'next' : pentState(track, lv, i)));
+// The words on a track pentagon, written in place (a language switch calls this too).
+function labelTrackPent(node, track) {
+    const { done, total } = trackCompletion(track);
+    node.dataset.modTitle = trackTitleShort(track);
+    node.querySelector('.tp-name').textContent = trackTitleShort(track);
+    // "Суурь · N5 → N3": the name and the range are one string, split at the dot.
+    node.querySelector('.tp-range').textContent = (trackTitle(track).split('·')[1] || '').trim();
+    node.querySelector('.tp-count').textContent = window.tf('reading.textsComplete', { done, total });
 }
 
-function trackMini(track) {
-    const { tiles, w, h } = pentLayout(track.levels.length);
-    const states = levelStates(track);
-    return `<svg class="track-mini" viewBox="-4 -4 ${w + 8} ${h + 8}" aria-hidden="true" focusable="false">` +
-        tiles.map((t, i) => `<path class="is-${states[i]}" d="${t.d}"/>`).join('') + '</svg>';
+// The pick: the pentagon travels to the middle of the row, swells, and bursts into its levels.
+async function pickTrack(track, node) {
+    if (gateBusy) return;
+    if (gateStill()) { showLevelSelect(track); return; }
+    gateBusy = true;
+    const grid = document.getElementById('track-grid');
+    const g = grid.getBoundingClientRect(), r = node.getBoundingClientRect();
+    const dx = g.left + g.width / 2 - (r.left + r.width / 2);
+    const dy = g.top + g.height / 2 - (r.top + r.height / 2);
+    grid.querySelectorAll('.track-pent').forEach(p => {
+        if (p === node) return;
+        p.style.transition = 'opacity 0.24s ease';
+        p.style.opacity = '0';
+    });
+    node.style.zIndex = '2';
+    node.style.transition = 'transform 0.46s cubic-bezier(.22, .61, .36, 1)';
+    node.style.transform = `translate(${dx}px, ${dy}px)`;
+    await gateWait(470);
+    node.style.transition = 'transform 0.5s cubic-bezier(.22, .61, .36, 1)';
+    node.style.transform = `translate(${dx}px, ${dy}px) scale(1.16)`;
+    await gateWait(520);
+    node.style.transition = 'transform 0.26s cubic-bezier(.22, .61, .36, 1), opacity 0.26s ease-in';
+    node.style.transform = `translate(${dx}px, ${dy}px) scale(1.9)`;
+    node.style.opacity = '0';
+    await gateWait(200);
+    showLevelSelect(track, { burst: true });
 }
 
-function backToTrackSelect() {
+// The level pack arrives from the middle of the pack, the nearest tiles first, with the spring
+// Phonetics' stages use. Inline styles only, on the SVG's own tiles; nothing outside moves.
+function popPack(svg) {
+    const { tiles, w, h } = svg._layout;
+    const nodes = [...svg.querySelectorAll('.pent')];
+    const rank = byDistance(tiles, w, h, false);
+    svg.classList.add('no-fade');
+    nodes.forEach((n, i) => {
+        n.style.transition = 'none';
+        n.style.transform = `translate(${(w / 2 - tiles[i].cx).toFixed(1)}px, ${(h / 2 - tiles[i].cy).toFixed(1)}px) scale(0.2)`;
+        n.style.opacity = '0';
+    });
+    twoFrames().then(() => {
+        nodes.forEach((n, i) => {
+            const delay = 60 + rank[i] * 34;
+            n.style.transition = `transform 0.5s cubic-bezier(.34, 1.56, .64, 1) ${delay}ms, opacity 0.22s ease ${delay}ms`;
+            n.style.transform = '';
+            n.style.opacity = '';
+        });
+        setTimeout(() => {
+            nodes.forEach(n => { n.style.transition = ''; });
+            gateBusy = false;
+        }, 60 + 11 * 34 + 520);
+    });
+}
+
+// Each tile's place in a stagger by its distance from the pack's middle (0 = nearest).
+function byDistance(tiles, w, h, farFirst) {
+    const d = tiles.map((t, i) => [Math.hypot(t.cx - w / 2, t.cy - h / 2), i]);
+    d.sort((a, b) => farFirst ? b[0] - a[0] : a[0] - b[0]);
+    const rank = [];
+    d.forEach(([, i], k) => { rank[i] = k; });
+    return rank;
+}
+
+// "Бүх зам": the burst backwards. The levels gather into the middle and fade, the track
+// pentagon re-forms there, shrinks back to its size and travels home.
+async function backToTrackSelect() {
+    if (gateBusy) return;
     cancelPlayback();
     stopRecognition();
-    hideEl(document.getElementById('level-select-section'));
+    setSkippedPanel(false);
+    const from = currentTrack;
+    const levelSection = document.getElementById('level-select-section');
+    const svg = document.querySelector('#reading-level-grid svg');
+    const animate = !gateStill() && svg && svg._layout && !levelSection.classList.contains('hidden');
+    if (animate) {
+        gateBusy = true;
+        const panel = document.getElementById('text-panel');
+        if (!panel.hidden) panel.hidden = true;
+        const { tiles, w, h } = svg._layout;
+        const rank = byDistance(tiles, w, h, true);
+        svg.classList.add('no-fade');
+        [...svg.querySelectorAll('.pent')].forEach((n, i) => {
+            const delay = rank[i] * 30;
+            n.style.transition = `transform 0.32s cubic-bezier(.4, 0, .6, 1) ${delay}ms, opacity 0.22s ease-in ${delay + 90}ms`;
+            n.style.transform = `translate(${(w / 2 - tiles[i].cx).toFixed(1)}px, ${(h / 2 - tiles[i].cy).toFixed(1)}px) scale(0.2)`;
+            n.style.opacity = '0';
+        });
+        await gateWait(11 * 30 + 330);
+    }
+    currentLevel = null;
+    hideEl(levelSection);
     hideEl(document.getElementById('reader-section'));
     showEl(document.getElementById('track-select-section'));
     renderTrackSelect();
+    if (!animate || !from) { gateBusy = false; return; }
+
+    const grid = document.getElementById('track-grid');
+    const node = grid.querySelector(`.track-pent[data-track="${from.id}"]`);
+    const others = [...grid.querySelectorAll('.track-pent')].filter(p => p !== node);
+    if (!node) { gateBusy = false; return; }
+    others.forEach(p => { p.style.transition = 'none'; p.style.opacity = '0'; });
+    const g = grid.getBoundingClientRect(), r = node.getBoundingClientRect();
+    const dx = g.left + g.width / 2 - (r.left + r.width / 2);
+    const dy = g.top + g.height / 2 - (r.top + r.height / 2);
+    node.style.zIndex = '2';
+    node.style.transition = 'none';
+    node.style.transform = `translate(${dx}px, ${dy}px) scale(1.9)`;
+    node.style.opacity = '0';
+    await twoFrames();
+    node.style.transition = 'transform 0.42s cubic-bezier(.22, .61, .36, 1), opacity 0.28s ease-out';
+    node.style.transform = `translate(${dx}px, ${dy}px) scale(1)`;
+    node.style.opacity = '';
+    await gateWait(440);
+    node.style.transition = 'transform 0.46s cubic-bezier(.22, .61, .36, 1)';
+    node.style.transform = '';
+    others.forEach(p => { p.style.transition = 'opacity 0.3s ease-out 0.16s'; p.style.opacity = ''; });
+    await gateWait(480);
+    [node, ...others].forEach(p => { p.style.transition = ''; p.style.zIndex = ''; });
+    gateBusy = false;
 }
 
 function pentState(track, level, position) {
@@ -426,19 +547,24 @@ function pentText(cls, x, y, text) {
     return el;
 }
 
-// One pentagon: its face, its number, its hint, and (unless locked) the click that opens it.
-function pentNode(track, level, i, t, state) {
+function pentLabel(track, level, state) {
     const { done, total } = levelCompletion(track, level);
-    const label = window.tf('reading.levelAria', {
+    return window.tf('reading.levelAria', {
         n: level.levelNum, hint: level.hint,
         state: window.t('reading.state' + state.charAt(0).toUpperCase() + state.slice(1)),
         done, total,
     });
+}
+
+// One pentagon: its face in its level's JLPT colour, its number, its hint, a tick when it is
+// finished, and (unless locked) the click that opens it.
+function pentNode(track, level, i, t, state) {
+    const label = pentLabel(track, level, state);
     // A real <a>/<button> even inside the SVG: a <g> with a click handler is skipped by Tab.
     const node = document.createElementNS(SVG_NS, state === 'locked' ? 'g' : 'a');
-    node.setAttribute('class', 'pent is-' + state);
-    // Its place in the stagger. reading.css turns this into an animation-delay; the pack
-    // develops in reading order rather than all at once.
+    node.setAttribute('class', 'pent is-' + state + ' hue-' + levelHue(level));
+    node.dataset.state = state;
+    // Its place in the stagger when the pack fades in rather than bursts.
     node.style.setProperty('--i', String(i));
     if (state === 'locked') { node.setAttribute('role', 'img'); node.setAttribute('aria-label', label); }
     else { node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button'); node.setAttribute('aria-label', label); }
@@ -447,6 +573,14 @@ function pentNode(track, level, i, t, state) {
     face.setAttribute('class', 'pent-face');
     face.setAttribute('d', t.d);
     node.appendChild(face);
+    if (state === 'done') {
+        // Drawn, not typed: a tick is a mark, and as text it would join the visible name.
+        const y = t.cy + (t.down ? 31 : -27);
+        const tick = document.createElementNS(SVG_NS, 'path');
+        tick.setAttribute('class', 'pent-tick');
+        tick.setAttribute('d', `M${t.cx - 7} ${y} l5 5 l9 -10`);
+        node.appendChild(tick);
+    }
     node.appendChild(pentText('pent-n', t.cx, t.cy + (t.down ? -2 : 8.6), String(level.levelNum)));
     // An unrendered space between the two lines, so the visible text reads "1 N5" -- which is
     // how the spoken name starts (reading.levelAria). Without it the lines join as "1N5", and
@@ -455,36 +589,51 @@ function pentNode(track, level, i, t, state) {
     node.appendChild(pentText('pent-hint', t.cx, t.cy + (t.down ? 15 : 25.6), level.hint));
 
     if (state !== 'locked') {
-        // The panel's old contents (the prompt, or another level's texts) leave as these arrive.
-        const open = () => ghostSwap(document.getElementById('text-panel'), () => showTextList(track, level));
-        node.addEventListener('click', (e) => { e.preventDefault(); open(); });
+        // The panel's old contents (another level's texts) leave as these arrive.
+        const open = () => {
+            const panel = document.getElementById('text-panel');
+            ghostSwap(panel, () => showTextList(track, level));
+            // Stacked under the pack (a narrow window, a phone), the texts would open off-screen.
+            const r = panel.getBoundingClientRect();
+            if (r.top > window.innerHeight * 0.55) {
+                const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollBy({ top: r.top - 90, behavior: still ? 'auto' : 'smooth' });
+            }
+        };
+        node.addEventListener('click', (e) => { e.preventDefault(); if (!gateBusy) open(); });
         node.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!gateBusy) open(); }
         });
     }
     return node;
 }
 
-function showLevelSelect(track) {
+// The first level that is open and unfinished -- the one to come back to.
+function nextLevelIndex(track) {
+    let next = -1;
+    track.levels.forEach((lv, i) => { if (next < 0 && pentState(track, lv, i) === 'open') next = i; });
+    return next;
+}
+
+function showLevelSelect(track, opts) {
+    const burst = !!(opts && opts.burst);
     currentTrack = track;
     document.getElementById('level-select-title').textContent = trackTitle(track);
 
     const levels = track.levels;
-    const { tiles, w, h } = pentLayout(levels.length);
-    // The first level that is open and unfinished -- the one to come back to.
-    let next = -1;
-    levels.forEach((lv, i) => { if (next < 0 && pentState(track, lv, i) === 'open') next = i; });
+    const layout = pentLayout(levels.length);
+    const next = nextLevelIndex(track);
 
     const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', `-4 -4 ${w + 8} ${h + 8}`);
+    svg.setAttribute('viewBox', `-4 -4 ${layout.w + 8} ${layout.h + 8}`);
     svg.setAttribute('role', 'group');
     svg.setAttribute('aria-label', window.t('reading.pickLevel'));
+    svg._layout = layout;
     levels.forEach((level, i) => {
-        // One state class, never two: `is-open` is declared after `is-next` in the stylesheet,
-        // so a tile carrying both was painted as merely open and the next level lost its mark.
-        // Same shape as grammar.css's `done` beating `:hover`.
+        // One state class, never two: a tile carrying both `next` and `open` was once painted
+        // as merely open and the next level lost its mark.
         const state = i === next ? 'next' : pentState(track, level, i);
-        svg.appendChild(pentNode(track, level, i, tiles[i], state));
+        svg.appendChild(pentNode(track, level, i, layout.tiles[i], state));
     });
 
     const grid = document.getElementById('reading-level-grid');
@@ -492,18 +641,26 @@ function showLevelSelect(track) {
     grid.appendChild(svg);
     renderPentLegend();
 
-    // The panel's resting state is EMPTY, and that is the point.
-    // It used to open the next level's texts here, with the comment "so the panel is never
-    // empty on arrival" -- which had it backwards. A filled panel on arrival reads as a SIBLING
-    // of the pentagon pack rather than as the contents of one pentagon, so level 01's three
-    // texts looked like another part of the level select instead of what level 01 holds. An
-    // empty panel is information: nothing is picked yet. The rail still NAMES the level to come
-    // back to, which is a signpost rather than an opened door.
-    // Returning from the reader is the one exception -- that level was picked, so it stays open
-    // and its pentagon stays marked, or finishing one text would cost you the list it came from.
+    // The texts panel is not drawn until a level is picked: an empty panel beside the pack
+    // read as a part of the level select instead of as what one pentagon holds.
+    // Returning from the reader is the one exception -- that level was picked, so it stays
+    // open and its pentagon stays marked, or finishing a text would cost you its list.
     if (currentLevel && levels.indexOf(currentLevel) >= 0) showTextList(track, currentLevel);
     else showTextPrompt();
 
+    renderLevelRail(track);
+    updateSkippedPill();
+
+    hideEl(document.getElementById('track-select-section'));
+    hideEl(document.getElementById('reader-section'));
+    showEl(document.getElementById('level-select-section'));
+    if (burst) popPack(svg); else gateBusy = false;
+}
+
+// The rail's middle block for a track (shown in the skipped-words panel on this screen).
+function renderLevelRail(track) {
+    const levels = track.levels;
+    const next = nextLevelIndex(track);
     renderRail({
         k: window.t('reading.railTrack'),
         chip: trackTitle(track),
@@ -515,23 +672,23 @@ function showLevelSelect(track) {
                        : window.t('reading.stateDone')],
         ],
     });
-
-    hideEl(document.getElementById('track-select-section'));
-    hideEl(document.getElementById('reader-section'));
-    showEl(document.getElementById('level-select-section'));
 }
+
+const LEGEND = [
+    ['is-done', 'reading.stateDone'],
+    ['is-next', 'reading.stateNext'],
+    ['is-open', 'reading.stateOpen'],
+    ['is-locked', 'reading.stateLocked'],
+];
 
 function renderPentLegend() {
     const host = document.getElementById('pent-legend');
     if (!host) return;
-    const swatch = '<svg class="pent-sw" viewBox="0 0 14 14" aria-hidden="true">'
-        + '<path d="M7 0 L0 5.1 L2.7 13.3 L11.3 13.3 L14 5.1 Z"></path></svg>';
-    host.innerHTML = [
-        ['is-done', 'reading.stateDone'],
-        ['is-next', 'reading.stateNext'],
-        ['is-open', 'reading.stateOpen'],
-        ['is-locked', 'reading.stateLocked'],
-    ].map(([c, k]) => `<li class="${c}">${swatch}${escapeHtml(window.t(k))}</li>`).join('');
+    const face = 'M7 1 L1 5.4 L3.3 12.6 L10.7 12.6 L13 5.4 Z';
+    host.innerHTML = LEGEND.map(([c, k]) =>
+        `<li class="${c}"><svg class="pent-sw" viewBox="-1 -1 16 16" aria-hidden="true"><path d="${face}"></path>` +
+        (c === 'is-done' ? '<path class="pent-sw-tick" d="M4.4 8 l2 2 l3.4 -4"></path>' : '') +
+        `</svg><span>${escapeHtml(window.t(k))}</span></li>`).join('');
 }
 
 function backToLevelSelect() {
@@ -541,25 +698,25 @@ function backToLevelSelect() {
     showLevelSelect(currentTrack);
 }
 
-// The panel at rest: no level picked, so no texts. The line it prints says where the texts
-// will come from, which is the relationship a pre-filled panel was hiding.
+// No level picked: the panel is not drawn at all.
 function showTextPrompt() {
     currentLevel = null;
-    document.getElementById('text-list-title').textContent = window.t('reading.panelIdleTitle');
     const grid = document.getElementById('reading-level-grid');
     if (grid) grid.querySelectorAll('.pent').forEach(el => el.classList.remove('is-picked'));
-    const list = document.getElementById('text-list');
-    list.innerHTML = '';
-    const hint = document.createElement('p');
-    hint.className = 'text-panel-hint';
-    hint.textContent = window.t('reading.panelIdle');
-    list.appendChild(hint);
+    document.getElementById('text-panel').hidden = true;
+    document.getElementById('text-list').innerHTML = '';
+    document.getElementById('text-list-title').textContent = '';
+}
+
+function textPanelTitle(track, level) {
+    return window.tf('reading.trackLevelHint', { track: trackTitleShort(track), n: level.levelNum, hint: level.hint });
 }
 
 function showTextList(track, level) {
     currentTrack = track;
     currentLevel = level;
-    document.getElementById('text-list-title').textContent = window.tf('reading.trackLevelHint', { track: trackTitleShort(track), n: level.levelNum, hint: level.hint });
+    document.getElementById('text-panel').hidden = false;
+    document.getElementById('text-list-title').textContent = textPanelTitle(track, level);
     const grid = document.getElementById('reading-level-grid');
     if (grid) grid.querySelectorAll('.pent').forEach((el, i) => {
         el.classList.toggle('is-picked', track.levels[i] === level);
@@ -571,11 +728,91 @@ function showTextList(track, level) {
         item.type = 'button';
         item.className = 'text-item';
         const charCount = text.words.reduce((sum, w) => sum + w.surface.length, 0);
+        item.dataset.chars = String(charCount);
         const done = progressCache.has(progressKey(track.id, text.id));
         item.innerHTML = `<span>${done ? '<span class="text-item-check">&#10003;</span>' : ''}${escapeHtml(text.title)}</span><span class="text-item-len">${escapeHtml(window.tf('reading.charsCount', { n: charCount }))}</span>`;
         item.addEventListener('click', () => startText(track, level, i));
         list.appendChild(item);
     });
+}
+
+// A language switch on the two select screens: every label said again where it stands.
+function relabelSelect() {
+    document.querySelectorAll('#track-grid .track-pent').forEach(node => {
+        const track = READING_TRACKS.find(tr => tr.id === node.dataset.track);
+        if (track) labelTrackPent(node, track);
+    });
+    if (!currentTrack || document.getElementById('level-select-section').classList.contains('hidden')) return;
+    const track = currentTrack;
+    document.getElementById('level-select-title').textContent = trackTitle(track);
+    const svg = document.querySelector('#reading-level-grid svg');
+    if (svg) {
+        svg.setAttribute('aria-label', window.t('reading.pickLevel'));
+        svg.querySelectorAll('.pent').forEach((node, i) => {
+            node.setAttribute('aria-label', pentLabel(track, track.levels[i], node.dataset.state));
+        });
+    }
+    document.querySelectorAll('#pent-legend li').forEach((li, i) => {
+        const span = li.querySelector('span');
+        if (span && LEGEND[i]) span.textContent = window.t(LEGEND[i][1]);
+    });
+    if (currentLevel) {
+        document.getElementById('text-list-title').textContent = textPanelTitle(track, currentLevel);
+        document.querySelectorAll('#text-list .text-item').forEach(item => {
+            const len = item.querySelector('.text-item-len');
+            if (len) len.textContent = window.tf('reading.charsCount', { n: +item.dataset.chars });
+        });
+    }
+    renderLevelRail(track);
+}
+
+// ---------------------------------------------------------------------------
+// The skipped words on the select screens
+//
+// The rail belongs to the reading view. On the two select screens it is put away, and this
+// pill opens it as a panel along the right edge, so the words you could not say are still
+// one press away when you come back to pick the next level.
+// ---------------------------------------------------------------------------
+function updateSkippedPill() {
+    const n = document.getElementById('skipped-count');
+    if (!n) return;
+    n.textContent = String(skippedWords.length);
+    n.classList.toggle('hidden', !skippedWords.length);
+}
+
+let railCloseTimer = 0;
+function setSkippedPanel(open) {
+    const main = document.querySelector('.reading-main');
+    const btn = document.getElementById('skipped-open-btn');
+    const rail = document.getElementById('reading-rail');
+    const was = main.classList.contains('show-rail');
+    clearTimeout(railCloseTimer);
+    if (open) {
+        const head = document.querySelector('.site-header-wrap');
+        rail.style.setProperty('--rail-top', (head ? Math.max(0, head.getBoundingClientRect().bottom) : 64) + 'px');
+        main.classList.remove('rail-closing');
+        main.classList.add('show-rail');
+        btn.setAttribute('aria-expanded', 'true');
+        const close = document.getElementById('rail-close-btn');
+        let tries = 0;
+        const focusClose = () => {
+            close.focus();
+            if (document.activeElement !== close && ++tries < 10) requestAnimationFrame(focusClose);
+        };
+        requestAnimationFrame(focusClose);
+        return;
+    }
+    if (!was) return;
+    btn.setAttribute('aria-expanded', 'false');
+    const returnFocus = rail.contains(document.activeElement);
+    if (gateStill() || document.getElementById('level-select-section').classList.contains('hidden')) {
+        main.classList.remove('show-rail', 'rail-closing');
+    } else {
+        // It fades where it stands, and only then leaves the panel's place.
+        main.classList.add('rail-closing');
+        railCloseTimer = setTimeout(() => main.classList.remove('show-rail', 'rail-closing'), 230);
+    }
+    if (returnFocus && btn.offsetParent) btn.focus();
 }
 
 // ---------------------------------------------------------------------------
@@ -586,6 +823,7 @@ function startText(track, level, textIndex) {
     currentLevel = level;
     currentTextIndex = textIndex;
     cancelPlayback(); // a word from the previous text must not talk over this one
+    setSkippedPanel(false);
     const text = level.texts[textIndex];
     words = text.words;
     currentIdx = firstNonSymbolIndex(words, 0);
@@ -715,6 +953,7 @@ function renderSkippedList() {
         list.appendChild(li);
     });
     if (skippedWords.length) hideEl(empty); else showEl(empty);
+    updateSkippedPill();
 }
 
 function resetStallTimer() {
@@ -1754,8 +1993,7 @@ document.getElementById('reader-skip-btn').addEventListener('click', () => {
 // See game.js's identical comment: data-i18n only covers text set once at parse time, so a
 // language switch needs the currently-visible dynamic pane re-rendered to pick up the change.
 document.addEventListener('sitelangchange', () => {
-    if (!document.getElementById('track-select-section').classList.contains('hidden')) renderTrackSelect();
-    else if (!document.getElementById('level-select-section').classList.contains('hidden')) showLevelSelect(currentTrack);
+    if (document.getElementById('reader-section').classList.contains('hidden')) relabelSelect();
     else if (!document.getElementById('reader-section').classList.contains('hidden')) {
         if (readerTitle) document.getElementById('reader-title').textContent = readerTitle();
         document.querySelectorAll('#reader-passage .reader-word[title]').forEach(s => { s.title = window.t('reading.hearWord'); });
@@ -1780,6 +2018,13 @@ document.addEventListener('sitelangchange', () => {
 });
 
 document.getElementById('level-select-back-btn').addEventListener('click', backToTrackSelect);
+document.getElementById('skipped-open-btn').addEventListener('click', () => {
+    setSkippedPanel(!document.querySelector('.reading-main').classList.contains('show-rail'));
+});
+document.getElementById('rail-close-btn').addEventListener('click', () => setSkippedPanel(false));
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.querySelector('.reading-main.show-rail')) setSkippedPanel(false);
+});
 // The reader goes back to the level select, which now carries the text list in its own panel.
 document.getElementById('reader-back-btn').addEventListener('click', backToLevelSelect);
 // Nothing is held open in a background tab; the next press sets it up again.

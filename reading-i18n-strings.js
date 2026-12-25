@@ -1,9 +1,9 @@
 // Dokkai Reader (reading.html)-specific translation strings. Extends window.I18N_STRINGS,
 // which i18n-strings-shared.js must have already created (loaded first in reading.html).
 Object.assign(window.I18N_STRINGS, {
-    'a11y.crumbs': { en: 'Breadcrumb', mn: 'Замнал' },
     'reading.title': { en: 'Dokkai Reader', mn: 'Унших дадлага' },
-    'reading.micHint': { en: "Needs microphone access and works best in Chrome or Edge — other browsers don't support live speech recognition.", mn: 'Микрофон ашиглана. Chrome эсвэл Edge дээр хамгийн сайн ажиллана — бусад хөтөч яриаг шууд таних боломжгүй.' },
+    'reading.micHint': { en: 'You read aloud into the microphone. Works best in Chrome or Edge.', mn: 'Микрофоноор чангаар уншина. Chrome эсвэл Edge дээр хамгийн сайн ажиллана.' },
+    'reading.allTracks': { en: 'All tracks', mn: 'Бүх зам' },
     'reading.guestHint': { en: "Log in to save which texts you've completed across visits.", mn: 'Дуусгасан бичвэрүүдээ хадгалахын тулд нэвтэрнэ үү.' },
     'reading.tracks': { en: 'Tracks', mn: 'Зам' },
     // The page's h1 since the 2026-11-01 header pass. 'reading.title' is still the tool's name
@@ -24,7 +24,6 @@ Object.assign(window.I18N_STRINGS, {
     // The modular rail (trial). Mongolian is Claude's draft.
     'mod.customize': { en: 'Customize this panel', mn: 'Самбараа тохируулах' },
     'mod.context': { en: 'Where you are', mn: 'Одоогийн байрлал' },
-    'mod.notes': { en: 'Before you start', mn: 'Эхлэхээс өмнө' },
     'mod.dropHere': { en: 'Drag a block from the side panel here', mn: 'Хажуугийн самбараас хэсгийг энд чирж оруулна уу' },
     'mod.pack': { en: 'Levels', mn: 'Шатууд' },
     'mod.texts': { en: 'Texts', mn: 'Бичвэрүүд' },
@@ -38,8 +37,6 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- the pentagon level select -------------------------------------------
     'reading.pickLevel': { en: 'Pick a level', mn: 'Шатаа сонгоно уу' },
-    'reading.panelIdleTitle': { en: 'No level picked', mn: 'Шат сонгоогүй байна' },
-    'reading.panelIdle': { en: 'Pick a level and its three texts appear here.', mn: 'Шат сонгоход түүний гурван бичвэр энд гарч ирнэ.' },
     'reading.pickLevelSub': { en: 'Three texts to a level. Finish all three and the next pentagon opens.', mn: 'Шат бүр гурван бичвэр. Гурвуулангаа дуусгавал дараагийн таван өнцөгт нээгдэнэ.' },
     'reading.levelHint': { en: 'Level {n} (~{hint})', mn: '{n}-р шат (~{hint})' },
     'reading.levelOfTexts': { en: 'Level {n} · {i} / {total}', mn: '{n}-р шат · {i} / {total}' },

@@ -91,9 +91,9 @@ body:has(.reading-main) {
 .reading-main {
     position: relative;
     isolation: isolate;
-    background:
-        radial-gradient(ellipse 70% 40% at 18% 0%, rgba(143, 43, 99, 0.09) 0%, transparent 60%),
-        var(--bg-page);
+    /* Plain, the same as body's: the old wash in the top-left corner drew the edge of this
+       1200px box once the rail stopped covering it. */
+    background: var(--bg-page);
     color: var(--text-primary);
     /* No page padding any more: the rail runs to the edges and the stage carries its own.
        Top padding is still the fixed masthead's rendered height plus its usual clearance. */
@@ -314,121 +314,12 @@ body:has(.reading-main) .auth-btn-outline:hover {
     color: var(--text-primary);
 }
 
-/* Both the track select's h1 and the level select's h2. The tool's name and its description
-   are no longer printed here -- the heading is the instruction -- so this is a working title
-   rather than a banner, and it dropped from 2.4rem. */
-.reading-title {
-    font-family: var(--font-display);
-    font-size: var(--fs-title);
-    font-weight: 700;
-    margin: 0 0 10px;
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 10px;
-    line-height: 1.2;
-}
-
-.reading-subtitle {
-    color: var(--text-secondary);
-    max-width: 680px;
-    line-height: 1.6;
-    margin: 0 0 8px;
-}
-
-.reading-mic-hint {
-    color: var(--accent-dark);
-    background: var(--accent-tint);
-    border: 1px solid var(--border);
-    display: inline-block;
-    padding: 8px 16px;
-    font-size: var(--fs-14);
-    margin: 8px 0 8px;
-}
-
-.reading-guest-hint {
-    color: var(--accent-dark);
-    background: var(--accent-tint);
-    border: 1px solid var(--border);
-    display: inline-block;
-    padding: 8px 16px;
-    font-size: var(--fs-14);
-    margin: 0 0 30px;
-}
 
 .reading-section.hidden {
     display: none;
 }
 
-/* One row of real navigation rather than a back button per screen. */
-.reading-crumbs {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: var(--fs-14);
-    color: var(--text-muted);
-    margin-bottom: 18px;
-}
 
-.crumb-link {
-    background: none;
-    border: 0;
-    padding: 0;
-    font: inherit;
-    font-weight: 600;
-    color: var(--accent);
-    cursor: pointer;
-}
-
-.crumb-link:hover { color: var(--accent-dark); text-decoration: underline; }
-.crumb-here { font-weight: 600; color: var(--text-primary); }
-
-/* ---------------------------------------------------------------------
-   Track select — a linear table-of-contents list, not a card grid
-   (matches the .text-list pattern below: full-width rows, not boxes
-   that wrap into a dashboard-like grid).
-   --------------------------------------------------------------------- */
-.track-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-    max-width: 700px;
-}
-
-.track-card {
-    text-align: left;
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    padding: 20px 24px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-family: inherit;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    width: 100%;
-}
-
-.track-card:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-}
-
-.track-card h2 {
-    margin: 0;
-    font-size: var(--fs-18);
-}
-
-.track-meta {
-    font-size: var(--fs-14);
-    color: var(--text-secondary);
-    white-space: nowrap;
-    flex: 0 0 auto;
-}
 
 /* ---------------------------------------------------------------------
    Level select — same linear list pattern as the track list above
@@ -444,15 +335,6 @@ body:has(.reading-main) .auth-btn-outline:hover {
    over is the page showing through as an even channel. The geometry is in reading.js; this
    file only colours it.
    --------------------------------------------------------------------- */
-.level-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 36px;
-    align-items: flex-start;
-    margin-top: 22px;
-}
-
-.level-pack { flex: 0 1 430px; min-width: 280px; }
 .pent-grid svg { width: 100%; height: auto; display: block; }
 
 .pent { cursor: pointer; }
@@ -469,53 +351,6 @@ body:has(.reading-main) .auth-btn-outline:hover {
     letter-spacing: 1px;
 }
 
-/* Four states. Cleared and next are solid, so their labels are solved against the fill;
-   open and locked are surfaces, so theirs are solved against the surface. */
-.pent.is-done .pent-face { fill: var(--accent-dark); }
-/* The hint takes the SAME ink as the number rather than a dimmed version of it. A dim
-   variant would need its own token solved against BOTH themes -- and --accent-dark lightens
-   in dark mode, so one value cannot serve both -- for 11px text, which has to clear 4.5
-   anyway. Size and weight carry the hierarchy instead. */
-.pent.is-done .pent-n,
-.pent.is-done .pent-hint { fill: var(--bg-surface); }
-
-.pent.is-next .pent-face { fill: var(--accent); }
-.pent.is-next .pent-n,
-.pent.is-next .pent-hint { fill: var(--bg-surface); }
-
-.pent.is-open .pent-face { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 2; }
-.pent.is-open .pent-n { fill: var(--accent-dark); }
-.pent.is-open .pent-hint { fill: var(--text-muted); }
-
-.pent.is-locked .pent-face { fill: var(--bg-surface-alt); stroke: var(--border); stroke-width: 2; }
-.pent.is-locked .pent-n,
-.pent.is-locked .pent-hint { fill: var(--text-muted); }
-.pent.is-locked { cursor: default; }
-
-/* The silhouette is a path, so hover and focus are drawn on the path itself -- an outline
-   would follow the element box and float outside the shape. */
-.pent:not(.is-locked):hover .pent-face { stroke: var(--accent-dark); stroke-width: 3; }
-.pent:focus { outline: none; }
-.pent:focus-visible .pent-face { stroke: var(--accent-dark); stroke-width: 4; }
-.pent.is-picked .pent-face { stroke: var(--accent-dark); stroke-width: 3; }
-
-.pent-legend {
-    list-style: none;
-    margin: 20px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    font-size: var(--fs-12);
-    color: var(--text-secondary);
-}
-
-.pent-legend li { display: flex; align-items: center; gap: 7px; }
-.pent-sw { width: 14px; height: 14px; flex: none; }
-.pent-legend .is-done .pent-sw path { fill: var(--accent-dark); }
-.pent-legend .is-next .pent-sw path { fill: var(--accent); }
-.pent-legend .is-open .pent-sw path { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 1.4; }
-.pent-legend .is-locked .pent-sw path { fill: var(--bg-surface-alt); stroke: var(--border); stroke-width: 1.4; }
 
 /* The level's texts open BESIDE the pack, never under it: a panel underneath means scrolling
    back on every pick, which is the lesson origins.html's kana desk already paid for. */
@@ -529,14 +364,6 @@ body:has(.reading-main) .auth-btn-outline:hover {
     padding: 22px;
 }
 
-/* The panel at rest. Deliberately quiet: it is a label for an empty space, not a card -- no
-   border, no fill, nothing that would read as a result that failed to load. */
-.text-panel-hint {
-    margin: 10px 0 0;
-    font-size: var(--fs-14);
-    line-height: 1.55;
-    color: var(--text-secondary);
-}
 
 .text-panel-title {
     margin: 0 0 4px;
@@ -995,10 +822,6 @@ body:has(.reading-main) .container {
     .hint-popup {
         left: 24px;
     }
-
-    .track-card {
-        flex-wrap: wrap;
-    }
 }
 
 @media (max-width: 560px) {
@@ -1067,7 +890,7 @@ html[data-contrast="darker"] .site-footer {
    transform makes its ancestor the containing block, so the control bar would stop being fixed
    for as long as the animation ran -- the same rule that keeps khanjpRiseIn off the masthead's
    ancestors. That is why the view fade below is opacity ONLY, and why the pieces that do move
-   (.track-card, .text-item) are all in sections that contain no fixed element.
+   (.track-pent, .pent, .text-item) are all in sections that contain no fixed element.
 
    No guard for prefers-reduced-motion is needed: style.css already cuts every animation and
    transition sitewide with !important. What that block cannot fix is a base rule starting at
@@ -1101,7 +924,7 @@ html[data-contrast="darker"] .site-footer {
    in reading order, which is the same order the numbers run. 24ms is small enough that the eye
    reads it as one gesture and not as twelve events. `both` holds each tile at zero through its
    own delay -- without it they all flash in first and then animate. */
-.pent {
+.pent-grid svg:not(.no-fade) .pent {
     animation: khanjpFadeIn var(--dur-2, 0.22s) var(--ease-out, ease) both;
     animation-delay: calc(var(--i, 0) * 24ms);
 }
@@ -1113,8 +936,6 @@ html[data-contrast="darker"] .site-footer {
 }
 
 .text-panel .text-item:nth-child(2) { animation-delay: 40ms; }
-/* The resting line fades in with the rest of the view rather than appearing hard. */
-.text-panel-hint { animation: khanjpFadeIn var(--dur-2, 0.22s) var(--ease-out, ease) both; }
 .text-panel .text-item:nth-child(3) { animation-delay: 80ms; }
 .text-panel .text-item:nth-child(n + 4) { animation-delay: 120ms; }
 
@@ -1129,27 +950,13 @@ html[data-contrast="darker"] .site-footer {
 #rail-context .rail-chip { animation-delay: 30ms; }
 #rail-context .rail-dl { animation-delay: 60ms; }
 
-/* The two track cards on arrival. Six pixels, staggered once -- enough to read as paper being
-   laid down, not enough to notice as an animation. */
-.track-card {
-    animation: khanjpRiseSm var(--dur-3, 0.42s) var(--ease-out, ease) both;
-}
 
-.track-card:nth-child(2) { animation-delay: 70ms; }
-
-/* Phone (2026-11-15 audit, 390x844): the crumb back link was 25x18, the reader's two buttons
+/* Phone (2026-11-15 audit, 390x844): the reader's two buttons
    37px tall and the rail's labels 11.2px. The reader's fixed bar also has to clear the tab bar,
    which owns the bottom edge of the window on a phone. */
 @media (max-width: 860px) {
     .rail-k {
         font-size: var(--fs-12);
-    }
-
-    .crumb-link {
-        min-width: 44px;
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
     }
 
     .reading-main .ghost-btn {
@@ -1173,127 +980,7 @@ html[data-contrast="darker"] .site-footer {
    blocks, never inside them -- the page rebuilds the track cards and the rail's middle block
    with innerHTML. Only the dragged block is ever transformed.
    --------------------------------------------------------------------- */
-.rail-head:has(.mod-toggle) { position: relative; }
-/* Out of the flow, so the head keeps exactly the width it had (in flow, the Mongolian name
-   wrapped and moved the whole rail), and on a desktop not over the head either: that name ends
-   13px short of the edge. It sits ON the rail's divider instead, in the rail's right padding and
-   the stage's left padding, where nothing is drawn. */
-.mod-toggle {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    right: calc(-1 * var(--mod-rail-pad, 24px) - 15px);
-    translate: 0 -50%;
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: var(--bg-surface);
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: color var(--dur-1, 0.12s), border-color var(--dur-1, 0.12s), background-color var(--dur-1, 0.12s);
-}
-@media (max-width: 968px) { .reading-rail { --mod-rail-pad: 20px; } }
-@media (max-width: 900px) {
-    /* Under the stage the head is a full-width row with room to spare. */
-    .mod-toggle { right: 0; width: 40px; height: 40px; }
-}
-.mod-toggle svg { width: 17px; height: 17px; }
-.mod-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.mod-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.mod-toggle .mod-ico-done { display: none; }
-.mod-toggle[aria-pressed="true"] { background: var(--accent-dark); border-color: var(--accent-dark); color: var(--bg-page); }
-.mod-toggle[aria-pressed="true"] .mod-ico-edit { display: none; }
-.mod-toggle[aria-pressed="true"] .mod-ico-done { display: inline; }
 
-/* ---- THE TRACK VOLUMES ----
-   Two full-width bars said two lines of text across 700px. Stood upright, each is a volume:
-   its name, its range, its own twelve-pentagon pack in miniature (the same geometry and the
-   same four states as the level select it opens), and how far through it you are. The width
-   they give back is the room a visitor can now arrange. */
-.track-grid {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 26px;
-    max-width: none;
-}
-.track-card {
-    flex: 1 1 210px;
-    width: auto;
-    max-width: 290px;
-    box-sizing: border-box;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 0;
-    padding: 22px 22px 20px;
-    border-top: 3px solid var(--accent);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-.track-card .track-name {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--fs-26);
-    line-height: 1.15;
-    color: var(--text-primary);
-}
-.track-range {
-    margin-top: 6px;
-    font-size: var(--fs-14);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-}
-.track-mini { display: block; width: 100%; height: auto; margin: 22px 0 20px; }
-.track-mini path { stroke-width: 3; }
-.track-mini .is-done { fill: var(--accent-dark); }
-.track-mini .is-next { fill: var(--accent); }
-.track-mini .is-open { fill: var(--bg-surface); stroke: var(--border-strong); }
-.track-mini .is-locked { fill: var(--bg-surface-alt); stroke: var(--border); }
-.track-progress {
-    display: block;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--bg-surface-alt);
-    border: 1px solid var(--border);
-    box-sizing: border-box;
-    overflow: hidden;
-}
-.track-progress > span { display: block; height: 100%; background: var(--accent); }
-.track-card .track-meta { margin-top: 9px; font-size: var(--fs-12); white-space: normal; }
-/* The margin note: the two notices, which used to run 570px wide above the volumes for two
-   short sentences, set as a third upright card beside them. Tinted and unshadowed, so it reads
-   as a note about the volumes rather than a third one to pick. */
-.track-grid { align-items: stretch; }
-.track-notes {
-    flex: 1 1 190px;
-    max-width: 260px;
-    box-sizing: border-box;
-    padding: 22px 20px;
-    background: var(--accent-tint);
-    border: 1px solid var(--border);
-    color: var(--accent-dark);
-}
-.track-notes-ico { display: block; width: 26px; height: 26px; margin-bottom: 14px; }
-.track-notes .reading-mic-hint,
-.track-notes .reading-guest-hint {
-    display: block;
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    line-height: 1.55;
-}
-.track-notes .reading-guest-hint { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-.track-grid > [data-mod].is-mod-folded { align-self: flex-start; }
-/* Folded, a volume keeps its name, range and count: a short card, not a bare label. */
-.track-card.is-mod-folded .track-mini,
-.track-card.is-mod-folded .track-progress { display: none; }
-.track-card.is-mod-folded .track-meta { margin-top: 12px; }
 
 /* ---- the rail: the microphone line sits at the bottom only while it is the last block ----
    The original lets the skipped-words block grow to push the foot down. Moved, that block kept
@@ -1381,9 +1068,7 @@ html[data-contrast="darker"] .site-footer {
 /* ---- the level row: the pack can be made wider or narrower, the panel takes the rest ---- */
 .level-pack { max-width: 100%; }
 
-/* ---- editing, the reader's own ----
-   A volume does not lift under the pointer while it is being arranged. */
-.is-mod-editing .track-card:hover { transform: none; }
+/* ---- editing, the reader's own ---- */
 /* The rail's dividers: the dashed box is the edge now. Coloured out, not removed. */
 .reading-rail.is-mod-editing > [data-mod] { border-top-color: transparent; border-radius: 10px; }
 .is-mod-editing > [data-mod].rail-block:empty { display: block; min-height: 18px; }
@@ -1395,14 +1080,7 @@ html[data-contrast="darker"] .site-footer {
     text-transform: uppercase;
     color: var(--text-muted);
 }
-.track-grid > [data-mod].has-mod-size,
 .stage-zone > [data-mod].has-mod-size { align-self: flex-start; }
-/* What a block holds follows its size: a volume keeps its bar and count on its floor and its
-   map in the middle of what is left; a list scrolls. */
-.track-card.has-mod-size .track-mini { margin-block: auto; padding-block: 12px; box-sizing: content-box; min-height: 0; flex: 0 1 auto; }
-.track-card.has-mod-size .track-progress { margin-top: auto; }
-.track-card.has-mod-size .track-mini + .track-progress { margin-top: 0; }
-.track-notes.has-mod-size { overflow: auto; }
 .level-pack.has-mod-size .pent-pack, .level-pack.has-mod-size svg { max-width: 100%; }
 /* The side panel made wider or narrower by its divider (an emptied panel still narrows). */
 @media (min-width: 901px) {
@@ -1422,13 +1100,363 @@ html[data-contrast="darker"] .site-footer {
     .mod-toggle { width: 44px; height: 44px; }
 }
 
-@media (max-width: 560px) {
-    /* Two volumes and the note were capped at 290/260px, so on a 390px phone each stood in a
-       350px column with 60-90px of empty page beside it. Stacked, they take the column. */
-    .track-card,
-    .track-notes { flex-basis: 100%; max-width: none; }
-}
 
 /* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
    Tool tabs in the masthead). Body declares the token, and the header is inside body. */
 .site-header-wrap { --tab-ground: var(--bg-page); }
+
+/* =====================================================================
+   THE SHARED FRAME (2026-12-25)
+
+   The two select screens open the way Word Match's and Phonetics Family's do: the sign-in line
+   above, a centred heading at --fs-title, the ? under it, one short line, then the chooser
+   alone, centred in the room left. The rail belongs to the reading view; on these screens the
+   level select's "Skipped words" pill opens it as a side panel.
+
+   Every colour is solid and solved: the five level hues are the JLPT spectrum walked darker
+   until white clears 4.5 on them (N4's gold is too light for any walk that keeps it gold, so it
+   carries the dark ink instead). They are identity, the same in both themes, as Word Match's
+   tiers are. Measured by the scratchpad's consistency/reading/contrast.js.
+   ===================================================================== */
+.reading-main {
+    --rd-n5: #1d8462;
+    --rd-n4: #d1a01f;
+    --rd-n3: #bc551d;
+    --rd-n2: #9c3520;
+    --rd-n1: #82304a;
+    --rd-on: #ffffff;
+    --rd-on-gold: #2a1622;
+}
+.reading-main .hue-n5 { --hue: var(--rd-n5); --hue-ink: var(--rd-on); }
+.reading-main .hue-n4 { --hue: var(--rd-n4); --hue-ink: var(--rd-on-gold); }
+.reading-main .hue-n3 { --hue: var(--rd-n3); --hue-ink: var(--rd-on); }
+.reading-main .hue-n2 { --hue: var(--rd-n2); --hue-ink: var(--rd-on); }
+.reading-main .hue-n1 { --hue: var(--rd-n1); --hue-ink: var(--rd-on); }
+
+.rd-gate { text-align: center; padding-top: 12px; }
+#level-select-section.rd-gate { padding-top: 27px; }
+
+/* One small line above the heading, as Word Match's. It keeps its line when hidden
+   (visibility), so the heading is at the same height signed in and out. */
+.reading-guest-hint {
+    margin: 0;
+    min-height: 15px;
+    font-size: var(--fs-12);
+    line-height: 15px;
+    color: var(--accent-dark);
+}
+.reading-guest-hint.is-away { visibility: hidden; }
+
+.rd-head { margin: 0; }
+.rd-head .reading-title,
+.rd-head .rd-heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-title);
+    font-weight: 700;
+    line-height: 38px;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+    color: var(--text-primary);
+}
+/* The ? sits centred on its own line under the heading. */
+.rd-head .tour-help-btn { margin: 6px 0 0; }
+
+.rd-sub {
+    margin: 10px auto 0;
+    max-width: 640px;
+    font-size: var(--fs-14);
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* Phonetics' back pill, and the skipped words beside it. */
+.rd-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+.rd-pill {
+    min-height: 40px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: inherit;
+    font-size: var(--fs-14);
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color var(--dur-1, 0.12s), background-color var(--dur-1, 0.12s);
+}
+.rd-pill:hover { border-color: var(--accent); }
+.rd-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rd-pill[aria-expanded="true"] { background: var(--accent-tint); border-color: var(--accent); }
+.rd-pill-n {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 11px;
+    display: inline-grid;
+    place-items: center;
+    font-size: var(--fs-12);
+    background: var(--accent-dark);
+    color: var(--bg-surface);
+}
+.rd-pill-n.hidden { display: none; }
+
+/* ---- step 1: the two tracks, two solid pentagons ---- */
+.track-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+    min-height: calc(100dvh - 320px);
+    margin-top: 8px;
+}
+.track-pent {
+    position: relative;
+    width: 300px;
+    aspect-ratio: 106 / 101.1;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--hue-ink);
+    cursor: pointer;
+    transition: translate var(--dur-2, 0.22s) var(--ease-out, ease);
+}
+.track-pent .tp-face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.track-pent .tp-face path {
+    fill: var(--hue);
+    stroke: transparent;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    transition: stroke var(--dur-1, 0.12s);
+}
+.track-pent:hover { translate: 0 -3px; }
+.track-pent:hover .tp-face path { stroke: var(--text-primary); stroke-width: 1.4; }
+.track-pent:focus { outline: none; }
+.track-pent:focus-visible .tp-face path { stroke: var(--text-primary); stroke-width: 2.2; }
+.tp-label {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: 40%;
+    bottom: 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    pointer-events: none;
+}
+.tp-name { font-family: var(--font-display); font-size: var(--fs-32); font-weight: 700; line-height: 1.1; }
+.tp-range { font-size: var(--fs-16); font-weight: 600; letter-spacing: 0.04em; }
+.tp-count { margin-top: 6px; font-size: var(--fs-14); }
+
+/* ---- step 2: the pack, and the texts beside it once a level is picked ----
+   The pack holds the middle column whatever happens beside it, so picking a level moves
+   nothing already on screen; the panel takes the right-hand column. */
+.level-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 430px) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: center;
+    min-height: calc(100dvh - 340px);
+    margin-top: 14px;
+}
+.level-row > .level-pack { grid-column: 2; grid-row: 1; min-width: 0; width: 100%; max-width: 100%; }
+.level-row > .text-panel {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    text-align: left;
+}
+.text-panel[hidden] { display: none; }
+.text-panel {
+    transition: opacity var(--dur-2, 0.22s) ease-in, display var(--dur-2, 0.22s) allow-discrete;
+}
+.text-panel[hidden] { opacity: 0; }
+@starting-style { .text-panel:not([hidden]) { opacity: 0; } }
+
+@media (max-width: 1180px) {
+    .level-row { display: flex; flex-direction: column; align-items: center; gap: 28px; min-height: 0; }
+    .level-row > .level-pack { width: min(100%, 430px); }
+    .level-row > .text-panel { max-width: 430px; }
+}
+
+.pent { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.pent .pent-face {
+    fill: var(--hue);
+    stroke: transparent;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    transition: stroke var(--dur-2, 0.22s) ease, fill var(--dur-2, 0.22s) ease;
+}
+.pent .pent-n,
+.pent .pent-hint { fill: var(--hue-ink); }
+.pent-tick { fill: none; stroke: var(--hue-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Four states, each with its own mark, never by colour alone: cleared carries a tick, the
+   next one a dashed ring, open is the plain fill, locked a pale wash of its hue. */
+.pent.is-next .pent-face { stroke: var(--text-primary); stroke-width: 3.5; stroke-dasharray: 7 5; }
+.pent.is-locked {
+    --lock-fill: color-mix(in srgb, var(--hue) 16%, var(--bg-surface));
+    --lock-edge: color-mix(in srgb, var(--hue) 50%, var(--bg-surface));
+    cursor: default;
+}
+.pent.is-locked .pent-face { fill: var(--lock-fill); stroke: var(--lock-edge); stroke-width: 1.5; }
+.pent.is-locked .pent-n,
+.pent.is-locked .pent-hint { fill: var(--text-secondary); }
+
+/* Hover, keyboard focus and the picked level are drawn on the path: an outline would follow
+   the element box and float outside the shape. */
+.pent:not(.is-locked):hover .pent-face { stroke: var(--text-primary); stroke-width: 3; stroke-dasharray: none; }
+.pent.is-picked .pent-face { stroke: var(--text-primary); stroke-width: 4.5; stroke-dasharray: none; }
+.pent:focus { outline: none; }
+.pent:focus-visible .pent-face { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; }
+
+.pent-legend {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    font-size: var(--fs-12);
+    color: var(--text-secondary);
+}
+.pent-legend li { display: flex; align-items: center; gap: 7px; }
+.pent-sw { width: 16px; height: 16px; flex: none; overflow: visible; }
+.pent-sw path { fill: var(--accent); }
+.pent-legend .is-next .pent-sw path { stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 2.4 1.6; }
+.pent-legend .is-locked .pent-sw path {
+    fill: color-mix(in srgb, var(--accent) 16%, var(--bg-surface));
+    stroke: color-mix(in srgb, var(--accent) 50%, var(--bg-surface));
+    stroke-width: 1.2;
+}
+.pent-legend .pent-sw .pent-sw-tick { fill: none; stroke: var(--bg-surface); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- the rail: the reading view's, or the select screens' side panel ---- */
+.reading-rail {
+    transition: opacity var(--dur-2, 0.22s) ease, display var(--dur-2, 0.22s) allow-discrete;
+}
+@starting-style { .reading-rail { opacity: 0; } }
+/* Put away on the select screens. It fades where it stood -- the left edge, which is where it
+   was beside the passage -- out of the flow, so the stage takes the width at once. */
+.reading-main:not(:has(#reader-section:not(.hidden))):not(.show-rail) > .reading-rail:not(.is-mod-editing) {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 340px;
+}
+.reading-main.show-rail:not(:has(#reader-section:not(.hidden))) > .reading-rail {
+    position: fixed;
+    z-index: 40;
+    top: var(--rail-top, 64px);
+    right: 0;
+    bottom: var(--tabbar-h, 0px);
+    left: auto;
+    width: min(360px, 100vw);
+    max-width: none;
+    min-width: 0;
+    flex: none;
+    order: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 22px 28px;
+    border-right: 0;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    box-shadow: -16px 0 40px light-dark(rgba(46, 36, 48, 0.16), rgba(0, 0, 0, 0.5));
+}
+.reading-main.show-rail:not(:has(#reader-section:not(.hidden))) > .reading-rail > * { flex: none; }
+.reading-main.rail-closing > .reading-rail { opacity: 0; }
+.rail-close { display: none; }
+.reading-main.show-rail:not(:has(#reader-section:not(.hidden))) .rail-close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.rail-close svg { width: 18px; height: 18px; }
+.rail-close:hover { color: var(--accent); border-color: var(--accent); }
+.rail-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) {
+    .reading-main:not(:has(#reader-section:not(.hidden))):not(.show-rail) > .reading-rail:not(.is-mod-editing) { transition: none; }
+}
+
+/* ---- the customise switch: top right of the stage, where Word Match keeps its speaker ---- */
+.reading-stage > .mod-toggle {
+    position: absolute;
+    z-index: 3;
+    top: 101px;
+    right: max(40px, calc((100% - 1200px) / 2 + 40px));
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--dur-1, 0.12s), border-color var(--dur-1, 0.12s), background-color var(--dur-1, 0.12s);
+}
+.mod-toggle svg { width: 18px; height: 18px; }
+.mod-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.mod-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mod-toggle .mod-ico-done { display: none; }
+.mod-toggle[aria-pressed="true"] { background: var(--accent-dark); border-color: var(--accent-dark); color: var(--bg-page); }
+.mod-toggle[aria-pressed="true"] .mod-ico-edit { display: none; }
+.mod-toggle[aria-pressed="true"] .mod-ico-done { display: inline; }
+/* While reading, the toolbar leaves the switch its corner. */
+.reading-main:has(#reader-section:not(.hidden)) .reader-toolbar { padding-right: 60px; }
+
+/* ---- phone ---- */
+@media (max-width: 900px) {
+    .reading-stage > .mod-toggle { top: 70px; right: 14px; width: 44px; height: 44px; }
+    .rd-gate { padding-top: 4px; }
+    #level-select-section.rd-gate { padding-top: 19px; }
+    .rd-head .reading-title,
+    .rd-head .rd-heading { line-height: 1.2; padding-inline: 50px; }
+    .track-grid { min-height: 0; margin-top: 26px; gap: 24px; }
+    .rd-pill { min-height: 44px; }
+    /* The switch owns the top-right corner here; the sign-in line wraps short of it. */
+    .reading-guest-hint { padding-inline: 56px; }
+}
+@media (max-width: 620px) {
+    /* Both tracks on the first screen of a phone. */
+    .track-pent { width: min(100%, 224px); }
+    .tp-name { font-size: var(--fs-26); }
+    .tp-count { margin-top: 2px; }
+    .rd-head .reading-title,
+    .rd-head .rd-heading { padding-inline: 44px; }
+}
