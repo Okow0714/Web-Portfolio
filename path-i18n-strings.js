@@ -2,7 +2,7 @@
 // i18n-strings-shared.js must have already created (loaded first in path.html).
 //
 // Level ranges named in this copy are real: Word Match has 12 levels per JLPT tier, Grammar
-// Connect 20 per track (Foundation N5-N3, Advanced N2-N1), Dokkai Reader 12 per track. If any of
+// Connect 20 per track (Foundation N5-N3, Advanced N2-N1), Dokkai Reader 12 per stage (Basic N5–N4, Intermediate N3–N2, Advanced N1). If any of
 // those change, the numbers here change with them -- see the note in CLAUDE.md about user-facing
 // copy drifting away from the constants.
 Object.assign(window.I18N_STRINGS, {
@@ -121,7 +121,7 @@ Object.assign(window.I18N_STRINGS, {
         en: 'Ten sentences a level. You swap the underlined grammar point for one that means the same thing, which teaches you the forms by contrast rather than by list.',
         mn: 'Шат бүрт арван өгүүлбэр. Доогуур зураастай дүрмийн хэсгийг утга нь өөрчлөгдөхгүйгээр өөр хэлбэрээр солино. Ингэснээр дүрмийг жагсаалтаар бус, харьцуулж сурна.',
     },
-    'path.s1.w3': { en: 'Foundation · 1–3', mn: 'Суурь · 1–3' },
+    'path.s1.w3': { en: 'Basic · 1–6', mn: 'Суурь · 1–6' },
     'path.s1.d3': {
         en: 'Read short texts aloud and the page listens. Reading out loud at this stage is worth more than reading silently — it catches the words you only think you know.',
         mn: 'Богино бичвэрийг чангаар уншихад хуудас чагнаж байдаг. Энэ шатанд чангаар унших нь дуугүй уншихаас илүү үр дүнтэй — мэддэг гэж бодож байсан үгсээ ингэж илрүүлнэ.',
@@ -153,7 +153,7 @@ Object.assign(window.I18N_STRINGS, {
         en: 'Longer sentences, and forms that differ by one syllable. Slow down here — the mistakes you make in this range are the ones that persist.',
         mn: 'Урт өгүүлбэрүүд, ганц үеэрээ ялгаатай хэлбэрүүд. Энд яарах хэрэггүй — яг энэ хэсэгт гаргасан алдаа хамгийн удаан үлддэг.',
     },
-    'path.s2.w3': { en: 'Foundation · 4–7', mn: 'Суурь · 4–7' },
+    'path.s2.w3': { en: 'Basic · 7–12', mn: 'Суурь · 7–12' },
     'path.s2.d3': {
         en: 'Texts long enough that you have to hold a thought across sentences.',
         mn: 'Хэд хэдэн өгүүлбэрийн туршид утгыг нь санаж явахаар урт бичвэрүүд.',
@@ -164,8 +164,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Хэн нэгэн зааж өгөхийг хүлээхийн оронд өөрөө үг хайж эхлээрэй. Урагшаа явсаар байдаг хүн, N4 дээр зогсдог хүн хоёрын ялгаа яг энэ зуршилд байдаг.',
     },
     'path.s2.ready': {
-        en: '<b>Ready when:</b> a Dokkai Reader Foundation level 7 text reads through without stopping, and you can tell the polite forms apart on sight.',
-        mn: '<b>Дараагийн шат руу:</b> Уншлагын дадлагын Суурь 7-р шатны бичвэрийг зогсолтгүй уншиж, эелдэг хэлбэрүүдийг хараад ялгаж чаддаг болсон үед.',
+        en: '<b>Ready when:</b> a Dokkai Reader Basic level 12 text reads through without stopping, and you can tell the polite forms apart on sight.',
+        mn: '<b>Дараагийн шат руу:</b> Уншлагын дадлагын Суурь 12-р шатны бичвэрийг зогсолтгүй уншиж, эелдэг хэлбэрүүдийг хараад ялгаж чаддаг болсон үед.',
     },
 
     // ---- Stage 3 ----
@@ -185,10 +185,10 @@ Object.assign(window.I18N_STRINGS, {
         en: 'Finish the Foundation track. Do not start Advanced until this one is clean.',
         mn: 'Суурь замыг бүрэн дуусгаарай. Түүнийг цэвэр давах хүртэл Гүнзгий рүү орох хэрэггүй.',
     },
-    'path.s3.w3': { en: 'Foundation 8–12, then Advanced 1–3', mn: 'Суурь 8–12, дараа нь Гүнзгий 1–3' },
+    'path.s3.w3': { en: 'Intermediate · 1–6', mn: 'Дунд · 1–6' },
     'path.s3.d3': {
-        en: 'The two tracks overlap at N3 on purpose, so you can cross over when the Foundation texts stop being hard rather than on a fixed date.',
-        mn: 'Хоёр зам N3 дээр зориуд давхцдаг. Ингэснээр тогтсон өдрөөр биш, Суурь бичвэрүүд хэцүү байхаа болих үед нөгөө рүү нь шилжиж болно.',
+        en: 'Intermediate runs from N3 to N2: its first six levels belong to this stage, the last six to the next.',
+        mn: 'Дунд зам N3-аас N2 хүртэл үргэлжилнэ: эхний зургаан шат нь энэ үед, сүүлийн зургаа нь дараагийн үед тохирно.',
     },
     'path.s3.w4': { en: 'N5–N3, seriously now', mn: 'N5–N3, одоо нухацтай' },
     'path.s3.d4': {
@@ -217,7 +217,7 @@ Object.assign(window.I18N_STRINGS, {
         en: 'Written-register grammar. Much of it you will never say out loud, and all of it appears in the exam.',
         mn: 'Бичгийн хэлний дүрэм. Ихэнхийг нь та аман яриандаа хэзээ ч хэрэглэхгүй ч шалгалтад бүгд гарна.',
     },
-    'path.s4.w3': { en: 'Advanced · 4–7', mn: 'Гүнзгий · 4–7' },
+    'path.s4.w3': { en: 'Intermediate · 7–12', mn: 'Дунд · 7–12' },
     'path.s4.d3': {
         en: 'Read for speed now, not just accuracy. N2 and N1 are as much a reading-speed exam as a knowledge one.',
         mn: 'Одоо зөв уншихаас гадна хурдан унших талаа анхаарна уу. N2, N1 бол мэдлэгийн шалгалт төдийгүй унших хурдны шалгалт юм.',
@@ -249,10 +249,10 @@ Object.assign(window.I18N_STRINGS, {
         en: 'The last forms, most of them written-only and several of them near-synonyms you have to separate by feel.',
         mn: 'Хамгийн сүүлийн хэлбэрүүд. Ихэнх нь зөвхөн бичгийн хэлэнд гардаг бөгөөд зарим нь бараг ижил утгатай тул мэдрэмжээрээ ялгах хэрэгтэй болно.',
     },
-    'path.s5.w3': { en: 'Advanced · 8–12', mn: 'Гүнзгий · 8–12' },
+    'path.s5.w3': { en: 'Advanced · 1–12', mn: 'Ахисан · 1–12' },
     'path.s5.d3': {
-        en: 'The longest texts here. If these are comfortable, the exam\'s reading section will be too.',
-        mn: 'Энд байгаа хамгийн урт бичвэрүүд. Эдгээрийг тухтай уншиж чадвал шалгалтын уншлагын хэсэг ч мөн адил байх болно.',
+        en: 'The hardest texts here, written like newspaper commentary. If these are comfortable, the exam\'s reading section will be too.',
+        mn: 'Энд байгаа хамгийн хэцүү бичвэрүүд, сонины нийтлэлийн хэлээр бичсэн. Эдгээрийг тухтай уншиж чадвал шалгалтын уншлагын хэсэг ч мөн адил байх болно.',
     },
     'path.s5.beyond': { en: 'Beyond this site', mn: 'Энэ сайтаас цааш' },
     'path.s5.w4': { en: 'Real material', mn: 'Жинхэнэ материал' },

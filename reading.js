@@ -1,18 +1,17 @@
-// Dokkai Reader — karaoke-style read-along across two overlapping difficulty tracks
-// (Foundation N5->N3, Advanced N3->N1). Live speech recognition (Web Speech API,
+// Dokkai Reader — karaoke-style read-along across three stages (Basic N5–N4, Intermediate
+// N3–N2, Advanced N1; 2026-12-26). Live speech recognition (Web Speech API,
 // continuous + interim results) advances a highlight cursor through the passage whenever
 // the recognized speech contains the current word's written form or reading. Any reasonable
 // pronunciation is accepted since we're matching against ASR's own best-guess transcript,
 // not scoring pronunciation quality. Pausing 3s on a word shows its reading + meaning.
 // Completing a text advances to the next; completing every text in a level unlocks the
-// next level in that track. Progress is saved per (track, text) so N3 — shared content
-// between both tracks — unlocks independently on each.
+// next level in that stage. Progress is saved per (stage, text): reading_progress.track holds
+// the stage id. No text is in two stages.
 //
 // Depends on auth-shared.js (window.supabaseClient, window.getCurrentSession(),
 // window.onAuthChange, the global showEl/hideEl helpers) and reading-texts.js
-// (READING_TRACKS — each track owns its own 10 score-ranked levels; there's no shared
-// level lookup anymore, though N3-range texts are duplicated with track-scoped ids into
-// both tracks' pools) having already run.
+// (READING_TRACKS — three stages of 12 levels, 3 texts each) having already run. The code
+// still calls a stage a "track".
 
 // Aliased as `sb`, not `supabaseClient` — see the note in supabase-app.js about why
 // reusing that identifier across <script> tags would throw a SyntaxError.
@@ -21,8 +20,8 @@ const sb = window.supabaseClient;
 // Track titles live in i18n (keyed by track.id) rather than reading-texts.js, matching how
 // other page chrome is translated. The data file's own `title` field stays English-only and
 // is used only as a fallback if a track.id somehow has no matching i18n key.
-const TRACK_TITLE_KEY = { foundation: 'reading.trackFoundation', advanced: 'reading.trackAdvanced' };
-const TRACK_TITLE_SHORT_KEY = { foundation: 'reading.trackFoundationShort', advanced: 'reading.trackAdvancedShort' };
+const TRACK_TITLE_KEY = { n5n4: 'reading.trackBasic', n3n2: 'reading.trackMiddle', n1: 'reading.trackAdvanced' };
+const TRACK_TITLE_SHORT_KEY = { n5n4: 'reading.trackBasicShort', n3n2: 'reading.trackMiddleShort', n1: 'reading.trackAdvancedShort' };
 function trackTitle(track) { return window.t(TRACK_TITLE_KEY[track.id]) || track.title; }
 function trackTitleShort(track) { return window.t(TRACK_TITLE_SHORT_KEY[track.id]) || track.title.split('·')[0].trim(); }
 
@@ -350,11 +349,11 @@ function railMicNote() {
 // ---------------------------------------------------------------------------
 // THE SHARED FRAME (2026-12-25). The select screens open the way Word Match's and Phonetics
 // Family's do: a centred heading, the ? under it, one short line, and the chooser alone in the
-// room left. The two tracks are two solid pentagons -- the tool's own shape -- and picking one
+// room left. The three stages are three solid pentagons -- the tool's own shape -- and picking one
 // sends it to the middle, swells it and bursts it into its twelve levels, the motion Phonetics'
 // stage dial makes. "Бүх зам" runs it backwards: the levels gather, the pentagon re-forms and
 // goes home. All of it is skipped under reduced motion and on a phone, as Phonetics does.
-const TRACK_HUE = { foundation: 'n5', advanced: 'n1' };
+const TRACK_HUE = { n5n4: 'n5', n3n2: 'n3', n1: 'n1' };
 // The level's own JLPT colour, from its hint ("N5" ... "N1").
 function levelHue(level) { return /^N[1-5]$/.test(level.hint) ? level.hint.toLowerCase() : 'n3'; }
 
@@ -2070,8 +2069,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 // directly instead of making you walk track → level → text to find it. Mirrors the ?kanji= block
 // at the bottom of phonetics.js.
 //
-// The id is enough on its own — text ids are unique across both tracks (foundation-l9-3,
-// advanced-l2-3) — so the track and level are looked up rather than passed, which keeps the URL
+// The id is enough on its own — text ids are unique across the stages (n5n4-l9-3,
+// n1-l2-3) — so the stage and level are looked up rather than passed, which keeps the URL
 // short and means a renamed track does not invalidate a link someone saved.
 //
 // An unknown id falls through to the normal track select rather than erroring: the texts change,

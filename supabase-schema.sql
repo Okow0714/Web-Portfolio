@@ -121,15 +121,13 @@ create policy "Users manage their own game progress"
 -- ---------------------------------------------------------------------------
 -- reading_progress: per-user completed texts in the Dokkai Reader.
 --
--- Keyed by (track, text_id) rather than just text_id: N3 content is shared between
--- the two tracks (Foundation N5->N3 and Advanced N3->N1), but each track unlocks
--- independently, so completing N3 while going up the Foundation track shouldn't
--- retroactively unlock N2 on the Advanced track (which starts at N3 anyway) or vice
--- versa. text_id matches the ids in reading-texts.js (e.g. 'n3-1').
+-- Keyed by (track, text_id). track is the stage: n5n4 (Basic), n3n2 (Intermediate) or n1
+-- (Advanced), since migration 016 (2026-12-26; the two old tracks, foundation and advanced,
+-- were dropped with their rows). text_id matches the ids in reading-texts.js (e.g. 'n1-l4-2').
 -- ---------------------------------------------------------------------------
 create table public.reading_progress (
     user_id uuid not null references auth.users on delete cascade,
-    track text not null check (track in ('foundation', 'advanced')),
+    track text not null constraint reading_progress_track_check check (track in ('n5n4', 'n3n2', 'n1')),
     text_id text not null,
     completed_at timestamptz not null default now(),
     primary key (user_id, track, text_id)
@@ -144,8 +142,8 @@ create policy "Users manage their own reading progress"
 
 -- ---------------------------------------------------------------------------
 -- grammar_progress: per-user best result for each Grammar Connect level. Two tracks
--- (foundation = N5-N3, advanced = N2-N1), 20 levels each, same track vocabulary as
--- reading_progress above but its own table since level numbering restarts per track
+-- (foundation = N5-N3, advanced = N2-N1), 20 levels each, its own track ids (the Reader has
+-- its own stages since migration 016) and its own table since level numbering restarts per track
 -- (1-20 on each) rather than sharing one global range like game_progress's 1-50.
 -- ---------------------------------------------------------------------------
 create table public.grammar_progress (

@@ -49,8 +49,8 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- Dokkai Reader --------------------------------------------------------
     'tour.reading.tracks': {
-        en: 'Two tracks. Foundation runs N5 to N3, Advanced N3 to N1 — each level is a set of short passages.',
-        mn: 'Хоёр зам байна. «Суурь» нь N5-аас N3, «Ахисан» нь N3-аас N1 хүртэл — шат бүр богино бичвэрүүдээс бүрдэнэ.'
+        en: 'Three tracks: Basic is N5–N4, Intermediate N3–N2, Advanced N1 — each level is a set of three short passages.',
+        mn: 'Гурван зам байна: «Суурь» нь N5–N4, «Дунд» нь N3–N2, «Ахисан» нь N1 — шат бүр гурван богино бичвэрээс бүрдэнэ.'
     },
     'tour.reading.mic': {
         en: 'This tool listens to you read, so it needs microphone permission and works best in Chrome or Edge.',

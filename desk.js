@@ -174,7 +174,7 @@
         const login = q('.desk-login');
         if (login) { login.textContent = t('auth.logIn', 'Log in'); login.hidden = !!session || !window.supabaseReady; }
         if (id === 'progress') {
-            const T = window.KhanProgress && window.KhanProgress.TOTALS ? window.KhanProgress.TOTALS : { wordMatchLevels: 60, grammarLevels: 40, readingTexts: 72 };
+            const T = window.KhanProgress && window.KhanProgress.TOTALS ? window.KhanProgress.TOTALS : { wordMatchLevels: 60, grammarLevels: 40, readingTexts: 108 };
             const total = { game: T.wordMatchLevels, grammar: T.grammarLevels, reading: T.readingTexts };
             const NAME = { game: 'nav.wordGame', grammar: 'nav.grammarConnect', reading: 'nav.dokkaiReader' };
             el.querySelectorAll('.desk-prow').forEach(row => {

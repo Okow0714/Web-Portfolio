@@ -60,8 +60,8 @@ Object.assign(window.I18N_STRINGS, {
         mn: 'Өгүүлбэрийн доогуур зураастай хэсгийг утгыг нь өөрчлөхгүйгээр өөр үгээр солих дасгал. 400 өгүүлбэр, суурь (N5–N3) ба ахисан (N2–N1) хоёр зам.'
     },
     'wl.full.reading': {
-        en: 'Read a text aloud and it recognises your voice, highlighting the word you are on. 72 texts on two tracks, Foundation and Advanced.',
-        mn: 'Бичвэрийг чангаар уншихад таны дуу хоолойг танин, уншиж буй үгийг автоматаар тодруулна. Суурь ба ахисан хоёр замд 72 бичвэр.'
+        en: 'Read a text aloud and it recognises your voice, highlighting the word you are on. 108 texts on three tracks: Basic, Intermediate and Advanced.',
+        mn: 'Бичвэрийг чангаар уншихад таны дуу хоолойг танин, уншиж буй үгийг автоматаар тодруулна. Суурь, дунд, ахисан гурван замд 108 бичвэр.'
     },
     'wl.full.dictionary': {
         en: 'Search for a Mongolian or a Japanese word and its counterpart in the other language comes up. 3,537 words merged from five sources. No sign-up needed.',

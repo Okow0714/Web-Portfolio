@@ -9,7 +9,7 @@
 //
 // Every number below is the real one and will drift if a tool changes: 46 kana and 9 eras in
 // origins.html, 60 levels and ~1,500 words in Word Match (the tilde is load-bearing -- the set is
-// approximate), 684 kanji on the Phonetics board (phonetics-quiz-data.js), 400 sentences, 72 texts, 3,537 entries in
+// approximate), 684 kanji on the Phonetics board (phonetics-quiz-data.js), 400 sentences, 108 texts, 3,537 entries in
 // MNJP_ENTRIES. Level and text totals are owned by progress-shared.js and checked by
 // tests/progress-totals.spec.js; re-grep here when one of them moves.
 Object.assign(window.I18N_STRINGS, {
@@ -53,7 +53,8 @@ Object.assign(window.I18N_STRINGS, {
     },
 
     'hub.reading.name': { en: 'Dokkai Reader', mn: 'Унших дадлага' },
-    'hub.reading.tag': { en: '72 TEXTS', mn: '72 бичвэр' },
+    // The Mongolian still says 72: it is the owner's audited copy (tests/owner-copy.json), changed only by the owner.
+    'hub.reading.tag': { en: '108 TEXTS', mn: '72 бичвэр' },
     'hub.reading.short': {
         en: 'Read aloud and improve your pronunciation',
         mn: 'Унших дадлага хийж дуудлагаа сайжруулаарай'

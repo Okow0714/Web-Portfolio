@@ -13,7 +13,7 @@
 // tools/build-reading-alts.js wrote above it (run that builder first: it rewrites the file).
 // A WORKLIST, like the builder's: nothing on the page reads it. Every row is a candidate.
 //
-// Checks, per passage (72) and per token:
+// Checks, per passage (108) and per token:
 //   1. PARSE   every sentence through kuromoji; a word kuromoji does not know (word_type
 //              UNKNOWN) is either a typo, a rare word or a machine-made form.
 //   2. READING each token's stored reading against kuromoji's reading IN CONTEXT, wherever the
@@ -258,12 +258,10 @@ const SKIP_POS1 = new Set(['非自立', '数', '代名詞', '接尾', '特殊', 
 
 // Sentences a reviewer judged unnatural or doubtful, left for the author (changing a sentence
 // changes what the reader must say, and the matcher's data with it). [text, sentence, note, phrases to count in the news text]
+// Settled on 2026-12-26: 風邪で頭が痛い (now 風邪だろうと軽く考えていたが), 帰宅していき (its text left the
+// Reader with the old Advanced track's duplicates), 文面から and 収まる (fixed in December). What is left:
 const DOUBTFUL = [
-    ['advanced-l9-2', '風邪で頭が痛い。', 'present tense inside a past narrative (a Tatoeba anchor kept verbatim); reads as a quotation dropped in', []],
-    ['advanced-l4-2', '今日もきっかり五時に帰宅していきました。', '帰宅していく is unusual; 帰っていきました or 帰宅しました', ['帰宅していき', '帰っていき', '帰宅しました']],
-    ['foundation-l12-2', '字は前より小さくなっていましたが、内容はとても元気そうでした。', 'the CONTENT "seemed healthy": 文面からはとても元気そうでした would say what is meant', ['文面から']],
-    ['advanced-l10-3', '治安部隊が出動し、数日にわたる緊張状態が続いたが、暴動が治まった。', '…が続いたが、やがて暴動は収まった reads better; 収まる is the usual verb for a riot', ['暴動が収ま', '暴動が治ま']],
-    ['advanced-l11-3', '開発の名のもとに、そうした木々が…', 'そうした is cut into two tokens, そうし + た', []],
+    ['n1-l4-1', '開発の名のもとに、そうした木々が…', 'そうした is cut into two tokens, そうし + た', []],
 ];
 
 kuromoji.builder({ dicPath: path.join(path.resolve(KURO_DIR), 'dict') }).build((err, tk) => { if (err) throw err; run(tk); });

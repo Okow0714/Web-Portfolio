@@ -748,6 +748,8 @@ async function xlLoadProgress() {
 }
 
 // one destination -> { href, line, sub, done }
+// A Reader text's stage, from its id's prefix (reading-texts.js).
+const XLINK_STAGE = { n5n4: 'xlink.trackBasic', n3n2: 'xlink.trackMiddle', n1: 'xlink.trackAdvanced' };
 function xlDestinations(rec) {
     const out = { w: [], p: [], r: [] };
     for (const lvl of (rec.w || [])) out.w.push({
@@ -763,11 +765,10 @@ function xlDestinations(rec) {
     for (const [id, title, lvl] of (rec.r || [])) out.r.push({
         href: 'reading.html?text=' + encodeURIComponent(id),
         line: title,
-        // The track has to be here: two texts can share a title across tracks (明るい lists
-        // 親友の結婚 as both foundation-l9-3 and advanced-l4-3), and a level number alone makes
-        // them look like one text at two levels. The id's prefix already carries it.
+        // The stage has to be here: a level number alone ("level 4") says nothing without it.
+        // The id's prefix carries it (n5n4-l4-2, n3n2-…, n1-…).
         sub: window.tf('xlink.readerWhere', {
-            track: window.t(id.startsWith('advanced') ? 'xlink.trackAdvanced' : 'xlink.trackFoundation'),
+            track: window.t(XLINK_STAGE[id.split('-')[0]] || 'xlink.trackBasic'),
             n: lvl,
         }),
         done: xlDone.r.has(id),

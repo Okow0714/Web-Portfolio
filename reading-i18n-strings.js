@@ -12,7 +12,7 @@ Object.assign(window.I18N_STRINGS, {
 
     // --- the side rail -------------------------------------------------------
     'reading.railTotal': { en: 'Overall', mn: 'Нийт явц' },
-    'reading.railShape': { en: 'Two tracks, twelve levels each, three texts a level.', mn: 'Хоёр зам, тус бүр 12 шат, шат бүрт 3 бичвэр.' },
+    'reading.railShape': { en: 'Three tracks, twelve levels each, three texts a level.', mn: 'Гурван зам, тус бүр 12 шат, шат бүрт 3 бичвэр.' },
     'reading.railTrack': { en: 'Current track', mn: 'Одоогийн зам' },
     'reading.railLevelsDone': { en: 'Levels cleared', mn: 'Дууссан шат' },
     'reading.railNext': { en: 'Next level', mn: 'Дараагийн шат' },
@@ -45,9 +45,12 @@ Object.assign(window.I18N_STRINGS, {
     'reading.stateNext': { en: 'Up next', mn: 'Дараагийнх' },
     'reading.stateOpen': { en: 'Open', mn: 'Нээлттэй' },
     'reading.stateLocked': { en: 'Locked', mn: 'Хаалттай' },
-    'reading.trackFoundation': { en: 'Foundation · N5 → N3', mn: 'Суурь · N5 → N3' },
-    'reading.trackAdvanced': { en: 'Advanced · N3 → N1', mn: 'Ахисан · N3 → N1' },
-    'reading.trackFoundationShort': { en: 'Foundation', mn: 'Суурь' },
+    // The three stages (2026-12-26). 'Дунд' is a Claude draft.
+    'reading.trackBasic': { en: 'Basic · N5–N4', mn: 'Суурь · N5–N4' },
+    'reading.trackMiddle': { en: 'Intermediate · N3–N2', mn: 'Дунд · N3–N2' },
+    'reading.trackAdvanced': { en: 'Advanced · N1', mn: 'Ахисан · N1' },
+    'reading.trackBasicShort': { en: 'Basic', mn: 'Суурь' },
+    'reading.trackMiddleShort': { en: 'Intermediate', mn: 'Дунд' },
     'reading.trackAdvancedShort': { en: 'Advanced', mn: 'Ахисан' },
     'reading.texts': { en: 'Texts', mn: 'Бичвэрүүд' },
     'reading.skippedWords': { en: 'Skipped Words', mn: 'Алгассан үгс' },

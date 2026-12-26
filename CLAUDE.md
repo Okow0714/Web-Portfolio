@@ -68,7 +68,7 @@ measured by `node tools/check-design.js`.
 | `game.html` | Word Match, a hexagonal memory game, N5–N1. Rule file: `word-match.md`. |
 | `phonetics.html` | Phonetics Family: one surface, four views (gate dial → board → tree → round). Loads `phonetics-quiz-data.js`, not `phonetics-data.js`. Rule file: `phonetics.md`. |
 | `grammar.html` | Grammar Connect: pyramid of four bands → ten levels per band → sentence-swap drill. Rule file: `grammar.md`. |
-| `reading.html` | Dokkai Reader: two track pentagons → twelve level pentagons → texts → speech-recognition reader. Rule file: `reading.md`. |
+| `reading.html` | Dokkai Reader: three stage pentagons (N5–N4, N3–N2, N1) → twelve level pentagons → texts → speech-recognition reader. 108 texts. Rule file: `reading.md`. |
 | `dictionary.html` | Dictionary: section dial (three rhombuses) → MN⇄JP (`mnjp-data.js`), Kango⇄Wago (`dictionary-data.js`, lazy), Grammar (`grammar-index.js`, lazy). `?q=` searches. Rule file: `dictionary.md`. |
 | `dashboard.html` | Signed-in progress page (`dashboard.css`, the brand's gold and wine). No nav tab; reached from the account panel. |
 | `settings.html` | Settings, three tabs; also opened as a pop-up on every page (`settings-popup.js`). Built from `tools/settings-page/settings.template.html` by `node tools/settings-page/make-settings.js`, then `node build-chrome.js`. |

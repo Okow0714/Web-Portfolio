@@ -10,7 +10,7 @@
     const TOTALS = {
         wordMatchLevels: 60,   // WORD_LEVELS in game-words.js
         grammarLevels: 40,     // GRAMMAR_LEVELS in grammar-data.js, both tracks
-        readingTexts: 72,      // READING_TRACKS in reading-texts.js, both tracks
+        readingTexts: 108,     // READING_TRACKS in reading-texts.js, all three stages
     };
 
     // get_dashboard_stats takes the totals as arguments (supabase-migration-006) so the score and

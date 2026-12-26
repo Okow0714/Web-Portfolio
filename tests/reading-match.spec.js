@@ -47,10 +47,10 @@ module.exports = async function run(page, assert, baseUrl) {
         assert.deepStrictEqual(skipped, [], `${textId}: words read correctly were filed as skipped: ${skipped.join(', ')}`);
     }
 
-    await readAloud('foundation-l6-3', s => s.replace(/先生/g, '先制'));
-    await readAloud('foundation-l1-1', s => s.replace('たくさん', '沢山').replace('楽しみ', '愉しみ'));
-    await readAloud('advanced-l6-2', s => s.replace('一度や二度', '1度や2度'));
-    await readAloud('foundation-l8-2', (s, ws) => ws.map(w => w.sym ? w.surface : w.reading).join(''));
+    await readAloud('n5n4-l6-2', s => s.replace(/先生/g, '先制'));
+    await readAloud('n5n4-l2-3', s => s.replace('たくさん', '沢山').replace('楽しみ', '愉しみ'));
+    await readAloud('n3n2-l7-3', s => s.replace('一度や二度', '1度や2度'));
+    await readAloud('n3n2-l3-3', (s, ws) => ws.map(w => w.sym ? w.surface : w.reading).join(''));
 
     // WHAT GOOGLE'S RECOGNIZER REALLY WROTE (tests/reading-heard.json): every interim and final
     // result Chrome's speech service returned for a passage read through a quiet, noisy PC-class
@@ -60,8 +60,8 @@ module.exports = async function run(page, assert, baseUrl) {
     // 13 of 79.
     const heard = require('./reading-heard.json');
     const MISHEARD = {
-        'weakmic/advanced-l7-1': ['実に'],               // heard 「ミニ」
-        'slowweak/foundation-l11-1': ['外', '音'],       // heard 「街の 遠賀」
+        'weakmic/n3n2-l10-1': ['実に'],               // heard 「ミニ」
+        'slowweak/n3n2-l1-1': ['外', '音'],       // heard 「街の 遠賀」
     };
     for (const [key, events] of Object.entries(heard)) {
         const id = key.split('/')[1];
@@ -86,7 +86,7 @@ module.exports = async function run(page, assert, baseUrl) {
     // FLEURS recordings, 2026-12-15: 「ラッカ・シンが…バジャンを歌いました」 heard 「落下 神が…パジャマを
     // 歌いました」). The first miss and the jump past it used the match's whole gap allowance, so it
     // stopped at the second and the rest of the sentence, heard perfectly, was lost.
-    await page.goto(`${baseUrl}/reading.html?text=foundation-l9-2`);
+    await page.goto(`${baseUrl}/reading.html?text=n3n2-l4-1`);
     await page.waitForFunction(() => document.querySelectorAll('#reader-passage .reader-word').length > 0);
     await page.evaluate(() => document.getElementById('reader-mic-btn').click());
     await page.waitForFunction(() => window.__rec && window.__rec.started);
@@ -107,7 +107,7 @@ module.exports = async function run(page, assert, baseUrl) {
         class FakeRec { constructor() { window.__rec = this; } start() { this.started = true; } stop() {} abort() {} }
         window.SpeechRecognition = FakeRec; window.webkitSpeechRecognition = FakeRec;
     });
-    await quiet.goto(`${baseUrl}/reading.html?text=foundation-l1-1`);
+    await quiet.goto(`${baseUrl}/reading.html?text=n5n4-l2-3`);
     await quiet.waitForFunction(() => document.querySelectorAll('#reader-passage .reader-word').length > 0);
     await quiet.evaluate(() => document.getElementById('reader-mic-btn').click());
     await quiet.waitForTimeout(3500);   // calibration, then past the grace window

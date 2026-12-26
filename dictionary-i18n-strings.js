@@ -21,7 +21,8 @@ Object.assign(window.I18N_STRINGS, {
     'xlink.jlptLevel': { en: 'JLPT level {lv}', mn: 'JLPT {lv} түвшин' },
     'xlink.readerWhere': { en: '{track} · level {n}', mn: '{track} · {n}-р шат' },
     // Short track names, matching the wording reading.html's own level select uses.
-    'xlink.trackFoundation': { en: 'Foundation', mn: 'Суурь' },
+    'xlink.trackBasic': { en: 'Basic', mn: 'Суурь' },
+    'xlink.trackMiddle': { en: 'Intermediate', mn: 'Дунд' },
     'xlink.trackAdvanced': { en: 'Advanced', mn: 'Ахисан' },
 
     'dict.mnjpSearchPlaceholder': { en: 'Search by Mongolian, kanji, kana, romaji or English…', mn: 'Монгол, ханз, кана, латин үсэг, англи үгээр хайх…' },

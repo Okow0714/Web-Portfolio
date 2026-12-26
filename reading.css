@@ -1216,19 +1216,19 @@ html[data-contrast="darker"] .site-footer {
 }
 .rd-pill-n.hidden { display: none; }
 
-/* ---- step 1: the two tracks, two solid pentagons ---- */
+/* ---- step 1: the three stages, three solid pentagons (N5 green, N3, N1 wine) ---- */
 .track-grid {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 40px 64px;
+    gap: 32px 48px;
     min-height: calc(100dvh - 320px);
     margin-top: 8px;
 }
 .track-pent {
     position: relative;
-    width: 300px;
+    width: 272px;
     aspect-ratio: 106 / 101.1;
     padding: 0;
     border: 0;
@@ -1457,10 +1457,12 @@ html[data-contrast="darker"] .site-footer {
     .reading-guest-hint { padding-inline: 56px; }
 }
 @media (max-width: 620px) {
-    /* Both tracks on the first screen of a phone. */
-    .track-pent { width: min(100%, 224px); }
-    .tp-name { font-size: var(--fs-26); }
-    .tp-count { margin-top: 2px; }
+    /* All three on the first screen of a phone: two to a row, the third under them. */
+    .track-grid { gap: 12px 16px; }
+    .track-pent { width: min(47%, 172px); }
+    .tp-name { font-size: var(--fs-21); }
+    .tp-range { font-size: var(--fs-14); }
+    .tp-count { margin-top: 0; font-size: var(--fs-12); }
     .rd-head .reading-title,
     .rd-head .rd-heading { padding-inline: 44px; }
 }
