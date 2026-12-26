@@ -310,7 +310,11 @@
         </div>
         <!-- The end of the masthead. Each page's head holds its first frame until the parser is here
              (a link rel=expect to this id, blocking render), so a page change never shows a bar with
-             only some of its tabs, stretched and further right (2026-12-26). -->
+             only some of its tabs, stretched and further right (2026-12-26). The language engine is
+             loaded here, not at the end of the page, so that first frame is already in the visitor's
+             language: i18n.js translates the masthead as soon as it runs. -->
+        <script src="i18n-strings-shared.js"></script>
+        <script src="i18n.js"></script>
         <span id="masthead-end" hidden></span>
 
         <!-- Auth Modal -->
@@ -499,9 +503,7 @@
     </script>
         <!-- /chrome:footer -->
 
-    <script src="i18n-strings-shared.js"></script>
     <script src="path-i18n-strings.js"></script>
-    <script src="i18n.js"></script>
     <script src="reading-style.js"></script>
     <script src="vendor/supabase.min.js"></script>
     <script src="supabase-config.js"></script>

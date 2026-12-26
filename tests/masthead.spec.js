@@ -48,5 +48,21 @@ module.exports = async function run(page, assert, baseUrl) {
         const held = await page.evaluate(() => !!document.querySelector('head link[rel=expect][blocking=render][href="#masthead-end"]') && !!document.getElementById('masthead-end'));
         assert.ok(held, pg + '.html: needs the head link rel=expect to #masthead-end and the marker from _chrome.html');
     }
+    // The first frame is in the visitor's language (2026-12-26): i18n.js runs from the end of the
+    // masthead and translates it at once. It used to wait for DOMContentLoaded, so in English a new
+    // page showed a Mongolian bar, with the Mongolian brand width, for a quarter of a second.
+    {
+        const ctx = await browser.newContext({ viewport: { width: 1440, height: 800 } });
+        await ctx.addInitScript(() => { localStorage.setItem('khanjp-welcome', 'done'); localStorage.setItem('site-lang', 'en'); window.__first = null;
+            const tick = () => { const w = document.querySelector('.site-header-wrap'); if (w && document.getElementById('masthead-end')) { const t = [...w.querySelectorAll('.header-nav .nav-tool span, .brand-text > *')].map(e => e.textContent).join(' '); window.__first = { lang: document.documentElement.lang, text: t }; } else requestAnimationFrame(tick); };
+            requestAnimationFrame(tick); });
+        await ctx.route(/supabase\.co/, r => r.abort());
+        const p = await ctx.newPage();
+        await p.goto(baseUrl + '/phonetics.html', { waitUntil: 'load' });
+        const f = await p.evaluate(() => window.__first);
+        await ctx.close();
+        assert.ok(f && f.lang === 'en', 'English set: the first frame should have html lang en, had ' + (f && f.lang));
+        assert.ok(!/[\u0400-\u04ff]/.test(f.text), 'English set: the first frame of the masthead had Mongolian: ' + f.text);
+    }
     console.log('      masthead: the tabs stay put while the fonts load, and the wordmark fits, in both languages at both layouts');
 };

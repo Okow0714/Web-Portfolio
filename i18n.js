@@ -26,10 +26,8 @@
         return document.documentElement.dataset.defaultLang === 'mn' ? 'mn' : 'en';
     }
 
-    function applyLang(lang) {
-        const strings = window.I18N_STRINGS || {};
+    function applyRoot(lang) {
         document.documentElement.lang = lang === 'mn' ? 'mn' : 'en';
-
         // The static <title> is the page's default language (Mongolian); data-en holds the English.
         // Cache the Mongolian before the first swap, since setting document.title rewrites the element.
         const titleEl = document.querySelector('title[data-en]');
@@ -37,37 +35,46 @@
             if (!titleEl.dataset.mn) titleEl.dataset.mn = titleEl.textContent;
             document.title = lang === 'mn' ? titleEl.dataset.mn : titleEl.dataset.en;
         }
+    }
 
-        document.querySelectorAll('[data-i18n]').forEach(el => {
+    function applyLang(lang) {
+        applyRoot(lang);
+        applyTo(document, lang);
+        document.dispatchEvent(new CustomEvent('sitelangchange', { detail: { lang } }));
+    }
+
+    function applyTo(root, lang) {
+        const strings = window.I18N_STRINGS || {};
+        root.querySelectorAll('[data-i18n]').forEach(el => {
             const entry = strings[el.getAttribute('data-i18n')];
             if (entry) el.textContent = entry[lang] || entry.en;
         });
-        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        root.querySelectorAll('[data-i18n-html]').forEach(el => {
             const entry = strings[el.getAttribute('data-i18n-html')];
             if (entry) el.innerHTML = entry[lang] || entry.en;
         });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        root.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
             const entry = strings[el.getAttribute('data-i18n-placeholder')];
             if (entry) el.placeholder = entry[lang] || entry.en;
         });
         // Spoken names and tooltips written in the page's first language: without these they
         // stayed Mongolian for a screen reader in English mode.
-        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        root.querySelectorAll('[data-i18n-aria]').forEach(el => {
             const entry = strings[el.getAttribute('data-i18n-aria')];
             if (entry) el.setAttribute('aria-label', entry[lang] || entry.en);
         });
-        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        root.querySelectorAll('[data-i18n-title]').forEach(el => {
             const entry = strings[el.getAttribute('data-i18n-title')];
             if (entry) el.setAttribute('title', entry[lang] || entry.en);
         });
-        document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
+        root.querySelectorAll('.lang-toggle-btn').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.lang === lang);
         });
 
         // The masthead switch names the language it would take you to, not the one you are in:
         // a control that shows the current state leaves you guessing what pressing it does.
         const other = lang === 'mn' ? 'en' : 'mn';
-        document.querySelectorAll('[data-lang-switch]').forEach(btn => {
+        root.querySelectorAll('[data-lang-switch]').forEach(btn => {
             const code = btn.querySelector('.lang-switch-code');
             if (code) code.textContent = other === 'mn' ? 'МН' : 'EN';
             // The flag shows the language the page is IN (owner, 2026-12-15): Mongolian text,
@@ -82,8 +89,20 @@
             btn.setAttribute('lang', other);
         });
 
-        document.dispatchEvent(new CustomEvent('sitelangchange', { detail: { lang } }));
     }
+
+    // The masthead is translated the moment it is parsed (2026-12-26): this file is loaded from the
+    // end of the masthead in _chrome.html, the shared strings just before it, and each page holds its
+    // first frame until #masthead-end. The rest of the page waits for DOMContentLoaded as before; until
+    // then an English visitor saw a Mongolian bar, and html[lang] still mn sized the brand box for it.
+    (function early() {
+        const wrap = document.querySelector('.site-header-wrap');
+        if (!wrap) return;
+        const lang = currentLang();
+        applyRoot(lang);
+        applyTo(wrap, lang);
+    })();
+
 
     // Exposed for page-specific scripts (e.g. game.js) that render dynamic text -- e.g.
     // `${window.t('board.pairsLabel')}` or reading window.siteLang() to pick a template string.

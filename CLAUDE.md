@@ -142,7 +142,9 @@ Test: `tests/welcome.spec.js`.
   `scrollbar-gutter: stable` so they never move as a scrollbar comes and goes between pages. Every chrome page's
   head holds its first frame for the whole masthead (`<link rel="expect" href="#masthead-end" blocking="render">`,
   the marker is in `_chrome.html`) and preloads the masthead's four font files: without them a page change
-  drew half the tabs, stretched to the right, or the fallback font, then redrew (`tests/masthead.spec.js`).
+  drew half the tabs, stretched to the right, or the fallback font, then redrew. `i18n-strings-shared.js` and
+  `i18n.js` load from that marker in `_chrome.html` (not from each page's foot), so the first frame is already in
+  the visitor's language (`tests/masthead.spec.js`).
 - **Corners are square** (the design has none); only true circles keep `50%`. Glass-sphere keeps its own radii.
 - **Both themes everywhere** via `light-dark()`; `display-prefs.js` sets `data-theme` before first
   paint. **`light-dark()` takes colours only**: never a gradient, `url()`, opacity or a whole
