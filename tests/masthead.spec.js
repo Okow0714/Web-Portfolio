@@ -43,6 +43,10 @@ module.exports = async function run(page, assert, baseUrl) {
         await page.goto(baseUrl + '/' + pg + '.html', { waitUntil: 'domcontentloaded' });
         const g = await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarGutter);
         assert.strictEqual(g, 'stable', pg + '.html: html needs scrollbar-gutter: stable (style.css)');
+        // The first frame waits for the whole masthead (2026-12-26): Chrome drew a new page with four of six
+        // tabs parsed, the bar stretched and up to 120px to the right, then snapped back.
+        const held = await page.evaluate(() => !!document.querySelector('head link[rel=expect][blocking=render][href="#masthead-end"]') && !!document.getElementById('masthead-end'));
+        assert.ok(held, pg + '.html: needs the head link rel=expect to #masthead-end and the marker from _chrome.html');
     }
     console.log('      masthead: the tabs stay put while the fonts load, and the wordmark fits, in both languages at both layouts');
 };

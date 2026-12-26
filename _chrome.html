@@ -253,6 +253,10 @@
                 </div>
             </header>
         </div>
+        <!-- The end of the masthead. Each page's head holds its first frame until the parser is here
+             (a link rel=expect to this id, blocking render), so a page change never shows a bar with
+             only some of its tabs, stretched and further right (2026-12-26). -->
+        <span id="masthead-end" hidden></span>
 
         <!-- Auth Modal -->
         <!-- role/aria-modal so assistive tech announces this as a dialog and treats the page behind

@@ -95,7 +95,7 @@ Test: `tests/welcome.spec.js`.
 - **Six tool tabs, four rules**: the bar is the open tool's colour, closed tabs have no fill and a pale
   label; the open tab is the page's own ground (`--tab-ground`, declared at the end of each tool's
   CSS) with the tool colour as ink; 64px header, nothing changes size on hover/open, only colours; six
-  equal grid slots, icon above the name below 1320px (mn) / 1200px (en), icons only below 1000px.
+  equal grid slots, icon above the name below 1360px (mn) / 1200px (en), icons only below 1000px.
   Checker: `scratchpad/menu/check.js`.
 - **Each tool's colour (its "seal") lives in THREE places that must agree**: the home page block, the
   tool page's `--header-bg` (plus a `html[data-contrast="darker"]` copy), and the tab rule in
@@ -139,7 +139,10 @@ Test: `tests/welcome.spec.js`.
   **A tool's main is not painted until the row is in** (`frame.css`, a 4s fail-safe): `frame.js` runs after
   the data files, and painting before it cut each tool's own entrance and replayed it. The masthead's
   `.site-brand` has a fixed width per language so the tabs never move when the fonts swap in, and `html` keeps
-  `scrollbar-gutter: stable` so they never move as a scrollbar comes and goes between pages (`tests/masthead.spec.js`).
+  `scrollbar-gutter: stable` so they never move as a scrollbar comes and goes between pages. Every chrome page's
+  head holds its first frame for the whole masthead (`<link rel="expect" href="#masthead-end" blocking="render">`,
+  the marker is in `_chrome.html`) and preloads the masthead's four font files: without them a page change
+  drew half the tabs, stretched to the right, or the fallback font, then redrew (`tests/masthead.spec.js`).
 - **Corners are square** (the design has none); only true circles keep `50%`. Glass-sphere keeps its own radii.
 - **Both themes everywhere** via `light-dark()`; `display-prefs.js` sets `data-theme` before first
   paint. **`light-dark()` takes colours only**: never a gradient, `url()`, opacity or a whole

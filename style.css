@@ -2322,8 +2322,10 @@ body:has(.khanjp-loader) .container {
 }
 
 /* Narrower bars, measured (2026-12-24): a slot holds its icon BESIDE the name only while it is
-   as wide as the longest word plus the icon and padding -- 127px for Дуудлагаар (81px), so from
-   1320px in Mongolian and 1200px in English. Below that the icon goes ABOVE the name, which then
+   as wide as the longest word plus the icon and padding -- 127px for Дуудлагаар (81px; about 129px
+   as Linux sets it), so from 1360px in Mongolian (1320px until 2026-12-26, when the brand box
+   grew and the scrollbar's room became always kept: at 1320 a Windows scrollbar already left 124.8px
+   and Цээжлэхүй went to three lines) and 1200px in English. Below that the icon goes ABOVE the name, which then
    has the slot's whole width; below 1000px even that is too narrow and every tab is an icon, the
    names staying in the markup as the accessible names. The role line under the wordmark gives its
    room back below 1200px. */
@@ -2335,15 +2337,17 @@ body:has(.khanjp-loader) .container {
    slid left by that much (measured 2026-12-25: MN 271.7 -> 263.3, EN 244.4 -> 232.8, without the role
    line 163.6 -> 156.4). The brand block therefore has the width the real fonts give it, per language
    and layout; the fallback overflows into the gap before the tabs for those 200ms instead of moving
-   them. tests/masthead.spec.js fails when the real text no longer fits (a changed brand.role). */
+   them. tests/masthead.spec.js fails when the real text no longer fits (a changed brand.role).
+   Each width leaves about 4% over the text as Windows sets it (2026-12-26): Linux sets the same
+   fonts about 2% wider (the role line 213px against 209), and the box must hold it there too. */
 @media (min-width: 861px) {
-    html[lang="mn"] .site-brand { width: 264px; }
-    html[lang="en"] .site-brand { width: 234px; }
+    html[lang="mn"] .site-brand { width: 272px; }
+    html[lang="en"] .site-brand { width: 241px; }
 }
 @media (min-width: 861px) and (max-width: 1199px) {
-    html[lang] .site-brand { width: 157px; }
+    html[lang] .site-brand { width: 162px; }
 }
-@media (min-width: 861px) and (max-width: 1319px) {
+@media (min-width: 861px) and (max-width: 1359px) {
     html[lang="mn"] .header-nav .nav-tool { flex-direction: column; gap: 3px; padding: 0 4px; line-height: 1.15; }
     html[lang="mn"] .header-nav .nav-tool .nav-ico { width: 16px; height: 16px; }
 }
