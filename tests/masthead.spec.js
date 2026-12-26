@@ -37,5 +37,12 @@ module.exports = async function run(page, assert, baseUrl) {
                 `${lang} ${width}px: the tabs moved with the fonts (x ${fallback.nav} with the fallback, ${real.nav} with the real fonts)`);
         }
     }
+    // The scrollbar's room is kept (2026-12-26): Kana Origins opened with no scrollbar and then got
+    // one, so the tabs and the controls jumped 15px right and back on a Windows desktop.
+    for (const pg of ['index', 'origins', 'game', 'phonetics', 'grammar', 'reading', 'dictionary', 'credits', 'privacy']) {
+        await page.goto(baseUrl + '/' + pg + '.html', { waitUntil: 'domcontentloaded' });
+        const g = await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarGutter);
+        assert.strictEqual(g, 'stable', pg + '.html: html needs scrollbar-gutter: stable (style.css)');
+    }
     console.log('      masthead: the tabs stay put while the fonts load, and the wordmark fits, in both languages at both layouts');
 };

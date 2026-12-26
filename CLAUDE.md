@@ -138,8 +138,8 @@ Test: `tests/welcome.spec.js`.
   heading hides the row (Origins' letter pages). The tools' own menus, shapes and motion are untouched.
   **A tool's main is not painted until the row is in** (`frame.css`, a 4s fail-safe): `frame.js` runs after
   the data files, and painting before it cut each tool's own entrance and replayed it. The masthead's
-  `.site-brand` has a fixed width per language so the tabs never move when the fonts swap in
-  (`tests/masthead.spec.js`).
+  `.site-brand` has a fixed width per language so the tabs never move when the fonts swap in, and `html` keeps
+  `scrollbar-gutter: stable` so they never move as a scrollbar comes and goes between pages (`tests/masthead.spec.js`).
 - **Corners are square** (the design has none); only true circles keep `50%`. Glass-sphere keeps its own radii.
 - **Both themes everywhere** via `light-dark()`; `display-prefs.js` sets `data-theme` before first
   paint. **`light-dark()` takes colours only**: never a gradient, `url()`, opacity or a whole

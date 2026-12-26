@@ -152,6 +152,10 @@
 
 html {
     scroll-behavior: smooth;
+    /* The scrollbar's room is always kept, so a page that is briefly or always shorter than the
+       window (Kana Origins before its grid is drawn) doesn't shift the masthead 15px to the right
+       and back as the scrollbar comes and goes between pages. */
+    scrollbar-gutter: stable;
 }
 
 /* 64px header height + 30px to offset the scroll-reveal animation's translateY(30px) in
