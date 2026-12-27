@@ -108,6 +108,10 @@ Test: `tests/welcome.spec.js`.
   a seal imprint (inline SVG), account is a gold bookmark. Phone: a drawer (below 861px) and a bottom
   tab bar (`.tabbar`, body-level, hidden while a modal/panel/drawer is open). `--tabbar-h` exists only
   below 861px; a new bottom-fixed element needs `var(--tabbar-h, 0px)`.
+- **A phone held sideways** is `(max-width: 960px) and (max-height: 500px) and (orientation: landscape)`
+  (~290px between masthead and tab bar at 844x390): the frame's row is one line (`frame.css`), Phonetics'
+  gate is its list (and `gateStill()`), Word Match's dial is 290px, the welcome cards shrink. A new
+  screen is checked at 844x390 as well as 320/390 upright. `theme-color` follows the masthead (`_chrome.html`).
 - **No footer below 861px**: its links are the drawer's last row (`.nav-more`). The legal links have no
   other route on a phone.
 - **Account IDs are load-bearing** (`auth-shared.js`): `#account-menu`, `#account-menu-trigger`,
