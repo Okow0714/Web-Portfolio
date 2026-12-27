@@ -1316,6 +1316,11 @@ html[data-contrast="darker"] .site-footer {
     .d-exit { min-height: 44px; padding: 6px 14px; }
     .back { min-height: 44px; }
 
+    /* The round sat centred in the screen's height: 120px of nothing above it, the answer field low
+       enough for the phone's keyboard to cover, and the card jumped up ~100px when the answer panel
+       opened and it re-centred. On a phone it starts at the top and grows downwards. */
+    .drill-view { align-items: flex-start; }
+
     /* A member's labels sit on the spoke that runs to the chip above them (the top member's gloss
        was struck through by the vertical line); a patch of the page ground lifts them off it. */
     .tmn, .ton { background: var(--bg-page); padding: 0 4px; border-radius: 0; }

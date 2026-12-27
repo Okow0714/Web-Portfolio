@@ -681,20 +681,44 @@ function hideDetail() {
     markPicked(null);
 }
 
-function showDetail(entry) {
+// On a phone the panel is BELOW the results, and a search can list 150 of them: picking the
+// first scrolled the page some 13,000px down, with no way back to the list but scrolling all the
+// way up again. The panel's first line on a phone is a button back to the row that was picked.
+const phoneLayout = () => window.matchMedia('(max-width: 900px)').matches;
+
+function addBackToList(el, cardSel) {
+    if (!phoneLayout()) return;
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'dict-back dict-back-list';
+    back.setAttribute('data-i18n', 'dict.backToList');
+    back.textContent = window.t('dict.backToList');
+    back.addEventListener('click', () => {
+        const card = document.querySelector(cardSel);
+        if (!card) return;
+        card.scrollIntoView({ block: 'center', behavior: stillMotion() ? 'auto' : 'smooth' });
+        const main = card.querySelector('button');
+        if (main) main.focus({ preventScroll: true });
+    });
+    el.prepend(back);
+}
+
+function showDetail(entry, relabel) {
     pickedJp = entry.jp;
     const el = detailEl();
     if (!el) return;
     el.hidden = false;
     el.innerHTML = buildMnjpDetail(entry);
+    addBackToList(el, '#mnjp-list .mnjp-entry.is-picked');
     wireStrokeOrder(el);
     const more = el.querySelector('.vf-more > summary');
     if (more) more.addEventListener('click', () => { verbMoreOpen = !more.parentElement.open; });
     markPicked(entry.jp);
     // On a phone the panel sits BELOW the list, so picking a row would otherwise change
-    // something off-screen and look like nothing happened.
-    if (window.matchMedia('(max-width: 900px)').matches) {
-        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // something off-screen and look like nothing happened. A language switch redraws the panel
+    // in place and must not move the page.
+    if (phoneLayout() && !relabel) {
+        el.scrollIntoView({ block: 'start', behavior: stillMotion() ? 'auto' : 'smooth' });
     }
 }
 
@@ -1347,17 +1371,17 @@ function hideGrDetail() {
     markGrPicked(null);
 }
 
-function showGrDetail(entry) {
+function showGrDetail(entry, relabel) {
     pickedGr = entry.g;
     const el = grDetailEl();
     if (!el) return;
     el.hidden = false;
     el.innerHTML = buildGrammarDetail(entry);
     markGrPicked(entry.g);
-    // On a phone the panel sits BELOW the list, so picking a row would otherwise change
-    // something off-screen and look like nothing happened.
-    if (window.matchMedia('(max-width: 900px)').matches) {
-        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    addBackToList(el, '#gr-list .gr-entry.is-picked');
+    // On a phone the panel sits BELOW the list (see addBackToList); not on a language switch.
+    if (phoneLayout() && !relabel) {
+        el.scrollIntoView({ block: 'start', behavior: stillMotion() ? 'auto' : 'smooth' });
     }
 }
 
@@ -1450,13 +1474,13 @@ document.addEventListener('sitelangchange', () => {
         // The open panel is language-dependent too -- every line in it is `m` or `e`.
         if (pickedGr) {
             const still = GRAMMAR_INDEX.find(e => e.g === pickedGr);
-            if (still) showGrDetail(still);
+            if (still) showGrDetail(still, true);
         }
     }
     // The open word's panel is every line of it language-dependent: redraw it, not just the list.
     const open = pickedJp && MNJP_ENTRIES.find(e => e.jp === pickedJp);
     renderMnjpList();
-    if (open) showDetail(open);
+    if (open) showDetail(open, true);
 });
 
 renderMnjpList();

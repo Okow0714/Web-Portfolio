@@ -277,6 +277,8 @@ body:has(.dictionary-main) {
 .dict-back:hover { border-color: var(--sumi); }
 .dict-back:focus-visible { outline: 3px solid var(--khukh); outline-offset: 3px; }
 @media (max-width: 860px) { .dict-back { min-height: 44px; } }
+/* The phone's way back from a word's panel to its row in the results (dictionary.js addBackToList). */
+.dict-back-list { margin-bottom: 14px; }
 
 /* A phone: one column, the stars smaller, centred over each other. */
 @media (max-width: 640px) {

@@ -55,6 +55,8 @@ Object.assign(window.I18N_STRINGS, {
     // The detail panel beside the list. The page has no display title any more -- the h1 is
     // this, naming what the field under it does.
     'dict.lookup': { en: 'Look up a word', mn: 'Үг хайх' },
+    // Claude draft (2026-12-27): the phone's way from a word's panel back up to its row.
+    'dict.backToList': { en: '↑ Back to the list', mn: '↑ Жагсаалт руу буцах' },
     'dict.detailPrompt': {
         en: 'Pick a word from the list and its readings, the characters it is written with and its example sentence appear here.',
         mn: 'Жагсаалтаас үг сонгоход түүний дуудлага, бичигддэг ханзууд, жишээ өгүүлбэр нь энд гарч ирнэ.'
