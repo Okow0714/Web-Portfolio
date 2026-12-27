@@ -288,6 +288,8 @@ body.game-playing .kf-head { display: none; }
 .kf-on .nd-readings { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--k-sep); font-size: var(--fs-18); }
 .kf-on .nd-verdict { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--k-sep); font-size: var(--fs-14); }
 .kf-on .nd-ex { margin-top: 12px; }
+/* the verdict already ends on a rule: the first example under it does not draw a second */
+.kf-on .nd-verdict + .nd-ex { padding-top: 0; border-top: 0; }
 
 /* WORD MATCH IN PLAY. The design keeps the masthead and the row while a hand is played: the board
    is the main panel, the side column the side panel with the counters as tiles at its foot. The
@@ -416,7 +418,9 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     /* The crumbs are buttons at a 44px target, on the eyebrow's line after the tool's name
        (2026-12-27: on a line of their own they cost another 44px). Their target reaches 10px
        into the gaps above and below, short of the title, which on Phonetics is a button too. */
-    .kf-crumbs { gap: 0 8px; }
+    /* the row gap is the crumb's -12px tap margin: a crumb wrapped to a second line kept its box and rule over the eyebrow */
+    .kf-crumbs { gap: 12px 8px; margin-left: -1px; clip-path: inset(-24px -24px -24px 1px); }
+    /* ...and the clip takes the separator off a crumb that starts a line, where it divides nothing */
     .kf-crumbs > .kf-eyebrow { flex: none; }
     .kf-crumbs > button, .kf-crumbs > a { min-height: 44px; margin: -12px 0 -12px; padding: 0 8px; }
     .kf-titles { gap: 12px; }
@@ -424,6 +428,10 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     /* Grammar Connect's drill: one column, the board first, the side panel below it */
     .kf-on .gc-match-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .kf-on .gc-match-main, .kf-on .gc-match-side { min-height: 0; padding: 16px; }
+    /* the stat tiles at the foot of a side panel, compact as Word Match's */
+    .kf-tiles, .kf-on .gc-match-side .gc-topbar-stats { padding-top: 16px; gap: 8px; }
+    .kf-tile, .kf-on .gc-match-side .gc-stat { min-height: 0; padding: 8px 12px; gap: 4px; }
+    .kf-tile .v, .kf-on .gc-match-side .gc-stat .v { font-size: var(--fs-21); }
     .kf-on .gc-match-main { padding-bottom: 24px; }
     .kf-on .gc-match-main > .gc-sentence-card { margin-top: 0; }
 
@@ -440,6 +448,10 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     .kf-on .board-side .last-pair-jp { display: inline; }
     .kf-on .board-side .last-pair-read { display: inline; margin-left: 8px; }
     .kf-on .hand-track { gap: 8px; flex-wrap: wrap; }
+    /* the four counters on one row: two rows of 82px tiles took a third of the screen under the board */
+    .kf-on .board-side > .board-stats { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
+    .kf-on .board-side .stat-cell:not([hidden]) { min-height: 0; padding: 8px 12px; gap: 4px; }
+    .kf-on .board-side .stat-v { font-size: var(--fs-21); }
 
     /* Phonetics: the tree and the member as two panels, one under the other */
     .kf-on #phonetics-app:has(> .tree-view:not([hidden])) > .tree-view { padding: 16px; background: var(--k-surface); box-shadow: var(--e1, none); }
@@ -453,7 +465,31 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     /* the panels' inner margins */
     .kf-on :is(.game-main > #level-select-section, .phonetics-main > .phon-gate, .phonetics-main > .phon-app, .grammar-main > #gc-select-section, .reading-stage > .rd-gate, .dictionary-main > .dict-dial) { padding: 16px; min-height: 0; }
     .kf-on .ko-screen { margin: 16px 16px 24px; padding: 16px; min-height: 0; }
-    .origins-main .kf-head { padding: 12px 16px 0; }
+    /* the letter and origin pages: their blocks are the panels, as on a desktop, so a block is not
+       a card inside a card (two 16px insets ate a sixth of a 390px screen) */
+    .kf-on .ko-screen:is(.ko-letter, .ko-origin) { padding: 0; background: none; box-shadow: none; }
+    .kf-on .ko-screen:is(.ko-letter, .ko-origin) .ko-blk { border: 0; background: var(--k-surface); box-shadow: var(--e1, none); }
+    .kf-on .ko-screen:is(.ko-letter, .ko-origin) .ko-blk.b-hero { background: var(--k-chip); }
+    .kf-on .ko-look { grid-template-columns: 96px minmax(0, 1fr); }
+    .kf-on .ko-look span { white-space: nowrap; }
+    /* with the title row hidden (a letter page) the crumb bar sits right under the masthead */
+    .origins-main:has(> .kf-head[hidden]) { padding-top: 56px; }
+    .kf-on .ko-grid .ko-kmeta { margin-top: 12px; }
+    /* Word Match: the dial takes the height it needs (game.css held 54vh, an empty fifth of the panel) */
+    .kf-on .gate { min-height: 0; }
+    /* Phonetics: on a phone the gate is a list; centred in the window it left a blank band above and below */
+    .kf-on .phonetics-main > .phon-gate { flex: 0 0 auto; justify-content: flex-start; }
+    /* one place for the title row on every tool: the eyebrow 24px under the 56px masthead (it sat anywhere from 70 to 97) */
+    html.kf-on :is(.origins-main, .game-main, .phonetics-main, .grammar-main, .dictionary-main):has(> .kf-head) { padding-top: 56px; }
+    html.kf-on :is(.game-main, .phonetics-main, .grammar-main, .dictionary-main) > .kf-head { padding-top: 24px; }
+    html.kf-on .reading-main > .kf-head { padding-top: 80px; }
+    /* the Reader's texts: ruled rows on the level panel, under a rule, as on a desktop (a card in a card here) */
+    .kf-on .level-row > .text-panel { border: 0; border-top: 1px solid var(--k-sep); background: none; box-shadow: none; padding: 24px 0 0; }
+    .kf-on .text-panel .text-panel-title { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--k-sep); }
+    .kf-on .text-panel .text-list { gap: 0; }
+    .kf-on .text-panel .text-item { border: 0; border-bottom: 1px solid var(--k-sep); background: none; box-shadow: none; padding: 16px 8px; }
+    .ko-q input::placeholder { text-overflow: ellipsis; }
+    .origins-main .kf-head { padding: 24px 16px 0; }
     .kf-on .ko-bar-in { padding: 0 8px; }
     .kf-on .dict-layout > :not(.dict-aside) { margin-left: 16px; margin-right: 16px; }
     .kf-on .dict-layout > .dict-controls { padding-top: 16px; }

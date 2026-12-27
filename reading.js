@@ -572,6 +572,15 @@ function pentNode(track, level, i, t, state) {
     face.setAttribute('class', 'pent-face');
     face.setAttribute('d', t.d);
     node.appendChild(face);
+    if (state !== 'locked') {
+        // Its rings (next, hover, picked, focus) are drawn just inside its own face: on the face's
+        // edge, the neighbour packed against it (drawn later) covered that side of them.
+        const ring = document.createElementNS(SVG_NS, 'path');
+        ring.setAttribute('class', 'pent-ring');
+        ring.setAttribute('d', t.d);
+        ring.setAttribute('aria-hidden', 'true');
+        node.appendChild(ring);
+    }
     if (state === 'done') {
         // Drawn, not typed: a tick is a mark, and as text it would join the visible name.
         const y = t.cy + (t.down ? 31 : -27);

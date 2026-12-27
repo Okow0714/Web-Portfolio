@@ -27,7 +27,9 @@ History: grep `.claude/archive/CLAUDE-history.md` for "Dokkai" and "READER".
   backwards; "Алгассан үгс" opens the skipped-word rail as a side panel. The rail shows only while
   reading. A level's texts open in `.text-panel` beside the pentagons, **empty until a level is
   picked**. Returning from the reader re-opens the current level.
-- One state class per pentagon (`pentState()`); `pentPlace()` pairs by column.
+- One state class per pentagon (`pentState()`); `pentPlace()` pairs by column. Its rings (next, hover, picked,
+  focus) are drawn on `.pent-ring`, a copy of the face scaled to 0.9 inside it: on the face's own edge the
+  neighbour packed against it covered one side (2026-12-28).
 - **No transform on any ancestor of `.reader-controls`** (fixed). `body:has(.reading-main) .container
   { z-index: 3 }` keeps the bar above the footer. On a phone the bar sits above `--tabbar-h`.
 - **The matcher accepts every spelling a phone may write**: `spellingsOf()` (spelling, reading,

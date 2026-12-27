@@ -273,7 +273,9 @@ body:has(.reading-main) {
        Its blocks then sit side by side in a wrapping row rather than one per line. */
     .reading-main { flex-direction: column; }
 
-    .reading-stage { order: 1; padding: 78px 18px 40px; }
+    /* flex-basis auto: in a column the row layout's 620px basis became a 620px floor on the stage's HEIGHT,
+       which opened a blank band between a short passage and the rail under it */
+    .reading-stage { order: 1; flex-basis: auto; padding: 78px 18px 40px; }
 
     .reading-rail {
         order: 2;
@@ -1320,7 +1322,10 @@ html[data-contrast="darker"] .site-footer {
 
 /* Four states, each with its own mark, never by colour alone: cleared carries a tick, the
    next one a dashed ring, open is the plain fill, locked a pale wash of its hue. */
-.pent.is-next .pent-face { stroke: var(--text-primary); stroke-width: 3.5; stroke-dasharray: 7 5; }
+/* Every ring is drawn on .pent-ring, a copy of the face just inside it: on the face's own edge the
+   neighbour packed against it (drawn later) covered that side of the ring. */
+.pent-ring { fill: none; stroke: transparent; stroke-width: 0; stroke-linejoin: round; pointer-events: none; transform-box: fill-box; transform-origin: center; transform: scale(.9); transition: stroke var(--dur-2, 0.22s) ease; }
+.pent.is-next .pent-ring { stroke: var(--text-primary); stroke-width: 3.5; stroke-dasharray: 7 5; }
 .pent.is-locked {
     --lock-fill: color-mix(in srgb, var(--hue) 16%, var(--bg-surface));
     --lock-edge: color-mix(in srgb, var(--hue) 50%, var(--bg-surface));
@@ -1332,10 +1337,10 @@ html[data-contrast="darker"] .site-footer {
 
 /* Hover, keyboard focus and the picked level are drawn on the path: an outline would follow
    the element box and float outside the shape. */
-.pent:not(.is-locked):hover .pent-face { stroke: var(--text-primary); stroke-width: 3; stroke-dasharray: none; }
-.pent.is-picked .pent-face { stroke: var(--text-primary); stroke-width: 4.5; stroke-dasharray: none; }
+.pent:not(.is-locked):hover .pent-ring { stroke: var(--text-primary); stroke-width: 3; stroke-dasharray: none; }
+.pent.is-picked:not(.is-locked) .pent-ring { stroke: var(--text-primary); stroke-width: 4.5; stroke-dasharray: none; }
 .pent:focus { outline: none; }
-.pent:focus-visible .pent-face { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; }
+.pent:focus-visible:not(.is-locked) .pent-ring { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; }
 
 .pent-legend {
     list-style: none;

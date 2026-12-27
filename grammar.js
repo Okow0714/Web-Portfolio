@@ -627,6 +627,7 @@ function renderLevelGrid() {
                 swapLevelRecord();
                 // The grid was rebuilt under the pressed tile; hand the keyboard its replacement.
                 container.querySelector('.gc-tri.focus').focus({ preventScroll: true });
+                revealLevelRecord();
             });
         } else {
             tile.disabled = true;
@@ -672,6 +673,23 @@ function renderLevelRecord() {
         <p class="gc-rec-note">${escapeHtml(window.t(done ? 'grammar.recDone' : 'grammar.recNew'))}</p>
     `;
     host.querySelector('.gc-rec-cta').addEventListener('click', () => { Sfx.chunk(); openLevel(band.track, focusedLevel); });
+}
+
+// On a phone the record sits UNDER the ten tiles, so a pick changed a triangle below the fold and
+// the Start button was never seen. Bring it up under the masthead when it is not already on screen.
+function revealLevelRecord() {
+    const host = document.getElementById('gc-level-record');
+    const grid = document.getElementById('gc-level-grid');
+    if (!host || !grid) return;
+    const r = host.getBoundingClientRect();
+    if (r.top < grid.getBoundingClientRect().bottom - 1) return;  // side by side: nothing to bring up
+    const cta = host.querySelector('.gc-rec-cta');
+    const foot = window.innerHeight - (parseFloat(getComputedStyle(document.body).paddingBottom) || 0);
+    if (cta && cta.getBoundingClientRect().bottom <= foot) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mast = document.querySelector('.site-header-wrap > .header');
+    const top = r.top + window.scrollY - (mast ? mast.getBoundingClientRect().bottom : 0) - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: still ? 'instant' : 'smooth' });
 }
 
 // A pick inside the open band. The triangle stays where it is; only what it says changes, so the
