@@ -53,8 +53,8 @@ Object.assign(window.I18N_STRINGS, {
     },
 
     'hub.reading.name': { en: 'Dokkai Reader', mn: 'Унших дадлага' },
-    // The Mongolian still says 72: it is the owner's audited copy (tests/owner-copy.json), changed only by the owner.
-    'hub.reading.tag': { en: '108 TEXTS', mn: '72 бичвэр' },
+    // Owner copy (tests/owner-copy.json): the owner changed 72 to 108 on 2026-12-27.
+    'hub.reading.tag': { en: '108 TEXTS', mn: '108 бичвэр' },
     'hub.reading.short': {
         en: 'Read aloud and improve your pronunciation',
         mn: 'Унших дадлага хийж дуудлагаа сайжруулаарай'
