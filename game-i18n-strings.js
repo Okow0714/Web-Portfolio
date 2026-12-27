@@ -119,7 +119,7 @@ Object.assign(window.I18N_STRINGS, {
     'game.misses': { en: 'Misses', mn: 'Алдаа' },
     'game.bonus': { en: 'Bonus', mn: 'Бонус' },
     'game.hint': { en: 'Hint', mn: 'Сэжүүр' },
-    'game.hintCost': { en: 'Reveals two cards · +3 clicks', mn: 'Хоёр хөзөр сөхнө · +3 товшилт' },
+    'game.hintCost': { en: 'Reveals two cards · 3 clicks!', mn: 'Хоёр хөзөр сөхнө · 3 товшилт!' },
     'game.startHand': { en: 'Start', mn: 'Эхлэх' },
     'game.handLabel': { en: 'Hand', mn: 'Багц' },
 
