@@ -405,18 +405,21 @@ html.kf-on body.game-playing .kf-head { display: flex; }
    sits at the foot of the window clears the tab bar. */
 @media (max-width: 860px) {
     .kf-head { flex-wrap: wrap; align-items: center; gap: 12px; }
-    .kf-titles { flex: 1 1 100%; order: 0; }
-    .kf-chip { order: 1; }
-    .kf-meter { order: 2; flex: 1 1 0; min-width: 96px; width: auto; }
-    .kf-tools { order: 3; }
-    .kf-help { order: 4; align-self: center; }
-    /* the crumbs are buttons: on a phone they take their own line under the tool's name, at a
-       44px target, rather than wrapping after it with a rule hanging at the line's start */
+    /* The ? sits at the end of the title's line (2026-12-27): on a line of its own it cost a
+       screen with no meter (the Dictionary's sections, Kana Origins) 56px above the thing the
+       visitor came for. The chip, the meter and the moved controls take the next line. */
+    .kf-titles { flex: 1 1 calc(100% - 56px); order: 0; }
+    .kf-help { order: 1; align-self: flex-start; }
+    .kf-chip { order: 2; }
+    .kf-meter { order: 3; flex: 1 1 0; min-width: 96px; width: auto; }
+    .kf-tools { order: 4; }
+    /* The crumbs are buttons at a 44px target, on the eyebrow's line after the tool's name
+       (2026-12-27: on a line of their own they cost another 44px). Their target reaches 10px
+       into the gaps above and below, short of the title, which on Phonetics is a button too. */
     .kf-crumbs { gap: 0 8px; }
-    .kf-crumbs > .kf-eyebrow { flex: 1 1 100%; }
-    .kf-crumbs > button, .kf-crumbs > a { min-height: 44px; margin: 0 0 -8px; padding: 0 8px; border-left: 0; }
-    .kf-crumbs > :is(button, a):nth-child(2) { margin-left: -8px; }
-    .kf-crumbs > :is(button, a) + :is(button, a) { border-left: 1px solid var(--k-sep); }
+    .kf-crumbs > .kf-eyebrow { flex: none; }
+    .kf-crumbs > button, .kf-crumbs > a { min-height: 44px; margin: -12px 0 -12px; padding: 0 8px; }
+    .kf-titles { gap: 12px; }
 
     /* Grammar Connect's drill: one column, the board first, the side panel below it */
     .kf-on .gc-match-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -428,6 +431,14 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     html.kf-on body.game-playing .game-main { padding: 70px 12px 96px; }
     .kf-on .board-wrap { padding: 12px; }
     .kf-on .board-side { padding: 16px; }
+    /* The pair just matched heads the side panel, straight under the board (2026-12-27): at the
+       panel's foot it sat at y=762 on a 390x844 phone, under the tab bar, so the one thing a match
+       teaches was never seen mid-hand. The panels close up for it. */
+    .kf-on .board-layout:not(.is-mod-grid) { row-gap: 12px; }
+    .kf-on .board-side > .last-pair { order: -1; margin: 0; padding: 0; border-top: 0; }
+    .kf-on .board-side .last-pair h3 { margin-bottom: 8px; padding-bottom: 8px; }
+    .kf-on .board-side .last-pair-jp { display: inline; }
+    .kf-on .board-side .last-pair-read { display: inline; margin-left: 8px; }
     .kf-on .hand-track { gap: 8px; flex-wrap: wrap; }
 
     /* Phonetics: the tree and the member as two panels, one under the other */
@@ -449,6 +460,29 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     .kf-on .dict-layout { min-height: 0; }
     .kf-on #dict-panel-wakan:not(.hidden) { min-height: 0; padding: 0 16px 16px; }
     .kf-on #dict-panel-wakan > .dict-controls { padding-top: 16px; }
+    /* The search stays under the masthead while the results scroll (2026-12-27): on the panel's
+       own surface, the panel's full width, so rows pass under it rather than show beside it. */
+    .kf-on .dict-layout > .dict-controls,
+    .kf-on #dict-panel-wakan > .dict-controls {
+        position: sticky; top: 56px; z-index: 3;
+        margin: 0; padding: 12px 16px; background: var(--k-surface);
+    }
+    .kf-on #dict-panel-wakan > .dict-controls { margin: 0 -16px; }
+    .kf-on .dict-layout .dict-list { margin-top: 4px; }
+    /* the word page and the recent strip sit inside the panel's margins, as the rows do */
+    .kf-on .dict-aside > .dict-detail { margin: 4px 16px 24px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .kf-on .dict-layout .dict-list:empty { border-top: 0; margin: 0; }
+    .kf-on .dict-aside > .dict-recent { margin: 4px 16px 0; }
+    .kf-on .dict-tabbar { margin-bottom: 12px; }
+    /* Kana Origins' kanji search stays under the breadcrumb bar while the 1,551 kanji scroll
+       (2026-12-27). Only the field: its wrapper also holds the sort buttons, two more lines, so
+       the wrapper steps aside and the field is pinned on its own, across the screen's width. */
+    .kf-on .ko-grid .ko-find { display: contents; }
+    .kf-on .ko-grid .ko-q {
+        position: sticky; top: calc(var(--mast, 56px) + 49px); z-index: 5;
+        margin: 0 -16px 8px; padding: 8px 16px; background: var(--k-surface);
+    }
+    .kf-on .ko-grid .ko-q svg { left: 28px; }
 }
 /* the reader goes to one column below 900px, its own breakpoint */
 @media (max-width: 900px) {

@@ -22,7 +22,10 @@ History: grep `.claude/archive/CLAUDE-history.md` for "dictionary", "kanji break
   `#grammar` skip the dial; a tab switch writes the hash; "← Бүх хэсэг" runs the burst backwards.
 - **Empty at rest**: nothing listed until a search or a filter (a filter counts as asking). A picked
   row opens in the panel beside the list (`aria-current`); the panel has three states (hidden / prompt /
-  word). On a phone `.dict-aside` is `display: contents` so recent sits above the list and the panel below.
+  word). **On a phone (to 900px) a picked word or grammar point is a page of its own** (`enterWordView`, 2026-12-27):
+  the list steps aside, the search is pinned under the masthead (frame.css), a history entry makes the phone's Back
+  return to the list at the picked row (its own back button and typing do too); with nothing picked no panel is drawn
+  under the list. Recent shows only at rest and only when it holds something. `scratchpad/mob/dict-word.js` checks it.
 - The rows re-render on every keystroke: no entrance animation on them.
 - Kanji cards come from `kanji-index.js` (KANJIDIC2, CC BY-SA). KANJIDIC2's `jlpt` field is NOT used.
   873 Mongolian glosses are drafts (`tools/kanji-gloss-manual.json`, `draft: true`, worklist in

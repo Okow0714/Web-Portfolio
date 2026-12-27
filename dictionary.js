@@ -75,6 +75,7 @@ function loadGrammarData() {
 const TABS = ['mnjp', 'wakan', 'grammar'];
 
 function switchTab(tab) {
+    leaveWordView({ back: false, restore: false });
     activeTab = tab;
     if (!document.getElementById('dict-tabbar').classList.contains('hidden')) setTitle(tab);
     // A loop rather than a pair of named consts: this was written for two tabs and read three
@@ -681,25 +682,65 @@ function hideDetail() {
     markPicked(null);
 }
 
-// On a phone the panel is BELOW the results, and a search can list 150 of them: picking the
-// first scrolled the page some 13,000px down, with no way back to the list but scrolling all the
-// way up again. The panel's first line on a phone is a button back to the row that was picked.
+// ---------------------------------------------------------------------------
+// The phone's word page (2026-12-27, the owner: the answer was "hidden under the scroll"). A phone
+// has no column beside the results, and the panel BELOW them sat under up to 150 rows: picking
+// one scrolled the page 13,000px. So on a phone a picked word or grammar point is a page of its
+// own: the list steps aside (kept, with its scroll), the search stays pinned under the masthead
+// (frame.css), and the word fills the screen under it. Its back button, the phone's own Back and
+// typing a new search all return to the list; the first two at the row that was picked.
+// ---------------------------------------------------------------------------
 const phoneLayout = () => window.matchMedia('(max-width: 900px)').matches;
+const WORD_LAYOUT = { mnjp: '#dict-panel-mnjp .dict-layout', gr: '#dict-panel-grammar .dict-layout' };
+const WORD_ROW = { mnjp: '#mnjp-list .mnjp-entry.is-picked', gr: '#gr-list .gr-entry.is-picked' };
+let wordView = null, wordListY = 0, wordSkipPop = false;
+const MASTHEAD_H = 56;
 
-function addBackToList(el, cardSel) {
+function enterWordView(kind) {
+    if (!phoneLayout()) return;
+    const layout = document.querySelector(WORD_LAYOUT[kind]);
+    if (!layout) return;
+    if (!wordView) wordListY = window.scrollY;
+    else if (wordView !== kind) document.querySelector(WORD_LAYOUT[wordView]).classList.remove('is-word');
+    wordView = kind;
+    layout.classList.add('is-word');
+    // the list's scroll is put back by hand: the browser's own restoring on Back must not race it
+    history.scrollRestoration = 'manual';
+    if (!(history.state && history.state.dictWord)) history.pushState({ dictWord: kind }, '', location.href);
+    // the panel's top under the masthead: the pinned search, then the word
+    window.scrollTo({ top: Math.max(0, layout.getBoundingClientRect().top + window.scrollY - MASTHEAD_H), behavior: 'instant' });
+}
+
+// back: false when the history entry is already gone (the phone's Back) or is left on purpose
+// (a tab switch, which rewrites the hash); restore: false when the list is wanted from the top.
+function leaveWordView({ back = true, restore = true } = {}) {
+    if (!wordView) return;
+    const kind = wordView;
+    wordView = null;
+    document.querySelector(WORD_LAYOUT[kind]).classList.remove('is-word');
+    history.scrollRestoration = 'auto';
+    if (back && history.state && history.state.dictWord) { wordSkipPop = true; history.back(); }
+    if (!restore) return;
+    // instant: the page's smooth scrolling would slide 13,000px of results past to reach the row
+    window.scrollTo({ top: wordListY, behavior: 'instant' });
+    const row = document.querySelector(WORD_ROW[kind]);
+    const main = row && row.querySelector('button');
+    if (main) main.focus({ preventScroll: true });
+}
+
+window.addEventListener('popstate', () => {
+    if (wordSkipPop) { wordSkipPop = false; return; }
+    if (wordView && !(history.state && history.state.dictWord)) leaveWordView({ back: false });
+});
+
+function addBackToList(el) {
     if (!phoneLayout()) return;
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'dict-back dict-back-list';
     back.setAttribute('data-i18n', 'dict.backToList');
     back.textContent = window.t('dict.backToList');
-    back.addEventListener('click', () => {
-        const card = document.querySelector(cardSel);
-        if (!card) return;
-        card.scrollIntoView({ block: 'center', behavior: stillMotion() ? 'auto' : 'smooth' });
-        const main = card.querySelector('button');
-        if (main) main.focus({ preventScroll: true });
-    });
+    back.addEventListener('click', () => leaveWordView());
     el.prepend(back);
 }
 
@@ -709,17 +750,13 @@ function showDetail(entry, relabel) {
     if (!el) return;
     el.hidden = false;
     el.innerHTML = buildMnjpDetail(entry);
-    addBackToList(el, '#mnjp-list .mnjp-entry.is-picked');
+    addBackToList(el);
     wireStrokeOrder(el);
     const more = el.querySelector('.vf-more > summary');
     if (more) more.addEventListener('click', () => { verbMoreOpen = !more.parentElement.open; });
     markPicked(entry.jp);
-    // On a phone the panel sits BELOW the list, so picking a row would otherwise change
-    // something off-screen and look like nothing happened. A language switch redraws the panel
-    // in place and must not move the page.
-    if (phoneLayout() && !relabel) {
-        el.scrollIntoView({ block: 'start', behavior: stillMotion() ? 'auto' : 'smooth' });
-    }
+    // On a phone the word is a page of its own; a language switch redraws it in place.
+    if (!relabel) enterWordView('mnjp');
 }
 
 // ---------------------------------------------------------------------------
@@ -1010,6 +1047,7 @@ function recentRender() {
         // the full term in a tooltip, since a long one is ellipsised in a 268px column
         b.title = term;
         b.addEventListener('click', () => {
+            leaveWordView({ restore: false });
             const input = document.getElementById('mnjp-search');
             input.value = term;
             mnjpQuery = term;
@@ -1042,6 +1080,7 @@ function recentAdd(term) {
 let mnjpSearchDebounce = null;
 let mnjpRecentDebounce = null;
 document.getElementById('mnjp-search').addEventListener('input', (e) => {
+    leaveWordView({ restore: false });
     const value = e.target.value;
     clearTimeout(mnjpSearchDebounce);
     mnjpSearchDebounce = window.setTimeout(() => {
@@ -1293,6 +1332,7 @@ function renderGrammarFilters() {
         if (lv !== 'all') btn.classList.add('gr-filter-' + lv.toLowerCase());
         btn.textContent = lv === 'all' ? window.t('dict.grammarLevelAll') : lv;
         btn.addEventListener('click', () => {
+            leaveWordView({ restore: false });
             grFilter = lv;
             renderGrammarFilters();
             renderGrammarList();
@@ -1378,11 +1418,8 @@ function showGrDetail(entry, relabel) {
     el.hidden = false;
     el.innerHTML = buildGrammarDetail(entry);
     markGrPicked(entry.g);
-    addBackToList(el, '#gr-list .gr-entry.is-picked');
-    // On a phone the panel sits BELOW the list (see addBackToList); not on a language switch.
-    if (phoneLayout() && !relabel) {
-        el.scrollIntoView({ block: 'start', behavior: stillMotion() ? 'auto' : 'smooth' });
-    }
+    addBackToList(el);
+    if (!relabel) enterWordView('gr');
 }
 
 function renderGrammarEntry(entry) {
@@ -1459,6 +1496,7 @@ function renderGrammarList() {
 }
 
 document.getElementById('gr-search').addEventListener('input', (e) => {
+    leaveWordView({ restore: false });
     grQuery = e.target.value.trim();
     renderGrammarList();
 });

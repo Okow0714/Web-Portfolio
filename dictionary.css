@@ -1665,3 +1665,38 @@ body:has(.dictionary-main) {
 /* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
    Tool tabs in the masthead). The ground is declared on <main>, which the header is outside, so it is written out. */
 .site-header-wrap { --tab-ground: light-dark(#eee8da, #14120e); }
+
+/* THE PHONE'S SEARCH (2026-12-27, the owner: "search bar is not on top, answer is hidden under the
+   scroll"). The search is pinned under the masthead (frame.css). A picked word or grammar point
+   is a page of its own (dictionary.js enterWordView): while one is open the results, the prompt
+   and the recent strip step aside, and with none open the panel is not drawn under the list at
+   all, where it waited below 150 rows. The recent strip is shown only at rest and only with
+   something in it. The filter chips are one row that scrolls sideways instead of two lines. */
+@media (max-width: 900px) {
+    .dict-layout:not(.is-word) .dict-detail { display: none; }
+    .dict-layout.is-word > :is(.dict-list, .dict-idle, .dict-empty),
+    .dict-layout.is-word .dict-recent { display: none; }
+    .dict-layout.is-word .dict-detail { margin-top: 0; }
+    .dict-layout:has(> .dict-list:not(:empty)) .dict-recent,
+    .dict-recent:has(> .dict-recent-list:empty) { display: none; }
+    .dict-controls { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 10px; }
+    /* minmax(0, 1fr) and min-width: 0, or the one-line chip row sets the column's width and the
+       whole page scrolls sideways */
+    .dict-layout { grid-template-columns: minmax(0, 1fr); }
+    .dict-filters { min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .dict-filters::-webkit-scrollbar { display: none; }
+    .dict-filter { flex: none; }
+    .dict-back-list { margin-bottom: 12px; }
+}
+@media (max-width: 640px) {
+    /* the row's padding gives its width to the words: a long Mongolian word ran into the = */
+    .mnjp-entry-main { padding: 14px 8px; gap: 8px; }
+    .mnjp-side .term { overflow-wrap: break-word; }
+}
+/* A phone held sideways: the pinned bar is one row, the field beside its chips, or with the count
+   and the chips under the field it took 135 of the ~290px between the masthead and the tab bar. */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    .dict-controls { flex-direction: row; align-items: flex-start; gap: 16px; }
+    .dict-controls > .dict-search-wrap { flex: 1 1 50%; }
+    .dict-controls > .dict-filters { flex: 1 1 50%; }
+}
