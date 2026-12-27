@@ -2538,3 +2538,9 @@ body:has(.khanjp-loader) .container {
         scroll-padding-bottom: var(--tabbar-h, 0px);
     }
 }
+/* Android paints a translucent box over whatever is tapped. On the tools' clipped shapes (hexagons,
+   pentagons, triangles, rhombuses) that box is a rectangle over the shape's corners; each of these
+   has its own pressed and lifted states, so the box is turned off for them alone. */
+.hexnode, .mem-tile, .track-pent, .pent, .gc-gate-tri, .gc-tri, .dict-star, .tile, .tchip, .ko-t, .ko-script {
+    -webkit-tap-highlight-color: transparent;
+}
