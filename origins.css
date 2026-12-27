@@ -274,10 +274,10 @@ button.ko-crumb:hover { color: var(--ink); text-decoration: underline; text-unde
     .origins-main { padding-top: 76px; }
     .ko-screen { padding: 20px 16px 40px; }
     .ko-bar-in { padding: 0 8px; }
-    .ko-scripts { grid-template-columns: 1fr; }
+    .ko-scripts { grid-template-columns: minmax(0, 1fr); }
     .ko-script { aspect-ratio: auto; flex-direction: row; justify-content: flex-start; gap: 18px; padding: 18px 20px; }
     .ko-script .g { font-size: 52px; }
-    .ko-script .c { margin-left: auto; }
+    .ko-script .c { margin-left: auto; white-space: nowrap; }
     .ko-kana .row { gap: 3px; margin-bottom: 3px; }
     .ko-t small { display: none; }
     .ko-t .g { font-size: 21px; }
@@ -386,3 +386,10 @@ html[data-contrast="darker"] .site-footer {
 /* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
    Tool tabs in the masthead). Body declares the token, and the header is inside body. */
 .site-header-wrap { --tab-ground: var(--ground); }
+/* A 320px phone: the script cards (glyph, name, count in a row) needed 287px of a 256px column and
+   stuck out past the panel; a smaller glyph and tighter padding fit them, the count on one line. */
+@media (max-width: 359px) {
+    .ko-script { gap: 12px; padding: 14px 16px; }
+    .ko-script .g { font-size: 40px; }
+    .ko-script .n { font-size: var(--fs-21); }
+}

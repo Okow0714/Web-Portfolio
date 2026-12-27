@@ -164,6 +164,11 @@ body:has(.grammar-main) {
        real message telling a visitor their results will not be kept -- it should read as one. */
     color: var(--ink-soft);
 }
+/* The speaker sits in the panel's top right corner, on this line's level: on a 320px phone the
+   centred hint ran under it. It keeps the button's width clear on both sides, so it stays centred. */
+@media (max-width: 620px) {
+    .gc-guest-hint { padding-inline: 52px; }
+}
 
 /* ---------------------------------------------------------------------------------------------
    Level select: a four-band gate and a chain of triangle tiles.
