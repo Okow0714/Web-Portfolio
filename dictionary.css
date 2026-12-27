@@ -780,6 +780,12 @@ body:has(.dictionary-main) {
 
 .kj-fam:hover { color: var(--sumi); }
 .kj-fam:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+/* On a phone the link is 17px tall; a transparent ::before gives it a 43px tap area without moving
+   the card (the same as the Study Path's tool links). */
+@media (max-width: 860px) {
+    .kj-fam { position: relative; }
+    .kj-fam::before { content: ""; position: absolute; inset: -13px -6px; }
+}
 
 /* ---- recently searched ---------------------------------------------------------------- */
 .dict-recent {
