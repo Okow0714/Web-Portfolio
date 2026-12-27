@@ -206,7 +206,8 @@ label.set-btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); out
 .th-glass s { background: rgba(255, 253, 248, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
 .th-glass b { background: rgba(74, 44, 58, 0.82); }
 .set-ruby { display: block; padding: 22px 4px 10px; text-align: center; font: 500 var(--fs-32)/1.3 var(--font-display); color: var(--ink); }
-.set-ruby rt { font: 400 0.42em var(--font-body); color: var(--ink-soft); }
+/* never under the site's 12px floor: 0.42em of the phone's 26px heading was 10.9px */
+.set-ruby rt { font: 400 max(var(--fs-12), 0.42em) var(--font-body); color: var(--ink-soft); }
 
 /* ---- the darker switch: auth-shared.js writes the button's text (On / Off), so the switch itself
    is drawn around it, a flat track and a square knob that slides */

@@ -278,7 +278,9 @@ html.mod-sizing-wh, html.mod-sizing-wh * { cursor: nwse-resize !important; }
 }
 .mod-fab[aria-pressed="true"] .mod-ico-edit, .mod-toggle[aria-pressed="true"] .mod-ico-edit { display: none; }
 .mod-fab[aria-pressed="true"] .mod-ico-done, .mod-toggle[aria-pressed="true"] .mod-ico-done { display: inline; }
-/* Hidden while a dialog, the account panel or the phone drawer is open, like the tab bar. */
+/* Hidden while a dialog, the account panel, the phone drawer or the tab bar's tools sheet is open
+   (it floated over the sheet's last row, the Dictionary). */
+body:has(.tab-group.open) .mod-fab,
 body:has(.modal-overlay:not(.hidden)) .mod-fab,
 body:has(.account-menu.open) .mod-fab,
 body.nav-drawer-open .mod-fab { display: none; }

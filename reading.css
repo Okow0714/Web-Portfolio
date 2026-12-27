@@ -416,6 +416,10 @@ body:has(.reading-main) .auth-btn-outline:hover {
 .text-item .text-item-len {
     color: var(--text-muted);
     font-size: var(--fs-14);
+    /* a long title wraps; the count beside it stays on one line (it broke as "~156 / тэмдэгт" on a phone) */
+    white-space: nowrap;
+    flex: none;
+    margin-left: 12px;
 }
 
 /* ---------------------------------------------------------------------
