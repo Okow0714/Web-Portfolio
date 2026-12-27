@@ -504,3 +504,25 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     .kf-on .ko-padbox, .kf-on .ko-replay { border-color: var(--k-control); }
 }
 /* === SCREENS (agent) end === */
+
+/* A phone held sideways (2026-12-27): 844x390 leaves ~290px between the masthead and the tab bar,
+   and the phone's stacked row (eyebrow, the crumb on a 44px line of its own, the title, then the
+   meter) took 117px of it, 152 on a crumbed screen; a Grammar drill's tiles started below the
+   screen. Here there is width to spare: the titles and the meter share one row, the crumb sits
+   after the eyebrow, and the title steps down. The crumb keeps a 36px target, pulled into the
+   gaps so it does not reach over Phonetics' title, which is itself a button. */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    .kf-head { flex-wrap: nowrap; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .kf-titles { flex: 1 1 auto; gap: 4px; }
+    .kf-h1 { font-size: var(--fs-21); }
+    .kf-meter { flex: 0 1 200px; min-width: 120px; }
+    .kf-crumbs > .kf-eyebrow { flex: none; }
+    .kf-crumbs > button, .kf-crumbs > a { min-height: 36px; margin: -10px 0; }
+    /* the tools clear the 56px masthead by 81-89px; 8px is enough here */
+    .kf-on :is(.origins-main, .game-main, .phonetics-main, .grammar-main, .dictionary-main) { padding-top: 64px; }
+    .kf-on .reading-main > .kf-head { padding-top: 64px; }
+    /* Grammar's drill: the first row of answers on the screen with its sentence */
+    .kf-on .gc-match-main .gc-tile-hint { margin-bottom: 12px; }
+    .kf-on .gc-match-main .gc-sentence-card { padding: 16px 24px; }
+    .kf-on .gc-match-main .gc-tile-bank { margin-top: 12px; }
+}

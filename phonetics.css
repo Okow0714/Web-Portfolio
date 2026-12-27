@@ -1329,3 +1329,36 @@ html[data-contrast="darker"] .site-footer {
 /* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
    Tool tabs in the masthead). Body declares the token, and the header is inside body. */
 .site-header-wrap { --tab-ground: var(--bg-page); }
+/* A phone held sideways (2026-12-27, 844x390): the dial is min(100%, 62vh, 420px), so it shrank to
+   242px, under the ~400px five discs need. Their labels wrapped and squashed them into ovals,
+   below a 100px reserved hole and the fold. Here the gate is the phone's list, three across so
+   the five levels (or a level's stages) fit in two rows, and runs no burst (gateStill). */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    .gate-dial { aspect-ratio: auto; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 14px; }
+    .phon-gate-dialwrap { width: 100%; }
+    .gate-dial svg,
+    .gate-dial .dial-hub { display: none; }
+    .lv, .stage {
+        position: static;
+        transform: none;
+        width: auto;
+        min-height: 60px;
+        aspect-ratio: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        border-radius: 0;
+        padding: 10px 14px;
+        opacity: 1;
+    }
+    .lv:hover, .stage:hover { transform: none; }
+    .stage.out, .stage.out:hover { transform: none; animation: none; }
+    .lv.inflating, .lv.bursting { animation: none; }
+    .gate-dial:has(.stage) .lv { display: none; }
+    .stage-bar { margin-left: auto; }
+    .lv-n { font-size: var(--fs-26); }
+    .lv-t { font-size: var(--fs-14); padding: 0; text-align: left; }
+    .phon-gate-p:empty { min-height: 0; margin: 0; }
+    .phon-gate-back[hidden] { display: none; }
+    .drill-view { align-items: flex-start; }
+}

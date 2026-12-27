@@ -411,7 +411,9 @@ function showGate() {
 // transitions here are CSS ones, which style.css already cuts; the timers that sequence them are
 // not, so they are skipped rather than run at zero length.
 function gateStill() {
-    return window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 620px)').matches;
+    // A phone held sideways shows the list too (phonetics.css, the short-landscape block).
+    return window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 620px), '
+        + '(max-width: 960px) and (max-height: 500px) and (orientation: landscape)').matches;
 }
 
 function resetGateText() {
@@ -1033,12 +1035,11 @@ function drawCard() {
         hint.textContent = window.t('drill.nextHint');
         const verdict = card.appendChild(verdictFor(f, good));
         check.focus();
-        // On a phone the verdict lands under the tab bar (320x640: its example word was hidden);
-        // bring it up just far enough, which keeps the Next button on the screen.
-        if (!window.matchMedia('(min-width: 900px)').matches) {
-            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            requestAnimationFrame(() => verdict.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
-        }
+        // On a phone the verdict lands under the tab bar (320x640: its example word was hidden),
+        // and below the window on a short one held sideways (915x412); bring it up just far enough,
+        // which keeps the Next button on the screen. 'nearest' leaves a verdict in view alone.
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        requestAnimationFrame(() => verdict.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
     });
     input.focus();
 }
