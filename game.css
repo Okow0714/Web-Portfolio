@@ -1468,3 +1468,12 @@ body:has(.game-main) {
 /* The masthead's open tab is this page's ground, so the two read as one piece (style.css,
    Tool tabs in the masthead). Body declares the token, and the header is inside body. */
 .site-header-wrap { --tab-ground: var(--ground); }
+
+/* A phone held sideways (2026-12-27): 52vh made the tier dial 203px at 844x390 and its hexagons 55px,
+   too small for their labels (the N number lost its top, the name and the count were cut). 290px gives
+   ~78px nodes, the size that reads at 320x640; the page scrolls for the lower two, as Phonetics' list does. */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    .gate-tiers { width: min(480px, 88vw, 290px); }
+    .gate-tiers .hexnode { padding: 0 3px; }
+    .gate-tiers .hexnode-sub { letter-spacing: 0; }
+}
