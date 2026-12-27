@@ -284,6 +284,12 @@ label.set-btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); out
 @media (max-width: 400px) {
     .set-vol { gap: 6px; }
 }
+/* 320-380px: "Төхөөрөмжийг" is one word wider than a third of the row less 8px each side; narrower
+   gutters let it fit whole (it breaks only if a still narrower screen leaves no other way). */
+@media (max-width: 380px) {
+    .set-cards-3 { gap: 6px; }
+    .set-cards-3 .set-card-lab { padding-inline: 3px; overflow-wrap: anywhere; }
+}
 @media (max-width: 560px) {
     .settings-main button, .settings-main select { min-height: 44px; }
 }

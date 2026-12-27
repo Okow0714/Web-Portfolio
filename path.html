@@ -244,6 +244,28 @@
                                 brand.setAttribute('aria-expanded', 'false');
                             }
                         });
+
+                        // A phone's own bar (Android's address bar, an installed app's title bar) takes
+                        // the masthead's colour so the two read as one band. Every head says the brand
+                        // wine; a tool's masthead is its seal, so read what the header actually paints
+                        // rather than keep a fourth copy of each seal. Again after a theme or Darker
+                        // switch, once the header's colour fade has run.
+                        var header = document.querySelector('header.header');
+                        var barColour = function () {
+                            var meta = document.querySelector('meta[name="theme-color"]');
+                            if (!meta || !header) return;
+                            var clear = function (c) { return !c || c === 'transparent' || /,\s*0\)$/.test(c); };
+                            var c = getComputedStyle(header).backgroundColor;
+                            // The home page's masthead is see-through over the page ground.
+                            if (clear(c)) c = getComputedStyle(document.body).backgroundColor;
+                            if (!clear(c)) meta.setAttribute('content', c);
+                        };
+                        barColour();
+                        // A ground painted by body:has(<main class>) is not there until main is parsed.
+                        document.addEventListener('DOMContentLoaded', barColour);
+                        var barLater = function () { setTimeout(barColour, 450); };
+                        document.addEventListener('themechange', barLater);
+                        document.addEventListener('displayprefchange', barLater);
                     })();
                 </script>
 
