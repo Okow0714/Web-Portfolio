@@ -682,7 +682,17 @@ function openTree(family) {
                 '<span class="' + (o === want ? 'y' : '') + '">' + escapeHtml(o) + '</span>').join('・')
             + '</span>';
         btn.setAttribute('aria-label', m.k + ' — ' + (m.mn || '') + ' — ' + m.on.join('・'));
-        btn.addEventListener('click', () => { Sfx.tap(); showNode(family, m, btn); });
+        btn.addEventListener('click', () => {
+            Sfx.tap();
+            showNode(family, m, btn);
+            // On a phone the panel opens under the tree with only its first lines above the tab bar
+            // (measured 2026-12-27: 125px of 355 showed); bring the rest up. Not on a relabel.
+            if (!window.matchMedia('(min-width: 900px)').matches) {
+                const panel = document.getElementById('phonetics-node-detail');
+                const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                requestAnimationFrame(() => panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
+            }
+        });
         tree.appendChild(btn);
     });
     window.scrollTo(0, 0);

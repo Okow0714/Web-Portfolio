@@ -2529,3 +2529,12 @@ body:has(.khanjp-loader) .container {
         font-size: var(--fs-12);
     }
 }
+/* Phone: the masthead (56px) and the tab bar are both fixed, so a script's scrollIntoView and the
+   browser's own focus scrolling put things under one or the other (a Phonetics member's panel ended
+   64px under the tab bar). The page's scroll padding tells them where the visible window is. */
+@media (max-width: 860px) {
+    html {
+        scroll-padding-top: 56px;
+        scroll-padding-bottom: var(--tabbar-h, 0px);
+    }
+}
