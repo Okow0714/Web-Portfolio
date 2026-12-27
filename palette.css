@@ -286,6 +286,21 @@ html[data-contrast="darker"] #gc-result-modal {
     --mod-surface-alt: light-dark(#fef1ee, #110d0d);
     --mod-page: light-dark(#fef1ee, #110d0d);
 }
+body:has(.grammar-main) {
+    --mod-surface: light-dark(#fef9f7, #241a18);
+    --mod-surface-alt: light-dark(#fef1ee, #191312);
+    --mod-border: light-dark(#ebc3ba, #452f2a);
+    --mod-border-strong: light-dark(#b17264, #8c6157);
+    --mod-ink-primary: light-dark(#341913, #fee7e1);
+    --mod-ink-secondary: light-dark(#863525, #feac9a);
+    --mod-ink-muted: light-dark(#863525, #feac9a);
+    --mod-page: light-dark(#fef1ee, #191312);
+}
+html[data-contrast="darker"] body:has(.grammar-main) {
+    --mod-surface: light-dark(#fef9f7, #191312);
+    --mod-surface-alt: light-dark(#fef1ee, #110d0d);
+    --mod-page: light-dark(#fef1ee, #110d0d);
+}
 body:has(.grammar-main) .modal-overlay:not(#auth-modal) {
     --accent: light-dark(#a43d29, #feac9a);
     --accent-dark: #952f1b;

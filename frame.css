@@ -462,6 +462,8 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     /* phonetics.css patches a member's labels with the page ground to lift them off the spokes;
        on the panel the patch has to be the panel's own surface */
     .kf-on .tree-view .ton { background: var(--k-surface); }
+    /* ...and reaches up over the chip's 2px gap, where the top member's spoke still showed as a tick */
+    .kf-on .tree-view .tchip .ton { padding-top: 2px; margin-top: -2px; }
 
     /* the panels' inner margins */
     .kf-on :is(.game-main > #level-select-section, .phonetics-main > .phon-gate, .phonetics-main > .phon-app, .grammar-main > #gc-select-section, .reading-stage > .rd-gate, .dictionary-main > .dict-dial) { padding: 16px; min-height: 0; }

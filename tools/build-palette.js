@@ -186,6 +186,17 @@ for (const m of MAP) {
     const dk = decl(DARKER);
     const dsel = scopes.map((x) => `html[data-contrast="darker"] ${x}`).join(",\n");
     if (dk) out.push(`${dsel} {\n${dk}\n}`);
+    // modules.js puts its round button at the body's level: a page whose scopes leave out the body
+    // (Grammar) gives it the mod-* tokens there too, or the button kept the page's pre-design colours.
+    const bodySel = `body:has(${m.main})`;
+    if (!scopes.includes(bodySel) && Object.keys(m.tokens).some((k) => k.startsWith('--mod-'))) {
+        const mods = (table) => Object.keys(MOD)
+            .filter((k) => table === ROLE || DARKER[MOD[k]])
+            .map((k) => `    ${k}: ${value(m.tool, MOD[k], table === ROLE ? {} : DARKER)};`).join('\n');
+        out.push(`${bodySel} {\n${mods(ROLE)}\n}`);
+        const dm = mods(DARKER);
+        if (dm) out.push(`html[data-contrast="darker"] ${bodySel} {\n${dm}\n}`);
+    }
     // A tool's own dialogs (Word Match's mode and result cards...) sit outside its main, where the
     // shared :root wine reaches their buttons: they take the tool's seal. The shared sign-in stays brand.
     if (m.tool !== 'brand' && m.body) {
