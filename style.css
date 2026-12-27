@@ -322,6 +322,12 @@ body:has(.modal-overlay:not(.hidden)) .container {
     animation-delay: 15s;
 }
 
+/* Not on a phone: there the 100-200px outlines turn slowly across the one column of text (the
+   legal pages, Settings) and read as stray boxes over the copy, and they keep four animations running. */
+@media (max-width: 860px) {
+    .background-animation { display: none; }
+}
+
 @keyframes float {
     0%, 100% {
         transform: translateY(0) rotate(0deg);
@@ -765,6 +771,26 @@ html[data-theme="dark"] { color-scheme: dark; }
     visibility: visible;
     transition: transform 0.32s var(--ease-pop), visibility 0s;
 }
+
+/* The way out of the open panel, in the 76px it keeps clear at its top. */
+.account-menu-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--header-text);
+    cursor: pointer;
+}
+.account-menu-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.account-menu-close:hover { background: rgba(255, 255, 255, 0.12); }
+.account-menu-close:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: -2px; }
 
 /* --header-text, NOT --header-text-muted. This is the one piece of muted chrome text sitting
    on --header-bg-elevated rather than on --header-bg, and the elevated ground is the lighter
@@ -2224,6 +2250,12 @@ body:has(.khanjp-loader) .container {
 
     .tab-sheet a .tab-ico {
         color: var(--brand-gold);
+    }
+
+    .tab-sheet a[aria-current="page"] {
+        color: var(--brand-gold);
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--brand-gold);
     }
 }
 

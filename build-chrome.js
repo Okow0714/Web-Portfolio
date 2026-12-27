@@ -85,7 +85,9 @@ function withTab(footer, page) {
             /class="tab" href="([^"]+)" data-tab-pages="([^"]+)"/g,
             (whole, href, pages) => pages.split(' ').includes(page)
                 ? 'class="tab tab-on" aria-current="page" href="' + href + '" data-tab-pages="' + pages + '"'
-                : whole);
+                : whole)
+        // ...and, in the tools sheet, the open tool's own row (the sheet said nothing of where you were).
+        .replace('<a href="' + page + '"><svg class="tab-ico"', '<a href="' + page + '" aria-current="page"><svg class="tab-ico"');
 }
 
 function divBalance(html) {

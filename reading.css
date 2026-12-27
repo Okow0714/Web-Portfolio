@@ -1480,6 +1480,15 @@ html[data-contrast="darker"] .site-footer {
 @media (max-width: 359px) {
     html[lang="en"] .tp-name { font-size: var(--fs-16); }
 }
+/* A phone held sideways: at 272px the three wrapped two and one, each taller than the 290px between the
+   masthead and the tab bar. They share one row here. */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    .track-grid { flex-wrap: nowrap; gap: 24px; margin-top: 12px; }
+    .track-pent { width: min(30%, 200px); }
+    .tp-name { font-size: var(--fs-21); }
+    .tp-range { font-size: var(--fs-14); }
+    .tp-count { margin-top: 0; font-size: var(--fs-12); }
+}
 /* A 320-360px phone: the two buttons did not fit side by side, so they stacked and the bar took 147-162px
    of the screen, leaving one line of the passage showing under the heading. They share the row now. */
 @media (max-width: 400px) {

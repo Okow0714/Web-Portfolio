@@ -701,6 +701,7 @@ accountMenuTrigger.addEventListener('click', () => {
 // its sidebar rail, not a side drawer) -- the generic outside-click check is the one handler
 // that works everywhere; the scrim listener is just a more direct hit target where it exists.
 document.getElementById('account-menu-scrim')?.addEventListener('click', closeAccountMenu);
+document.getElementById('account-menu-close')?.addEventListener('click', () => closeAccountMenu(true));
 document.addEventListener('click', (e) => {
     if (!accountMenu.contains(e.target)) closeAccountMenu();
 });

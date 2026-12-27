@@ -346,6 +346,10 @@
                             </div>
                             <button id="auth-logout-btn" class="account-menu-logout" type="button" data-i18n="auth.logOut">Гарах</button>
                         </div>
+                        <!-- Last in the panel, so opening it still focuses its first control; drawn in the top corner.
+                             The open panel covers the trigger (all of the masthead on a phone): this is the way out
+                             besides the scrim and Escape. -->
+                        <button type="button" class="account-menu-close" id="account-menu-close" aria-label="Хаах" data-i18n-aria="set.close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                     </div>
                 </div>
             </header>

@@ -421,7 +421,8 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     /* the row gap is the crumb's -12px tap margin: a crumb wrapped to a second line kept its box and rule over the eyebrow */
     .kf-crumbs { gap: 12px 8px; margin-left: -1px; clip-path: inset(-24px -24px -24px 1px); }
     /* ...and the clip takes the separator off a crumb that starts a line, where it divides nothing */
-    .kf-crumbs > .kf-eyebrow { flex: none; }
+    /* (the eyebrow steps back over the clipped pixel: it starts the first line and lost its letters' first column) */
+    .kf-crumbs > .kf-eyebrow { flex: none; margin-left: 1px; }
     .kf-crumbs > button, .kf-crumbs > a { min-height: 44px; margin: -12px 0 -12px; padding: 0 8px; }
     .kf-titles { gap: 12px; }
 

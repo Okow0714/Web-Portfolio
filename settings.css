@@ -177,7 +177,8 @@ label.set-btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); out
 .set-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .set-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .set-card { display: flex; flex-direction: column; min-width: 0; padding: 6px 6px 0; border: 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink-soft); text-align: left; font: inherit; cursor: pointer; }
-.set-card-lab { display: block; margin: 6px -6px 0; padding: 10px 12px; font: 600 var(--fs-14)/1.3 var(--font-body); }
+/* flex: 1 -- a card stretched by a two-line neighbour kept a strip of its own ground under the picked label */
+.set-card-lab { display: block; flex: 1; margin: 6px -6px 0; padding: 10px 12px; font: 600 var(--fs-14)/1.3 var(--font-body); }
 .set-card:hover .set-card-lab { color: var(--ink); }
 .set-card[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--wine); }
 .set-card[aria-pressed="true"] .set-card-lab { background: var(--wine); color: var(--on-wine); }

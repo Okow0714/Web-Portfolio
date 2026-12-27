@@ -357,6 +357,10 @@
                             </div>
                             <button id="auth-logout-btn" class="account-menu-logout" type="button" data-i18n="auth.logOut">Гарах</button>
                         </div>
+                        <!-- Last in the panel, so opening it still focuses its first control; drawn in the top corner.
+                             The open panel covers the trigger (all of the masthead on a phone): this is the way out
+                             besides the scrim and Escape. -->
+                        <button type="button" class="account-menu-close" id="account-menu-close" aria-label="Хаах" data-i18n-aria="set.close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                     </div>
                 </div>
             </header>
@@ -470,7 +474,7 @@
         <span class="tab-group">
             <button type="button" class="tab tab-on" data-tab-pages="origins.html game.html phonetics.html grammar.html reading.html dictionary.html" aria-expanded="false" aria-controls="tab-sheet-tools"><svg class="tab-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span class="tab-label" data-i18n="nav.tools">Үндсэн туслахууд</span></button>
             <span class="tab-sheet" id="tab-sheet-tools">
-                <a href="origins.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Кана үсэг</span></a>
+                <a href="origins.html" aria-current="page"><svg class="tab-ico" aria-hidden="true"><use href="#i-origins"/></svg><span data-i18n="nav.kanaOrigins">Кана үсэг</span></a>
                 <a href="game.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-wordmatch"/></svg><span data-i18n="nav.wordGame">Үг холбох дасгал</span></a>
                 <a href="phonetics.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-phonetics"/></svg><span data-i18n="nav.phoneticsFamily">Дуудлагаар цээжлэхүй</span></a>
                 <a href="grammar.html"><svg class="tab-ico" aria-hidden="true"><use href="#i-grammar"/></svg><span data-i18n="nav.grammarConnect">Дүрэм нөхцөл</span></a>
