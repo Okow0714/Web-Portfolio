@@ -275,6 +275,17 @@ body.game-playing .game-main {
 /* At 320px the node is 76px and the capitals alone are 85px: there the label is set as written. */
 @media (max-width: 359px) {
     .gate-tiers .hexnode-sub { text-transform: none; }
+    /* A level node is ~57px here and a theme ("Days and dates", "Өөртөө анхаарахуй") needs three
+       12px lines: they were cut off at the hexagon's top and bottom. The number stays; the theme is
+       kept for a screen reader, which reads it as part of the button's name. */
+    .gate-field .hexnode-theme {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 /* The chosen tier travels to the middle of the dial and then swells, and those are two
