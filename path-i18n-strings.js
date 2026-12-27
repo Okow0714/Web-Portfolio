@@ -185,10 +185,10 @@ Object.assign(window.I18N_STRINGS, {
         en: 'Finish the Foundation track. Do not start Advanced until this one is clean.',
         mn: 'Суурь замыг бүрэн дуусгаарай. Түүнийг цэвэр давах хүртэл Гүнзгий рүү орох хэрэггүй.',
     },
-    'path.s3.w3': { en: 'Intermediate · 1–6', mn: 'Дунд · 1–6' },
+    'path.s3.w3': { en: 'Intermediate · 1–6', mn: 'Ахисан · 1–6' },
     'path.s3.d3': {
         en: 'Intermediate runs from N3 to N2: its first six levels belong to this stage, the last six to the next.',
-        mn: 'Дунд зам N3-аас N2 хүртэл үргэлжилнэ: эхний зургаан шат нь энэ үед, сүүлийн зургаа нь дараагийн үед тохирно.',
+        mn: 'Ахисан зам N3-аас N2 хүртэл үргэлжилнэ: эхний зургаан шат нь энэ үед, сүүлийн зургаа нь дараагийн үед тохирно.',
     },
     'path.s3.w4': { en: 'N5–N3, seriously now', mn: 'N5–N3, одоо нухацтай' },
     'path.s3.d4': {
@@ -217,7 +217,7 @@ Object.assign(window.I18N_STRINGS, {
         en: 'Written-register grammar. Much of it you will never say out loud, and all of it appears in the exam.',
         mn: 'Бичгийн хэлний дүрэм. Ихэнхийг нь та аман яриандаа хэзээ ч хэрэглэхгүй ч шалгалтад бүгд гарна.',
     },
-    'path.s4.w3': { en: 'Intermediate · 7–12', mn: 'Дунд · 7–12' },
+    'path.s4.w3': { en: 'Intermediate · 7–12', mn: 'Ахисан · 7–12' },
     'path.s4.d3': {
         en: 'Read for speed now, not just accuracy. N2 and N1 are as much a reading-speed exam as a knowledge one.',
         mn: 'Одоо зөв уншихаас гадна хурдан унших талаа анхаарна уу. N2, N1 бол мэдлэгийн шалгалт төдийгүй унших хурдны шалгалт юм.',
@@ -249,7 +249,7 @@ Object.assign(window.I18N_STRINGS, {
         en: 'The last forms, most of them written-only and several of them near-synonyms you have to separate by feel.',
         mn: 'Хамгийн сүүлийн хэлбэрүүд. Ихэнх нь зөвхөн бичгийн хэлэнд гардаг бөгөөд зарим нь бараг ижил утгатай тул мэдрэмжээрээ ялгах хэрэгтэй болно.',
     },
-    'path.s5.w3': { en: 'Advanced · 1–12', mn: 'Ахисан · 1–12' },
+    'path.s5.w3': { en: 'Advanced · 1–12', mn: 'Дээд · 1–12' },
     'path.s5.d3': {
         en: 'The hardest texts here, written like newspaper commentary. If these are comfortable, the exam\'s reading section will be too.',
         mn: 'Энд байгаа хамгийн хэцүү бичвэрүүд, сонины нийтлэлийн хэлээр бичсэн. Эдгээрийг тухтай уншиж чадвал шалгалтын уншлагын хэсэг ч мөн адил байх болно.',

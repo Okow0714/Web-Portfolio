@@ -22,8 +22,8 @@ Object.assign(window.I18N_STRINGS, {
     'xlink.readerWhere': { en: '{track} · level {n}', mn: '{track} · {n}-р шат' },
     // Short track names, matching the wording reading.html's own level select uses.
     'xlink.trackBasic': { en: 'Basic', mn: 'Суурь' },
-    'xlink.trackMiddle': { en: 'Intermediate', mn: 'Дунд' },
-    'xlink.trackAdvanced': { en: 'Advanced', mn: 'Ахисан' },
+    'xlink.trackMiddle': { en: 'Intermediate', mn: 'Ахисан' },
+    'xlink.trackAdvanced': { en: 'Advanced', mn: 'Дээд' },
 
     'dict.mnjpSearchPlaceholder': { en: 'Search by Mongolian, kanji, kana, romaji or English…', mn: 'Монгол, ханз, кана, латин үсэг, англи үгээр хайх…' },
     'dict.mnjpTruncated': { en: '{shown} of {total} shown — refine your search', mn: '{total}-с {shown} харуулж байна — хайлтаа тодруулна уу' },

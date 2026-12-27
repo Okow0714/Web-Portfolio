@@ -45,13 +45,13 @@ Object.assign(window.I18N_STRINGS, {
     'reading.stateNext': { en: 'Up next', mn: 'Дараагийнх' },
     'reading.stateOpen': { en: 'Open', mn: 'Нээлттэй' },
     'reading.stateLocked': { en: 'Locked', mn: 'Хаалттай' },
-    // The three stages (2026-12-26). 'Дунд' is a Claude draft.
+    // The three stages (2026-12-26). Mongolian names chosen by the owner (2026-12-27): Суурь, Ахисан, Дээд.
     'reading.trackBasic': { en: 'Basic · N5–N4', mn: 'Суурь · N5–N4' },
-    'reading.trackMiddle': { en: 'Intermediate · N3–N2', mn: 'Дунд · N3–N2' },
-    'reading.trackAdvanced': { en: 'Advanced · N1', mn: 'Ахисан · N1' },
+    'reading.trackMiddle': { en: 'Intermediate · N3–N2', mn: 'Ахисан · N3–N2' },
+    'reading.trackAdvanced': { en: 'Advanced · N1', mn: 'Дээд · N1' },
     'reading.trackBasicShort': { en: 'Basic', mn: 'Суурь' },
-    'reading.trackMiddleShort': { en: 'Intermediate', mn: 'Дунд' },
-    'reading.trackAdvancedShort': { en: 'Advanced', mn: 'Ахисан' },
+    'reading.trackMiddleShort': { en: 'Intermediate', mn: 'Ахисан' },
+    'reading.trackAdvancedShort': { en: 'Advanced', mn: 'Дээд' },
     'reading.texts': { en: 'Texts', mn: 'Бичвэрүүд' },
     'reading.skippedWords': { en: 'Skipped Words', mn: 'Алгассан үгс' },
     'reading.skippedEmptyHint': { en: 'Words the voice matcher jumps past without hearing directly will show up here.', mn: 'Дуу таних систем шууд сонсохгүй алгассан үгс энд харагдана.' },

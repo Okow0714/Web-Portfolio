@@ -13,7 +13,7 @@ paths:
 History: grep `.claude/archive/CLAUDE-history.md` for "Dokkai" and "READER".
 
 - **Three stages, 12 levels of 3 texts, 108 texts** (2026-12-26, the owner): `n5n4` Basic (Суурь), `n3n2`
-  Intermediate (Дунд), `n1` Advanced (Ахисан). No text is in two stages. Text ids are `<stage>-l<level>-<n>`;
+  Intermediate (Ахисан), `n1` Advanced (Дээд). No text is in two stages. Text ids are `<stage>-l<level>-<n>`;
   `reading_progress.track` holds the stage (migration 016; the old tracks started fresh, the owner's choice).
   Inside a stage the texts run by label, then by a score (mean JLPT level of their words + sentence length).
 - **New passages are written, then proved**: kuromoji splits them (fix its misreadings and counters by hand:
