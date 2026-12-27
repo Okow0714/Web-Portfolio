@@ -157,3 +157,10 @@ bonus is dealt and the bonus before the next hand (`.is-leaving`, specific enoug
 `.mem-tile.gone`'s `animation: none` and the bonus rock); `clearBoard()` is still what removes them.
 The board view fades out on leaving like the level select -- and that select's exit had keyed on
 `[hidden]` while `hideEl()` sets `.hidden`, so it never ran until this. `scratchpad/ko/wm-reverse.js`.
+
+**The bonus is seen whole at any size** (2026-12-27). A narrow board (under 420px) deals its bonus tiles at 24% of
+the board, not 18% (48px tiles on a 320px phone were small for a five-second sprint). `fitBonusBoard()` then caps the
+board's width so its heading, clock and eight tiles fit between the masthead and the tab bar (or the window's foot), and
+scrolls the heading under the masthead; it runs BEFORE the tiles are made, since `sizeTile()` reads the board's width.
+`dealHand()` clears the cap. Measured: 844x390 held the clock above the screen and a row under the tab bar before.
+`scratchpad/mob/wm-bonus.js` measures it; tap rocking bonus tiles by coordinate (Playwright's `tap()` waits for them to stop).

@@ -357,6 +357,7 @@ function dealHand() {
 
     const { slots, totalH } = memLayout(MAIN_ROWS, MAIN_COLS);
     board.style.aspectRatio = `100 / ${totalH.toFixed(2)}`;
+    board.style.maxWidth = '';      // the bonus may have narrowed it (fitBonusBoard)
 
     // The hand lands from the middle outwards. Distance from the board's centre, not row order:
     // the honeycomb is 3/4/3/2, so "the next row" and "the next ring" are different shapes, and
@@ -655,10 +656,11 @@ function startBonus() {
     phase = 'bonus';
     firstPick = -1;
     boardBusy = false;
-    dealBonus();
-    tiles.forEach(t => { t.picked = false; });
+    // Shown before the deal: dealBonus() measures them to fit the round on screen.
     document.getElementById('bonus-head').hidden = false;
     document.getElementById('bonus-timer').hidden = false;
+    dealBonus();
+    tiles.forEach(t => { t.picked = false; });
     const fill = document.getElementById('bonus-fill');
     fill.classList.remove('run');
     fill.style.width = '100%';
@@ -690,13 +692,16 @@ function dealBonus() {
     }
 
     const rows = pool.length;
-    const tw = 18, th = tw * 1.1547, vStep = th * 0.75;
+    // On a phone 18% of the board is a 48px tile (320px screen) for a five-second sprint; a
+    // narrow board takes 24%, which still leaves the whole round above the tab bar.
+    const tw = board.clientWidth < 420 ? 24 : 18, th = tw * 1.1547, vStep = th * 0.75;
     const headH = th * 0.34;
     const totalH = headH + (rows - 1) * vStep + th;
     board.style.aspectRatio = `100 / ${totalH.toFixed(2)}`;
-    // Each zig-zag is 1.5 tiles wide: 22 + 27 + 2 + 27 + 22 is the whole width, so the two
-    // chains sit with equal margins.
-    const colW = tw * 1.5, colX = [22, 51];
+    fitBonusBoard(board, totalH);
+    // Each zig-zag is 1.5 tiles wide with 2% between them: 22 + 27 + 2 + 27 + 22 is the whole
+    // width at 18%, so the two chains sit with equal margins (13 + 36 + 2 + 36 + 13 at 24%).
+    const colW = tw * 1.5, colX = [(100 - 2 * colW - 2) / 2, 51];
 
     tiles = [];
     [jp, mn].forEach((col, ci) => {
@@ -760,6 +765,31 @@ function dealBonus() {
             board.appendChild(sp);
         });
     });
+}
+
+// A five-second round has to be seen whole: its clock, its heading and all eight tiles between
+// the masthead and the tab bar (or the window's foot), at any size. A phone held sideways has about 290px there and the board was
+// ~390px tall at its 520px cap, so the clock sat above the screen and a row under the tab bar.
+// Narrow the board until it fits (before the tiles are made: sizeTile() reads its width), then
+// bring the heading under the masthead if any of it is off screen. The next hand clears the cap.
+function fitBonusBoard(board, totalH) {
+    const head = document.getElementById('bonus-head');
+    const header = document.querySelector('header.header');
+    const tabbar = document.querySelector('.tabbar');
+    const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    // The tab bar is fixed, so offsetParent cannot say whether it is shown; its box can.
+    const bar = tabbar ? tabbar.getBoundingClientRect() : null;
+    const bottom = bar && bar.height > 0 && bar.top < window.innerHeight ? bar.top : window.innerHeight;
+    const above = board.getBoundingClientRect().top - head.getBoundingClientRect().top;
+    const room = bottom - top - above - 8;
+    const h = board.clientWidth * totalH / 100;
+    if (h > room) board.style.maxWidth = Math.max(220, Math.floor(room * 100 / totalH)) + 'px';
+    const hr = head.getBoundingClientRect(), br = board.getBoundingClientRect();
+    if (hr.top < top || br.bottom > bottom) {
+        // By the masthead's own edge, not scrollIntoView: scroll-padding is a phone-only rule.
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollBy({ top: hr.top - top - 4, behavior: still ? 'auto' : 'smooth' });
+    }
 }
 
 function endBonus() {
