@@ -265,6 +265,17 @@ body.game-playing .game-main {
     font-size: var(--fs-12);
     font-variant-numeric: tabular-nums;
 }
+/* A 360px phone in English: the dial's nodes are 93px, and "INTERMEDIATE" at 12px caps with .1em
+   spacing inside 11px of padding came out "INTERMEDIAT". The type cannot go under 12px, so the
+   spacing and the padding give way; the label sits across the hexagon's full-width middle. */
+@media (max-width: 480px) {
+    .gate-tiers .hexnode { padding: 0 3px; }
+    .gate-tiers .hexnode-sub { letter-spacing: 0; }
+}
+/* At 320px the node is 76px and the capitals alone are 85px: there the label is set as written. */
+@media (max-width: 359px) {
+    .gate-tiers .hexnode-sub { text-transform: none; }
+}
 
 /* The chosen tier travels to the middle of the dial and then swells, and those are two
    movements, not one: a single ease from here to twice the size arrives at the centre already

@@ -1465,8 +1465,13 @@ html[data-contrast="darker"] .site-footer {
     .track-grid { gap: 12px 16px; }
     .track-pent { width: min(47%, 172px); }
     .tp-name { font-size: var(--fs-21); }
+    /* "Intermediate" is 141px at 21px and the pentagon 139px at 360px: English steps down. */
+    html[lang="en"] .tp-name { font-size: var(--fs-18); }
     .tp-range { font-size: var(--fs-14); }
     .tp-count { margin-top: 0; font-size: var(--fs-12); }
     .rd-head .reading-title,
     .rd-head .rd-heading { padding-inline: 44px; }
+}
+@media (max-width: 359px) {
+    html[lang="en"] .tp-name { font-size: var(--fs-16); }
 }
