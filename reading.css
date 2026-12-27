@@ -1475,3 +1475,14 @@ html[data-contrast="darker"] .site-footer {
 @media (max-width: 359px) {
     html[lang="en"] .tp-name { font-size: var(--fs-16); }
 }
+/* A 320-360px phone: the two buttons did not fit side by side, so they stacked and the bar took 147-162px
+   of the screen, leaving one line of the passage showing under the heading. They share the row now. */
+@media (max-width: 400px) {
+    #reader-mic-btn,
+    #reader-skip-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-inline: 4px;
+        justify-content: center;
+    }
+}
