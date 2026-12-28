@@ -168,6 +168,8 @@ body:has(.grammar-main) {
    centred hint ran under it. It keeps the button's width clear on both sides, so it stays centred. */
 @media (max-width: 620px) {
     .gc-guest-hint { padding-inline: 52px; }
+    /* ...and so does the line under it, which reached the speaker's lower half (320px, both languages) */
+    #gc-select-section .gc-pick-hint { padding-inline: 52px; }
 }
 
 /* ---------------------------------------------------------------------------------------------
