@@ -494,6 +494,11 @@ html.kf-on body.game-playing .kf-head { display: flex; }
     .ko-q input::placeholder { text-overflow: ellipsis; }
     .origins-main .kf-head { padding: 24px 16px 0; }
     .kf-on .ko-bar-in { padding: 0 8px; }
+    /* the bar stays one line: at 320px "Япон хэлний цагаан толгой › Хирагана › き" wrapped and the sticky
+       bar took 180px of a 640px screen. The way back gives way with an ellipsis, where you are never does. */
+    .kf-on .ko-bar-in { flex-wrap: nowrap; }
+    .kf-on .ko-bar-in > .ko-crumb { flex: 0 1 auto; min-width: 2.5em; display: block; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kf-on .ko-bar-in > :not(:first-child) { flex: none; }
     .kf-on .dict-layout > :not(.dict-aside) { margin-left: 16px; margin-right: 16px; }
     .kf-on .dict-layout > .dict-controls { padding-top: 16px; }
     .kf-on .dict-layout { min-height: 0; }

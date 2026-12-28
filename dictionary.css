@@ -1579,6 +1579,11 @@ body:has(.dictionary-main) .container {
     .mnjp-entry-head .mnjp-entry-main {
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     }
+    /* At 320px a share was 73px and a Mongolian word broke inside itself (дээшлэ|х): the Mongolian
+       side takes the larger share, the Japanese one keeps room for a word of its own. */
+    .mnjp-entry-head .mnjp-entry-main:has(> .mnjp-side.mn) {
+        grid-template-columns: minmax(0, 1.25fr) auto minmax(48px, 1fr);
+    }
 
     .mnjp-side .label {
         white-space: nowrap;
@@ -1590,6 +1595,9 @@ body:has(.dictionary-main) .container {
         padding-inline: 6px;
         min-height: 44px;
     }
+}
+@media (max-width: 360px) {
+    .mnjp-entry-head .mnjp-side.mn .term { font-size: var(--fs-16); }
 }
 
 /* Phone (2026-11-15 audit, 390x844): "clear" was 51x15, a recent word 35x30, and six labels
