@@ -1208,6 +1208,10 @@ body:has(.grammar-main) {
     line-height: 2.4;
     letter-spacing: 0.02em;
     margin: 0;
+    /* a phone wrapped the last kana alone (す。 on a line of its own): break between phrases
+       (the p is lang="ja"; without auto-phrase, balance alone split 降|る) and share them out */
+    word-break: auto-phrase;
+    text-wrap: balance;
 }
 @media (max-width: 600px) {
     .gc-sentence-jp { font-size: var(--fs-26); }
