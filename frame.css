@@ -498,7 +498,8 @@ html.kf-on body.game-playing .kf-head { display: flex; }
        bar took 180px of a 640px screen. The way back gives way with an ellipsis, where you are never does. */
     .kf-on .ko-bar-in { flex-wrap: nowrap; }
     .kf-on .ko-bar-in > .ko-crumb { flex: 0 1 auto; min-width: 2.5em; display: block; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kf-on .ko-bar-in > :not(:first-child) { flex: none; }
+    .kf-on .ko-bar-in > .ko-crumb:first-child { flex-shrink: 1000; }
+    .kf-on .ko-bar-in > :is(.ko-sep, .ko-crumb.is-here) { flex: none; }
     .kf-on .dict-layout > :not(.dict-aside) { margin-left: 16px; margin-right: 16px; }
     .kf-on .dict-layout > .dict-controls { padding-top: 16px; }
     .kf-on .dict-layout { min-height: 0; }

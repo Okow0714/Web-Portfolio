@@ -360,7 +360,9 @@ body:has(.reading-main) .auth-btn-outline:hover {
    back on every pick, which is the lesson origins.html's kana desk already paid for. */
 .text-panel {
     flex: 1 1 290px;
-    min-width: 260px;
+    /* never wider than its row: on a 320px phone the 260px floor made the page 324px wide, and the
+       browser shrank everything to fit (the tab bar sat 8px under the screen) */
+    min-width: min(260px, 100%);
     background: var(--bg-surface);
     border: 1px solid var(--border);
     border-top: 3px solid var(--accent);
