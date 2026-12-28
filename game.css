@@ -997,6 +997,8 @@ body.game-playing .game-main {
 .last-pair-mn { margin: 3px 0 7px; font-size: var(--fs-14); }
 .last-pair-ex { margin: 0; font-size: var(--fs-12); color: var(--text-muted); }
 .last-pair-ex rt { font-size: .6em; }
+/* A Japanese sentence breaks between phrases, its lines shared out: a phone left one kana alone on the last line (た。). */
+.last-pair-ex[lang="ja"] { word-break: auto-phrase; text-wrap: balance; }
 
 .rules { margin: 16px 0 0; padding: 13px 0 0; list-style: none; display: grid; gap: 7px;
          border-top: 1px solid var(--panel-edge); }

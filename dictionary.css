@@ -1554,6 +1554,8 @@ body:has(.dictionary-main) .container {
 
 .gr-example .ex-jp { color: var(--sumi); font-family: var(--font-jp); margin: 0 0 6px; line-height: 1.7; }
 .gr-example .ex-jp rt { font-size: 0.55em; color: var(--ink-faint); font-family: 'IBM Plex Sans', sans-serif; }
+/* A Japanese sentence breaks between phrases, its lines shared out: a phone left one kana alone on the last line (た。). */
+.ex-jp[lang="ja"] { word-break: auto-phrase; text-wrap: balance; }
 .gr-example .ex-mn { color: var(--khukh); margin: 0; font-weight: 500; line-height: 1.5; }
 
 /* The route into the drill. A real link, so it opens in a new tab on a middle click and can be

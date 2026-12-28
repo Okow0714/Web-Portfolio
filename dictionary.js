@@ -531,7 +531,7 @@ function buildMnjpDetail(entry) {
     if (entry.example) {
         const mnText = (window.siteLang() === 'mn') ? entry.example.enMn : entry.example.en;
         exampleHtml = `<p class="dict-detail-lab">${escapeHtml(window.t('dict.example'))}</p>
-            <div class="mnjp-example"><p class="ex-jp">${entry.example.furigana}</p><p class="ex-mn">${escapeHtml(mnText)}</p></div>`;
+            <div class="mnjp-example"><p class="ex-jp" lang="ja">${entry.example.furigana}</p><p class="ex-mn">${escapeHtml(mnText)}</p></div>`;
     }
     let kangowagoHtml = '';
     if (entry.kangowago) {
@@ -1351,7 +1351,7 @@ function buildGrammarDetail(entry) {
     const mn = window.siteLang() === 'mn';
     const text = (mn ? entry.m : entry.e) || entry.e || entry.m;
     const examples = entry.v.map(v =>
-        '<div class="gr-example"><p class="ex-jp">' + v.j + '</p>' +
+        '<div class="gr-example"><p class="ex-jp" lang="ja">' + v.j + '</p>' +
         '<p class="ex-mn">' + escapeHtml((mn ? v.m : v.e) || '') + '</p></div>').join('');
     const confused = entry.a.length
         ? '<p class="dict-detail-lab">' + escapeHtml(window.t('dict.grammarConfused')) + '</p>' +
