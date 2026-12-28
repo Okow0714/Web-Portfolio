@@ -1470,7 +1470,8 @@ html[data-contrast="darker"] .site-footer {
 @media (max-width: 620px) {
     /* All three on the first screen of a phone: two to a row, the third under them. */
     .track-grid { gap: 12px 16px; }
-    .track-pent { width: min(47%, 172px); }
+    /* half the row less half the 16px gap: 47% left two of them 0.6px too wide at 320px, and all three stacked */
+    .track-pent { width: min(calc(50% - 8px), 172px); }
     .tp-name { font-size: var(--fs-21); }
     /* "Intermediate" is 141px at 21px and the pentagon 139px at 360px: English steps down. */
     html[lang="en"] .tp-name { font-size: var(--fs-18); }
@@ -1480,7 +1481,8 @@ html[data-contrast="darker"] .site-footer {
     .rd-head .rd-heading { padding-inline: 44px; }
 }
 @media (max-width: 359px) {
-    html[lang="en"] .tp-name { font-size: var(--fs-16); }
+    /* at 320px the pentagon is 120px and "Intermediate" at 16px reached its slanted edges */
+    html[lang="en"] .tp-name { font-size: var(--fs-14); }
 }
 /* A phone held sideways: at 272px the three wrapped two and one, each taller than the 290px between the
    masthead and the tab bar. They share one row here. */
